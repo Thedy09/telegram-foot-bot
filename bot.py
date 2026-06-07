@@ -382,6 +382,16 @@ def test_facebook() -> None:
         raise SystemExit(1)
 
 
+def diag_facebook() -> None:
+    """Diagnostique le token Facebook (type, identité, permissions, accès page)."""
+    if facebook is None:
+        raise SystemExit("Module facebook indisponible.")
+    page_id = CONFIG.get("facebook", {}).get("page_id", "")
+    if not page_id or page_id.startswith("TON_ID"):
+        raise SystemExit("page_id non configuré dans config.json.")
+    facebook.diagnose(page_id)
+
+
 def run_once() -> None:
     """Exécute UN tick du planificateur puis rend la main (mode cron/one-shot)."""
     log.info("=== Tick unique (mode --tick) ===")
@@ -451,9 +461,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Publie un post de test sur Facebook pour valider le token.",
     )
+    parser.add_argument(
+        "--diag-fb",
+        action="store_true",
+        help="Diagnostique le token Facebook (type, permissions, accès page).",
+    )
     args = parser.parse_args()
 
-    if args.test_fb:
+    if args.diag_fb:
+        diag_facebook()
+    elif args.test_fb:
         test_facebook()
     elif args.tick:
         run_once()

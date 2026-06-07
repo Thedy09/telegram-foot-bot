@@ -17,6 +17,7 @@ on:
         options:
           - tick      # publie les posts dus (comportement normal)
           - test-fb   # publie UN post de test sur Facebook
+          - diag-fb   # diagnostique le token Facebook (sans rien publier)
 
 # Autorise le job à re-commiter l'état des envois dans le dépôt.
 permissions:

@@ -34,6 +34,32 @@ def _token() -> str:
     return token
 
 
+def diagnose(page_id: str) -> None:
+    """Affiche le type du token, son identité et ses permissions, pour le débogage."""
+    token = _token()
+
+    # 1) À qui appartient ce token ? (page -> nom de page ; utilisateur -> nom perso)
+    r = requests.get(f"{GRAPH}/me", params={"fields": "id,name", "access_token": token}, timeout=30)
+    me = r.json()
+    log.info("Token /me -> %s", me)
+
+    # 2) Quelles permissions ce token porte-t-il ?
+    r = requests.get(f"{GRAPH}/me/permissions", params={"access_token": token}, timeout=30)
+    log.info("Token /me/permissions -> %s", r.json())
+
+    # 3) Le token donne-t-il accès à la page ciblée et à son propre token de page ?
+    r = requests.get(
+        f"{GRAPH}/{page_id}",
+        params={"fields": "id,name,access_token", "access_token": token},
+        timeout=30,
+    )
+    data = r.json()
+    has_page_token = "access_token" in data
+    safe = {k: ("<présent>" if k == "access_token" else v) for k, v in data.items()}
+    log.info("Accès à la page %s -> %s", page_id, safe)
+    log.info("Token de page obtenable directement : %s", "OUI" if has_page_token else "NON")
+
+
 def post_text(page_id: str, message: str) -> dict:
     """Publie un post texte sur la page."""
     r = requests.post(
