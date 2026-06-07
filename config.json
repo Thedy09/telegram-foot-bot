@@ -1,0 +1,31 @@
+{
+  "bot_token": "",
+  "channel_id": "@betandwin91",
+
+  "registration_link": "https://bwredir.com/1HZQ?p=%2Fregistration%2F",
+  "app_download_link": "https://bwredir.com/1HZS?p=%2Fmobile%2F",
+  "promo_code": "THD09",
+  "telegram_channel_url": "https://t.me/betandwin91",
+
+  "facebook": {
+    "enabled": true,
+    "page_id": "TON_ID_DE_PAGE_FACEBOOK",
+    "post_images": false
+  },
+
+  "timezone": "Africa/Lome",
+  "schedule": [
+    { "time": "09:00", "category": "prono_du_jour" },
+    { "time": "12:00", "category": "poster" },
+    { "time": "16:00", "category": "info_cdm" },
+    { "time": "20:00", "category": "poster" }
+  ],
+
+  "ai": {
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct:free",
+    "use_api": true
+  },
+
+  "responsible_gambling_footer": "⚠️ 18+ | Les paris comportent des risques. Jouez avec modération. Interdit aux mineurs."
+}

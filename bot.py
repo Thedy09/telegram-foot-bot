@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""
+Bot Telegram — publication automatique sur TON canal.
+Spécial Coupe du Monde 2026 ⚽️
+
+Ce bot publie UNIQUEMENT sur ton propre canal (où le bot est admin).
+Il ne poste pas dans des groupes tiers.
+"""
+
+import os
+import json
+import time
+import random
+import logging
+import argparse
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+import schedule
+
+# ---------------------------------------------------------------------------
+# Configuration & logs
+# ---------------------------------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent
+CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
+POSTS = json.loads((BASE_DIR / "posts.json").read_text(encoding="utf-8"))
+
+POSTER_DIR = BASE_DIR / "Poster"
+_posters_path = BASE_DIR / "posters.json"
+POSTERS = json.loads(_posters_path.read_text(encoding="utf-8")) if _posters_path.exists() else []
+
+# Campagne datée (compte à rebours vers le Mondial). Chaque élément est posté
+# une seule fois, à sa date/heure. L'état des envois est persisté pour survivre
+# à un redémarrage du bot.
+_campaign_path = BASE_DIR / "campaign.json"
+CAMPAIGN = json.loads(_campaign_path.read_text(encoding="utf-8")) if _campaign_path.exists() else []
+
+# L'état des envois est persisté dans le dossier state/. En hébergement
+# GitHub Actions, ce dossier est re-commité après chaque exécution pour
+# survivre d'une exécution à l'autre (le système de fichiers est éphémère).
+STATE_DIR = BASE_DIR / "state"
+STATE_DIR.mkdir(exist_ok=True)
+STATE_PATH = STATE_DIR / "campaign_state.json"
+RECURRING_STATE_PATH = STATE_DIR / "recurring_state.json"
+
+# Le générateur IA est optionnel : si l'import ou la clé API échoue,
+# le bot retombe automatiquement sur la banque posts.json.
+try:
+    import generator
+except Exception:  # pragma: no cover - dépend de l'environnement
+    generator = None
+
+# La publication Facebook est optionnelle (best effort) : si le module ou le
+# token manque, Telegram fonctionne quand même normalement.
+try:
+    import facebook
+except Exception:  # pragma: no cover
+    facebook = None
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+)
+log = logging.getLogger("foot-bot")
+
+# Le token est lu en priorité depuis l'environnement (secret GitHub Actions /
+# variable d'env sur un serveur), avec repli sur config.json pour un usage local.
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or CONFIG.get("bot_token", "")
+if not BOT_TOKEN:
+    raise SystemExit(
+        "Aucun token Telegram. Définis la variable d'environnement "
+        "TELEGRAM_BOT_TOKEN (recommandé) ou le champ 'bot_token' dans config.json."
+    )
+
+TG_SEND_MESSAGE = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+TG_SEND_PHOTO = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
+
+# Pour éviter de reposter deux fois le même message/poster d'affilée
+_last_index = {}
+_last_poster = -1
+
+
+def build_message(category: str) -> str:
+    """Génère un post via l'API Anthropic, ou retombe sur la banque posts.json."""
+    use_api = CONFIG.get("ai", {}).get("use_api", False)
+    if use_api and generator is not None:
+        try:
+            return generator.generate_post(category)
+        except Exception as e:
+            log.warning("Génération IA indisponible (%s) — repli sur posts.json", e)
+
+    return _build_from_bank(category)
+
+
+def _build_from_bank(category: str) -> str:
+    """Construit le texte d'un post à partir de la banque posts.json."""
+    items = POSTS.get(category, [])
+    if not items:
+        return ""
+
+    # rotation : on évite de répéter le dernier post de la catégorie
+    idx = random.randrange(len(items))
+    if len(items) > 1 and idx == _last_index.get(category):
+        idx = (idx + 1) % len(items)
+    _last_index[category] = idx
+
+    post = items[idx]
+    body = post["body"].format(
+        registration_link=CONFIG["registration_link"],
+        app_download_link=CONFIG["app_download_link"],
+        promo_code=CONFIG["promo_code"],
+    )
+    footer = CONFIG.get("responsible_gambling_footer", "")
+
+    parts = [f"*{post['title']}*", "", body]
+    if footer:
+        parts += ["", "—", footer]
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Primitives d'envoi Telegram
+# ---------------------------------------------------------------------------
+def _post_text(text: str, markdown: bool = False) -> bool:
+    payload = {
+        "chat_id": CONFIG["channel_id"],
+        "text": text,
+        "disable_web_page_preview": False,
+    }
+    if markdown:
+        payload["parse_mode"] = "Markdown"
+    try:
+        r = requests.post(TG_SEND_MESSAGE, json=payload, timeout=20)
+        r.raise_for_status()
+        return True
+    except requests.RequestException as e:
+        log.error("Échec d'envoi texte : %s", e)
+        if getattr(e, "response", None) is not None:
+            log.error("Réponse Telegram : %s", e.response.text)
+        return False
+
+
+def _post_photo(image_path: Path, caption: str) -> bool:
+    if not image_path.exists():
+        log.error("Image introuvable : %s", image_path)
+        return False
+    data = {"chat_id": CONFIG["channel_id"], "caption": caption[:1024]}
+    try:
+        with open(image_path, "rb") as img:
+            r = requests.post(
+                TG_SEND_PHOTO, data=data, files={"photo": img}, timeout=60
+            )
+        r.raise_for_status()
+        return True
+    except requests.RequestException as e:
+        log.error("Échec d'envoi photo %s : %s", image_path.name, e)
+        if getattr(e, "response", None) is not None:
+            log.error("Réponse Telegram : %s", e.response.text)
+        return False
+
+
+def _caption_for(file_name: str) -> str:
+    """Récupère la légende d'un poster depuis posters.json (vide si absente)."""
+    for p in POSTERS:
+        if p.get("file") == file_name:
+            return p.get("caption", "")
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# Publication Facebook (best effort — ramène les gens vers Telegram)
+# ---------------------------------------------------------------------------
+def _facebook_from_telegram(text: str) -> str:
+    """Dérive une version Facebook : on retire les liens bookmaker et on ajoute
+    le lien du canal Telegram. Utilisé quand un post n'a pas de version FB dédiée."""
+    lines = [ln for ln in text.splitlines() if "bwredir.com" not in ln]
+    body = "\n".join(lines).strip()
+    url = CONFIG.get("telegram_channel_url", "")
+    if url and url not in body:
+        body += f"\n\n📲 Rejoins mon canal Telegram pour les pronos GRATUITS : {url}"
+    return body
+
+
+def publish_facebook(fb_text: str, image_path: Path = None) -> None:
+    """Publie sur la page Facebook si activé. N'interrompt jamais Telegram."""
+    fb_cfg = CONFIG.get("facebook", {})
+    if not fb_cfg.get("enabled") or facebook is None:
+        return
+    page_id = fb_cfg.get("page_id", "")
+    if not page_id or page_id.startswith("TON_ID"):
+        log.warning("Facebook activé mais page_id non configuré — post FB ignoré.")
+        return
+    try:
+        if image_path is not None and fb_cfg.get("post_images"):
+            facebook.post_photo(page_id, image_path, fb_text)
+        else:
+            facebook.post_text(page_id, fb_text)
+        log.info("Publié sur Facebook ✅")
+    except Exception as e:
+        log.warning("Facebook indisponible (%s) — publication FB ignorée.", e)
+
+
+# ---------------------------------------------------------------------------
+# Envoi récurrent (planning quotidien classique)
+# ---------------------------------------------------------------------------
+def send(category: str) -> None:
+    """Route vers l'envoi d'un poster (image + légende) ou d'un post texte."""
+    if category == "poster":
+        send_poster()
+        return
+    send_text(category)
+
+
+def send_text(category: str) -> None:
+    text = build_message(category)
+    if not text:
+        log.warning("Aucun post pour la catégorie '%s'", category)
+        return
+    if _post_text(text, markdown=True):
+        log.info("Publié [%s] sur %s", category, CONFIG["channel_id"])
+        publish_facebook(_facebook_from_telegram(text))
+
+
+def send_poster() -> None:
+    """Envoie un poster (image + légende) en rotation depuis posters.json."""
+    global _last_poster
+    if not POSTERS:
+        log.warning("Aucun poster défini dans posters.json")
+        return
+    _last_poster = (_last_poster + 1) % len(POSTERS)
+    poster = POSTERS[_last_poster]
+    image_path = POSTER_DIR / poster["file"]
+    if _post_photo(image_path, poster.get("caption", "")):
+        log.info("Publié [poster] %s sur %s", poster["file"], CONFIG["channel_id"])
+        publish_facebook(_facebook_from_telegram(poster.get("caption", "")), image_path=image_path)
+
+
+# ---------------------------------------------------------------------------
+# Moteur de campagne datée
+# ---------------------------------------------------------------------------
+# Au-delà de ce délai, un élément manqué (bot éteint) est marqué comme envoyé
+# sans être posté, pour éviter un déversement de posts périmés au redémarrage.
+GRACE_HOURS = 6
+
+
+def _load_state() -> set:
+    if STATE_PATH.exists():
+        try:
+            return set(json.loads(STATE_PATH.read_text(encoding="utf-8")))
+        except Exception:
+            return set()
+    return set()
+
+
+def _save_state(sent: set) -> None:
+    STATE_PATH.write_text(json.dumps(sorted(sent)), encoding="utf-8")
+
+
+def _load_recurring_state() -> dict:
+    """État du planning récurrent : {slot_key: 'YYYY-MM-DD' du dernier envoi}."""
+    if RECURRING_STATE_PATH.exists():
+        try:
+            return json.loads(RECURRING_STATE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_recurring_state(state: dict) -> None:
+    RECURRING_STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
+def _item_id(index: int, item: dict) -> str:
+    return f"{index}|{item['datetime']}"
+
+
+def _now_local():
+    tz = CONFIG.get("timezone", "UTC")
+    return datetime.now(ZoneInfo(tz)).replace(tzinfo=None)
+
+
+def _send_campaign_item(item: dict) -> bool:
+    if item.get("type") == "poster":
+        file_name = item["file"]
+        image_path = POSTER_DIR / file_name
+        caption = item.get("caption") or _caption_for(file_name)
+        ok = _post_photo(image_path, caption)
+        if ok:
+            log.info("Campagne [poster] %s publié", file_name)
+            fb_text = item.get("facebook") or _facebook_from_telegram(caption)
+            publish_facebook(fb_text, image_path=image_path)
+        return ok
+
+    text = item.get("text", "")
+    ok = _post_text(text)
+    if ok:
+        log.info("Campagne [texte] %s publié", item.get("datetime"))
+        fb_text = item.get("facebook") or _facebook_from_telegram(text)
+        publish_facebook(fb_text)
+    return ok
+
+
+def run_campaign_tick(sent: set) -> None:
+    """Publie les éléments de campagne arrivés à échéance (une seule fois)."""
+    now = _now_local()
+    for index, item in enumerate(CAMPAIGN):
+        item_id = _item_id(index, item)
+        if item_id in sent:
+            continue
+        due = datetime.strptime(item["datetime"], "%Y-%m-%d %H:%M")
+        if now < due:
+            continue
+        # Trop en retard (bot éteint longtemps) : on ne poste pas un post périmé.
+        if (now - due).total_seconds() > GRACE_HOURS * 3600:
+            log.info("Campagne %s ignoré (périmé de plus de %sh)", item["datetime"], GRACE_HOURS)
+            sent.add(item_id)
+            _save_state(sent)
+            continue
+        if _send_campaign_item(item):
+            sent.add(item_id)
+            _save_state(sent)
+
+
+def run_recurring_tick(rec_state: dict) -> None:
+    """Publie les créneaux récurrents du jour arrivés à échéance (un seul par jour).
+
+    Conçu pour le mode one-shot (GitHub Actions, cron) : au lieu de s'appuyer sur
+    la librairie `schedule` qui suppose un processus permanent, on compare l'heure
+    courante aux créneaux du jour et on déduplique via l'état persisté.
+    """
+    now = _now_local()
+    today = now.strftime("%Y-%m-%d")
+    for slot in CONFIG.get("schedule", []):
+        key = f"{slot['time']}|{slot['category']}"
+        if rec_state.get(key) == today:
+            continue  # déjà publié aujourd'hui
+        slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
+        if now < slot_dt:
+            continue  # pas encore l'heure
+        # Trop en retard (cron sauté/serveur éteint) : on marque sans publier.
+        if (now - slot_dt).total_seconds() > GRACE_HOURS * 3600:
+            log.info("Récurrent %s ignoré (périmé de plus de %sh)", key, GRACE_HOURS)
+            rec_state[key] = today
+            _save_recurring_state(rec_state)
+            continue
+        send(slot["category"])
+        rec_state[key] = today
+        _save_recurring_state(rec_state)
+
+
+def run_once() -> None:
+    """Exécute UN tick du planificateur puis rend la main (mode cron/one-shot)."""
+    log.info("=== Tick unique (mode --tick) ===")
+    log.info("Fuseau : %s | Heure : %s",
+             CONFIG.get("timezone", "UTC"), _now_local().strftime("%Y-%m-%d %H:%M"))
+
+    sent = _load_state()
+    run_campaign_tick(sent)
+
+    # Le planning récurrent ne prend le relais qu'APRÈS la fin de la campagne,
+    # pour ne pas doubler les publications pendant le compte à rebours.
+    campaign_end = _campaign_end()
+    if campaign_end is None or _now_local() > campaign_end:
+        rec_state = _load_recurring_state()
+        run_recurring_tick(rec_state)
+    else:
+        log.info("Campagne encore active (jusqu'au %s) — planning récurrent en pause.",
+                 campaign_end.strftime("%Y-%m-%d %H:%M"))
+
+
+def _campaign_end() -> "datetime | None":
+    if not CAMPAIGN:
+        return None
+    return max(datetime.strptime(i["datetime"], "%Y-%m-%d %H:%M") for i in CAMPAIGN)
+
+
+def setup_schedule() -> None:
+    for slot in CONFIG["schedule"]:
+        schedule.every().day.at(slot["time"]).do(send, category=slot["category"])
+        log.info("Planning récurrent : %s -> %s", slot["time"], slot["category"])
+
+
+def main() -> None:
+    log.info("=== Bot Foot CDM 2026 démarré ===")
+    log.info("Canal cible : %s", CONFIG["channel_id"])
+
+    sent = _load_state()
+    campaign_end = _campaign_end()
+    setup_schedule()
+
+    tz = CONFIG.get("timezone", "UTC")
+    log.info("Fuseau : %s | Heure actuelle : %s", tz, _now_local().strftime("%Y-%m-%d %H:%M"))
+    if campaign_end:
+        log.info("Campagne active jusqu'au %s (%d posts programmés)",
+                 campaign_end.strftime("%Y-%m-%d %H:%M"), len(CAMPAIGN))
+    log.info("En attente. (Ctrl+C pour arrêter)")
+
+    while True:
+        # 1) La campagne datée a la priorité tant qu'elle n'est pas terminée.
+        run_campaign_tick(sent)
+        # 2) Le planning récurrent ne prend le relais qu'APRÈS la fin de la campagne,
+        #    pour éviter de doubler les publications pendant le compte à rebours.
+        if campaign_end is None or _now_local() > campaign_end:
+            schedule.run_pending()
+        time.sleep(20)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Bot Telegram Foot CDM 2026")
+    parser.add_argument(
+        "--tick",
+        action="store_true",
+        help="Exécute un seul tick puis quitte (pour cron / GitHub Actions).",
+    )
+    args = parser.parse_args()
+
+    if args.tick:
+        run_once()
+    else:
+        main()

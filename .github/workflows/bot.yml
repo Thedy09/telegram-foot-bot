@@ -1,0 +1,54 @@
+name: Foot Bot
+
+# Le bot s'exécute en "tick" : à chaque déclenchement il publie les posts
+# arrivés à échéance, puis re-commite l'état des envois pour ne rien doubler.
+#
+# IMPORTANT : le cron de GitHub Actions est en UTC. Le fuseau du bot est
+# Africa/Lome (UTC+0, sans heure d'été) → les heures coïncident, aucun décalage.
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # toutes les 30 min
+  workflow_dispatch: {}        # bouton "Run workflow" pour tester à la main
+
+# Autorise le job à re-commiter l'état des envois dans le dépôt.
+permissions:
+  contents: write
+
+# Empêche deux exécutions de se chevaucher (évite les doublons et les conflits).
+concurrency:
+  group: foot-bot
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Publier les posts dus
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python bot.py --tick
+
+      - name: Sauvegarder l'état des envois
+        run: |
+          git config user.name "foot-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then
+            echo "Aucun nouvel envoi — rien à committer."
+          else
+            git commit -m "chore: état des envois [skip ci]"
+            git push
+          fi

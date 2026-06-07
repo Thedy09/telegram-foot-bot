@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets locaux (ne JAMAIS committer)
+.env
+*.local.json
+
+# Ancien fichier d'état (remplacé par state/)
+.campaign_state.json
