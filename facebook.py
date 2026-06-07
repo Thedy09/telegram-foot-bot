@@ -34,6 +34,30 @@ def _token() -> str:
     return token
 
 
+def _page_access_token(page_id: str) -> str:
+    """Renvoie un token de PAGE à partir du token configuré (utilisateur ou page).
+
+    Publier sur une page exige un token de page. Si FB_PAGE_TOKEN est un token
+    utilisateur (avec les bons droits), on récupère le token de la page ; si c'est
+    déjà un token de page, l'appel renvoie ce même token — l'opération est sûre
+    dans les deux cas.
+    """
+    r = requests.get(
+        f"{GRAPH}/{page_id}",
+        params={"fields": "access_token", "access_token": _token()},
+        timeout=30,
+    )
+    r.raise_for_status()
+    page_token = r.json().get("access_token")
+    if not page_token:
+        raise RuntimeError(
+            f"Impossible d'obtenir le token de la page {page_id}. "
+            "Vérifie que le token a les droits pages_manage_posts + pages_read_engagement "
+            "et que tu es admin de la page."
+        )
+    return page_token
+
+
 def diagnose(page_id: str) -> None:
     """Affiche le type du token, son identité et ses permissions, pour le débogage."""
     token = _token()
@@ -64,7 +88,7 @@ def post_text(page_id: str, message: str) -> dict:
     """Publie un post texte sur la page."""
     r = requests.post(
         f"{GRAPH}/{page_id}/feed",
-        data={"message": message, "access_token": _token()},
+        data={"message": message, "access_token": _page_access_token(page_id)},
         timeout=30,
     )
     r.raise_for_status()
@@ -73,10 +97,11 @@ def post_text(page_id: str, message: str) -> dict:
 
 def post_photo(page_id: str, image_path, caption: str) -> dict:
     """Publie une image + légende sur la page."""
+    page_token = _page_access_token(page_id)
     with open(image_path, "rb") as img:
         r = requests.post(
             f"{GRAPH}/{page_id}/photos",
-            data={"caption": caption, "access_token": _token()},
+            data={"caption": caption, "access_token": page_token},
             files={"source": img},
             timeout=60,
         )
