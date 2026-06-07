@@ -8,7 +8,15 @@ name: Foot Bot
 on:
   schedule:
     - cron: "*/30 * * * *"   # toutes les 30 min
-  workflow_dispatch: {}        # bouton "Run workflow" pour tester à la main
+  workflow_dispatch:           # bouton "Run workflow" pour tester à la main
+    inputs:
+      action:
+        description: "Action à exécuter"
+        type: choice
+        default: tick
+        options:
+          - tick      # publie les posts dus (comportement normal)
+          - test-fb   # publie UN post de test sur Facebook
 
 # Autorise le job à re-commiter l'état des envois dans le dépôt.
 permissions:
@@ -39,7 +47,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-        run: python bot.py --tick
+        run: python bot.py --${{ github.event.inputs.action || 'tick' }}
 
       - name: Sauvegarder l'état des envois
         run: |

@@ -350,6 +350,38 @@ def run_recurring_tick(rec_state: dict) -> None:
         _save_recurring_state(rec_state)
 
 
+def test_facebook() -> None:
+    """Publie UN post de test sur la page Facebook et affiche le résultat brut.
+
+    Sert à valider le token / les permissions. Contrairement à publish_facebook,
+    on laisse remonter l'erreur détaillée de l'API pour faciliter le diagnostic.
+    """
+    if facebook is None:
+        raise SystemExit("Module facebook indisponible.")
+    fb_cfg = CONFIG.get("facebook", {})
+    page_id = fb_cfg.get("page_id", "")
+    if not page_id or page_id.startswith("TON_ID"):
+        raise SystemExit("page_id non configuré dans config.json.")
+
+    url = CONFIG.get("telegram_channel_url", "")
+    message = (
+        "⚽️ Le Mondial 2026 approche à grands pas ! 🌍🔥\n\n"
+        "Je partage mes pronos et analyses GRATUITEMENT sur mon canal Telegram 👇\n"
+        f"📲 Rejoins-nous : {url}\n"
+        "⚠️ 18+ • Jouez avec modération."
+    )
+    try:
+        res = facebook.post_text(page_id, message)
+        log.info("✅ Post Facebook publié ! Réponse API : %s", res)
+    except Exception as e:
+        resp = getattr(e, "response", None)
+        if resp is not None:
+            log.error("❌ Échec Facebook : %s | Détail API : %s", e, resp.text)
+        else:
+            log.error("❌ Échec Facebook : %s", e)
+        raise SystemExit(1)
+
+
 def run_once() -> None:
     """Exécute UN tick du planificateur puis rend la main (mode cron/one-shot)."""
     log.info("=== Tick unique (mode --tick) ===")
@@ -414,9 +446,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Exécute un seul tick puis quitte (pour cron / GitHub Actions).",
     )
+    parser.add_argument(
+        "--test-fb",
+        action="store_true",
+        help="Publie un post de test sur Facebook pour valider le token.",
+    )
     args = parser.parse_args()
 
-    if args.tick:
+    if args.test_fb:
+        test_facebook()
+    elif args.tick:
         run_once()
     else:
         main()
