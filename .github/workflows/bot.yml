@@ -19,6 +19,7 @@ on:
           - test-fb   # publie UN post de test sur Facebook
           - diag-fb   # diagnostique le token Facebook (sans rien publier)
           - intake    # relève uniquement les photos envoyées au bot
+          - test-gen  # teste la génération IA (ne publie rien)
 
 # Autorise le job à re-commiter l'état des envois dans le dépôt.
 permissions:

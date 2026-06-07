@@ -26,13 +26,17 @@ CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
-# Modèles gratuits de secours : si le modèle configuré est saturé (429), on
-# essaie les suivants. Ils sont tous gratuits sur OpenRouter.
+# Modèles gratuits de secours : si le modèle configuré est saturé (429) ou
+# indisponible, on bascule sur les suivants. Identifiants valides au 06/2026
+# (vérifiés via https://openrouter.ai/api/v1/models). On varie les fournisseurs
+# pour maximiser les chances qu'au moins un soit disponible.
 _FALLBACK_MODELS = [
+    "openai/gpt-oss-120b:free",
+    "qwen/qwen3-next-80b-a3b-instruct:free",
+    "google/gemma-4-31b-it:free",
+    "nousresearch/hermes-3-llama-3.1-405b:free",
     "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-2-9b-it:free",
-    "mistralai/mistral-7b-instruct:free",
-    "meta-llama/llama-3.1-8b-instruct:free",
+    "meta-llama/llama-3.2-3b-instruct:free",
 ]
 
 # Brief par catégorie : guide le style du post sans figer le contenu.
@@ -101,17 +105,16 @@ def _call_with_fallback(models: list, messages: list, headers: dict) -> str:
     """
     last_err = None
     for model in models:
-        for attempt in range(3):
+        for _attempt in range(2):
             try:
                 payload = {"model": model, "max_tokens": 600, "messages": messages}
                 r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=60)
                 if r.status_code in (429, 500, 502, 503, 504):
-                    wait = 2 * (attempt + 1)
-                    log.warning("Modèle %s indisponible (%s) — nouvel essai dans %ss.",
-                                model, r.status_code, wait)
+                    # Saturé/indisponible : court répit puis on bascule de modèle.
+                    log.warning("Modèle %s indisponible (HTTP %s).", model, r.status_code)
                     last_err = RuntimeError(f"{model}: HTTP {r.status_code}")
-                    time.sleep(wait)
-                    continue
+                    time.sleep(1)
+                    break  # on passe directement au modèle suivant
                 r.raise_for_status()
                 text = r.json()["choices"][0]["message"]["content"].strip()
                 if text:
@@ -119,11 +122,10 @@ def _call_with_fallback(models: list, messages: list, headers: dict) -> str:
                         log.info("Post généré via le modèle de secours %s.", model)
                     return text
                 last_err = RuntimeError(f"{model}: réponse vide")
-                break  # réponse vide : on passe au modèle suivant
+                break
             except requests.RequestException as e:
                 last_err = e
-                time.sleep(2 * (attempt + 1))
-        log.warning("Modèle %s abandonné, passage au suivant.", model)
+                time.sleep(1)
     raise RuntimeError(f"Tous les modèles IA ont échoué. Dernière erreur : {last_err}")
 
 

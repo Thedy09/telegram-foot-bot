@@ -556,6 +556,15 @@ def process_incoming(state: dict) -> None:
         _publish_user_photo(image_path, user_text)
 
 
+def test_generation() -> None:
+    """Teste la génération IA (utile pour vérifier les modèles OpenRouter)."""
+    if generator is None:
+        raise SystemExit("Module generator indisponible.")
+    log.info("Test de génération IA…")
+    text = generator.generate_custom("Annonce le match d'ouverture du Mondial 2026, gros bonus")
+    log.info("✅ Post généré :\n%s", text)
+
+
 def diag_facebook() -> None:
     """Diagnostique le token Facebook (type, identité, permissions, accès page)."""
     if facebook is None:
@@ -651,9 +660,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Relève uniquement les photos envoyées au bot et les publie.",
     )
+    parser.add_argument(
+        "--test-gen",
+        action="store_true",
+        help="Teste la génération IA et affiche le post (ne publie rien).",
+    )
     args = parser.parse_args()
 
-    if args.intake:
+    if args.test_gen:
+        test_generation()
+    elif args.intake:
         process_incoming(_load_updates_state())
     elif args.diag_fb:
         diag_facebook()
