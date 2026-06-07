@@ -446,21 +446,47 @@ def _download_telegram_photo(file_id: str) -> "Path | None":
     return dest
 
 
+def _generic_promo_caption() -> str:
+    """Légende promo générique propre (repli quand l'IA est indisponible)."""
+    footer = CONFIG.get("responsible_gambling_footer", "")
+    return "\n".join([
+        "🔥 Profite des bonus avant tout le monde — Spécial Mondial 2026 ⚽️",
+        "",
+        f"🎁 Code promo : {CONFIG['promo_code']} → 200% sur ton 1er dépôt",
+        f"👉 Inscription : {CONFIG['registration_link']}",
+        f"📲 Appli : {CONFIG['app_download_link']}",
+        "",
+        f"📌 Mes pronos gratuits 👉 {CONFIG.get('telegram_channel_url', '')}",
+        "",
+        "—",
+        footer,
+    ])
+
+
 def _caption_for_user_photo(user_text: str) -> str:
-    """Construit la légende d'une photo reçue : IA si activée, sinon texte fourni."""
+    """Construit la légende d'une photo reçue.
+
+    - Si generate_caption=true : l'IA rédige le post (le texte de l'admin sert de
+      consigne). En cas d'échec IA, on publie un post promo GÉNÉRIQUE propre —
+      jamais la consigne brute de l'admin.
+    - Si generate_caption=false : le texte de l'admin EST la légende publiée.
+    """
     cfg = CONFIG.get("photo_intake", {})
-    if cfg.get("generate_caption", True) and generator is not None:
+    generate = cfg.get("generate_caption", True)
+
+    if generate and generator is not None:
         try:
             return generator.generate_custom(user_text)
         except Exception as e:
-            log.warning("Génération IA indisponible (%s) — utilisation du texte fourni.", e)
+            log.warning("Génération IA indisponible (%s) — repli sur un post générique.", e)
+        return _generic_promo_caption()
 
-    # Repli : on réutilise le texte de l'admin + le pied de page jeu responsable.
+    # Mode "légende telle quelle" : on publie le texte fourni + jeu responsable.
     footer = CONFIG.get("responsible_gambling_footer", "")
     parts = [user_text.strip()] if user_text.strip() else []
     if footer:
         parts += ["", "—", footer]
-    return "\n".join(parts) or footer
+    return "\n".join(parts) or _generic_promo_caption()
 
 
 def _publish_user_photo(image_path: Path, user_text: str) -> None:

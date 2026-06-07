@@ -12,6 +12,7 @@ Crée ta clé gratuite sur https://openrouter.ai/keys
 """
 
 import os
+import time
 import json
 import logging
 from pathlib import Path
@@ -24,6 +25,15 @@ BASE_DIR = Path(__file__).resolve().parent
 CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+
+# Modèles gratuits de secours : si le modèle configuré est saturé (429), on
+# essaie les suivants. Ils sont tous gratuits sur OpenRouter.
+_FALLBACK_MODELS = [
+    "meta-llama/llama-3.3-70b-instruct:free",
+    "google/gemma-2-9b-it:free",
+    "mistralai/mistral-7b-instruct:free",
+    "meta-llama/llama-3.1-8b-instruct:free",
+]
 
 # Brief par catégorie : guide le style du post sans figer le contenu.
 _BRIEFS = {
@@ -83,6 +93,40 @@ def generate_post(category: str) -> str:
     return _generate(brief)
 
 
+def _call_with_fallback(models: list, messages: list, headers: dict) -> str:
+    """Appelle OpenRouter en réessayant (429/5xx) et en basculant de modèle.
+
+    Pour chaque modèle : 3 tentatives avec petite attente progressive. Si tous
+    les modèles échouent, lève la dernière exception rencontrée.
+    """
+    last_err = None
+    for model in models:
+        for attempt in range(3):
+            try:
+                payload = {"model": model, "max_tokens": 600, "messages": messages}
+                r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=60)
+                if r.status_code in (429, 500, 502, 503, 504):
+                    wait = 2 * (attempt + 1)
+                    log.warning("Modèle %s indisponible (%s) — nouvel essai dans %ss.",
+                                model, r.status_code, wait)
+                    last_err = RuntimeError(f"{model}: HTTP {r.status_code}")
+                    time.sleep(wait)
+                    continue
+                r.raise_for_status()
+                text = r.json()["choices"][0]["message"]["content"].strip()
+                if text:
+                    if model != models[0]:
+                        log.info("Post généré via le modèle de secours %s.", model)
+                    return text
+                last_err = RuntimeError(f"{model}: réponse vide")
+                break  # réponse vide : on passe au modèle suivant
+            except requests.RequestException as e:
+                last_err = e
+                time.sleep(2 * (attempt + 1))
+        log.warning("Modèle %s abandonné, passage au suivant.", model)
+    raise RuntimeError(f"Tous les modèles IA ont échoué. Dernière erreur : {last_err}")
+
+
 def _generate(brief: str) -> str:
     """Cœur de la génération : envoie le brief à l'IA et garantit les liens promo."""
     api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -101,23 +145,20 @@ def _generate(brief: str) -> str:
         f"{CONFIG.get('responsible_gambling_footer', '')}\n"
     )
 
-    payload = {
-        "model": ai_cfg.get("model", "meta-llama/llama-3.3-70b-instruct:free"),
-        "max_tokens": 600,
-        "messages": [
-            {"role": "system", "content": _SYSTEM},
-            {"role": "user", "content": user_prompt},
-        ],
-    }
+    messages = [
+        {"role": "system", "content": _SYSTEM},
+        {"role": "user", "content": user_prompt},
+    ]
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
 
-    r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=60)
-    r.raise_for_status()
-    data = r.json()
-    text = data["choices"][0]["message"]["content"].strip()
+    # On essaie le modèle configuré d'abord, puis les modèles de secours.
+    models = [ai_cfg.get("model")] + _FALLBACK_MODELS
+    models = list(dict.fromkeys(m for m in models if m))  # dédoublonne, garde l'ordre
+
+    text = _call_with_fallback(models, messages, headers)
     if not text:
         raise RuntimeError("L'API a renvoyé un post vide.")
 
