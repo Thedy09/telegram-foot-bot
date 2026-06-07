@@ -74,8 +74,18 @@ if not BOT_TOKEN:
         "TELEGRAM_BOT_TOKEN (recommandé) ou le champ 'bot_token' dans config.json."
     )
 
-TG_SEND_MESSAGE = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-TG_SEND_PHOTO = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
+TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
+TG_FILE_API = f"https://api.telegram.org/file/bot{BOT_TOKEN}"
+TG_SEND_MESSAGE = f"{TG_API}/sendMessage"
+TG_SEND_PHOTO = f"{TG_API}/sendPhoto"
+TG_GET_UPDATES = f"{TG_API}/getUpdates"
+TG_GET_FILE = f"{TG_API}/getFile"
+TG_GET_CHAT_ADMINS = f"{TG_API}/getChatAdministrators"
+
+# État des photos reçues (dernier update Telegram traité), persisté comme le reste.
+UPDATES_STATE_PATH = STATE_DIR / "updates_state.json"
+# Dossier temporaire pour les photos téléchargées le temps de les republier.
+INBOX_DIR = BASE_DIR / "inbox"
 
 # Pour éviter de reposter deux fois le même message/poster d'affilée
 _last_index = {}
@@ -272,6 +282,19 @@ def _save_recurring_state(state: dict) -> None:
     RECURRING_STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
+def _load_updates_state() -> dict:
+    if UPDATES_STATE_PATH.exists():
+        try:
+            return json.loads(UPDATES_STATE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_updates_state(state: dict) -> None:
+    UPDATES_STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+
 def _item_id(index: int, item: dict) -> str:
     return f"{index}|{item['datetime']}"
 
@@ -382,6 +405,131 @@ def test_facebook() -> None:
         raise SystemExit(1)
 
 
+# ---------------------------------------------------------------------------
+# Réception de photos envoyées au bot -> génération IA -> canal + Facebook
+# ---------------------------------------------------------------------------
+def _authorized_user_ids() -> set:
+    """IDs Telegram autorisés à faire publier le bot = les admins du canal.
+
+    Empêche que n'importe qui envoyant une photo au bot ne publie sur le canal.
+    """
+    try:
+        r = requests.get(
+            TG_GET_CHAT_ADMINS, params={"chat_id": CONFIG["channel_id"]}, timeout=20
+        )
+        r.raise_for_status()
+        admins = r.json().get("result", [])
+        ids = {a["user"]["id"] for a in admins if not a["user"].get("is_bot")}
+        log.info("Admins autorisés à publier via photo : %s", ids or "aucun")
+        return ids
+    except requests.RequestException as e:
+        log.error("Impossible de récupérer les admins du canal : %s", e)
+        return set()
+
+
+def _download_telegram_photo(file_id: str) -> "Path | None":
+    """Télécharge une photo Telegram à partir de son file_id. Renvoie le chemin local."""
+    try:
+        r = requests.get(TG_GET_FILE, params={"file_id": file_id}, timeout=20)
+        r.raise_for_status()
+        file_path = r.json()["result"]["file_path"]
+        content = requests.get(f"{TG_FILE_API}/{file_path}", timeout=60)
+        content.raise_for_status()
+    except (requests.RequestException, KeyError) as e:
+        log.error("Échec du téléchargement de la photo %s : %s", file_id, e)
+        return None
+
+    INBOX_DIR.mkdir(exist_ok=True)
+    suffix = Path(file_path).suffix or ".jpg"
+    dest = INBOX_DIR / f"{file_id}{suffix}"
+    dest.write_bytes(content.content)
+    return dest
+
+
+def _caption_for_user_photo(user_text: str) -> str:
+    """Construit la légende d'une photo reçue : IA si activée, sinon texte fourni."""
+    cfg = CONFIG.get("photo_intake", {})
+    if cfg.get("generate_caption", True) and generator is not None:
+        try:
+            return generator.generate_custom(user_text)
+        except Exception as e:
+            log.warning("Génération IA indisponible (%s) — utilisation du texte fourni.", e)
+
+    # Repli : on réutilise le texte de l'admin + le pied de page jeu responsable.
+    footer = CONFIG.get("responsible_gambling_footer", "")
+    parts = [user_text.strip()] if user_text.strip() else []
+    if footer:
+        parts += ["", "—", footer]
+    return "\n".join(parts) or footer
+
+
+def _publish_user_photo(image_path: Path, user_text: str) -> None:
+    """Publie une photo reçue (légende générée) sur le canal ET sur Facebook."""
+    caption = _caption_for_user_photo(user_text)
+    if _post_photo(image_path, caption):
+        log.info("Photo reçue publiée sur le canal %s", CONFIG["channel_id"])
+        publish_facebook(_facebook_from_telegram(caption), image_path=image_path)
+
+
+def process_incoming(state: dict) -> None:
+    """Relève les photos envoyées au bot (depuis le dernier tick) et les publie.
+
+    Conçu pour le mode cron : on interroge getUpdates avec un offset persisté,
+    on ne traite que les photos venant d'un admin du canal, puis on confirme
+    les updates pour ne pas les retraiter.
+    """
+    cfg = CONFIG.get("photo_intake", {})
+    if not cfg.get("enabled"):
+        return
+
+    # Sécurité : on détermine d'abord qui a le droit de publier. Si on n'y arrive
+    # pas (réseau/API), on s'abstient totalement pour ne JAMAIS publier sur ordre
+    # d'un inconnu — on réessaiera au prochain tick (offset non consommé).
+    authorized = _authorized_user_ids()
+    if not authorized:
+        log.warning("Liste d'admins vide/indisponible — réception de photos ignorée ce tick.")
+        return
+
+    offset = state.get("last_update_id", 0)
+    params = {"timeout": 0, "allowed_updates": json.dumps(["message"])}
+    if offset:
+        params["offset"] = offset + 1
+    try:
+        r = requests.get(TG_GET_UPDATES, params=params, timeout=30)
+        r.raise_for_status()
+        updates = r.json().get("result", [])
+    except requests.RequestException as e:
+        log.error("getUpdates a échoué : %s", e)
+        return
+
+    if not updates:
+        return
+
+    for upd in updates:
+        state["last_update_id"] = upd["update_id"]
+        _save_updates_state(state)
+
+        msg = upd.get("message") or {}
+        photos = msg.get("photo")
+        if not photos:
+            continue  # on ne traite que les photos
+
+        sender = (msg.get("from") or {}).get("id")
+        if sender not in authorized:
+            log.warning("Photo ignorée : l'expéditeur %s n'est pas admin du canal.", sender)
+            continue
+
+        # Telegram envoie plusieurs tailles ; on prend la plus grande (dernière).
+        file_id = photos[-1]["file_id"]
+        user_text = msg.get("caption", "") or ""
+        log.info("Photo reçue de %s (légende: %r) — traitement…", sender, user_text[:60])
+
+        image_path = _download_telegram_photo(file_id)
+        if image_path is None:
+            continue
+        _publish_user_photo(image_path, user_text)
+
+
 def diag_facebook() -> None:
     """Diagnostique le token Facebook (type, identité, permissions, accès page)."""
     if facebook is None:
@@ -411,6 +559,9 @@ def run_once() -> None:
         log.info("Campagne encore active (jusqu'au %s) — planning récurrent en pause.",
                  campaign_end.strftime("%Y-%m-%d %H:%M"))
 
+    # Photos envoyées au bot depuis le dernier tick (toujours traité).
+    process_incoming(_load_updates_state())
+
 
 def _campaign_end() -> "datetime | None":
     if not CAMPAIGN:
@@ -439,6 +590,7 @@ def main() -> None:
                  campaign_end.strftime("%Y-%m-%d %H:%M"), len(CAMPAIGN))
     log.info("En attente. (Ctrl+C pour arrêter)")
 
+    upd_state = _load_updates_state()
     while True:
         # 1) La campagne datée a la priorité tant qu'elle n'est pas terminée.
         run_campaign_tick(sent)
@@ -446,6 +598,8 @@ def main() -> None:
         #    pour éviter de doubler les publications pendant le compte à rebours.
         if campaign_end is None or _now_local() > campaign_end:
             schedule.run_pending()
+        # 3) Photos envoyées au bot -> génération + publication canal/Facebook.
+        process_incoming(upd_state)
         time.sleep(20)
 
 
@@ -466,9 +620,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Diagnostique le token Facebook (type, permissions, accès page).",
     )
+    parser.add_argument(
+        "--intake",
+        action="store_true",
+        help="Relève uniquement les photos envoyées au bot et les publie.",
+    )
     args = parser.parse_args()
 
-    if args.diag_fb:
+    if args.intake:
+        process_incoming(_load_updates_state())
+    elif args.diag_fb:
         diag_facebook()
     elif args.test_fb:
         test_facebook()

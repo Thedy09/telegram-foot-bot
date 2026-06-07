@@ -15,9 +15,10 @@ on:
         type: choice
         default: tick
         options:
-          - tick      # publie les posts dus (comportement normal)
+          - tick      # publie les posts dus + relève les photos reçues (normal)
           - test-fb   # publie UN post de test sur Facebook
           - diag-fb   # diagnostique le token Facebook (sans rien publier)
+          - intake    # relève uniquement les photos envoyées au bot
 
 # Autorise le job à re-commiter l'état des envois dans le dépôt.
 permissions:

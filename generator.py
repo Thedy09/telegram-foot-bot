@@ -58,13 +58,37 @@ _SYSTEM = (
 )
 
 
+def generate_custom(context: str = "") -> str:
+    """Génère un post à partir d'une consigne libre (ex: la légende d'une photo
+    envoyée au bot). Si `context` est vide, produit un post promo générique."""
+    if context.strip():
+        brief = (
+            "Rédige un post Telegram promotionnel à partir de la consigne / du "
+            "contexte suivant, fourni par l'admin (il accompagne une image) :\n"
+            f"« {context.strip()} »\n"
+            "Reste fidèle à l'intention, rends-le accrocheur et adapté au foot / "
+            "à la Coupe du Monde 2026."
+        )
+    else:
+        brief = (
+            "Rédige un post Telegram promotionnel accrocheur sur le foot / la "
+            "Coupe du Monde 2026 pour accompagner une image."
+        )
+    return _generate(brief)
+
+
 def generate_post(category: str) -> str:
     """Génère un post pour la catégorie donnée. Lève une exception en cas d'échec."""
+    brief = _BRIEFS.get(category, _BRIEFS["info_cdm"])
+    return _generate(brief)
+
+
+def _generate(brief: str) -> str:
+    """Cœur de la génération : envoie le brief à l'IA et garantit les liens promo."""
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         raise RuntimeError("OPENROUTER_API_KEY absente de l'environnement.")
 
-    brief = _BRIEFS.get(category, _BRIEFS["info_cdm"])
     ai_cfg = CONFIG.get("ai", {})
 
     user_prompt = (

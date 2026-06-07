@@ -10,7 +10,12 @@
   "facebook": {
     "enabled": true,
     "page_id": "103344299529682",
-    "post_images": false
+    "post_images": true
+  },
+
+  "photo_intake": {
+    "enabled": true,
+    "generate_caption": true
   },
 
   "timezone": "Africa/Lome",
