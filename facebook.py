@@ -35,16 +35,28 @@ def _token() -> str:
 
 
 def _page_access_token(page_id: str) -> str:
-    """Renvoie un token de PAGE à partir du token configuré (utilisateur ou page).
+    """Renvoie un token de PAGE utilisable pour publier.
 
-    Publier sur une page exige un token de page. Si FB_PAGE_TOKEN est un token
-    utilisateur (avec les bons droits), on récupère le token de la page ; si c'est
-    déjà un token de page, l'appel renvoie ce même token — l'opération est sûre
-    dans les deux cas.
+    FB_PAGE_TOKEN est en pratique un token de page (recommandé dans le README).
+    Dans ce cas, GET /{page_id}?fields=access_token renvoie 400 — on détecte
+    le type via /me et on réutilise le token directement.
+
+    Si c'est un token utilisateur, on demande à l'API le token de la page ciblée.
     """
+    token = _token()
+
+    r = requests.get(
+        f"{GRAPH}/me",
+        params={"fields": "id", "access_token": token},
+        timeout=30,
+    )
+    r.raise_for_status()
+    if r.json().get("id") == page_id:
+        return token
+
     r = requests.get(
         f"{GRAPH}/{page_id}",
-        params={"fields": "access_token", "access_token": _token()},
+        params={"fields": "access_token", "access_token": token},
         timeout=30,
     )
     r.raise_for_status()
