@@ -28,7 +28,7 @@ GRAPH = "https://graph.facebook.com/v21.0"
 
 
 def _token() -> str:
-    token = os.environ.get("FB_PAGE_TOKEN")
+    token = (os.environ.get("FB_PAGE_TOKEN") or "").strip()
     if not token:
         raise RuntimeError("FB_PAGE_TOKEN absente de l'environnement.")
     return token
