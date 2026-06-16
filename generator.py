@@ -15,7 +15,9 @@ import os
 import time
 import json
 import logging
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -23,6 +25,14 @@ log = logging.getLogger("foot-bot.generator")
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
+
+# Calendrier officiel des matchs (fixtures.json). On s'en sert pour ne JAMAIS
+# inventer de rencontre : les pronos ne portent que sur de vrais matchs.
+try:
+    _FX = json.loads((BASE_DIR / "fixtures.json").read_text(encoding="utf-8"))
+    FIXTURES = _FX.get("matches", [])
+except Exception:  # pragma: no cover - fichier absent/illisible
+    FIXTURES = []
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
@@ -62,6 +72,10 @@ _SYSTEM = (
     "en français, pour une audience francophone (Afrique de l'Ouest notamment).\n"
     "Style : punchy, emojis foot pertinents, 80 à 130 mots maximum, facile à lire sur mobile.\n"
     "\n"
+    "RÈGLE ABSOLUE : n'invente JAMAIS de match ni d'équipe. Quand des rencontres "
+    "réelles te sont fournies dans le brief, base-toi UNIQUEMENT dessus. Sinon, ne "
+    "cite aucune affiche précise.\n"
+    "\n"
     "Chaque post DOIT impérativement contenir, intégrés naturellement :\n"
     "1. Un appel à s'inscrire avec le LIEN D'INSCRIPTION fourni.\n"
     "2. Un appel à télécharger l'application avec le LIEN DE TÉLÉCHARGEMENT fourni.\n"
@@ -91,10 +105,140 @@ def generate_custom(context: str = "") -> str:
     return _generate(brief)
 
 
+def _now_local() -> datetime:
+    tz = CONFIG.get("timezone", "UTC")
+    return datetime.now(ZoneInfo(tz)).replace(tzinfo=None)
+
+
+def _match_dt(m: dict) -> "datetime | None":
+    """datetime (heure de Lomé) du match si l'heure est connue, sinon None."""
+    if not m.get("time"):
+        return None
+    try:
+        return datetime.strptime(f"{m['date']} {m['time']}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+
+
+def upcoming_matches(window_hours: int = 27) -> list:
+    """Vrais matchs à venir (heure de Lomé), triés chronologiquement.
+
+    - Heure connue : retenu si le coup d'envoi tombe dans [maintenant-2h, +window].
+      (le -2h garde un match en cours ; ~27h couvre la soirée + la nuit qui suit.)
+    - Heure inconnue (null) : retenu si la date est aujourd'hui ou demain.
+    Les affiches encore indéterminées (tbd) sont exclues."""
+    now = _now_local()
+    today = now.date()
+    chosen = []
+    for m in FIXTURES:
+        if m.get("tbd"):
+            continue
+        dt = _match_dt(m)
+        if dt is not None:
+            if now - timedelta(hours=2) <= dt <= now + timedelta(hours=window_hours):
+                chosen.append((dt, m))
+        else:
+            try:
+                d = datetime.strptime(m["date"], "%Y-%m-%d").date()
+            except (ValueError, KeyError):
+                continue
+            if today <= d <= today + timedelta(days=1):
+                chosen.append((datetime.combine(d, datetime.min.time()), m))
+    chosen.sort(key=lambda x: x[0])
+    return [m for _, m in chosen]
+
+
+def _when_label(m: dict) -> str:
+    """Repère temporel lisible : « aujourd'hui à 19:00 », « demain (heure à confirmer »…"""
+    try:
+        d = datetime.strptime(m["date"], "%Y-%m-%d").date()
+    except (ValueError, KeyError):
+        return ""
+    delta = (d - _now_local().date()).days
+    day = "aujourd'hui" if delta == 0 else ("demain" if delta == 1 else d.strftime("%d/%m"))
+    return f"{day} à {m['time']}" if m.get("time") else f"{day} (heure à confirmer)"
+
+
+def _format_matches(matches: list) -> str:
+    return "\n".join(
+        f"- {m['home']} 🆚 {m['away']} ({m['stage']}, {_when_label(m)}, {m['venue']})"
+        for m in matches
+    )
+
+
 def generate_post(category: str) -> str:
     """Génère un post pour la catégorie donnée. Lève une exception en cas d'échec."""
+    if category in ("prono_du_jour", "gros_match"):
+        return _generate_match_post(category)
     brief = _BRIEFS.get(category, _BRIEFS["info_cdm"])
     return _generate(brief)
+
+
+def _generate_match_post(category: str) -> str:
+    """Prono basé sur les VRAIS matchs du calendrier. S'il n'y a aucune rencontre
+    exploitable (jour off, ou affiches encore indéterminées), on bascule sur un
+    post d'actualité CDM plutôt que d'inventer un match."""
+    matches = upcoming_matches()
+    if not matches:
+        log.info("Aucun match réel exploitable — repli sur un post d'actualité CDM.")
+        return _generate(_BRIEFS["info_cdm"])
+
+    fixtures_txt = _format_matches(matches)
+    intro = (
+        "Voici les VRAIS prochains matchs de la Coupe du Monde 2026 (horaires en heure "
+        f"de Lomé) :\n{fixtures_txt}\n\n"
+    )
+    if category == "gros_match":
+        brief = intro + (
+            "Choisis LE match le plus attractif de cette liste et rédige un post "
+            "Telegram pour l'annoncer : mini-analyse de 2-3 lignes et un pari coup de "
+            "cœur réaliste. Utilise UNIQUEMENT un match de la liste, et indique son horaire."
+        )
+    else:
+        brief = intro + (
+            "Rédige un post Telegram de PRONOSTIC FOOT court et accrocheur basé sur ces "
+            "matchs. Choisis 1 à 3 affiches de la liste, propose un pari simple par "
+            "match (ex: plus de 2,5 buts, victoire d'une équipe, double chance) et une "
+            "cote estimée réaliste. Utilise UNIQUEMENT des matchs de la liste, et "
+            "mentionne leur horaire (heure de Lomé)."
+        )
+    return _generate(brief)
+
+
+def fixtures_fallback_post(category: str) -> str:
+    """Prono SANS IA, construit directement depuis le calendrier réel. Sert de repli
+    quand l'API IA est indisponible, pour ne jamais retomber sur un faux match."""
+    matches = upcoming_matches()
+    if not matches:
+        return ""
+
+    footer = CONFIG.get("responsible_gambling_footer", "")
+    if category == "gros_match":
+        m = matches[0]
+        head = "🌟 LE GROS MATCH — Coupe du Monde 2026 (heure de Lomé)"
+        lines = [
+            f"⚡️ {m['home']} 🆚 {m['away']}",
+            f"🗓️ {_when_label(m)}",
+            f"🏟️ {m['stage']} · {m['venue']}",
+        ]
+    else:
+        head = "⚽️ PRONOS DU JOUR — Coupe du Monde 2026"
+        lines = ["🏆 Les affiches à suivre (heure de Lomé) :"]
+        for m in matches[:3]:
+            lines.append(f"• {m['home']} 🆚 {m['away']} — {_when_label(m)}")
+
+    parts = [
+        f"*{head}*",
+        "",
+        "\n".join(lines),
+        "",
+        f"📲 Télécharge l'appli : {CONFIG['app_download_link']}",
+        f"👉 Inscris-toi en 2 min : {CONFIG['registration_link']}",
+        f"🎁 Code promo : {CONFIG['promo_code']}",
+    ]
+    if footer:
+        parts += ["", "—", footer]
+    return "\n".join(parts)
 
 
 def _call_with_fallback(models: list, messages: list, headers: dict) -> str:

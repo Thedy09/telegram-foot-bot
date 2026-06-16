@@ -44,6 +44,10 @@ STATE_DIR = BASE_DIR / "state"
 STATE_DIR.mkdir(exist_ok=True)
 STATE_PATH = STATE_DIR / "campaign_state.json"
 RECURRING_STATE_PATH = STATE_DIR / "recurring_state.json"
+# Index de rotation (posters + banque de textes). Persisté car en mode --tick
+# chaque exécution est un process neuf : sans ça, la rotation repartirait de zéro
+# à chaque fois et publierait toujours le même poster.
+ROTATION_STATE_PATH = STATE_DIR / "rotation_state.json"
 
 # Le générateur IA est optionnel : si l'import ou la clé API échoue,
 # le bot retombe automatiquement sur la banque posts.json.
@@ -87,19 +91,38 @@ UPDATES_STATE_PATH = STATE_DIR / "updates_state.json"
 # Dossier temporaire pour les photos téléchargées le temps de les republier.
 INBOX_DIR = BASE_DIR / "inbox"
 
-# Pour éviter de reposter deux fois le même message/poster d'affilée
-_last_index = {}
-_last_poster = -1
+def _load_rotation() -> dict:
+    """État de rotation persisté : {'poster': int, 'bank': {category: int}}."""
+    if ROTATION_STATE_PATH.exists():
+        try:
+            return json.loads(ROTATION_STATE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"poster": -1, "bank": {}}
+
+
+def _save_rotation(state: dict) -> None:
+    ROTATION_STATE_PATH.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
 def build_message(category: str) -> str:
-    """Génère un post via l'API Anthropic, ou retombe sur la banque posts.json."""
+    """Génère un post via l'IA (matchs réels), ou retombe sur un repli sans match inventé."""
     use_api = CONFIG.get("ai", {}).get("use_api", False)
     if use_api and generator is not None:
         try:
             return generator.generate_post(category)
         except Exception as e:
-            log.warning("Génération IA indisponible (%s) — repli sur posts.json", e)
+            log.warning("Génération IA indisponible (%s) — repli local", e)
+
+    # Repli pour les pronos : on construit depuis le VRAI calendrier (jamais un
+    # match inventé). Si aucun match exploitable, on retombe sur la banque.
+    if generator is not None and category in ("prono_du_jour", "gros_match"):
+        try:
+            text = generator.fixtures_fallback_post(category)
+            if text:
+                return text
+        except Exception as e:
+            log.warning("Repli calendrier indisponible (%s) — repli banque", e)
 
     return _build_from_bank(category)
 
@@ -110,11 +133,13 @@ def _build_from_bank(category: str) -> str:
     if not items:
         return ""
 
-    # rotation : on évite de répéter le dernier post de la catégorie
-    idx = random.randrange(len(items))
-    if len(items) > 1 and idx == _last_index.get(category):
-        idx = (idx + 1) % len(items)
-    _last_index[category] = idx
+    # rotation séquentielle persistée : on avance d'un cran à chaque envoi pour
+    # ne pas republier le même post (l'état survit au mode --tick).
+    rot = _load_rotation()
+    last = rot.get("bank", {}).get(category, -1)
+    idx = (last + 1) % len(items)
+    rot.setdefault("bank", {})[category] = idx
+    _save_rotation(rot)
 
     post = items[idx]
     body = post["body"].format(
@@ -235,12 +260,16 @@ def send_text(category: str) -> None:
 
 def send_poster() -> None:
     """Envoie un poster (image + légende) en rotation depuis posters.json."""
-    global _last_poster
     if not POSTERS:
         log.warning("Aucun poster défini dans posters.json")
         return
-    _last_poster = (_last_poster + 1) % len(POSTERS)
-    poster = POSTERS[_last_poster]
+    # Rotation persistée : indispensable en mode --tick (process neuf à chaque
+    # exécution) sinon on republierait toujours le premier poster.
+    rot = _load_rotation()
+    idx = (rot.get("poster", -1) + 1) % len(POSTERS)
+    rot["poster"] = idx
+    _save_rotation(rot)
+    poster = POSTERS[idx]
     image_path = POSTER_DIR / poster["file"]
     if _post_photo(image_path, poster.get("caption", "")):
         log.info("Publié [poster] %s sur %s", poster["file"], CONFIG["channel_id"])
@@ -408,23 +437,51 @@ def test_facebook() -> None:
 # ---------------------------------------------------------------------------
 # Réception de photos envoyées au bot -> génération IA -> canal + Facebook
 # ---------------------------------------------------------------------------
-def _authorized_user_ids() -> set:
-    """IDs Telegram autorisés à faire publier le bot = les admins du canal.
+def _explicit_admin_ids() -> set:
+    """IDs autorisés définis à la main : env ADMIN_USER_IDS (ids séparés par des
+    virgules) et/ou config photo_intake.admin_user_ids. Sert de source fiable si
+    getChatAdministrators échoue ou ne renvoie pas ton compte."""
+    ids = set()
+    env = os.environ.get("ADMIN_USER_IDS", "")
+    for tok in env.replace(";", ",").split(","):
+        tok = tok.strip()
+        if tok.isdigit():
+            ids.add(int(tok))
+    for v in CONFIG.get("photo_intake", {}).get("admin_user_ids", []):
+        try:
+            ids.add(int(v))
+        except (TypeError, ValueError):
+            continue
+    return ids
 
+
+def _authorized_user_ids() -> set:
+    """IDs Telegram autorisés à faire publier le bot via photo.
+
+    = admins du canal (récupérés via l'API) ∪ allow-list explicite. L'allow-list
+    garantit que la réception fonctionne même si l'appel API échoue.
     Empêche que n'importe qui envoyant une photo au bot ne publie sur le canal.
     """
+    explicit = _explicit_admin_ids()
+    channel = set()
     try:
         r = requests.get(
             TG_GET_CHAT_ADMINS, params={"chat_id": CONFIG["channel_id"]}, timeout=20
         )
         r.raise_for_status()
         admins = r.json().get("result", [])
-        ids = {a["user"]["id"] for a in admins if not a["user"].get("is_bot")}
-        log.info("Admins autorisés à publier via photo : %s", ids or "aucun")
-        return ids
+        channel = {a["user"]["id"] for a in admins if not a["user"].get("is_bot")}
     except requests.RequestException as e:
         log.error("Impossible de récupérer les admins du canal : %s", e)
-        return set()
+        if getattr(e, "response", None) is not None:
+            log.error("Réponse Telegram : %s", e.response.text)
+
+    ids = explicit | channel
+    log.info(
+        "Autorisés à publier via photo : %s (admins canal=%s, allow-list=%s)",
+        ids or "aucun", channel or "—", explicit or "—",
+    )
+    return ids
 
 
 def _download_telegram_photo(file_id: str) -> "Path | None":
@@ -529,24 +586,35 @@ def process_incoming(state: dict) -> None:
         return
 
     if not updates:
+        log.info("Aucune nouvelle photo à traiter (getUpdates vide).")
         return
 
+    log.info("%d update(s) reçue(s) à examiner.", len(updates))
     for upd in updates:
         state["last_update_id"] = upd["update_id"]
         _save_updates_state(state)
 
         msg = upd.get("message") or {}
-        photos = msg.get("photo")
-        if not photos:
-            continue  # on ne traite que les photos
-
         sender = (msg.get("from") or {}).get("id")
-        if sender not in authorized:
-            log.warning("Photo ignorée : l'expéditeur %s n'est pas admin du canal.", sender)
+
+        # On accepte la photo compressée OU un fichier image envoyé « en document ».
+        file_id = None
+        if msg.get("photo"):
+            file_id = msg["photo"][-1]["file_id"]  # la plus grande taille
+        else:
+            doc = msg.get("document") or {}
+            if str(doc.get("mime_type", "")).startswith("image/"):
+                file_id = doc.get("file_id")
+
+        if not file_id:
+            if sender in authorized and (msg.get("text") or msg.get("document")):
+                log.info("Message non-image de l'admin %s ignoré (envoie une PHOTO).", sender)
             continue
 
-        # Telegram envoie plusieurs tailles ; on prend la plus grande (dernière).
-        file_id = photos[-1]["file_id"]
+        if sender not in authorized:
+            log.warning("Photo ignorée : l'expéditeur %s n'est pas autorisé.", sender)
+            continue
+
         user_text = msg.get("caption", "") or ""
         log.info("Photo reçue de %s (légende: %r) — traitement…", sender, user_text[:60])
 
