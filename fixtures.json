@@ -1,6 +1,6 @@
 {
   "competition": "Coupe du Monde 2026",
-  "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0), convertis depuis l heure de l Est US (ET+4h). time=null = heure de coup d envoi pas encore communiquée. Phase de groupes (équipes/dates/villes) vérifiée via ESPN et Wikipedia ; phase à élimination directe avec équipes indéterminées (tbd=true).",
+  "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Calendrier mis à jour automatiquement via l'API ESPN (update_fixtures.py). tbd=false quand les deux équipes sont confirmées.",
   "matches": [
     {
       "date": "2026-06-12",
@@ -22,7 +22,7 @@
     },
     {
       "date": "2026-06-12",
-      "time": null,
+      "time": "19:00",
       "home": "Canada",
       "away": "Bosnie-Herzégovine",
       "stage": "Groupe B",
@@ -40,7 +40,7 @@
     },
     {
       "date": "2026-06-13",
-      "time": null,
+      "time": "22:00",
       "home": "Brésil",
       "away": "Maroc",
       "stage": "Groupe C",
@@ -67,7 +67,7 @@
     },
     {
       "date": "2026-06-14",
-      "time": null,
+      "time": "17:00",
       "home": "Allemagne",
       "away": "Curaçao",
       "stage": "Groupe E",
@@ -76,7 +76,7 @@
     },
     {
       "date": "2026-06-14",
-      "time": null,
+      "time": "23:00",
       "home": "Côte d'Ivoire",
       "away": "Équateur",
       "stage": "Groupe E",
@@ -85,7 +85,7 @@
     },
     {
       "date": "2026-06-14",
-      "time": null,
+      "time": "20:00",
       "home": "Pays-Bas",
       "away": "Japon",
       "stage": "Groupe F",
@@ -103,7 +103,7 @@
     },
     {
       "date": "2026-06-15",
-      "time": "22:00",
+      "time": "19:00",
       "home": "Belgique",
       "away": "Égypte",
       "stage": "Groupe G",
@@ -112,7 +112,7 @@
     },
     {
       "date": "2026-06-16",
-      "time": null,
+      "time": "01:00",
       "home": "Iran",
       "away": "Nouvelle-Zélande",
       "stage": "Groupe G",
@@ -121,7 +121,7 @@
     },
     {
       "date": "2026-06-15",
-      "time": null,
+      "time": "16:00",
       "home": "Espagne",
       "away": "Cap-Vert",
       "stage": "Groupe H",
@@ -130,7 +130,7 @@
     },
     {
       "date": "2026-06-15",
-      "time": null,
+      "time": "22:00",
       "home": "Arabie saoudite",
       "away": "Uruguay",
       "stage": "Groupe H",
@@ -166,7 +166,7 @@
     },
     {
       "date": "2026-06-17",
-      "time": null,
+      "time": "04:00",
       "home": "Autriche",
       "away": "Jordanie",
       "stage": "Groupe J",
@@ -220,7 +220,7 @@
     },
     {
       "date": "2026-06-19",
-      "time": "03:00",
+      "time": "01:00",
       "home": "Mexique",
       "away": "Corée du Sud",
       "stage": "Groupe A",
@@ -256,7 +256,7 @@
     },
     {
       "date": "2026-06-20",
-      "time": "01:00",
+      "time": "00:30",
       "home": "Brésil",
       "away": "Haïti",
       "stage": "Groupe C",
@@ -274,7 +274,7 @@
     },
     {
       "date": "2026-06-20",
-      "time": "00:00",
+      "time": "03:00",
       "home": "Turquie",
       "away": "Paraguay",
       "stage": "Groupe D",
@@ -310,7 +310,7 @@
     },
     {
       "date": "2026-06-21",
-      "time": "00:00",
+      "time": "04:00",
       "home": "Tunisie",
       "away": "Japon",
       "stage": "Groupe F",
@@ -644,74 +644,74 @@
     {
       "date": "2026-06-28",
       "time": "19:00",
-      "home": "2e Groupe A",
-      "away": "2e Groupe B",
+      "home": "Afrique du Sud",
+      "away": "Canada",
       "stage": "16es de finale",
       "venue": "Inglewood / SoFi Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-06-29",
       "time": "20:30",
-      "home": "Vainqueur Groupe E",
-      "away": "3e Groupe A/B/C/D/F",
+      "home": "Allemagne",
+      "away": "Paraguay",
       "stage": "16es de finale",
       "venue": "Foxborough / Gillette Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-06-30",
       "time": "01:00",
-      "home": "Vainqueur Groupe F",
-      "away": "2e Groupe C",
+      "home": "Pays-Bas",
+      "away": "Maroc",
       "stage": "16es de finale",
       "venue": "Guadalupe / Estadio BBVA",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-06-29",
       "time": "17:00",
-      "home": "Vainqueur Groupe C",
-      "away": "2e Groupe F",
+      "home": "Brésil",
+      "away": "Japon",
       "stage": "16es de finale",
       "venue": "Houston / NRG Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-06-30",
       "time": "21:00",
-      "home": "Vainqueur Groupe I",
-      "away": "3e Groupe C/D/F/G/H",
+      "home": "France",
+      "away": "Suède",
       "stage": "16es de finale",
       "venue": "East Rutherford / MetLife Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-06-30",
       "time": "17:00",
-      "home": "2e Groupe E",
-      "away": "2e Groupe I",
+      "home": "Côte d'Ivoire",
+      "away": "Norvège",
       "stage": "16es de finale",
       "venue": "Arlington / AT&T Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-01",
-      "time": "01:00",
-      "home": "Vainqueur Groupe A",
-      "away": "3e Groupe C/E/F/H/I",
+      "time": "02:00",
+      "home": "Mexique",
+      "away": "Équateur",
       "stage": "16es de finale",
       "venue": "Mexico / Estadio Azteca",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-01",
       "time": "16:00",
-      "home": "Vainqueur Groupe L",
-      "away": "3e Groupe E/H/I/J/K",
+      "home": "Angleterre",
+      "away": "RD Congo",
       "stage": "16es de finale",
       "venue": "Atlanta / Mercedes-Benz Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-01",
@@ -724,30 +724,30 @@
     },
     {
       "date": "2026-07-01",
-      "time": null,
-      "home": "Vainqueur Groupe G",
-      "away": "3e Groupe A/E/H/I/J",
+      "time": "20:00",
+      "home": "Belgique",
+      "away": "Sénégal",
       "stage": "16es de finale",
       "venue": "Seattle / Lumen Field",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-02",
-      "time": null,
-      "home": "2e Groupe K",
-      "away": "2e Groupe L",
+      "time": "23:00",
+      "home": "Portugal",
+      "away": "Croatie",
       "stage": "16es de finale",
       "venue": "Toronto / BMO Field",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-02",
-      "time": null,
-      "home": "Vainqueur Groupe H",
-      "away": "2e Groupe J",
+      "time": "19:00",
+      "home": "Espagne",
+      "away": "Autriche",
       "stage": "16es de finale",
       "venue": "Inglewood / SoFi Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-02",
@@ -760,12 +760,12 @@
     },
     {
       "date": "2026-07-03",
-      "time": null,
-      "home": "Vainqueur Groupe J",
-      "away": "2e Groupe H",
+      "time": "22:00",
+      "home": "Argentine",
+      "away": "Cap-Vert",
       "stage": "16es de finale",
       "venue": "Miami Gardens / Hard Rock Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-03",
@@ -778,111 +778,111 @@
     },
     {
       "date": "2026-07-03",
-      "time": null,
-      "home": "2e Groupe D",
-      "away": "2e Groupe G",
+      "time": "18:00",
+      "home": "Australie",
+      "away": "Égypte",
       "stage": "16es de finale",
       "venue": "Arlington / AT&T Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-04",
       "time": "21:00",
-      "home": "Vainqueur Match 74",
-      "away": "Vainqueur Match 77",
+      "home": "Paraguay",
+      "away": "France",
       "stage": "8es de finale",
       "venue": "Philadelphie / Lincoln Financial Field",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-04",
       "time": "17:00",
-      "home": "Vainqueur Match 73",
-      "away": "Vainqueur Match 75",
+      "home": "Canada",
+      "away": "Maroc",
       "stage": "8es de finale",
       "venue": "Houston / NRG Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-05",
       "time": "20:00",
-      "home": "Vainqueur Match 76",
-      "away": "Vainqueur Match 78",
+      "home": "Brésil",
+      "away": "Norvège",
       "stage": "8es de finale",
       "venue": "East Rutherford / MetLife Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-06",
-      "time": "00:00",
-      "home": "Vainqueur Match 79",
-      "away": "Vainqueur Match 80",
+      "time": "01:00",
+      "home": "Mexique",
+      "away": "Angleterre",
       "stage": "8es de finale",
       "venue": "Mexico / Estadio Azteca",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-06",
       "time": "19:00",
-      "home": "Vainqueur Match 83",
-      "away": "Vainqueur Match 84",
+      "home": "Portugal",
+      "away": "Espagne",
       "stage": "8es de finale",
       "venue": "Arlington / AT&T Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-07",
       "time": "00:00",
-      "home": "Vainqueur Match 81",
-      "away": "Vainqueur Match 82",
+      "home": "États-Unis",
+      "away": "Belgique",
       "stage": "8es de finale",
       "venue": "Seattle / Lumen Field",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-07",
       "time": "16:00",
-      "home": "Vainqueur Match 86",
-      "away": "Vainqueur Match 88",
+      "home": "Argentine",
+      "away": "Égypte",
       "stage": "8es de finale",
       "venue": "Atlanta / Mercedes-Benz Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-07",
       "time": "20:00",
-      "home": "Vainqueur Match 85",
-      "away": "Vainqueur Match 87",
+      "home": "Suisse",
+      "away": "Colombie",
       "stage": "8es de finale",
       "venue": "Vancouver / BC Place",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-09",
       "time": "20:00",
-      "home": "Vainqueur Match 89",
-      "away": "Vainqueur Match 90",
+      "home": "France",
+      "away": "Maroc",
       "stage": "Quarts de finale",
       "venue": "Foxborough / Gillette Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-10",
       "time": "19:00",
-      "home": "Vainqueur Match 93",
-      "away": "Vainqueur Match 94",
+      "home": "Espagne",
+      "away": "Belgique",
       "stage": "Quarts de finale",
       "venue": "Inglewood / SoFi Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-11",
       "time": "21:00",
-      "home": "Vainqueur Match 91",
-      "away": "Vainqueur Match 92",
+      "home": "Norvège",
+      "away": "Angleterre",
       "stage": "Quarts de finale",
       "venue": "Miami Gardens / Hard Rock Stadium",
-      "tbd": true
+      "tbd": false
     },
     {
       "date": "2026-07-12",
@@ -929,5 +929,7 @@
       "venue": "East Rutherford / MetLife Stadium",
       "tbd": true
     }
-  ]
+  ],
+  "last_updated": "2026-07-07T21:34:02Z",
+  "current_phase": "8es de finale"
 }

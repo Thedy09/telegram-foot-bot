@@ -1,0 +1,48 @@
+name: Mise à jour calendrier
+
+# Scrape ESPN plusieurs fois par jour pour mettre à jour fixtures.json
+# (équipes confirmées à chaque phase : 16es, 8es, quarts, demis, finale).
+#
+# Horaires UTC (≈ heure de Lomé, UTC+0) :
+#   06:00, 10:00, 14:00, 18:00, 22:00
+on:
+  schedule:
+    - cron: "0 6,10,14,18,22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foot-bot-fixtures
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Scraper ESPN et mettre à jour fixtures.json
+        run: python update_fixtures.py
+
+      - name: Committer les changements
+        run: |
+          git config user.name "foot-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fixtures.json
+          if git diff --cached --quiet; then
+            echo "Calendrier inchangé — rien à committer."
+          else
+            git commit -m "chore: calendrier CDM mis à jour (scrape ESPN) [skip ci]"
+            git push
+          fi

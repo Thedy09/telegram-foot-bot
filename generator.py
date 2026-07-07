@@ -12,6 +12,7 @@ Crée ta clé gratuite sur https://openrouter.ai/keys
 """
 
 import os
+import re
 import time
 import json
 import logging
@@ -53,17 +54,19 @@ _FALLBACK_MODELS = [
 _BRIEFS = {
     "prono_du_jour": (
         "Rédige un post Telegram court et accrocheur de PRONOSTIC FOOT du jour "
-        "pour la Coupe du Monde 2026. Mets un match plausible, un pari simple "
+        "pour la Coupe du Monde 2026 (phase à élimination directe — 8es de finale "
+        "ou au-delà). Mets un match réel de la liste fournie, un pari simple "
         "(ex: plus de 2,5 buts, victoire d'une équipe) et une cote estimée réaliste."
     ),
     "info_cdm": (
         "Rédige un post Telegram d'actualité / anecdote sur la Coupe du Monde 2026 "
-        "(48 équipes, organisée par USA, Canada et Mexique). Donne envie de parier "
+        "(48 équipes, phase à élimination directe en cours). Donne envie de parier "
         "pendant tout le tournoi."
     ),
     "gros_match": (
         "Rédige un post Telegram pour annoncer LE gros match du soir de la Coupe du "
-        "Monde 2026, avec une mini-analyse de 2-3 lignes et un pari coup de cœur."
+        "Monde 2026 (8es de finale ou phase suivante), avec une mini-analyse de "
+        "2-3 lignes et un pari coup de cœur."
     ),
 }
 
@@ -120,18 +123,33 @@ def _match_dt(m: dict) -> "datetime | None":
         return None
 
 
-def upcoming_matches(window_hours: int = 27) -> list:
+_PLACEHOLDER_RE = re.compile(
+    r"(?i)(vainqueur|perdant|2e groupe|3e groupe|match \d+|winner|loser)",
+)
+
+
+def _is_confirmed_match(m: dict) -> bool:
+    """True si le match a des équipes réelles (pas de placeholder bracket)."""
+    if m.get("tbd"):
+        return False
+    for side in (m.get("home", ""), m.get("away", "")):
+        if _PLACEHOLDER_RE.search(side):
+            return False
+    return True
+
+
+def upcoming_matches(window_hours: int = 48) -> list:
     """Vrais matchs à venir (heure de Lomé), triés chronologiquement.
 
     - Heure connue : retenu si le coup d'envoi tombe dans [maintenant-2h, +window].
-      (le -2h garde un match en cours ; ~27h couvre la soirée + la nuit qui suit.)
+      (le -2h garde un match en cours ; ~48h couvre les 8es de finale étalées sur 4 jours.)
     - Heure inconnue (null) : retenu si la date est aujourd'hui ou demain.
-    Les affiches encore indéterminées (tbd) sont exclues."""
+    Les affiches encore indéterminées (tbd ou placeholder bracket) sont exclues."""
     now = _now_local()
     today = now.date()
     chosen = []
     for m in FIXTURES:
-        if m.get("tbd"):
+        if not _is_confirmed_match(m):
             continue
         dt = _match_dt(m)
         if dt is not None:
