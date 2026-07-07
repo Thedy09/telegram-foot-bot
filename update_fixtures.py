@@ -91,8 +91,42 @@ STADIUM_ALIASES: dict[str, str] = {
 }
 
 _PLACEHOLDER_RE = re.compile(
-    r"(?i)(winner|loser|vainqueur|perdant|2e groupe|3e groupe|match \d+)",
+    r"(?i)(winner|loser|vainqueur|perdant|2e groupe|3e groupe|match \d+|"
+    r"round of \d+|quarterfinal|semifinal|final \d)",
 )
+
+# Phases à élimination directe couvertes par le scraper (jusqu'à la finale).
+KNOCKOUT_PHASES = (
+    "16es de finale",
+    "8es de finale",
+    "Quarts de finale",
+    "Demi-finales",
+    "Match pour la 3e place",
+    "Finale",
+)
+
+
+def _scraper_config() -> dict:
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+        return cfg.get("fixtures_scraper", {})
+    except Exception:
+        return {}
+
+
+def _in_tournament_window() -> bool:
+    """True si on est dans la fenêtre du tournoi (début → finale incluse)."""
+    sc = _scraper_config()
+    if not sc.get("enabled", True):
+        return False
+    tz = ZoneInfo(_timezone())
+    today = datetime.now(tz).date()
+    try:
+        start = datetime.strptime(sc.get("tournament_start", "2026-06-11"), "%Y-%m-%d").date()
+        end = datetime.strptime(sc.get("tournament_end", "2026-07-19"), "%Y-%m-%d").date()
+    except ValueError:
+        return True
+    return start <= today <= end + timedelta(days=1)
 
 
 def _timezone() -> str:
@@ -254,10 +288,10 @@ def _apply_updates(fixtures: list[dict], espn_matches: list[dict]) -> tuple[list
 
         # Ne remplace pas les placeholders français par des libellés ESPN anglais.
         if espn["tbd"]:
-            updates: dict = {}
+            updates = {}
             if espn.get("time") and fx.get("time") != espn["time"]:
                 updates["time"] = espn["time"]
-            if fx.get("tbd") is not False and espn["tbd"]:
+            if fx.get("tbd") is not True:
                 updates["tbd"] = True
         else:
             updates = {}
@@ -301,10 +335,14 @@ def _current_stage(matches: list[dict]) -> str:
 
 
 def update_fixtures(dry_run: bool = False) -> int:
-    """Point d'entrée principal. Retourne le nombre de matchs modifiés."""
+    """Point d'entrée principal. Retourne 0 si OK, 1 si erreur."""
     if not FIXTURES_PATH.exists():
         log.error("fixtures.json introuvable.")
         return 1
+
+    if not _in_tournament_window():
+        log.info("Tournoi terminé ou scraper désactivé — aucune mise à jour.")
+        return 0
 
     data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
     matches: list[dict] = data.get("matches", [])
@@ -334,8 +372,14 @@ def update_fixtures(dry_run: bool = False) -> int:
     data["matches"] = updated
 
     phase = _current_stage(updated)
+    confirmed_knockout = sum(
+        1 for m in updated
+        if m.get("stage") in KNOCKOUT_PHASES and not m.get("tbd")
+        and not _is_placeholder(m.get("home", ""))
+    )
     data["last_updated"] = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
     data["current_phase"] = phase
+    data["knockout_confirmed"] = confirmed_knockout
     data["timezone_note"] = (
         "Horaires en heure de Lomé (Africa/Lomé, UTC+0). "
         "Calendrier mis à jour automatiquement via l'API ESPN (update_fixtures.py). "
@@ -343,7 +387,10 @@ def update_fixtures(dry_run: bool = False) -> int:
     )
 
     if not changes:
-        log.info("Aucun changement détecté. Phase actuelle : %s", phase)
+        log.info(
+            "Aucun changement. Phase : %s | matchs knockout confirmés : %d",
+            phase, confirmed_knockout,
+        )
         if not dry_run:
             data["last_updated"] = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
             FIXTURES_PATH.write_text(

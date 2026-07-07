@@ -32,8 +32,10 @@ CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
 try:
     _FX = json.loads((BASE_DIR / "fixtures.json").read_text(encoding="utf-8"))
     FIXTURES = _FX.get("matches", [])
+    CURRENT_PHASE = _FX.get("current_phase", "Coupe du Monde 2026")
 except Exception:  # pragma: no cover - fichier absent/illisible
     FIXTURES = []
+    CURRENT_PHASE = "Coupe du Monde 2026"
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
@@ -54,19 +56,18 @@ _FALLBACK_MODELS = [
 _BRIEFS = {
     "prono_du_jour": (
         "Rédige un post Telegram court et accrocheur de PRONOSTIC FOOT du jour "
-        "pour la Coupe du Monde 2026 (phase à élimination directe — 8es de finale "
-        "ou au-delà). Mets un match réel de la liste fournie, un pari simple "
+        f"pour la Coupe du Monde 2026 (phase en cours : {CURRENT_PHASE}). "
+        "Mets un match réel de la liste fournie, un pari simple "
         "(ex: plus de 2,5 buts, victoire d'une équipe) et une cote estimée réaliste."
     ),
     "info_cdm": (
         "Rédige un post Telegram d'actualité / anecdote sur la Coupe du Monde 2026 "
-        "(48 équipes, phase à élimination directe en cours). Donne envie de parier "
-        "pendant tout le tournoi."
+        f"(phase en cours : {CURRENT_PHASE}). Donne envie de parier pendant le tournoi."
     ),
     "gros_match": (
         "Rédige un post Telegram pour annoncer LE gros match du soir de la Coupe du "
-        "Monde 2026 (8es de finale ou phase suivante), avec une mini-analyse de "
-        "2-3 lignes et un pari coup de cœur."
+        f"Monde 2026 ({CURRENT_PHASE}), avec une mini-analyse de 2-3 lignes et un "
+        "pari coup de cœur."
     ),
 }
 

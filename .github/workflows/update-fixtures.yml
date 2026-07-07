@@ -1,20 +1,21 @@
 name: Mise à jour calendrier
 
-# Scrape ESPN plusieurs fois par jour pour mettre à jour fixtures.json
-# (équipes confirmées à chaque phase : 16es, 8es, quarts, demis, finale).
+# Scrape ESPN automatiquement pour mettre à jour fixtures.json à chaque phase
+# du tournoi : 16es → 8es → quarts → demis → 3e place → finale.
 #
-# Horaires UTC (≈ heure de Lomé, UTC+0) :
-#   06:00, 10:00, 14:00, 18:00, 22:00
+# 8 exécutions par jour (toutes les 3 h, UTC ≈ Lomé) :
+#   00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00
 on:
   schedule:
-    - cron: "0 6,10,14,18,22 * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# Même groupe que le bot : évite les conflits git sur fixtures.json / state/
 concurrency:
-  group: foot-bot-fixtures
+  group: foot-bot
   cancel-in-progress: false
 
 jobs:
@@ -32,10 +33,10 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
-      - name: Scraper ESPN et mettre à jour fixtures.json
+      - name: Scraper ESPN → fixtures.json
         run: python update_fixtures.py
 
-      - name: Committer les changements
+      - name: Committer le calendrier si modifié
         run: |
           git config user.name "foot-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"

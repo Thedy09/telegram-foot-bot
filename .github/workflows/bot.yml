@@ -56,14 +56,14 @@ jobs:
           ADMIN_USER_IDS: ${{ secrets.ADMIN_USER_IDS }}
         run: python bot.py --${{ github.event.inputs.action || 'tick' }}
 
-      - name: Sauvegarder l'état des envois
+      - name: Sauvegarder l'état des envois et le calendrier
         run: |
           git config user.name "foot-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add state/
+          git add state/ fixtures.json
           if git diff --cached --quiet; then
-            echo "Aucun nouvel envoi — rien à committer."
+            echo "Aucun changement — rien à committer."
           else
-            git commit -m "chore: état des envois [skip ci]"
+            git commit -m "chore: état bot + calendrier [skip ci]"
             git push
           fi

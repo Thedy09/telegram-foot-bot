@@ -20,6 +20,22 @@
   },
 
   "timezone": "Africa/Lome",
+
+  "fixtures_scraper": {
+    "enabled": true,
+    "source": "espn",
+    "tournament_start": "2026-06-11",
+    "tournament_end": "2026-07-19",
+    "phases": [
+      "16es de finale",
+      "8es de finale",
+      "Quarts de finale",
+      "Demi-finales",
+      "Match pour la 3e place",
+      "Finale"
+    ]
+  },
+
   "schedule": [
     { "time": "09:00", "category": "prono_du_jour" },
     { "time": "12:00", "category": "poster" },
