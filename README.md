@@ -128,8 +128,18 @@ Tout le contenu est dans `posts.json`, classé par catégorie
 (`prono_du_jour`, `promo_joueur`, `gros_match`). Ajoute autant de posts que
 tu veux dans chaque catégorie — le bot en choisit un au hasard à chaque fois.
 
-Le calendrier des **matchs amicaux** est mis à jour automatiquement
-(`update_fixtures.py` → API ESPN `fifa.friendly`, fenêtre glissante).
+### Scraper quotidien des matchs
+
+Le calendrier des **matchs amicaux** est scanné **chaque jour** :
+
+```bash
+python update_fixtures.py --daily
+```
+
+- Source : API ESPN `fifa.friendly` (fenêtre glissante, scan jour-par-jour sur 21 j)
+- GitHub Actions : workflow **« Scraper matchs (quotidien) »** à 05:00 + rafraîchissement toutes les 6 h
+- Le bot relance aussi le scan avant chaque tick
+- État du dernier scan : `state/scraper_state.json`
 
 La catégorie `promo_joueur` (16h) est dédiée à **attirer de nouveaux joueurs**
 (bonus, inscription, tutoriel).

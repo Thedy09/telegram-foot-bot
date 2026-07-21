@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Met à jour fixtures.json en scrappant les matchs amicaux internationaux (API ESPN).
+Scraper quotidien des matchs amicaux (API ESPN).
 
-Exécuté plusieurs fois par jour via GitHub Actions. Remplace le calendrier par
-les rencontres trouvées dans une fenêtre glissante (aujourd'hui → +N jours).
+Chaque jour, scanne une fenêtre glissante pour trouver les rencontres à venir
+et met à jour fixtures.json. Conçu pour tourner via GitHub Actions :
+  - scan matinal dédié (cron quotidien)
+  - rafraîchissements dans la journée
+  - avant chaque tick du bot
 
 Usage :
-    python update_fixtures.py          # met à jour fixtures.json
-    python update_fixtures.py --dry-run  # affiche les changements sans écrire
+    python update_fixtures.py              # scan complet → écrit fixtures.json
+    python update_fixtures.py --daily      # idem, libellé « scan quotidien »
+    python update_fixtures.py --dry-run    # affiche sans écrire
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ import json
 import logging
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -28,6 +32,8 @@ log = logging.getLogger("foot-bot.update_fixtures")
 BASE_DIR = Path(__file__).resolve().parent
 FIXTURES_PATH = BASE_DIR / "fixtures.json"
 CONFIG_PATH = BASE_DIR / "config.json"
+STATE_DIR = BASE_DIR / "state"
+SCRAPER_STATE_PATH = STATE_DIR / "scraper_state.json"
 
 DEFAULT_SCOREBOARD = (
     "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
@@ -143,16 +149,49 @@ def _timezone() -> str:
         return "Africa/Lome"
 
 
-def _window_dates() -> tuple[datetime, datetime] | None:
+def _today_local() -> date:
+    return datetime.now(ZoneInfo(_timezone())).date()
+
+
+def _window_dates() -> tuple[date, date] | None:
     """Fenêtre glissante [aujourd'hui - lookback, aujourd'hui + lookahead]."""
     sc = _scraper_config()
     if not sc.get("enabled", True):
         return None
-    tz = ZoneInfo(_timezone())
-    today = datetime.now(tz).replace(hour=0, minute=0, second=0, microsecond=0)
+    today = _today_local()
     lookback = int(sc.get("lookback_days", 1))
-    lookahead = int(sc.get("lookahead_days", 60))
+    lookahead = int(sc.get("lookahead_days", 90))
     return today - timedelta(days=lookback), today + timedelta(days=lookahead)
+
+
+def _sources() -> list[dict]:
+    """Sources ESPN à scanner (amicaux par défaut)."""
+    sc = _scraper_config()
+    configured = sc.get("sources")
+    if isinstance(configured, list) and configured:
+        out = []
+        for src in configured:
+            if not isinstance(src, dict):
+                continue
+            url = src.get("url") or src.get("scoreboard_url")
+            if not url:
+                slug = src.get("slug", "fifa.friendly")
+                url = (
+                    "https://site.api.espn.com/apis/site/v2/sports/soccer/"
+                    f"{slug}/scoreboard"
+                )
+            out.append({
+                "slug": src.get("slug", "fifa.friendly"),
+                "label": src.get("label", "Match amical"),
+                "url": url,
+            })
+        if out:
+            return out
+    return [{
+        "slug": "fifa.friendly",
+        "label": "Match amical",
+        "url": sc.get("scoreboard_url", DEFAULT_SCOREBOARD),
+    }]
 
 
 def _to_french(team_en: str) -> str:
@@ -163,7 +202,7 @@ def _is_placeholder(name: str) -> bool:
     return bool(_PLACEHOLDER_RE.search(name))
 
 
-def _parse_espn_event(event: dict, tz_name: str) -> dict | None:
+def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | None:
     comps = event.get("competitions") or []
     if not comps:
         return None
@@ -200,27 +239,83 @@ def _parse_espn_event(event: dict, tz_name: str) -> dict | None:
         "time": dt_local.strftime("%H:%M"),
         "home": home_fr,
         "away": away_fr,
-        "stage": "Match amical",
+        "stage": stage_label,
         "venue": venue_label,
         "tbd": not confirmed,
+        "source": event.get("_source_slug", ""),
     }
 
 
-def _fetch_espn_matches(scoreboard_url: str, start: str, end: str) -> list[dict]:
+def _fetch_espn_range(
+    scoreboard_url: str,
+    start: str,
+    end: str,
+    stage_label: str,
+    source_slug: str,
+) -> list[dict]:
     """Récupère les matchs ESPN entre deux dates YYYYMMDD (inclus)."""
-    url = f"{scoreboard_url}?dates={start}-{end}"
-    log.info("Requête ESPN : %s", url)
-    r = requests.get(url, timeout=30, headers={"User-Agent": "foot-bot-fixtures/1.0"})
-    r.raise_for_status()
+    url = f"{scoreboard_url}?dates={start}-{end}" if start != end else f"{scoreboard_url}?dates={start}"
+    log.info("Scan ESPN [%s] %s → %s", source_slug, start, end)
+    try:
+        r = requests.get(
+            url, timeout=30, headers={"User-Agent": "foot-bot-fixtures/1.0"}
+        )
+        r.raise_for_status()
+    except requests.RequestException as e:
+        log.warning("Échec scan %s (%s–%s) : %s", source_slug, start, end, e)
+        return []
+
     data = r.json()
     tz = _timezone()
     matches = []
     for ev in data.get("events", []):
-        parsed = _parse_espn_event(ev, tz)
+        ev = dict(ev)
+        ev["_source_slug"] = source_slug
+        parsed = _parse_espn_event(ev, tz, stage_label)
         if parsed:
             matches.append(parsed)
-    log.info("%d matchs récupérés depuis ESPN.", len(matches))
+    if matches:
+        log.info("  → %d match(s) trouvé(s)", len(matches))
     return matches
+
+
+def _iter_scan_blocks(
+    start: date, end: date, daily_scan_days: int
+) -> list[tuple[date, date]]:
+    """Découpe la fenêtre : jour-par-jour sur N jours proches, puis blocs de 7j."""
+    blocks: list[tuple[date, date]] = []
+    near_end = min(start + timedelta(days=max(daily_scan_days, 0) - 1), end)
+    cursor = start
+    # Zone proche : 1 jour = 1 requête (meilleure couverture ESPN).
+    while cursor <= near_end:
+        blocks.append((cursor, cursor))
+        cursor += timedelta(days=1)
+    # Zone lointaine : blocs de 7 jours.
+    while cursor <= end:
+        block_end = min(cursor + timedelta(days=6), end)
+        blocks.append((cursor, block_end))
+        cursor = block_end + timedelta(days=1)
+    return blocks
+
+
+def _scan_all_sources(start: date, end: date) -> list[dict]:
+    """Parcourt toutes les sources configurées sur toute la fenêtre."""
+    sc = _scraper_config()
+    daily_days = int(sc.get("daily_scan_days", 21))
+    blocks = _iter_scan_blocks(start, end, daily_days)
+    found: list[dict] = []
+    for source in _sources():
+        for b_start, b_end in blocks:
+            found.extend(
+                _fetch_espn_range(
+                    source["url"],
+                    b_start.strftime("%Y%m%d"),
+                    b_end.strftime("%Y%m%d"),
+                    source["label"],
+                    source["slug"],
+                )
+            )
+    return found
 
 
 def _dedupe_matches(matches: list[dict]) -> list[dict]:
@@ -232,14 +327,16 @@ def _dedupe_matches(matches: list[dict]) -> list[dict]:
         if key in seen:
             continue
         seen.add(key)
-        unique.append(m)
+        # Ne persiste pas le champ technique source dans fixtures si vide.
+        clean = {k: v for k, v in m.items() if k != "source" or v}
+        unique.append(clean)
     unique.sort(key=lambda m: (m.get("date", ""), m.get("time") or "99:99"))
     return unique
 
 
 def _current_stage(matches: list[dict]) -> str:
-    """Libellé de phase : premier match amical à venir, sinon « hors fenêtre »."""
-    today = datetime.now(ZoneInfo(_timezone())).date()
+    """Libellé de phase : premier match à venir, sinon « hors fenêtre »."""
+    today = _today_local()
     upcoming = []
     for m in matches:
         try:
@@ -252,35 +349,64 @@ def _current_stage(matches: list[dict]) -> str:
         return "hors fenêtre"
     upcoming.sort(key=lambda x: (x[0], x[1].get("time") or "99:99"))
     m = upcoming[0][1]
-    return f"Match amical — {m['home']} vs {m['away']}"
+    return f"{m.get('stage', 'Match')} — {m['home']} vs {m['away']}"
 
 
-def update_fixtures(dry_run: bool = False) -> int:
+def _matches_today(matches: list[dict]) -> list[dict]:
+    today = _today_local().strftime("%Y-%m-%d")
+    return [m for m in matches if m.get("date") == today and not m.get("tbd")]
+
+
+def _save_scraper_state(
+    *,
+    scan_date: str,
+    matches_total: int,
+    matches_today: int,
+    window_start: str,
+    window_end: str,
+    sources: list[str],
+    ok: bool,
+) -> None:
+    STATE_DIR.mkdir(exist_ok=True)
+    state = {
+        "last_scan_at": datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "last_scan_date": scan_date,
+        "ok": ok,
+        "matches_total": matches_total,
+        "matches_today": matches_today,
+        "window_start": window_start,
+        "window_end": window_end,
+        "sources": sources,
+    }
+    SCRAPER_STATE_PATH.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def update_fixtures(dry_run: bool = False, daily: bool = False) -> int:
     """Point d'entrée principal. Retourne 0 si OK, 1 si erreur."""
     window = _window_dates()
     if window is None:
         log.info("Scraper désactivé — aucune mise à jour.")
         return 0
 
-    start_dt, end_dt = window
+    start_d, end_d = window
+    today = _today_local()
     sc = _scraper_config()
-    scoreboard = sc.get("scoreboard_url", DEFAULT_SCOREBOARD)
     competition = sc.get("competition", "Matchs amicaux internationaux")
+    sources = _sources()
 
-    espn_all: list[dict] = []
-    cursor = start_dt
-    while cursor <= end_dt:
-        block_end = min(cursor + timedelta(days=13), end_dt)
-        espn_all.extend(
-            _fetch_espn_matches(
-                scoreboard,
-                cursor.strftime("%Y%m%d"),
-                block_end.strftime("%Y%m%d"),
-            )
-        )
-        cursor = block_end + timedelta(days=1)
+    mode = "quotidien" if daily else "complet"
+    log.info(
+        "=== Scan %s des matchs (%s) — %s → %s ===",
+        mode, today.isoformat(), start_d.isoformat(), end_d.isoformat(),
+    )
+    log.info("Sources : %s", ", ".join(s["slug"] for s in sources))
 
+    espn_all = _scan_all_sources(start_d, end_d)
     matches = _dedupe_matches(espn_all)
+    today_matches = _matches_today(matches)
     phase = _current_stage(matches)
     confirmed = sum(1 for m in matches if not m.get("tbd"))
     now_utc = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -289,29 +415,54 @@ def update_fixtures(dry_run: bool = False) -> int:
         "competition": competition,
         "timezone_note": (
             "Horaires en heure de Lomé (Africa/Lomé, UTC+0). "
-            "Calendrier des matchs amicaux mis à jour automatiquement via l'API ESPN "
-            "(update_fixtures.py). Fenêtre glissante — tbd=false quand les deux "
-            "équipes sont confirmées."
+            "Calendrier des matchs amicaux mis à jour automatiquement chaque jour "
+            "via l'API ESPN (update_fixtures.py). Scan jour-par-jour sur la fenêtre "
+            "proche — tbd=false quand les deux équipes sont confirmées."
         ),
         "last_updated": now_utc,
+        "last_daily_scan": today.isoformat(),
         "current_phase": phase,
         "matches_confirmed": confirmed,
-        "window_start": start_dt.strftime("%Y-%m-%d"),
-        "window_end": end_dt.strftime("%Y-%m-%d"),
+        "matches_today": len(today_matches),
+        "window_start": start_d.isoformat(),
+        "window_end": end_d.isoformat(),
+        "sources": [s["slug"] for s in sources],
         "matches": matches,
     }
 
     log.info(
-        "%d match(s) amicaux (dont %d confirmés). Phase : %s | fenêtre %s → %s",
-        len(matches), confirmed, phase, data["window_start"], data["window_end"],
+        "%d match(s) (dont %d confirmés, %d aujourd'hui). Phase : %s",
+        len(matches), confirmed, len(today_matches), phase,
     )
-    for m in matches[:10]:
+    if today_matches:
+        print(f"\n📅 Matchs du jour ({today.isoformat()}) :")
+        for m in today_matches:
+            print(
+                f"  • {m.get('time') or '??:??'} {m['home']} vs {m['away']} "
+                f"[{m.get('stage', '')}]"
+            )
+    else:
+        print(f"\n📅 Aucun match confirmé aujourd'hui ({today.isoformat()}).")
+
+    print("\n🗓️ Prochains matchs :")
+    shown = 0
+    for m in matches:
+        if m.get("date", "") < today.isoformat():
+            continue
         print(
-            f"[{m['stage']}] {m['date']} {m.get('time') or '??:??'} "
+            f"[{m.get('stage', '?')}] {m['date']} {m.get('time') or '??:??'} "
             f"{m['home']} vs {m['away']} (tbd={m['tbd']})"
         )
-    if len(matches) > 10:
-        print(f"… et {len(matches) - 10} autre(s)")
+        shown += 1
+        if shown >= 15:
+            remaining = sum(
+                1 for x in matches if x.get("date", "") >= today.isoformat()
+            ) - shown
+            if remaining > 0:
+                print(f"… et {remaining} autre(s)")
+            break
+    if shown == 0:
+        print("  (aucun dans la fenêtre)")
 
     if dry_run:
         print(f"\n(dry-run) {len(matches)} match(s) non écrits.")
@@ -321,20 +472,47 @@ def update_fixtures(dry_run: bool = False) -> int:
         json.dumps(data, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    _save_scraper_state(
+        scan_date=today.isoformat(),
+        matches_total=len(matches),
+        matches_today=len(today_matches),
+        window_start=start_d.isoformat(),
+        window_end=end_d.isoformat(),
+        sources=[s["slug"] for s in sources],
+        ok=True,
+    )
+    log.info("fixtures.json + state/scraper_state.json mis à jour.")
     return 0
 
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(
-        description="Met à jour fixtures.json (matchs amicaux) depuis ESPN."
+        description="Scraper quotidien des matchs amicaux (ESPN → fixtures.json)."
+    )
+    parser.add_argument(
+        "--daily",
+        action="store_true",
+        help="Mode scan quotidien (même logique, libellé dédié).",
     )
     parser.add_argument("--dry-run", action="store_true", help="Affiche sans écrire")
     args = parser.parse_args()
     try:
-        return update_fixtures(dry_run=args.dry_run)
+        return update_fixtures(dry_run=args.dry_run, daily=args.daily)
     except requests.RequestException as e:
         log.error("Erreur réseau ESPN : %s", e)
+        try:
+            _save_scraper_state(
+                scan_date=_today_local().isoformat(),
+                matches_total=0,
+                matches_today=0,
+                window_start="",
+                window_end="",
+                sources=[s["slug"] for s in _sources()],
+                ok=False,
+            )
+        except Exception:
+            pass
         return 1
 
 
