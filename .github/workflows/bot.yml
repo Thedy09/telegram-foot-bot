@@ -45,8 +45,8 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
-      - name: Mettre à jour le calendrier (ESPN)
-        run: python update_fixtures.py || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
+      - name: Scanner les matchs du jour (ESPN)
+        run: python update_fixtures.py --daily || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
 
       - name: Publier les posts dus
         env:

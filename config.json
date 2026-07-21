@@ -27,7 +27,15 @@
     "competition": "Matchs amicaux internationaux",
     "scoreboard_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard",
     "lookback_days": 1,
-    "lookahead_days": 90
+    "lookahead_days": 90,
+    "daily_scan_days": 21,
+    "sources": [
+      {
+        "slug": "fifa.friendly",
+        "label": "Match amical",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
+      }
+    ]
   },
 
   "schedule": [
