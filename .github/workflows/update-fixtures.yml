@@ -1,7 +1,7 @@
 name: Mise à jour calendrier
 
-# Scrape ESPN automatiquement pour mettre à jour fixtures.json à chaque phase
-# du tournoi : 16es → 8es → quarts → demis → 3e place → finale.
+# Scrape ESPN automatiquement pour mettre à jour fixtures.json avec les
+# matchs amicaux internationaux (fenêtre glissante, API fifa.friendly).
 #
 # 8 exécutions par jour (toutes les 3 h, UTC ≈ Lomé) :
 #   00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00
@@ -44,6 +44,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Calendrier inchangé — rien à committer."
           else
-            git commit -m "chore: calendrier CDM mis à jour (scrape ESPN) [skip ci]"
+            git commit -m "chore: calendrier amicaux mis à jour (scrape ESPN) [skip ci]"
             git push
           fi

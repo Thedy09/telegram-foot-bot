@@ -4,7 +4,7 @@ Test rapide : envoie UN post tout de suite pour vérifier que tout marche.
 
 Usage :
   python test_post.py                # post texte (catégorie au hasard)
-  python test_post.py info_cdm       # post texte d'une catégorie précise
+  python test_post.py promo_joueur   # post acquisition joueurs
   python test_post.py poster         # envoie un poster (image + légende)
 """
 import sys

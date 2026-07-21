@@ -24,22 +24,16 @@
   "fixtures_scraper": {
     "enabled": true,
     "source": "espn",
-    "tournament_start": "2026-06-11",
-    "tournament_end": "2026-07-19",
-    "phases": [
-      "16es de finale",
-      "8es de finale",
-      "Quarts de finale",
-      "Demi-finales",
-      "Match pour la 3e place",
-      "Finale"
-    ]
+    "competition": "Matchs amicaux internationaux",
+    "scoreboard_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard",
+    "lookback_days": 1,
+    "lookahead_days": 90
   },
 
   "schedule": [
     { "time": "09:00", "category": "prono_du_jour" },
     { "time": "12:00", "category": "poster" },
-    { "time": "16:00", "category": "info_cdm" },
+    { "time": "16:00", "category": "promo_joueur" },
     { "time": "20:00", "category": "poster" }
   ],
 
