@@ -32,10 +32,12 @@ CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
 try:
     _FX = json.loads((BASE_DIR / "fixtures.json").read_text(encoding="utf-8"))
     FIXTURES = _FX.get("matches", [])
-    CURRENT_PHASE = _FX.get("current_phase", "Coupe du Monde 2026")
+    COMPETITION = _FX.get("competition", "Matchs amicaux internationaux")
+    CURRENT_PHASE = _FX.get("current_phase", COMPETITION)
 except Exception:  # pragma: no cover - fichier absent/illisible
     FIXTURES = []
-    CURRENT_PHASE = "Coupe du Monde 2026"
+    COMPETITION = "Matchs amicaux internationaux"
+    CURRENT_PHASE = COMPETITION
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
@@ -56,24 +58,38 @@ _FALLBACK_MODELS = [
 _BRIEFS = {
     "prono_du_jour": (
         "Rédige un post Telegram court et accrocheur de PRONOSTIC FOOT du jour "
-        f"pour la Coupe du Monde 2026 (phase en cours : {CURRENT_PHASE}). "
+        f"sur les matchs amicaux internationaux (contexte : {CURRENT_PHASE}). "
         "Mets un match réel de la liste fournie, un pari simple "
-        "(ex: plus de 2,5 buts, victoire d'une équipe) et une cote estimée réaliste."
+        "(ex: plus de 2,5 buts, victoire d'une équipe) et une cote estimée réaliste. "
+        "Pousse clairement le lecteur à s'inscrire pour jouer le prono."
     ),
+    "promo_joueur": (
+        "Rédige un post Telegram d'ACQUISITION JOUEURS : convaincre un nouveau "
+        "parieur de créer son compte BetWinner MAINTENANT. Mets en avant le bonus "
+        "200% au 1er dépôt, la simplicité d'inscription (Togo / XOF), les retraits "
+        "rapides et les pronos gratuits sur les matchs amicaux. Ton direct, "
+        "bénéfice clair, CTA fort — pas d'anecdote CDM."
+    ),
+    # Alias historique (ancienne catégorie CDM) → même brief acquisition.
     "info_cdm": (
-        "Rédige un post Telegram d'actualité / anecdote sur la Coupe du Monde 2026 "
-        f"(phase en cours : {CURRENT_PHASE}). Donne envie de parier pendant le tournoi."
+        "Rédige un post Telegram d'ACQUISITION JOUEURS : convaincre un nouveau "
+        "parieur de créer son compte BetWinner MAINTENANT. Mets en avant le bonus "
+        "200% au 1er dépôt, la simplicité d'inscription (Togo / XOF), les retraits "
+        "rapides et les pronos gratuits sur les matchs amicaux. Ton direct, "
+        "bénéfice clair, CTA fort — pas d'anecdote CDM."
     ),
     "gros_match": (
-        "Rédige un post Telegram pour annoncer LE gros match du soir de la Coupe du "
-        f"Monde 2026 ({CURRENT_PHASE}), avec une mini-analyse de 2-3 lignes et un "
-        "pari coup de cœur."
+        "Rédige un post Telegram pour annoncer LE gros match amical du moment "
+        f"({CURRENT_PHASE}), avec une mini-analyse de 2-3 lignes et un "
+        "pari coup de cœur. Incite fortement à s'inscrire pour placer le pari."
     ),
 }
 
 _SYSTEM = (
     "Tu es un copywriter spécialisé dans la promotion de paris sportifs sur Telegram, "
     "en français, pour une audience francophone (Afrique de l'Ouest notamment).\n"
+    "Objectif n°1 : ATTIRER DE NOUVEAUX JOUEURS (inscriptions) via les matchs "
+    "amicaux et les bonus — plus de promo Coupe du Monde.\n"
     "Style : punchy, emojis foot pertinents, 80 à 130 mots maximum, facile à lire sur mobile.\n"
     "\n"
     "RÈGLE ABSOLUE : n'invente JAMAIS de match ni d'équipe. Quand des rencontres "
@@ -99,12 +115,14 @@ def generate_custom(context: str = "") -> str:
             "contexte suivant, fourni par l'admin (il accompagne une image) :\n"
             f"« {context.strip()} »\n"
             "Reste fidèle à l'intention, rends-le accrocheur et adapté au foot / "
-            "à la Coupe du Monde 2026."
+            "aux matchs amicaux. Objectif : convertir le lecteur en nouveau joueur "
+            "(inscription + code promo)."
         )
     else:
         brief = (
-            "Rédige un post Telegram promotionnel accrocheur sur le foot / la "
-            "Coupe du Monde 2026 pour accompagner une image."
+            "Rédige un post Telegram promotionnel accrocheur pour attirer de "
+            "nouveaux joueurs autour des matchs amicaux (bonus, inscription, "
+            "pronos gratuits) pour accompagner une image."
         )
     return _generate(brief)
 
@@ -139,32 +157,46 @@ def _is_confirmed_match(m: dict) -> bool:
     return True
 
 
-def upcoming_matches(window_hours: int = 48) -> list:
+def upcoming_matches(window_hours: int = 72) -> list:
     """Vrais matchs à venir (heure de Lomé), triés chronologiquement.
 
     - Heure connue : retenu si le coup d'envoi tombe dans [maintenant-2h, +window].
-      (le -2h garde un match en cours ; ~48h couvre les 8es de finale étalées sur 4 jours.)
+      (le -2h garde un match en cours ; 72h convient aux amicaux plus espacés.)
     - Heure inconnue (null) : retenu si la date est aujourd'hui ou demain.
-    Les affiches encore indéterminées (tbd ou placeholder bracket) sont exclues."""
+    - Si la fenêtre courte est vide : on élargit aux 14 prochains jours (les
+      amicaux sont groupés par fenêtres FIFA, souvent espacées).
+    Les affiches encore indéterminées (tbd ou placeholder) sont exclues."""
     now = _now_local()
     today = now.date()
-    chosen = []
-    for m in FIXTURES:
-        if not _is_confirmed_match(m):
-            continue
-        dt = _match_dt(m)
-        if dt is not None:
-            if now - timedelta(hours=2) <= dt <= now + timedelta(hours=window_hours):
-                chosen.append((dt, m))
-        else:
-            try:
-                d = datetime.strptime(m["date"], "%Y-%m-%d").date()
-            except (ValueError, KeyError):
+
+    def _collect(max_hours: int, max_days_no_time: int) -> list:
+        chosen = []
+        for m in FIXTURES:
+            if not _is_confirmed_match(m):
                 continue
-            if today <= d <= today + timedelta(days=1):
-                chosen.append((datetime.combine(d, datetime.min.time()), m))
-    chosen.sort(key=lambda x: x[0])
-    return [m for _, m in chosen]
+            dt = _match_dt(m)
+            if dt is not None:
+                if now - timedelta(hours=2) <= dt <= now + timedelta(hours=max_hours):
+                    chosen.append((dt, m))
+            else:
+                try:
+                    d = datetime.strptime(m["date"], "%Y-%m-%d").date()
+                except (ValueError, KeyError):
+                    continue
+                if today <= d <= today + timedelta(days=max_days_no_time):
+                    chosen.append((datetime.combine(d, datetime.min.time()), m))
+        chosen.sort(key=lambda x: x[0])
+        return [m for _, m in chosen]
+
+    near = _collect(window_hours, 1)
+    if near:
+        return near
+    fortnight = _collect(24 * 14, 14)
+    if fortnight:
+        return fortnight
+    # Hors fenêtre FIFA proche : on expose quand même les prochains amicaux
+    # du calendrier (jusqu'à 90 jours) pour les annoncer à l'avance.
+    return _collect(24 * 90, 90)[:5]
 
 
 def _when_label(m: dict) -> str:
@@ -189,37 +221,38 @@ def generate_post(category: str) -> str:
     """Génère un post pour la catégorie donnée. Lève une exception en cas d'échec."""
     if category in ("prono_du_jour", "gros_match"):
         return _generate_match_post(category)
-    brief = _BRIEFS.get(category, _BRIEFS["info_cdm"])
+    brief = _BRIEFS.get(category, _BRIEFS["promo_joueur"])
     return _generate(brief)
 
 
 def _generate_match_post(category: str) -> str:
     """Prono basé sur les VRAIS matchs du calendrier. S'il n'y a aucune rencontre
     exploitable (jour off, ou affiches encore indéterminées), on bascule sur un
-    post d'actualité CDM plutôt que d'inventer un match."""
+    post d'acquisition joueurs plutôt que d'inventer un match."""
     matches = upcoming_matches()
     if not matches:
-        log.info("Aucun match réel exploitable — repli sur un post d'actualité CDM.")
-        return _generate(_BRIEFS["info_cdm"])
+        log.info("Aucun match réel exploitable — repli sur un post acquisition joueurs.")
+        return _generate(_BRIEFS["promo_joueur"])
 
     fixtures_txt = _format_matches(matches)
     intro = (
-        "Voici les VRAIS prochains matchs de la Coupe du Monde 2026 (horaires en heure "
+        f"Voici les VRAIS prochains {COMPETITION.lower()} (horaires en heure "
         f"de Lomé) :\n{fixtures_txt}\n\n"
     )
     if category == "gros_match":
         brief = intro + (
-            "Choisis LE match le plus attractif de cette liste et rédige un post "
+            "Choisis LE match amical le plus attractif de cette liste et rédige un post "
             "Telegram pour l'annoncer : mini-analyse de 2-3 lignes et un pari coup de "
-            "cœur réaliste. Utilise UNIQUEMENT un match de la liste, et indique son horaire."
+            "cœur réaliste. Utilise UNIQUEMENT un match de la liste, indique son horaire, "
+            "et pousse à s'inscrire pour jouer le pari."
         )
     else:
         brief = intro + (
             "Rédige un post Telegram de PRONOSTIC FOOT court et accrocheur basé sur ces "
-            "matchs. Choisis 1 à 3 affiches de la liste, propose un pari simple par "
-            "match (ex: plus de 2,5 buts, victoire d'une équipe, double chance) et une "
-            "cote estimée réaliste. Utilise UNIQUEMENT des matchs de la liste, et "
-            "mentionne leur horaire (heure de Lomé)."
+            "matchs amicaux. Choisis 1 à 3 affiches de la liste, propose un pari simple "
+            "par match (ex: plus de 2,5 buts, victoire d'une équipe, double chance) et "
+            "une cote estimée réaliste. Utilise UNIQUEMENT des matchs de la liste, "
+            "mentionne leur horaire (heure de Lomé), et invite clairement à s'inscrire."
         )
     return _generate(brief)
 
@@ -234,15 +267,15 @@ def fixtures_fallback_post(category: str) -> str:
     footer = CONFIG.get("responsible_gambling_footer", "")
     if category == "gros_match":
         m = matches[0]
-        head = "🌟 LE GROS MATCH — Coupe du Monde 2026 (heure de Lomé)"
+        head = "🌟 LE GROS MATCH AMICAL (heure de Lomé)"
         lines = [
             f"⚡️ {m['home']} 🆚 {m['away']}",
             f"🗓️ {_when_label(m)}",
             f"🏟️ {m['stage']} · {m['venue']}",
         ]
     else:
-        head = "⚽️ PRONOS DU JOUR — Coupe du Monde 2026"
-        lines = ["🏆 Les affiches à suivre (heure de Lomé) :"]
+        head = "⚽️ PRONOS DU JOUR — Matchs amicaux"
+        lines = ["🏆 Les affiches amicales à suivre (heure de Lomé) :"]
         for m in matches[:3]:
             lines.append(f"• {m['home']} 🆚 {m['away']} — {_when_label(m)}")
 

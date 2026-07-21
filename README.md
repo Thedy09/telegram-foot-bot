@@ -1,7 +1,8 @@
-# Bot Telegram Foot ⚽️ — Coupe du Monde 2026
+# Bot Telegram Foot ⚽️ — Matchs amicaux
 
 Bot qui publie **automatiquement sur TON propre canal** des posts de pronostics
-et de promo, avec ton lien d'affiliation BetWinner. Spécial CDM 2026.
+et de promo, avec ton lien d'affiliation BetWinner. Focus : **matchs amicaux**
+et **acquisition de nouveaux joueurs**.
 
 > ⚠️ Ce bot poste **uniquement sur ton canal** (où il est admin).
 > Il ne poste PAS dans des groupes tiers — ça fait bannir le compte et c'est interdit par Telegram.
@@ -81,7 +82,7 @@ Pas besoin de serveur ni de carte bancaire. GitHub exécute le bot toutes les
 cd Telegram-Foot-Bot
 git init
 git add .
-git commit -m "Bot Foot CDM 2026"
+git commit -m "Bot Foot — matchs amicaux"
 ```
 
 Crée un dépôt **privé** sur https://github.com/new (privé recommandé), puis :
@@ -118,19 +119,20 @@ coche **« Read and write permissions »** → Save.
 > ℹ️ Le cron GitHub n'est pas à la minute près (quelques minutes de retard
 > possibles, parfois plus quand GitHub est chargé). La fenêtre de tolérance de
 > 6h garantit qu'aucun post prévu n'est sauté pour autant.
-> ⚠️ GitHub désactive les workflows planifiés après 60 jours **sans aucune
-> activité** sur le dépôt — sans objet ici, la campagne dure quelques jours.
 
 ---
 
 ## Personnaliser le contenu
 
 Tout le contenu est dans `posts.json`, classé par catégorie
-(`prono_du_jour`, `info_cdm`, `gros_match`). Ajoute autant de posts que
+(`prono_du_jour`, `promo_joueur`, `gros_match`). Ajoute autant de posts que
 tu veux dans chaque catégorie — le bot en choisit un au hasard à chaque fois.
 
-Remplace les `[crochets]` par tes vrais pronostics avant la publication, ou
-laisse-les comme modèles si tu édites au jour le jour.
+Le calendrier des **matchs amicaux** est mis à jour automatiquement
+(`update_fixtures.py` → API ESPN `fifa.friendly`, fenêtre glissante).
+
+La catégorie `promo_joueur` (16h) est dédiée à **attirer de nouveaux joueurs**
+(bonus, inscription, tutoriel).
 
 ---
 
