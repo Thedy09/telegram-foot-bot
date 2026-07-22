@@ -24,7 +24,7 @@
   "fixtures_scraper": {
     "enabled": true,
     "source": "espn",
-    "competition": "Matchs amicaux internationaux",
+    "competition": "Matchs amicaux",
     "scoreboard_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard",
     "lookback_days": 1,
     "lookahead_days": 90,
@@ -34,6 +34,11 @@
         "slug": "fifa.friendly",
         "label": "Match amical",
         "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
+      },
+      {
+        "slug": "club.friendly",
+        "label": "Match amical clubs",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
       }
     ]
   },

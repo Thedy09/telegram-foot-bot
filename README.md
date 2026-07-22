@@ -136,7 +136,7 @@ Le calendrier des **matchs amicaux** est scanné **chaque jour** :
 python update_fixtures.py --daily
 ```
 
-- Source : API ESPN `fifa.friendly` (fenêtre glissante, scan jour-par-jour sur 21 j)
+- Sources : API ESPN `fifa.friendly` (nations) + `club.friendly` (clubs), fenêtre glissante, scan jour-par-jour sur 21 j
 - GitHub Actions : workflow **« Scraper matchs (quotidien) »** à 05:00 + rafraîchissement toutes les 6 h
 - Le bot relance aussi le scan avant chaque tick
 - État du dernier scan : `state/scraper_state.json`

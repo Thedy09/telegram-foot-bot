@@ -208,10 +208,19 @@ def _caption_for(file_name: str) -> str:
 # Publication Facebook (best effort — ramène les gens vers Telegram)
 # ---------------------------------------------------------------------------
 def _facebook_from_telegram(text: str) -> str:
-    """Dérive une version Facebook : on retire les liens bookmaker et on ajoute
-    le lien du canal Telegram. Utilisé quand un post n'a pas de version FB dédiée."""
-    lines = [ln for ln in text.splitlines() if "bwredir.com" not in ln]
-    body = "\n".join(lines).strip()
+    """Dérive une version Facebook : conserve les liens d'inscription / appli,
+    et ajoute le lien du canal Telegram. Utilisé quand un post n'a pas de
+    version FB dédiée."""
+    body = (text or "").strip()
+    reg = CONFIG.get("registration_link", "")
+    if reg and reg not in body:
+        body += f"\n\n👉 Inscris-toi en 2 min : {reg}"
+        code = CONFIG.get("promo_code", "")
+        if code and code not in body:
+            body += f"\n🎁 Code promo : {code}"
+    app = CONFIG.get("app_download_link", "")
+    if app and app not in body:
+        body += f"\n📲 Appli mobile : {app}"
     url = CONFIG.get("telegram_channel_url", "")
     if url and url not in body:
         body += f"\n\n📲 Rejoins mon canal Telegram pour les pronos GRATUITS : {url}"
@@ -416,9 +425,13 @@ def test_facebook() -> None:
         raise SystemExit("page_id non configuré dans config.json.")
 
     url = CONFIG.get("telegram_channel_url", "")
+    reg = CONFIG.get("registration_link", "")
+    code = CONFIG.get("promo_code", "THD09")
     message = (
         "⚽️ Les matchs amicaux reprennent — rejoins l'équipe ! 🌍🔥\n\n"
         "Pronos gratuits + bonus 200% pour les nouveaux joueurs 👇\n"
+        f"👉 Inscris-toi : {reg}\n"
+        f"🎁 Code promo : {code}\n"
         f"📲 Canal Telegram : {url}\n"
         "⚠️ 18+ • Jouez avec modération."
     )

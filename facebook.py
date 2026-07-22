@@ -2,8 +2,8 @@
 """
 Publication automatique sur une PAGE Facebook via l'API Graph.
 
-Objectif : poster du contenu foot/hype qui ramène les gens vers le canal Telegram.
-On NE met PAS de lien bookmaker ici (politique Facebook stricte sur les paris).
+Objectif : poster du contenu foot/hype avec liens d'inscription + CTA Telegram
+pour ramener les gens vers le canal et convertir de nouveaux joueurs.
 
 Pré-requis :
   - une PAGE Facebook (pas un profil perso) que tu administres ;

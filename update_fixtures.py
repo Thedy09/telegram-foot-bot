@@ -394,7 +394,7 @@ def update_fixtures(dry_run: bool = False, daily: bool = False) -> int:
     start_d, end_d = window
     today = _today_local()
     sc = _scraper_config()
-    competition = sc.get("competition", "Matchs amicaux internationaux")
+    competition = sc.get("competition", "Matchs amicaux")
     sources = _sources()
 
     mode = "quotidien" if daily else "complet"

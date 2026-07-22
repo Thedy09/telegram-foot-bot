@@ -1,17 +1,718 @@
 {
-  "competition": "Matchs amicaux internationaux",
+  "competition": "Matchs amicaux",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Calendrier des matchs amicaux mis à jour automatiquement chaque jour via l'API ESPN (update_fixtures.py). Scan jour-par-jour sur la fenêtre proche — tbd=false quand les deux équipes sont confirmées.",
-  "last_updated": "2026-07-22T16:55:17Z",
+  "last_updated": "2026-07-22T17:16:47Z",
   "last_daily_scan": "2026-07-22",
-  "current_phase": "Match amical — Azerbaïdjan vs Tadjikistan",
-  "matches_confirmed": 4,
-  "matches_today": 0,
+  "current_phase": "Match amical clubs — Tottenham Hotspur vs Milton Keynes Dons",
+  "matches_confirmed": 74,
+  "matches_today": 3,
   "window_start": "2026-07-21",
   "window_end": "2026-10-20",
   "sources": [
-    "fifa.friendly"
+    "fifa.friendly",
+    "club.friendly"
   ],
   "matches": [
+    {
+      "date": "2026-07-22",
+      "time": "16:00",
+      "home": "Tottenham Hotspur",
+      "away": "Milton Keynes Dons",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-22",
+      "time": "17:00",
+      "home": "Cádiz",
+      "away": "Leicester City",
+      "stage": "Match amical clubs",
+      "venue": "Algeciras / Nuevo Mirador",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-22",
+      "time": "17:00",
+      "home": "SL Benfica",
+      "away": "Al Nassr",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-24",
+      "time": "16:00",
+      "home": "Rosenborg",
+      "away": "Manchester United",
+      "stage": "Match amical clubs",
+      "venue": "Trondheim / Lerkendal Stadion",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-24",
+      "time": "18:00",
+      "home": "Galatasaray",
+      "away": "Monza",
+      "stage": "Match amical clubs",
+      "venue": "Linz / Raiffeisen Arena (Linz)",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "11:00",
+      "home": "Fortuna Düsseldorf",
+      "away": "Borussia Dortmund",
+      "stage": "Match amical clubs",
+      "venue": "Düsseldorf / Merkur Spiel-Arena",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "13:30",
+      "home": "SV Wehen Wiesbaden",
+      "away": "Bayern Munich",
+      "stage": "Match amical clubs",
+      "venue": "Wiesbaden / BRITA-Arena",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "14:00",
+      "home": "Bromley",
+      "away": "Crystal Palace",
+      "stage": "Match amical clubs",
+      "venue": "Bromley / RELOC8 EM Community Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "14:00",
+      "home": "Celtic",
+      "away": "AC Milan",
+      "stage": "Match amical clubs",
+      "venue": "Glasgow / Celtic Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "16:00",
+      "home": "PSV Eindhoven",
+      "away": "Villarreal",
+      "stage": "Match amical clubs",
+      "venue": "Eindhoven / Philips Stadion",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "18:00",
+      "home": "Standard Liege",
+      "away": "Juventus",
+      "stage": "Match amical clubs",
+      "venue": "Liege / Stade Maurice Dufrasne",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "22:00",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "stage": "Match amical clubs",
+      "venue": "Nashville, Tennessee / GEODIS Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-25",
+      "time": "23:30",
+      "home": "Wrexham",
+      "away": "Leeds United",
+      "stage": "Match amical clubs",
+      "venue": "Tampa, Florida / Raymond James Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-26",
+      "time": "00:00",
+      "home": "Louisville City FC",
+      "away": "Trinité-et-Tobago",
+      "stage": "Match amical clubs",
+      "venue": "Louisville, Kentucky / Lynn Family Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-26",
+      "time": "03:00",
+      "home": "Auckland FC",
+      "away": "Tottenham Hotspur",
+      "stage": "Match amical clubs",
+      "venue": "Auckland / Eden Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-26",
+      "time": "12:00",
+      "home": "Ajax Amsterdam",
+      "away": "Burnley",
+      "stage": "Match amical clubs",
+      "venue": "Amsterdam / Johan Cruijff Arena",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-26",
+      "time": "13:30",
+      "home": "Trabzonspor",
+      "away": "Eintracht Frankfurt",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-26",
+      "time": "14:30",
+      "home": "Karlsruher SC",
+      "away": "Internazionale",
+      "stage": "Match amical clubs",
+      "venue": "Karlsruhe / BBBank Wildpark",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-26",
+      "time": "15:30",
+      "home": "AS Roma",
+      "away": "AS Cannes",
+      "stage": "Match amical clubs",
+      "venue": "Cannes / Stade Pierre de Coubertin, Cannes",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-27",
+      "time": "18:00",
+      "home": "Galatasaray",
+      "away": "Venezia",
+      "stage": "Match amical clubs",
+      "venue": "Linz / Hofmann Personal Stadion",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-28",
+      "time": "09:30",
+      "home": "Real Madrid",
+      "away": "Leganés",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-28",
+      "time": "18:00",
+      "home": "Al Nassr",
+      "away": "Mérida",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-28",
+      "time": "18:00",
+      "home": "PSV Eindhoven",
+      "away": "FC Eindhoven",
+      "stage": "Match amical clubs",
+      "venue": "Eindhoven / Philips Stadion",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-29",
+      "time": "10:00",
+      "home": "Cerezo Osaka",
+      "away": "Borussia Dortmund",
+      "stage": "Match amical clubs",
+      "venue": "Osaka / Yodoko Sakura Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-29",
+      "time": "18:00",
+      "home": "Atlético Madrid",
+      "away": "Getafe",
+      "stage": "Match amical clubs",
+      "venue": "Madrid / Cerro del Espino",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-29",
+      "time": "23:30",
+      "home": "Liverpool",
+      "away": "Wrexham",
+      "stage": "Match amical clubs",
+      "venue": "New York City / Yankee Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-30",
+      "time": "15:30",
+      "home": "Trabzonspor",
+      "away": "Al Sadd",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-30",
+      "time": "23:30",
+      "home": "Sunderland",
+      "away": "Leeds United",
+      "stage": "Match amical clubs",
+      "venue": "Harrison, New Jersey / Red Bull Arena",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-31",
+      "time": "16:00",
+      "home": "Juventus",
+      "away": "Nice",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-07-31",
+      "time": "18:45",
+      "home": "Birmingham City",
+      "away": "Barcelona",
+      "stage": "Match amical clubs",
+      "venue": "Birmingham / St. Andrew's Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "10:00",
+      "home": "FC Tokyo",
+      "away": "Borussia Dortmund",
+      "stage": "Match amical clubs",
+      "venue": "Tokyo / Japan National Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "11:30",
+      "home": "Manchester City",
+      "away": "Internazionale",
+      "stage": "Match amical clubs",
+      "venue": "Mongkok, Kowloon / Kai Tak Sports Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "13:00",
+      "home": "Manchester United",
+      "away": "Atlético Madrid",
+      "stage": "Match amical clubs",
+      "venue": "Stockholm / Friends Arena",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "14:00",
+      "home": "Cardiff City",
+      "away": "AS Roma",
+      "stage": "Match amical clubs",
+      "venue": "Cardiff / Cardiff City Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "16:00",
+      "home": "Real Madrid",
+      "away": "Fiorentina",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "17:00",
+      "home": "Estrela",
+      "away": "Al Nassr",
+      "stage": "Match amical clubs",
+      "venue": "Amadora / Estádio José Gomes",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-01",
+      "time": "18:00",
+      "home": "Girona",
+      "away": "Arsenal",
+      "stage": "Match amical clubs",
+      "venue": "Girona / Estadi Montilivi",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-02",
+      "time": "12:30",
+      "home": "FC Volendam",
+      "away": "Ajax Amsterdam",
+      "stage": "Match amical clubs",
+      "venue": "Volendam / Kras Stadion",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-02",
+      "time": "13:00",
+      "home": "Feyenoord Rotterdam",
+      "away": "Atalanta",
+      "stage": "Match amical clubs",
+      "venue": "Rotterdam / De Kuip",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-02",
+      "time": "14:30",
+      "home": "Trabzonspor",
+      "away": "Udinese",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-02",
+      "time": "17:00",
+      "home": "Wrexham",
+      "away": "Sunderland",
+      "stage": "Match amical clubs",
+      "venue": "Chester, Pennsylvania / Subaru Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-02",
+      "time": "18:00",
+      "home": "Galatasaray",
+      "away": "Stade Rennais",
+      "stage": "Match amical clubs",
+      "venue": "Istanbul / RAMS Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-02",
+      "time": "20:00",
+      "home": "Liverpool",
+      "away": "Leeds United",
+      "stage": "Match amical clubs",
+      "venue": "Chicago, Illinois / Soldier Field",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-04",
+      "time": "18:00",
+      "home": "Al Nassr",
+      "away": "Almería",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-04",
+      "time": "18:00",
+      "home": "Jeju United",
+      "away": "Bayern Munich",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-04",
+      "time": "18:00",
+      "home": "Newport County",
+      "away": "AS Roma",
+      "stage": "Match amical clubs",
+      "venue": "Newport / Rodney Parade",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-05",
+      "time": "11:00",
+      "home": "AC Milan",
+      "away": "Internazionale",
+      "stage": "Match amical clubs",
+      "venue": "Perth / Optus Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-05",
+      "time": "11:30",
+      "home": "Chelsea",
+      "away": "Juventus",
+      "stage": "Match amical clubs",
+      "venue": "Mongkok, Kowloon / Kai Tak Sports Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-05",
+      "time": "18:00",
+      "home": "Mallorca",
+      "away": "Paris Saint-Germain",
+      "stage": "Match amical clubs",
+      "venue": "Palma de Mallorca / Estadi Mallorca Son Moix",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-05",
+      "time": "18:30",
+      "home": "Arsenal",
+      "away": "Real Betis",
+      "stage": "Match amical clubs",
+      "venue": "Dublin / Aviva Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-07",
+      "time": "18:00",
+      "home": "Bayern Munich",
+      "away": "Aston Villa",
+      "stage": "Match amical clubs",
+      "venue": "Mongkok, Kowloon / Kai Tak Sports Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-08",
+      "time": "11:00",
+      "home": "Juventus",
+      "away": "Internazionale",
+      "stage": "Match amical clubs",
+      "venue": "Perth / Optus Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-08",
+      "time": "12:00",
+      "home": "Chelsea",
+      "away": "AC Milan",
+      "stage": "Match amical clubs",
+      "venue": "Jakarta / Gelora Bung Karno Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-08",
+      "time": "14:00",
+      "home": "Brighton & Hove Albion",
+      "away": "AS Roma",
+      "stage": "Match amical clubs",
+      "venue": "Falmer / American Express Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-08",
+      "time": "14:00",
+      "home": "Tottenham Hotspur",
+      "away": "Getafe",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-08",
+      "time": "15:00",
+      "home": "Paris Saint-Germain",
+      "away": "Manchester United",
+      "stage": "Match amical clubs",
+      "venue": "Gothenburg / Ullevi Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-08",
+      "time": "18:00",
+      "home": "Galatasaray",
+      "away": "Villarreal",
+      "stage": "Match amical clubs",
+      "venue": "Istanbul / RAMS Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-09",
+      "time": "11:00",
+      "home": "Manchester City",
+      "away": "Atlético Madrid",
+      "stage": "Match amical clubs",
+      "venue": "Seoul / Seoul World Cup Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-09",
+      "time": "12:00",
+      "home": "Johor Darul Ta'zim",
+      "away": "Chelsea",
+      "stage": "Match amical clubs",
+      "venue": "Iskandar Puteri, Johor / Sultan Ibrahim Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-09",
+      "time": "13:30",
+      "home": "Liverpool",
+      "away": "AS Monaco",
+      "stage": "Match amical clubs",
+      "venue": "Liverpool / Anfield",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-11",
+      "time": "10:00",
+      "home": "Juventus",
+      "away": "Palermo",
+      "stage": "Match amical clubs",
+      "venue": "Perth / Optus Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-12",
+      "time": "18:30",
+      "home": "Arsenal",
+      "away": "Como",
+      "stage": "Match amical clubs",
+      "venue": "London / Emirates Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-12",
+      "time": "18:30",
+      "home": "Leeds United",
+      "away": "Manchester United",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-12",
+      "time": "19:00",
+      "home": "Deportivo La Coruña",
+      "away": "Real Madrid",
+      "stage": "Match amical clubs",
+      "venue": "La Coruña / Riazor",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-15",
+      "time": "13:30",
+      "home": "Bayern Munich",
+      "away": "RB Leipzig",
+      "stage": "Match amical clubs",
+      "venue": "München / Allianz Arena",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-15",
+      "time": "14:00",
+      "home": "Tottenham Hotspur",
+      "away": "TSG Hoffenheim",
+      "stage": "Match amical clubs",
+      "venue": "London / Tottenham Hotspur Stadium",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-15",
+      "time": "14:45",
+      "home": "AC Milan",
+      "away": "Manchester United",
+      "stage": "Match amical clubs",
+      "venue": "Wroclaw / Municipal Stadium Wroclaw",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-15",
+      "time": "15:30",
+      "home": "Borussia Dortmund",
+      "away": "AS Roma",
+      "stage": "Match amical clubs",
+      "venue": "Aue / Signal Iduna Park",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-16",
+      "time": "11:00",
+      "home": "Tottenham Hotspur",
+      "away": "TSG Hoffenheim",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly"
+    },
+    {
+      "date": "2026-08-16",
+      "time": "17:00",
+      "home": "Liverpool",
+      "away": "Como",
+      "stage": "Match amical clubs",
+      "venue": "Liverpool / Anfield",
+      "tbd": false,
+      "source": "club.friendly"
+    },
     {
       "date": "2026-09-23",
       "time": "18:00",

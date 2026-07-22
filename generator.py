@@ -32,11 +32,11 @@ CONFIG = json.loads((BASE_DIR / "config.json").read_text(encoding="utf-8"))
 try:
     _FX = json.loads((BASE_DIR / "fixtures.json").read_text(encoding="utf-8"))
     FIXTURES = _FX.get("matches", [])
-    COMPETITION = _FX.get("competition", "Matchs amicaux internationaux")
+    COMPETITION = _FX.get("competition", "Matchs amicaux")
     CURRENT_PHASE = _FX.get("current_phase", COMPETITION)
 except Exception:  # pragma: no cover - fichier absent/illisible
     FIXTURES = []
-    COMPETITION = "Matchs amicaux internationaux"
+    COMPETITION = "Matchs amicaux"
     CURRENT_PHASE = COMPETITION
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -58,7 +58,7 @@ _FALLBACK_MODELS = [
 _BRIEFS = {
     "prono_du_jour": (
         "Rédige un post Telegram court et accrocheur de PRONOSTIC FOOT du jour "
-        f"sur les matchs amicaux internationaux (contexte : {CURRENT_PHASE}). "
+        f"sur les matchs amicaux (nations + clubs, contexte : {CURRENT_PHASE}). "
         "Mets un match réel de la liste fournie, un pari simple "
         "(ex: plus de 2,5 buts, victoire d'une équipe) et une cote estimée réaliste. "
         "Pousse clairement le lecteur à s'inscrire pour jouer le prono."
