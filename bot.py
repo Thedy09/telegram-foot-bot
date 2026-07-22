@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Bot Telegram — publication automatique sur TON canal.
-Spécial Coupe du Monde 2026 ⚽️
+Matchs amicaux + acquisition joueurs ⚽️
 
 Ce bot publie UNIQUEMENT sur ton propre canal (où le bot est admin).
 Il ne poste pas dans des groupes tiers.
@@ -31,9 +31,9 @@ POSTER_DIR = BASE_DIR / "Poster"
 _posters_path = BASE_DIR / "posters.json"
 POSTERS = json.loads(_posters_path.read_text(encoding="utf-8")) if _posters_path.exists() else []
 
-# Campagne datée (compte à rebours vers le Mondial). Chaque élément est posté
-# une seule fois, à sa date/heure. L'état des envois est persisté pour survivre
-# à un redémarrage du bot.
+# Campagne datée (optionnelle). Chaque élément est posté une seule fois, à sa
+# date/heure. Vide hors campagne spéciale — le planning récurrent prend le relais.
+# L'état des envois est persisté pour survivre à un redémarrage du bot.
 _campaign_path = BASE_DIR / "campaign.json"
 CAMPAIGN = json.loads(_campaign_path.read_text(encoding="utf-8")) if _campaign_path.exists() else []
 
@@ -417,9 +417,9 @@ def test_facebook() -> None:
 
     url = CONFIG.get("telegram_channel_url", "")
     message = (
-        "⚽️ Le Mondial 2026 approche à grands pas ! 🌍🔥\n\n"
-        "Je partage mes pronos et analyses GRATUITEMENT sur mon canal Telegram 👇\n"
-        f"📲 Rejoins-nous : {url}\n"
+        "⚽️ Les matchs amicaux reprennent — rejoins l'équipe ! 🌍🔥\n\n"
+        "Pronos gratuits + bonus 200% pour les nouveaux joueurs 👇\n"
+        f"📲 Canal Telegram : {url}\n"
         "⚠️ 18+ • Jouez avec modération."
     )
     try:
@@ -507,7 +507,7 @@ def _generic_promo_caption() -> str:
     """Légende promo générique propre (repli quand l'IA est indisponible)."""
     footer = CONFIG.get("responsible_gambling_footer", "")
     return "\n".join([
-        "🔥 Profite des bonus avant tout le monde — Spécial Mondial 2026 ⚽️",
+        "🔥 Nouveau joueur ? 200% de bonus t'attend — Matchs amicaux ⚽️",
         "",
         f"🎁 Code promo : {CONFIG['promo_code']} → 200% sur ton 1er dépôt",
         f"👉 Inscription : {CONFIG['registration_link']}",
@@ -629,7 +629,9 @@ def test_generation() -> None:
     if generator is None:
         raise SystemExit("Module generator indisponible.")
     log.info("Test de génération IA…")
-    text = generator.generate_custom("Annonce le match d'ouverture du Mondial 2026, gros bonus")
+    text = generator.generate_custom(
+        "Attire de nouveaux joueurs autour des matchs amicaux, gros bonus 200%"
+    )
     log.info("✅ Post généré :\n%s", text)
 
 
@@ -679,7 +681,7 @@ def setup_schedule() -> None:
 
 
 def main() -> None:
-    log.info("=== Bot Foot CDM 2026 démarré ===")
+    log.info("=== Bot Foot — Matchs amicaux démarré ===")
     log.info("Canal cible : %s", CONFIG["channel_id"])
 
     sent = _load_state()
@@ -707,7 +709,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Bot Telegram Foot CDM 2026")
+    parser = argparse.ArgumentParser(description="Bot Telegram Foot — Matchs amicaux")
     parser.add_argument(
         "--tick",
         action="store_true",

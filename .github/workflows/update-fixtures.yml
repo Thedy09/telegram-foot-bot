@@ -1,14 +1,23 @@
-name: Mise à jour calendrier
+name: Scraper matchs (quotidien)
 
-# Scrape ESPN automatiquement pour mettre à jour fixtures.json à chaque phase
-# du tournoi : 16es → 8es → quarts → demis → 3e place → finale.
+# Scan ESPN chaque jour pour trouver les matchs amicaux à venir.
+# - 05:00 UTC (≈ Lomé) : scan quotidien principal
+# - toutes les 6 h : rafraîchissement (horaires / nouveaux matchs ajoutés)
 #
-# 8 exécutions par jour (toutes les 3 h, UTC ≈ Lomé) :
-#   00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00
+# Le bot appelle aussi update_fixtures.py avant chaque tick (--tick).
 on:
   schedule:
-    - cron: "0 */3 * * *"
+    - cron: "0 5 * * *"      # tous les jours à 05:00
+    - cron: "0 */6 * * *"    # rafraîchissement toutes les 6 h
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Mode de scan"
+        type: choice
+        default: daily
+        options:
+          - daily    # scan quotidien
+          - dry-run  # affiche sans écrire
 
 permissions:
   contents: write
@@ -19,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  scrape:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
@@ -33,17 +42,24 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
-      - name: Scraper ESPN → fixtures.json
-        run: python update_fixtures.py
+      - name: Scanner les matchs (ESPN → fixtures.json)
+        run: |
+          MODE="${{ github.event.inputs.mode || 'daily' }}"
+          if [ "$MODE" = "dry-run" ]; then
+            python update_fixtures.py --daily --dry-run
+          else
+            python update_fixtures.py --daily
+          fi
 
       - name: Committer le calendrier si modifié
+        if: ${{ github.event.inputs.mode != 'dry-run' }}
         run: |
           git config user.name "foot-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add fixtures.json
+          git add fixtures.json state/scraper_state.json
           if git diff --cached --quiet; then
             echo "Calendrier inchangé — rien à committer."
           else
-            git commit -m "chore: calendrier CDM mis à jour (scrape ESPN) [skip ci]"
+            git commit -m "chore: scan quotidien amicaux (scrape ESPN) [skip ci]"
             git push
           fi
