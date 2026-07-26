@@ -48,3 +48,7 @@ Puis mets `APP_BASE_URL` + `USE_TRACKED_LINKS=true` dans les secrets.
 | `/dashboard` | Admin clics / campagnes |
 
 Après déploiement : Google Search Console → propriété → soumettre `https://TON-DOMAINE/sitemap.xml`.
+
+## 6. Render (BetandWin)
+
+Voir **[RENDER.md](./RENDER.md)** — URL : `https://betandwin.onrender.com`

@@ -1,0 +1,38 @@
+# Blueprint Render — BetandWin SEO + tracking affilié
+# https://dashboard.render.com/blueprints
+
+services:
+  - type: web
+    name: betandwin
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: BRAND_NAME
+        value: BetandWin
+      - key: APP_BASE_URL
+        value: https://betandwin.onrender.com
+      - key: USE_TRACKED_LINKS
+        value: "true"
+      - key: EQUAL_PARTNERS
+        value: "true"
+      - key: PRIMARY_PARTNER
+        value: "1xbet"
+      - key: TELEGRAM_CHANNEL_ID
+        value: "@betandwin91"
+      - key: CONTENT_TZ
+        value: Africa/Lome
+      - key: DATABASE_URL
+        value: sqlite:///./data/affiliate.db
+      - key: APP_SECRET
+        generateValue: true
+      - key: AFFILIATE_1XBET_URL
+        sync: false
+      - key: AFFILIATE_BETWINNER_URL
+        sync: false

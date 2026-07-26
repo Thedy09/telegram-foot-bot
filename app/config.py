@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     app_base_url: str = "http://localhost:8000"
     database_url: str = f"sqlite:///{ROOT / 'data' / 'affiliate.db'}"
 
-    brand_name: str = "TipMaster Pro"
+    brand_name: str = "BetandWin"
     default_locale: str = "fr"
     target_markets: str = "CI,SN,CM,BJ,TG"
     weekly_posts_count: int = 7
