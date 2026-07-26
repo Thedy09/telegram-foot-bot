@@ -55,27 +55,23 @@ URL prévue : **https://betandwin.onrender.com**
 Sur le plan **Free**, un clic Facebook/Telegram sur  
 `https://betandwin.onrender.com/r/1xbet…` peut attendre ~50 s si le service dort.
 
-### Option A — Keep-alive gratuit (déjà dans le repo)
+### Solution en place — UptimeRobot (gratuit)
 
-Workflow GitHub Actions `.github/workflows/render-keepalive.yml` :
-- ping `GET /health` **toutes les 10 minutes**
-- réveille Render avant qu’il ne se couche
+[UptimeRobot](https://uptimerobot.com) ping `GET https://betandwin.onrender.com/health` toutes les **5 min**.  
+Ça garde Render éveillé **sans consommer** les minutes GitHub Actions.
 
-Après merge sur `main` : Actions → **Keep Render awake** → *Run workflow* une fois pour tester.  
-Le secret `APP_BASE_URL` (déjà utilisé pour le bot) est utilisé s’il existe.
+Config monitor :
+- Type : **HTTP(s)**
+- URL : `https://betandwin.onrender.com/health`
+- Intervalle : **5 minutes**
 
-⚠️ Le keep-alive consomme tes **heures Free Render** (~750 h/mois).  
-24 h/24 ≈ quasi tout le quota. Si tu satures, passe à l’option B ou limite le cron aux heures de pointe (ex. `*/10 7-22 * * *`).
-
-### Option B — Plan Starter Render (~7 $/mois) — le plus fiable
+### Alternative payante — Plan Starter Render (~7 $/mois)
 
 Dashboard Render → service `betandwin` → **Settings → Plan** → **Starter**.  
-Plus de spin-down : les redirects `/r/…` restent instantanés sans ping externe.
+Plus de spin-down, sans moniteur externe.
 
-### Option C — Moniteur externe
-
-[UptimeRobot](https://uptimerobot.com) (gratuit) ou [cron-job.org](https://cron-job.org) :  
-HTTP GET toutes les 5–10 min sur `https://betandwin.onrender.com/health`.
+⚠️ Le keep-alive (UptimeRobot ou autre) consomme tes **heures Free Render** (~750 h/mois).  
+24 h/24 ≈ quasi tout le quota. Si tu satures, passe au Starter.
 
 ## 5. Domaine custom (plus tard)
 
