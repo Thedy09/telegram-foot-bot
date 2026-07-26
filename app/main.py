@@ -79,10 +79,10 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
     brand = settings.brand_name
     base = _base(settings)
     markets = all_markets()
-    meta_title = f"{brand} — Bonus 1xBet & BetWinner par pays | Pronos & code promo"
+    meta_title = f"{brand} — 1xBet & BetWinner | Pronos et inscription sécurisée"
     meta_description = (
-        "Inscription 1xBet et BetWinner avec mon lien partenaire. "
-        "Bonus, code promo et pronos pour Togo, Côte d'Ivoire, Sénégal, Nigeria et +40 pays."
+        "BetandWin : inscription 1xBet et BetWinner via lien partenaire, "
+        "code promo et pronos pour l'Afrique et +40 pays."
     )
     json_ld = json.dumps(
         {

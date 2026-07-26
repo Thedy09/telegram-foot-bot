@@ -1,52 +1,79 @@
 {% extends "seo_base.html" %}
 {% block content %}
-<section class="hero">
-  <h1 class="hero-brand">{{ brand }}</h1>
-  <p>Bonus 1xBet &amp; BetWinner, code promo et pronos — pour les joueurs d’Afrique et du monde. Choisis ton pays, inscris-toi via mon lien partenaire.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="{{ url_1x }}">Bonus 1xBet</a>
-    <a class="btn btn-primary" href="{{ url_bw }}">Bonus BetWinner</a>
-    <a class="btn btn-ghost" style="color:#f7fbf7;border-color:rgba(247,251,247,0.35)" href="/pays">Voir tous les pays</a>
+<section class="home-hero">
+  <div class="home-hero__veil" aria-hidden="true"></div>
+  <div class="home-hero__inner">
+    <p class="home-kicker">Pronos · Bonus · Afrique &amp; monde</p>
+    <h1 class="home-brand">{{ brand }}</h1>
+    <p class="home-tagline">Le point d’entrée clair pour t’inscrire sur 1xBet ou BetWinner — et suivre des pronos utiles chaque jour.</p>
+    <div class="home-cta">
+      <a class="btn btn-gold" href="{{ url_1x }}">Ouvrir 1xBet</a>
+      <a class="btn btn-gold-outline" href="{{ url_bw }}">Ouvrir BetWinner</a>
+    </div>
+    <p class="home-sub">
+      Code BetWinner <span class="home-code">{{ promo_code }}</span>
+      · <a href="{{ telegram }}">Canal Telegram</a>
+      · <a href="/pays">Choisir mon pays</a>
+    </p>
   </div>
 </section>
 
-<main class="wrap">
-  <section>
-    <h2>Pays prioritaires</h2>
-    <p class="muted">Marchés où 1xBet et BetWinner convertissent le mieux pour mon audience.</p>
-    <div class="country-grid">
+<main class="home-main">
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Commencer en 3 étapes</h2>
+      <p>Simple, transparent, sans blabla.</p>
+    </header>
+    <div class="home-steps">
+      <article>
+        <h3>Ton pays</h3>
+        <p>Ouvre la page de ton pays pour l’inscription adaptée à ta devise.</p>
+      </article>
+      <article>
+        <h3>Ton bookmaker</h3>
+        <p>1xBet et BetWinner sont mes deux partenaires — même importance, tu choisis.</p>
+      </article>
+      <article>
+        <h3>Tes pronos</h3>
+        <p>Rejoins Telegram pour les analyses du jour et les wins validés.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Pays les plus demandés</h2>
+      <p>Accès direct — le reste est dans l’annuaire complet.</p>
+    </header>
+    <div class="home-countries">
       {% for m in priority %}
-      <a class="country-chip" href="/pays/{{ m.slug }}">{{ m.flag }} {{ m.name }}</a>
+      <a href="/pays/{{ m.slug }}">
+        <span class="home-countries__flag">{{ m.flag }}</span>
+        <span>
+          <strong>{{ m.name }}</strong>
+          <small>{{ m.currency }}</small>
+        </span>
+      </a>
       {% endfor %}
     </div>
+    <p class="home-more"><a href="/pays">Voir les {{ markets|length }} pays →</a></p>
   </section>
 
-  <section style="margin-top:2.5rem">
-    <h2>Tous les pays couverts</h2>
-    <p class="muted">{{ markets|length }} marchés — pages SEO dédiées (bonus, inscription, devise locale).</p>
-    {% for region, items in by_region.items() %}
-    <h3 style="margin-top:1.5rem">{{ region }}</h3>
-    <div class="country-grid">
-      {% for m in items %}
-      <a class="country-chip" href="/pays/{{ m.slug }}">{{ m.flag }} {{ m.name }}</a>
-      {% endfor %}
+  <section class="home-section home-section--split">
+    <div>
+      <h2>Deux bookmakers. Une même exigence.</h2>
+      <p class="lead">Je ne pousse pas l’un au détriment de l’autre. Tu t’inscris via mon lien partenaire, tu joues responsable, tu suis les tips sur le canal.</p>
+      <div class="home-cta home-cta--tight">
+        <a class="btn btn-dark" href="/bonus-1xbet">Guide 1xBet</a>
+        <a class="btn btn-dark" href="/bonus-betwinner">Guide BetWinner</a>
+      </div>
     </div>
-    {% endfor %}
-  </section>
-
-  <section style="margin-top:2.5rem" class="panel">
-    <h2>Comment ça marche ?</h2>
-    <ol>
-      <li>Ouvre la page de ton pays</li>
-      <li>Choisis <strong>1xBet</strong> ou <strong>BetWinner</strong> (les deux sont équivalents chez moi)</li>
-      <li>Inscris-toi via mon lien · utilise le code BetWinner <strong>{{ promo_code }}</strong> si demandé</li>
-      <li>Rejoins mon canal Telegram pour les pronos gratuits</li>
-    </ol>
-    <div class="cta-row" style="margin-top:1rem">
-      <a class="btn btn-dark" href="{{ telegram }}">Telegram</a>
-      <a class="btn btn-primary" href="/bonus-1xbet">Guide 1xBet</a>
-      <a class="btn btn-primary" href="/bonus-betwinner">Guide BetWinner</a>
-    </div>
+    <aside class="home-aside">
+      <p class="home-aside__label">Communauté</p>
+      <p class="home-aside__title">Pronos gratuits sur Telegram</p>
+      <p>Analyses matchs, récaps de wins, liens sécurisés.</p>
+      <a class="btn btn-gold" href="{{ telegram }}">Rejoindre @betandwin91</a>
+    </aside>
   </section>
 </main>
 {% endblock %}
