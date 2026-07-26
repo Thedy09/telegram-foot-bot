@@ -5,7 +5,7 @@
   <div class="home-hero__inner">
     <p class="home-kicker">Pronos · Bonus · Afrique &amp; monde</p>
     <h1 class="home-brand">{{ brand }}</h1>
-    <p class="home-tagline">Le point d’entrée clair pour t’inscrire sur 1xBet ou BetWinner — et suivre des pronos utiles chaque jour.</p>
+    <p class="home-tagline">Sport, casino et bonus — inscris-toi sur 1xBet ou BetWinner, recharge BetWinner avec Binance Pay sans frais, et suis les pronos du jour.</p>
     <div class="home-cta">
       <a class="btn btn-gold" href="{{ url_1x }}">Ouvrir 1xBet</a>
       <a class="btn btn-gold-outline" href="{{ url_bw }}">Ouvrir BetWinner</a>
@@ -57,6 +57,20 @@
       {% endfor %}
     </div>
     <p class="home-more"><a href="/pays">Voir les {{ markets|length }} pays →</a></p>
+  </section>
+
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Guides pour démarrer</h2>
+      <p>Tutoriel, avantages de chaque bookmaker, casino, Binance Pay.</p>
+    </header>
+    <div class="home-guides">
+      <a href="/guides/tutoriel-inscription"><strong>Tutoriel inscription</strong><span>Compte prêt en 5 minutes</span></a>
+      <a href="/guides/avantages-1xbet"><strong>Avantages 1xBet</strong><span>Sport + casino</span></a>
+      <a href="/guides/avantages-betwinner"><strong>Avantages BetWinner</strong><span>THD09 · Binance Pay 0 frais</span></a>
+      <a href="/guides/casino-en-ligne"><strong>Casino en ligne</strong><span>Slots &amp; live</span></a>
+    </div>
+    <p class="home-more"><a href="/guides">Tous les guides →</a></p>
   </section>
 
   <section class="home-section home-section--split">

@@ -21,6 +21,7 @@ from app.data.markets import all_markets, get_market, markets_by_region, priorit
 from app.models.db import Click, ContentPost, Conversion, SessionLocal, WeeklyRun, get_db, init_db
 from app.services.content_generator import week_key_for
 from app.services.content_store import get_file_post, list_file_posts
+from app.services.guides_store import get_guide, list_guides
 from app.services.weekly_campaign import run_weekly_campaign
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -82,8 +83,8 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
     markets = all_markets()
     meta_title = f"{brand} — 1xBet & BetWinner | Pronos et inscription sécurisée"
     meta_description = (
-        "BetandWin : inscription 1xBet et BetWinner via lien partenaire, "
-        "code promo et pronos pour l'Afrique et +40 pays."
+        "BetandWin : inscription 1xBet et BetWinner, casino, code THD09, "
+        "Binance Pay sans frais sur BetWinner, et pronos pour l'Afrique et +40 pays."
     )
     json_ld = json.dumps(
         {
@@ -263,6 +264,60 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
     )
 
 
+@app.get("/guides", response_class=HTMLResponse)
+def guides_index(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    guides = list_guides()
+    return templates.TemplateResponse(
+        "guides.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "guides": guides,
+            "meta_title": f"Guides 1xBet & BetWinner — tutoriel, casino, Binance Pay | {settings.brand_name}",
+            "meta_description": (
+                "Tutoriel d'inscription, avantages 1xBet et BetWinner, casino en ligne, "
+                "et recharge BetWinner avec Binance Pay sans frais. Code THD09."
+            ),
+            "canonical": f"{base}/guides",
+            "url_1x": _track(settings, "1xbet", "guides", "index"),
+            "url_bw": _track(settings, "betwinner", "guides", "index"),
+            "promo_code": "THD09",
+            "json_ld": None,
+            "page_lang": "fr",
+        },
+    )
+
+
+@app.get("/guides/{slug}", response_class=HTMLResponse)
+def guide_detail(slug: str, request: Request, settings: Settings = Depends(get_settings)):
+    guide = get_guide(slug)
+    if not guide:
+        return HTMLResponse("Guide introuvable", status_code=404)
+    base = _base(settings)
+    html_body = markdown.markdown(guide.body_md, extensions=["tables", "fenced_code"])
+    related = [g for g in list_guides() if g.slug != slug][:4]
+    return templates.TemplateResponse(
+        "guide_detail.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "guide": guide,
+            "html_body": html_body,
+            "related": related,
+            "meta_title": f"{guide.title} | {settings.brand_name}",
+            "meta_description": guide.description
+            or f"{guide.title} — guides BetandWin 1xBet & BetWinner.",
+            "canonical": f"{base}/guides/{guide.slug}",
+            "url_1x": _track(settings, "1xbet", "guide", guide.slug),
+            "url_bw": _track(settings, "betwinner", "guide", guide.slug),
+            "promo_code": "THD09",
+            "json_ld": None,
+            "page_lang": "fr",
+        },
+    )
+
+
 @app.get("/bonus-1xbet", response_class=HTMLResponse)
 def seo_1xbet(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
@@ -303,12 +358,14 @@ def seo_betwinner(request: Request, settings: Settings = Depends(get_settings)):
             "h1": "Bonus BetWinner — code promo THD09",
             "intro": (
                 "BetWinner est mon partenaire au même niveau que 1xBet. "
-                "Inscris-toi via mon lien et utilise le code THD09 quand le champ est proposé."
+                "Inscris-toi via mon lien, utilise le code THD09, "
+                "et recharge avec Binance Pay sans frais quand l’option est disponible. "
+                "Sport et casino sur le même compte."
             ),
-            "meta_title": "Bonus BetWinner — code promo THD09 & lien partenaire",
+            "meta_title": "Bonus BetWinner — code THD09 & Binance Pay sans frais",
             "meta_description": (
-                "Code promo BetWinner THD09, lien d'affiliation et inscription "
-                "par pays (Togo, Afrique de l'Ouest, Nigeria…)."
+                "Code promo BetWinner THD09, Binance Pay sans frais, casino et sport. "
+                "Lien partenaire pour Togo, Afrique de l'Ouest, Nigeria…"
             ),
             "canonical": f"{base}/bonus-betwinner",
             "cta_url": _track(settings, "betwinner", "seo-brand", "betwinner"),
@@ -352,11 +409,14 @@ def sitemap(settings: Settings = Depends(get_settings)):
     urls = [
         ("/", "1.0", "daily"),
         ("/pays", "0.9", "weekly"),
+        ("/guides", "0.95", "weekly"),
         ("/bonus-1xbet", "0.9", "weekly"),
         ("/bonus-betwinner", "0.9", "weekly"),
         ("/landing", "0.8", "weekly"),
         ("/posts", "0.7", "daily"),
     ]
+    for g in list_guides():
+        urls.append((f"/guides/{g.slug}", "0.85", "weekly"))
     for m in all_markets():
         urls.append((f"/pays/{m.slug}", "0.8", "weekly"))
     today = datetime.utcnow().strftime("%Y-%m-%d")

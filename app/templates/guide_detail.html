@@ -1,0 +1,23 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <article class="article">
+    <p class="muted"><a href="/guides">← Tous les guides</a></p>
+    <div class="article-body">{{ html_body | safe }}</div>
+    <div class="cta-row" style="margin-top:2rem">
+      <a class="btn btn-primary" href="{{ url_1x }}">Ouvrir 1xBet</a>
+      <a class="btn btn-ghost" href="{{ url_bw }}">BetWinner · {{ promo_code }}</a>
+    </div>
+    {% if related %}
+    <section class="related-guides">
+      <h2>À lire aussi</h2>
+      <ul>
+        {% for g in related %}
+        <li><a href="/guides/{{ g.slug }}">{{ g.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </article>
+</main>
+{% endblock %}

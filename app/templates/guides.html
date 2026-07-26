@@ -1,0 +1,27 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap guides-page">
+  <header class="guides-hero">
+    <p class="home-kicker">Guides BetandWin</p>
+    <h1>Tutoriels, avantages &amp; casino</h1>
+    <p class="lead">
+      Premiers pas sur 1xBet et BetWinner : inscription, comparatif, casino,
+      et recharge BetWinner avec <strong>Binance Pay sans frais</strong>.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="{{ url_1x }}">1xBet</a>
+      <a class="btn btn-ghost" href="{{ url_bw }}">BetWinner · code {{ promo_code }}</a>
+    </div>
+  </header>
+
+  <div class="guides-grid">
+    {% for g in guides %}
+    <a class="guide-card" href="/guides/{{ g.slug }}">
+      <h2>{{ g.title }}</h2>
+      <p>{{ g.description }}</p>
+      <span>Lire le guide →</span>
+    </a>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}
