@@ -573,6 +573,11 @@ def api_add_conversion(
     return {"ok": True, "id": row.id}
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
+    """Liveness pour Render + UptimeRobot.
+
+    UptimeRobot (plan gratuit) envoie un HEAD par défaut sur les monitors HTTP.
+    Sans HEAD → 405 Method Not Allowed → moniteur « Down » alors que GET marche.
+    """
     return {"status": "ok", "week": week_key_for()}
