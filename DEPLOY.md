@@ -10,8 +10,8 @@
 | `ADMIN_USER_IDS` | optionnel | IDs Telegram admins (photos) |
 | `AFFILIATE_1XBET_URL` | recommandé | Lien reffpa 1xBet |
 | `AFFILIATE_BETWINNER_URL` | recommandé | Lien BetWinner (même importance) |
-| `APP_BASE_URL` | plus tard | URL publique du dashboard |
-| `USE_TRACKED_LINKS` | plus tard | `true` si dashboard en ligne |
+| `APP_BASE_URL` | ✅ (prod) | `https://betandwin.onrender.com` |
+| `USE_TRACKED_LINKS` | ✅ (prod) | `true` |
 
 ## 2. Permissions Actions
 
@@ -47,7 +47,26 @@ Puis mets `APP_BASE_URL` + `USE_TRACKED_LINKS=true` dans les secrets.
 | `/sitemap.xml` · `/robots.txt` | Indexation Google |
 | `/dashboard` | Admin clics / campagnes |
 
-Après déploiement : Google Search Console → propriété → soumettre `https://TON-DOMAINE/sitemap.xml`.
+### Google Search Console (à faire une fois)
+
+1. [Search Console](https://search.google.com/search-console) → **Ajouter une propriété**
+2. Type **Préfixe d’URL** → `https://betandwin.onrender.com` → valider
+3. **Sitemaps** → entrer `sitemap.xml` → **Envoyer**  
+   URL : `https://betandwin.onrender.com/sitemap.xml` (`robots.txt` la déclare déjà)
+
+### Secrets bot (prod)
+
+Repo → **Settings → Secrets and variables → Actions** :
+
+```
+APP_BASE_URL=https://betandwin.onrender.com
+USE_TRACKED_LINKS=true
+```
+
+```bash
+gh secret set APP_BASE_URL --body "https://betandwin.onrender.com" --repo Thedy09/telegram-foot-bot
+gh secret set USE_TRACKED_LINKS --body "true" --repo Thedy09/telegram-foot-bot
+```
 
 ## 6. Render (BetandWin)
 
