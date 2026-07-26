@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-26T17:00:32Z",
+  "last_updated": "2026-07-26T18:31:36Z",
   "last_daily_scan": "2026-07-26",
   "current_phase": "Match amical clubs — Louisville City FC vs Trinité-et-Tobago",
   "matches_confirmed": 45,
@@ -265,12 +265,12 @@
       "venue": "Cannes / Stade Pierre de Coubertin, Cannes",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
