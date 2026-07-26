@@ -8,6 +8,7 @@ Il ne poste pas dans des groupes tiers.
 """
 
 import os
+import re
 import json
 import time
 import random
@@ -242,15 +243,28 @@ def _caption_for(file_name: str) -> str:
 # ---------------------------------------------------------------------------
 # Publication Facebook (best effort — ramène les gens vers Telegram)
 # ---------------------------------------------------------------------------
+# Lignes CTA partenaires héritées du post Telegram (src=telegram) — à retirer
+# avant de réinjecter les CTAs trackés Facebook, sinon le post FB double les liens.
+_PARTNER_CTA_LINE_RE = re.compile(
+    r"^👉\s*(?:1xBet|BetWinner)\s*:.*$",
+    re.MULTILINE | re.IGNORECASE,
+)
+
+
 def _facebook_from_telegram(text: str) -> str:
     """Version Facebook orientée funnel (pas spam lien brut).
 
     Ordre de conversion testé pour pages organiques :
-    1) CTA Telegram (communauté / confiance)
-    2) Liens 1xBet + BetWinner à égalité (ou landing)
-    Les liens gambling bruts sur FB sont souvent bridés → on pousse le canal.
+    1) Corps du post (sans les CTAs Telegram déjà présents)
+    2) CTA Telegram (communauté / confiance)
+    3) Liens 1xBet + BetWinner trackés src=facebook (une seule fois)
     """
-    body = (text or "").strip()
+    body = (text or "").strip().replace("*", "")
+    # Retire les CTAs partenaires Telegram pour éviter le double affichage
+    # (src=telegram puis src=facebook) observé sur les posts FB du jour.
+    body = _PARTNER_CTA_LINE_RE.sub("", body)
+    body = re.sub(r"\n{3,}", "\n\n", body).strip()
+
     tokens = (
         affiliate_links.format_tokens(source="facebook", campaign="organic")
         if affiliate_links is not None
@@ -277,9 +291,10 @@ def _facebook_from_telegram(text: str) -> str:
         body += f"\n\n📲 Pronos GRATUITS sur Telegram : {tg}"
     c1 = tokens.get("cta_line_1") or ""
     c2 = tokens.get("cta_line_2") or ""
-    if c1 and c1.split(" : ")[-1] not in body:
+    # Après nettoyage, on ajoute toujours les CTAs Facebook (tracking propre).
+    if c1:
         body += f"\n{c1}"
-    if c2 and c2.split(" : ")[-1] not in body:
+    if c2:
         body += f"\n{c2}"
     return body
 
