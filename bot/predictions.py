@@ -223,13 +223,9 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
         tg = tokens.get("telegram_channel_url", "")
         if tg:
             lines += [f"📲 Pronos gratuits : {tg}", ""]
-    lines += [
-        f"👉 1xBet : {tokens.get('registration_link', '')}",
-        f"🔁 BetWinner : {tokens.get('registration_link_secondary', '')}",
-        f"🎁 Code : {tokens.get('promo_code', '')}",
-        "",
-        footer,
-    ]
+    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+    lines += [c1, c2, "", footer]
     return "\n".join(lines)
 
 

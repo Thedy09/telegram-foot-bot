@@ -9,7 +9,7 @@
 | `FB_PAGE_TOKEN` | optionnel | Page Facebook |
 | `ADMIN_USER_IDS` | optionnel | IDs Telegram admins (photos) |
 | `AFFILIATE_1XBET_URL` | recommandé | Lien reffpa 1xBet |
-| `AFFILIATE_BETWINNER_URL` | optionnel | Lien BetWinner |
+| `AFFILIATE_BETWINNER_URL` | recommandé | Lien BetWinner (même importance) |
 | `APP_BASE_URL` | plus tard | URL publique du dashboard |
 | `USE_TRACKED_LINKS` | plus tard | `true` si dashboard en ligne |
 

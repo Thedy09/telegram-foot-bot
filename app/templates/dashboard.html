@@ -20,8 +20,9 @@
   <section class="panel">
     <h2>Bot Telegram + Facebook (fusionné)</h2>
     <p class="muted">Ton ancien projet <code>telegram-foot-bot</code> vit maintenant dans <code>bot/</code>. Il publie toujours via GitHub Actions ; ce dashboard mesure les clics quand tu actives le tracking.</p>
-    <p><strong>Lien 1xBet direct :</strong><br /><code>{{ base_url }}/r/1xbet?src=telegram&amp;c=prono</code></p>
-    <p class="muted">Pour que le bot utilise ces URLs trackées : déploie ce dashboard, mets <code>APP_BASE_URL</code> + <code>USE_TRACKED_LINKS=true</code> dans les secrets GitHub.</p>
+    <p><strong>1xBet :</strong><br /><code>{{ base_url }}/r/1xbet?src=telegram&amp;c=prono</code></p>
+    <p><strong>BetWinner :</strong><br /><code>{{ base_url }}/r/betwinner?src=telegram&amp;c=prono</code></p>
+    <p class="muted">Les deux partenaires sont à égalité (rotation d’ordre dans les posts). Tracking : <code>APP_BASE_URL</code> + <code>USE_TRACKED_LINKS=true</code>.</p>
     <pre style="white-space:pre-wrap;font-size:0.85rem;color:var(--muted)">cd bot &amp;&amp; python update_fixtures.py --daily   # veille compétitions
 cd bot &amp;&amp; python bot.py --predictions         # pronos TG + validation FB
 cd bot &amp;&amp; python bot.py --seed-demo-wins      # wins test

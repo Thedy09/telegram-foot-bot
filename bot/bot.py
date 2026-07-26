@@ -168,11 +168,17 @@ def _build_from_bank(category: str) -> str:
         else {
             "registration_link": CONFIG["registration_link"],
             "registration_link_secondary": CONFIG.get("registration_link", ""),
+            "link_1xbet": CONFIG["registration_link"],
+            "link_betwinner": CONFIG.get("partners", {})
+            .get("betwinner", {})
+            .get("registration_link", CONFIG["registration_link"]),
             "app_download_link": CONFIG["app_download_link"],
             "promo_code": CONFIG["promo_code"],
             "landing_url": CONFIG.get("telegram_channel_url", ""),
             "primary_partner": "1xbet",
             "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
+            "cta_line_1": f"👉 1xBet : {CONFIG['registration_link']}",
+            "cta_line_2": f"👉 BetWinner : {CONFIG.get('partners', {}).get('betwinner', {}).get('registration_link', '')}",
         }
     )
     body = post["body"].format(**tokens)
@@ -241,7 +247,7 @@ def _facebook_from_telegram(text: str) -> str:
 
     Ordre de conversion testé pour pages organiques :
     1) CTA Telegram (communauté / confiance)
-    2) Lien 1xBet tracké (ou landing si dashboard déployé)
+    2) Liens 1xBet + BetWinner à égalité (ou landing)
     Les liens gambling bruts sur FB sont souvent bridés → on pousse le canal.
     """
     body = (text or "").strip()
@@ -250,25 +256,31 @@ def _facebook_from_telegram(text: str) -> str:
         if affiliate_links is not None
         else {
             "registration_link": CONFIG.get("registration_link", ""),
+            "link_1xbet": CONFIG.get("registration_link", ""),
+            "link_betwinner": CONFIG.get("partners", {}).get("betwinner", {}).get(
+                "registration_link", ""
+            ),
             "promo_code": CONFIG.get("promo_code", ""),
             "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
             "landing_url": CONFIG.get("telegram_channel_url", ""),
+            "cta_line_1": "",
+            "cta_line_2": "",
         }
     )
     funnel = CONFIG.get("facebook", {}).get("funnel", "telegram")
     tg = tokens.get("telegram_channel_url") or CONFIG.get("telegram_channel_url", "")
-    reg = tokens.get("registration_link", "")
     landing = tokens.get("landing_url", "")
 
     if funnel == "landing" and landing and landing not in body:
         body += f"\n\n🌐 Bonus & inscription : {landing}"
     if tg and tg not in body:
         body += f"\n\n📲 Pronos GRATUITS sur Telegram : {tg}"
-    if reg and reg not in body:
-        body += f"\n👉 Inscription 1xBet : {reg}"
-        code = tokens.get("promo_code") or ""
-        if code and code not in body:
-            body += f"\n🎁 Code BetWinner : {code}"
+    c1 = tokens.get("cta_line_1") or ""
+    c2 = tokens.get("cta_line_2") or ""
+    if c1 and c1.split(" : ")[-1] not in body:
+        body += f"\n{c1}"
+    if c2 and c2.split(" : ")[-1] not in body:
+        body += f"\n{c2}"
     return body
 
 
@@ -479,14 +491,14 @@ def test_facebook() -> None:
         }
     )
     url = tokens.get("telegram_channel_url", "")
-    reg = tokens.get("registration_link", "")
-    code = tokens.get("promo_code", "THD09")
+    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', '')}"
     message = (
         "⚽️ Les matchs amicaux reprennent — rejoins l'équipe ! 🌍🔥\n\n"
-        "Pronos gratuits + bonus pour les nouveaux joueurs 👇\n"
+        "Pronos gratuits + bonus 1xBet & BetWinner 👇\n"
         f"📲 Canal Telegram : {url}\n"
-        f"👉 1xBet : {reg}\n"
-        f"🎁 Code BetWinner : {code}\n"
+        f"{c1}\n"
+        f"{c2}\n"
         "⚠️ 18+ • Jouez avec modération."
     )
     try:
@@ -583,12 +595,13 @@ def _generic_promo_caption() -> str:
             "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
         }
     )
+    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
     return "\n".join([
-        "🔥 Nouveau joueur ? Bonus bienvenue — Matchs amicaux ⚽️",
+        "🔥 Nouveau joueur ? Bonus bienvenue — 1xBet & BetWinner ⚽️",
         "",
-        f"👉 1xBet (lien partenaire) : {tokens['registration_link']}",
-        f"🔁 BetWinner : {tokens.get('registration_link_secondary', '')}",
-        f"🎁 Code BetWinner : {tokens.get('promo_code', '')}",
+        c1,
+        c2,
         "",
         f"📌 Pronos gratuits 👉 {tokens.get('telegram_channel_url', '')}",
         "",

@@ -183,7 +183,8 @@ def _slide_cta(brand: str) -> Image.Image:
     draw.text((TW // 2, 680), "chaque jour", font=_font(44, False), fill=muted, anchor="mt")
     draw.text((TW // 2, 900), "Telegram", font=_font(36, False), fill=muted, anchor="mt")
     draw.text((TW // 2, 980), tg_handle, font=_font(48), fill=ink, anchor="mt")
-    draw.text((TW // 2, 1200), "Lien 1xBet en bio 👇", font=_font(40), fill=accent, anchor="mt")
+    draw.text((TW // 2, 1180), "1xBet & BetWinner", font=_font(40), fill=accent, anchor="mt")
+    draw.text((TW // 2, 1260), "liens en bio 👇", font=_font(36, False), fill=muted, anchor="mt")
     draw.text(
         (TW // 2, TH - 160),
         "18+ · Jouer responsable",

@@ -84,20 +84,20 @@ _BRIEFS = {
     ),
     "promo_joueur": (
         "Rédige un post Telegram d'ACQUISITION JOUEURS : convaincre un nouveau "
-        "parieur de créer son compte 1xBet MAINTENANT (lien partenaire fourni). "
-        "Mentionne aussi BetWinner comme alternative avec le code promo. "
-        "Mets en avant le bonus bienvenue, la simplicité d'inscription "
-        "(Afrique de l'Ouest / XOF), les retraits rapides et les pronos gratuits "
-        "sur les matchs amicaux. Ton direct, bénéfice clair, CTA fort."
+        "parieur de créer un compte sur 1xBet OU BetWinner (les deux sont "
+        "également importants — affiche les DEUX liens partenaires fournis). "
+        "Mentionne le code promo BetWinner. Mets en avant le bonus bienvenue, "
+        "la simplicité d'inscription (Afrique de l'Ouest / XOF), les retraits "
+        "rapides et les pronos gratuits. Ton direct, bénéfice clair, CTA fort."
     ),
     # Alias historique (ancienne catégorie CDM) → même brief acquisition.
     "info_cdm": (
         "Rédige un post Telegram d'ACQUISITION JOUEURS : convaincre un nouveau "
-        "parieur de créer son compte 1xBet MAINTENANT (lien partenaire fourni). "
-        "Mentionne aussi BetWinner comme alternative avec le code promo. "
-        "Mets en avant le bonus bienvenue, la simplicité d'inscription "
-        "(Afrique de l'Ouest / XOF), les retraits rapides et les pronos gratuits "
-        "sur les matchs amicaux. Ton direct, bénéfice clair, CTA fort."
+        "parieur de créer un compte sur 1xBet OU BetWinner (les deux sont "
+        "également importants — affiche les DEUX liens partenaires fournis). "
+        "Mentionne le code promo BetWinner. Mets en avant le bonus bienvenue, "
+        "la simplicité d'inscription (Afrique de l'Ouest / XOF), les retraits "
+        "rapides et les pronos gratuits. Ton direct, bénéfice clair, CTA fort."
     ),
     "gros_match": (
         "Rédige un post Telegram pour annoncer LE gros match amical du moment "
@@ -118,9 +118,10 @@ _SYSTEM = (
     "cite aucune affiche précise.\n"
     "\n"
     "Chaque post DOIT impérativement contenir, intégrés naturellement :\n"
-    "1. Un appel à s'inscrire sur 1xBet avec le LIEN D'INSCRIPTION fourni.\n"
-    "2. Le lien alternatif BetWinner fourni + le CODE PROMO BetWinner.\n"
-    "3. Un CTA clair (inscription maintenant).\n"
+    "1. Le lien 1xBet fourni (aussi important que BetWinner).\n"
+    "2. Le lien BetWinner fourni + le CODE PROMO BetWinner.\n"
+    "3. Un CTA clair : le lecteur choisit 1xBet ou BetWinner.\n"
+    "Ne présente JAMAIS l'un comme une simple alternative de l'autre.\n"
     "\n"
     "Termine toujours par la mention de jeu responsable fournie.\n"
     "Réponds UNIQUEMENT avec le texte final du post, sans commentaire ni guillemets."
@@ -306,9 +307,8 @@ def fixtures_fallback_post(category: str) -> str:
         "",
         "\n".join(lines),
         "",
-        f"👉 1xBet : {tokens['registration_link']}",
-        f"🔁 BetWinner : {tokens['registration_link_secondary']}",
-        f"🎁 Code BetWinner : {tokens['promo_code']}",
+        tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens['registration_link'])}",
+        tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens['registration_link_secondary'])}",
     ]
     if footer:
         parts += ["", "—", footer]
@@ -358,9 +358,9 @@ def _generate(brief: str) -> str:
 
     user_prompt = (
         f"{brief}\n\n"
-        f"Informations à insérer dans le post :\n"
-        f"- Lien d'inscription 1xBet (PRIORITAIRE) : {tokens['registration_link']}\n"
-        f"- Lien alternatif BetWinner : {tokens['registration_link_secondary']}\n"
+        f"Informations à insérer dans le post (1xBet et BetWinner à ÉGALITÉ) :\n"
+        f"- Lien 1xBet : {tokens.get('link_1xbet', tokens['registration_link'])}\n"
+        f"- Lien BetWinner : {tokens.get('link_betwinner', tokens['registration_link_secondary'])}\n"
         f"- Code promo BetWinner : {tokens['promo_code']}\n"
         f"- Mention de jeu responsable (à mettre à la fin) : "
         f"{CONFIG.get('responsible_gambling_footer', '')}\n"
@@ -383,14 +383,15 @@ def _generate(brief: str) -> str:
     if not text:
         raise RuntimeError("L'API a renvoyé un post vide.")
 
-    # Garde-fou : lien 1xBet obligatoire ; BetWinner + code en complément.
-    required_primary = tokens["registration_link"]
-    if required_primary and required_primary not in text:
+    # Garde-fou : les DEUX liens partenaires doivent être présents.
+    link_1x = tokens.get("link_1xbet") or tokens.get("registration_link", "")
+    link_bw = tokens.get("link_betwinner") or tokens.get("registration_link_secondary", "")
+    if link_1x and link_1x not in text:
         log.warning("Lien 1xBet manquant dans le post IA — ajout automatique.")
-        text += f"\n👉 1xBet : {required_primary}"
-    secondary = tokens.get("registration_link_secondary", "")
-    if secondary and secondary not in text:
-        text += f"\n🔁 BetWinner : {secondary}"
+        text += f"\n👉 1xBet : {link_1x}"
+    if link_bw and link_bw not in text:
+        log.warning("Lien BetWinner manquant dans le post IA — ajout automatique.")
+        text += f"\n👉 BetWinner : {link_bw}"
     code = tokens.get("promo_code", "")
     if code and code not in text:
         text += f"\n🎁 Code BetWinner : {code}"

@@ -38,7 +38,7 @@ Le bot savait **publier**. Il ne mesurait pas et ne créait pas d’audience.
 
 | Problème | Correctif dans cette fusion |
 |----------|-----------------------------|
-| Liens BetWinner seulement | **1xBet prioritaire** (ton lien reffpa) + BetWinner en secours |
+| Un seul bookmaker mis en avant | **1xBet & BetWinner à égalité** (rotation d’ordre, toujours les 2 liens) |
 | Aucun tracking de clics | Redirect `/r/1xbet` + dashboard |
 | Facebook organique faible | Funnel FB → **Telegram** puis inscription |
 | Pas de page de conversion | Landing `/landing` |
