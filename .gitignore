@@ -4,9 +4,9 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-data/*.db
-data/*.log
-data/
+/data/
+/data/*.db
+/data/*.log
 *.egg-info/
 .DS_Store
 .pytest_cache/
