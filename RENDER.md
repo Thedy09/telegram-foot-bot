@@ -65,6 +65,10 @@ Config monitor :
 - URL : `https://betandwin.onrender.com/health`
 - Intervalle : **5 minutes**
 
+> UptimeRobot Free envoie un **HEAD** (pas un GET). L’endpoint `/health` accepte
+> les deux. Si le moniteur reste rouge après un redeploy, utilise un moniteur
+> **Keyword** (GET) avec mot-clé `ok`, ou vérifie l’URL exacte.
+
 ### Alternative payante — Plan Starter Render (~7 $/mois)
 
 Dashboard Render → service `betandwin` → **Settings → Plan** → **Starter**.  
