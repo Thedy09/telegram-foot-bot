@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import markdown
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
 from fastapi import Depends, FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func
@@ -16,6 +17,7 @@ from sqlalchemy.orm import Session
 from zoneinfo import ZoneInfo
 
 from app.config import Settings, get_settings
+from app.data.markets import all_markets, get_market, markets_by_region, priority_markets
 from app.models.db import Click, ContentPost, Conversion, SessionLocal, WeeklyRun, get_db, init_db
 from app.services.content_generator import week_key_for
 from app.services.weekly_campaign import run_weekly_campaign
@@ -64,7 +66,61 @@ def _scheduled_weekly() -> None:
         db.close()
 
 
+def _base(settings: Settings) -> str:
+    return settings.app_base_url.rstrip("/")
+
+
+def _track(settings: Settings, partner: str, src: str, campaign: str) -> str:
+    return f"{_base(settings)}/r/{partner}?src={src}&c={campaign}"
+
+
 @app.get("/", response_class=HTMLResponse)
+def seo_home(request: Request, settings: Settings = Depends(get_settings)):
+    brand = settings.brand_name
+    base = _base(settings)
+    markets = all_markets()
+    meta_title = f"{brand} — Bonus 1xBet & BetWinner par pays | Pronos & code promo"
+    meta_description = (
+        "Inscription 1xBet et BetWinner avec mon lien partenaire. "
+        "Bonus, code promo et pronos pour Togo, Côte d'Ivoire, Sénégal, Nigeria et +40 pays."
+    )
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": brand,
+            "url": base + "/",
+            "description": meta_description,
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": base + "/pays/{search_term_string}",
+                "query-input": "required name=search_term_string",
+            },
+        },
+        ensure_ascii=False,
+    )
+    return templates.TemplateResponse(
+        "seo_home.html",
+        {
+            "request": request,
+            "brand": brand,
+            "meta_title": meta_title,
+            "meta_description": meta_description,
+            "canonical": base + "/",
+            "json_ld": json_ld,
+            "page_lang": "fr",
+            "priority": priority_markets(),
+            "markets": markets,
+            "by_region": markets_by_region(),
+            "url_1x": _track(settings, "1xbet", "seo-home", "hero"),
+            "url_bw": _track(settings, "betwinner", "seo-home", "hero"),
+            "telegram": "https://t.me/betandwin91",
+            "promo_code": "THD09",
+        },
+    )
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
 def dashboard(request: Request, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
     since = datetime.utcnow() - timedelta(days=30)
     clicks = db.query(func.count(Click.id)).filter(Click.created_at >= since).scalar() or 0
@@ -111,6 +167,159 @@ def dashboard(request: Request, db: Session = Depends(get_db), settings: Setting
     )
 
 
+@app.get("/pays", response_class=HTMLResponse)
+def seo_countries(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "seo_countries.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "meta_title": "Pays 1xBet & BetWinner — liste complète des marchés",
+            "meta_description": (
+                "Découvre tous les pays où tu peux t'inscrire à 1xBet et BetWinner "
+                "via mon lien affilié : Afrique, Asie, Amérique latine…"
+            ),
+            "canonical": f"{base}/pays",
+            "by_region": markets_by_region(),
+            "page_lang": "fr",
+            "json_ld": None,
+        },
+    )
+
+
+@app.get("/pays/{slug}", response_class=HTMLResponse)
+def seo_country(slug: str, request: Request, settings: Settings = Depends(get_settings)):
+    market = get_market(slug)
+    if not market:
+        return HTMLResponse("Pays introuvable", status_code=404)
+    base = _base(settings)
+    brand = settings.brand_name
+    h1 = f"1xBet & BetWinner {market.name} — Bonus, inscription & code promo"
+    intro = (
+        f"Tu es au {market.name} ? Inscris-toi sur 1xBet ou BetWinner avec mon lien partenaire, "
+        f"en devise {market.currency}. Les deux bookmakers sont au même niveau — choisis celui que tu préfères."
+    )
+    meta_description = (
+        f"Bonus 1xBet {market.name} et BetWinner {market.name}. "
+        f"Inscription rapide, code promo THD09, pronos gratuits. Devise {market.currency}."
+    )
+    faq = [
+        (
+            f"1xBet est-il disponible au {market.name} ?",
+            f"Oui pour de nombreux joueurs au {market.name}. Ouvre mon lien, choisis le pays "
+            f"et la devise {market.currency}. La disponibilité finale dépend de ta connexion.",
+        ),
+        (
+            f"BetWinner fonctionne-t-il au {market.name} ?",
+            f"Oui — utilise mon lien BetWinner et le code THD09 si le champ code promo apparaît.",
+        ),
+        (
+            "Quel bookmaker choisir ?",
+            "1xBet et BetWinner sont tous les deux mes partenaires officiels, à importance égale.",
+        ),
+        (
+            "Comment obtenir le bonus ?",
+            "Inscris-toi via mon lien, dépose selon les conditions du bookmaker, et suis les pronos sur Telegram.",
+        ),
+    ]
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in faq
+            ],
+        },
+        ensure_ascii=False,
+    )
+    related = [m for m in all_markets() if m.region == market.region and m.slug != market.slug][:8]
+    return templates.TemplateResponse(
+        "seo_country.html",
+        {
+            "request": request,
+            "brand": brand,
+            "market": market,
+            "h1": h1,
+            "intro": intro,
+            "meta_title": f"{h1} | {brand}",
+            "meta_description": meta_description,
+            "canonical": f"{base}/pays/{market.slug}",
+            "url_1x": _track(settings, "1xbet", "seo-country", market.slug),
+            "url_bw": _track(settings, "betwinner", "seo-country", market.slug),
+            "promo_code": "THD09",
+            "faq": faq,
+            "related": related,
+            "json_ld": json_ld,
+            "page_lang": "fr" if market.lang == "fr" else "en",
+            "og_locale": "fr_FR" if market.lang == "fr" else "en_US",
+        },
+    )
+
+
+@app.get("/bonus-1xbet", response_class=HTMLResponse)
+def seo_1xbet(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "seo_brand.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "h1": "Bonus 1xBet — inscription via mon lien partenaire",
+            "intro": (
+                "1xBet est l’un de mes deux partenaires officiels (avec BetWinner). "
+                "Choisis ton pays, crée ton compte via mon lien et profite du bonus bienvenue."
+            ),
+            "meta_title": "Bonus 1xBet — lien partenaire & inscription par pays",
+            "meta_description": (
+                "Lien d'affiliation 1xBet, bonus bienvenue et guide d'inscription "
+                "pour Togo, CI, Sénégal, Nigeria et +40 pays."
+            ),
+            "canonical": f"{base}/bonus-1xbet",
+            "cta_url": _track(settings, "1xbet", "seo-brand", "1xbet"),
+            "cta_label": "Ouvrir 1xBet",
+            "priority": priority_markets(),
+            "promo_code": None,
+            "json_ld": None,
+            "page_lang": "fr",
+        },
+    )
+
+
+@app.get("/bonus-betwinner", response_class=HTMLResponse)
+def seo_betwinner(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "seo_brand.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "h1": "Bonus BetWinner — code promo THD09",
+            "intro": (
+                "BetWinner est mon partenaire au même niveau que 1xBet. "
+                "Inscris-toi via mon lien et utilise le code THD09 quand le champ est proposé."
+            ),
+            "meta_title": "Bonus BetWinner — code promo THD09 & lien partenaire",
+            "meta_description": (
+                "Code promo BetWinner THD09, lien d'affiliation et inscription "
+                "par pays (Togo, Afrique de l'Ouest, Nigeria…)."
+            ),
+            "canonical": f"{base}/bonus-betwinner",
+            "cta_url": _track(settings, "betwinner", "seo-brand", "betwinner"),
+            "cta_label": "Ouvrir BetWinner",
+            "priority": priority_markets(),
+            "promo_code": "THD09",
+            "json_ld": None,
+            "page_lang": "fr",
+        },
+    )
+
+
 @app.get("/landing", response_class=HTMLResponse)
 def landing(request: Request, settings: Settings = Depends(get_settings)):
     return templates.TemplateResponse(
@@ -118,10 +327,53 @@ def landing(request: Request, settings: Settings = Depends(get_settings)):
         {
             "request": request,
             "brand": settings.brand_name,
-            "url_1x": f"{settings.app_base_url}/r/1xbet?src=landing&c=hero",
-            "url_bw": f"{settings.app_base_url}/r/betwinner?src=landing&c=hero",
+            "url_1x": _track(settings, "1xbet", "landing", "hero"),
+            "url_bw": _track(settings, "betwinner", "landing", "hero"),
         },
     )
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+def robots(settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /dashboard\n"
+        "Disallow: /api/\n"
+        f"Sitemap: {base}/sitemap.xml\n"
+    )
+
+
+@app.get("/sitemap.xml")
+def sitemap(settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    urls = [
+        ("/", "1.0", "daily"),
+        ("/pays", "0.9", "weekly"),
+        ("/bonus-1xbet", "0.9", "weekly"),
+        ("/bonus-betwinner", "0.9", "weekly"),
+        ("/landing", "0.8", "weekly"),
+        ("/posts", "0.7", "daily"),
+    ]
+    for m in all_markets():
+        urls.append((f"/pays/{m.slug}", "0.8", "weekly"))
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    body = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, prio, freq in urls:
+        body += [
+            "<url>",
+            f"<loc>{base}{path}</loc>",
+            f"<lastmod>{today}</lastmod>",
+            f"<changefreq>{freq}</changefreq>",
+            f"<priority>{prio}</priority>",
+            "</url>",
+        ]
+    body.append("</urlset>")
+    return Response("\n".join(body), media_type="application/xml")
 
 
 @app.get("/r/{partner}")
@@ -205,7 +457,7 @@ def api_weekly_run(
     if "text/html" in accept or "application/x-www-form-urlencoded" in (
         request.headers.get("content-type") or ""
     ):
-        return RedirectResponse("/?ok=weekly", status_code=303)
+        return RedirectResponse("/dashboard?ok=weekly", status_code=303)
     return result
 
 
@@ -231,7 +483,7 @@ def api_add_conversion(
     db.add(row)
     db.commit()
     if "application/x-www-form-urlencoded" in (request.headers.get("content-type") or ""):
-        return RedirectResponse("/?ok=conversion", status_code=303)
+        return RedirectResponse("/dashboard?ok=conversion", status_code=303)
     return {"ok": True, "id": row.id}
 
 

@@ -1,0 +1,20 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <h1>Pays où jouer avec 1xBet &amp; BetWinner</h1>
+  <p class="muted">Liste des marchés couverts par mes liens affiliés. Clique ton pays pour le bonus et le guide d’inscription.</p>
+  {% for region, items in by_region.items() %}
+  <section style="margin-top:2rem">
+    <h2>{{ region }}</h2>
+    <div class="country-grid">
+      {% for m in items %}
+      <a class="country-chip" href="/pays/{{ m.slug }}">
+        <span>{{ m.flag }} {{ m.name }}</span>
+        <small class="muted">{{ m.currency }}</small>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}

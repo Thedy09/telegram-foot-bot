@@ -77,8 +77,11 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-- Dashboard : http://localhost:8000  
+- Hub SEO : http://localhost:8000  
+- Pays : http://localhost:8000/pays · http://localhost:8000/pays/togo  
+- Dashboard : http://localhost:8000/dashboard  
 - Landing : http://localhost:8000/landing  
+- Sitemap : http://localhost:8000/sitemap.xml  
 - Redirect tracké : http://localhost:8000/r/1xbet?src=telegram&c=test  
 
 ## Bot (comme avant)

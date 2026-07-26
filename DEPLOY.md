@@ -29,10 +29,22 @@ Settings → Actions → General → **Read and write permissions** → Save
 Les MP4 sont générées dans `bot/generated/tiktok/` pendant les runs (éphémère sur Actions).  
 Pour garder les vidéos : lance en local `python bot.py --tiktok` ou `--recap`, puis upload manuel.
 
-## 5. Dashboard (optionnel)
+## 5. Dashboard + SEO (recommandé)
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
 Puis mets `APP_BASE_URL` + `USE_TRACKED_LINKS=true` dans les secrets.
+
+### SEO public
+| URL | Rôle |
+|-----|------|
+| `/` | Hub SEO (pays + bonus) |
+| `/pays` | Liste des marchés |
+| `/pays/togo` | Page SEO par pays |
+| `/bonus-1xbet` · `/bonus-betwinner` | Pages marque |
+| `/sitemap.xml` · `/robots.txt` | Indexation Google |
+| `/dashboard` | Admin clics / campagnes |
+
+Après déploiement : Google Search Console → propriété → soumettre `https://TON-DOMAINE/sitemap.xml`.

@@ -1,0 +1,52 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <p class="muted">{{ market.flag }} {{ market.region }} · devise {{ market.currency }}</p>
+  <h1>{{ h1 }}</h1>
+  <p class="lead">{{ intro }}</p>
+
+  <div class="cta-row" style="margin:1.5rem 0 2rem">
+    <a class="btn btn-primary" href="{{ url_1x }}">S’inscrire 1xBet — {{ market.name }}</a>
+    <a class="btn btn-primary" href="{{ url_bw }}">S’inscrire BetWinner — {{ market.name }}</a>
+  </div>
+
+  <section class="panel">
+    <h2>Bonus &amp; inscription {{ market.name }}</h2>
+    <ul>
+      <li><strong>1xBet {{ market.name }}</strong> — inscription via mon lien partenaire, devise {{ market.currency }}</li>
+      <li><strong>BetWinner {{ market.name }}</strong> — lien partenaire + code promo <strong>{{ promo_code }}</strong></li>
+      <li>Pronos gratuits chaque jour sur Telegram</li>
+      <li>18+ uniquement · jouer responsable</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Étapes rapides</h2>
+    <ol>
+      <li>Clique sur 1xBet ou BetWinner (même importance)</li>
+      <li>Choisis <strong>{{ market.name }}</strong> / devise <strong>{{ market.currency }}</strong></li>
+      <li>Si BetWinner : entre le code <strong>{{ promo_code }}</strong></li>
+      <li>Dépose et active ton bonus bienvenue</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>FAQ — {{ market.name }}</h2>
+    {% for q, a in faq %}
+    <div style="margin-bottom:1rem">
+      <h3 style="font-size:1.05rem;margin:0 0 0.35rem">{{ q }}</h3>
+      <p class="muted" style="margin:0">{{ a }}</p>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Autres pays {{ market.region }}</h2>
+    <div class="country-grid">
+      {% for m in related %}
+      <a class="country-chip" href="/pays/{{ m.slug }}">{{ m.flag }} {{ m.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}

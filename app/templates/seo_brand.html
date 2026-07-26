@@ -1,0 +1,27 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <h1>{{ h1 }}</h1>
+  <p class="lead">{{ intro }}</p>
+  <div class="cta-row" style="margin:1.5rem 0">
+    <a class="btn btn-primary" href="{{ cta_url }}">{{ cta_label }}</a>
+    <a class="btn btn-ghost" href="/pays">Choisir mon pays</a>
+  </div>
+
+  <section class="panel">
+    <h2>Pays populaires</h2>
+    <div class="country-grid">
+      {% for m in priority %}
+      <a class="country-chip" href="/pays/{{ m.slug }}">{{ m.flag }} {{ m.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if promo_code %}
+  <section class="panel">
+    <h2>Code promo</h2>
+    <p>Utilise le code <strong>{{ promo_code }}</strong> à l’inscription quand le champ est proposé.</p>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

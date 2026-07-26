@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ page_lang|default('fr') }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ meta_title }}</title>
+  <meta name="description" content="{{ meta_description }}" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="{{ canonical }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ meta_title }}" />
+  <meta property="og:description" content="{{ meta_description }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:locale" content="{{ og_locale|default('fr_FR') }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  {% if json_ld %}
+  <script type="application/ld+json">{{ json_ld | safe }}</script>
+  {% endif %}
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">{{ brand }}</a>
+    <div class="nav-links">
+      <a href="/pays">Pays</a>
+      <a href="/bonus-1xbet">1xBet</a>
+      <a href="/bonus-betwinner">BetWinner</a>
+      <a href="/landing">Bonus</a>
+      <a href="/posts">Pronos</a>
+    </div>
+  </nav>
+  {% block content %}{% endblock %}
+  <footer class="footer">
+    <p>{{ brand }} · Liens affiliés 1xBet &amp; BetWinner · 18+ Jouer responsable</p>
+    <p class="muted">La disponibilité dépend du pays et des conditions du bookmaker. Vérifie toujours sur le site officiel après inscription.</p>
+  </footer>
+</body>
+</html>
