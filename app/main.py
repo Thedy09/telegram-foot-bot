@@ -20,6 +20,7 @@ from app.config import Settings, get_settings
 from app.data.markets import all_markets, get_market, markets_by_region, priority_markets
 from app.models.db import Click, ContentPost, Conversion, SessionLocal, WeeklyRun, get_db, init_db
 from app.services.content_generator import week_key_for
+from app.services.content_store import get_file_post, list_file_posts
 from app.services.weekly_campaign import run_weekly_campaign
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -409,10 +410,25 @@ def redirect_partner(
 
 @app.get("/posts", response_class=HTMLResponse)
 def list_posts(request: Request, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
-    posts = db.query(ContentPost).order_by(ContentPost.created_at.desc()).limit(50).all()
+    # Priorité aux .md versionnés (fiable sur Render) ; fallback SQLite local
+    file_posts = list_file_posts(60)
+    if file_posts:
+        posts = file_posts
+    else:
+        posts = db.query(ContentPost).order_by(ContentPost.created_at.desc()).limit(50).all()
+    base = _base(settings)
     return templates.TemplateResponse(
         "posts.html",
-        {"request": request, "posts": posts, "brand": settings.brand_name},
+        {
+            "request": request,
+            "posts": posts,
+            "brand": settings.brand_name,
+            "meta_title": f"Pronos & analyses — {settings.brand_name}",
+            "meta_description": "Pronos foot et analyses BetandWin avec liens 1xBet et BetWinner.",
+            "canonical": f"{base}/posts",
+            "json_ld": None,
+            "page_lang": "fr",
+        },
     )
 
 
@@ -423,10 +439,15 @@ def view_post(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
-    post = db.query(ContentPost).filter(ContentPost.slug == slug).first()
+    post = get_file_post(slug)
+    if post is None:
+        post = db.query(ContentPost).filter(ContentPost.slug == slug).first()
     if not post:
         return HTMLResponse("Post introuvable", status_code=404)
     html_body = markdown.markdown(post.body_md, extensions=["tables", "fenced_code"])
+    partner = getattr(post, "partner", None) or "1xbet"
+    base = _base(settings)
+    title = getattr(post, "title", post.slug)
     return templates.TemplateResponse(
         "post_detail.html",
         {
@@ -434,7 +455,12 @@ def view_post(
             "post": post,
             "html_body": html_body,
             "brand": settings.brand_name,
-            "cta": f"{settings.app_base_url}/r/{post.partner}?src=blog&c={post.slug}",
+            "cta": f"{base}/r/{partner}?src=blog&c={post.slug}",
+            "meta_title": f"{title} — {settings.brand_name}",
+            "meta_description": f"Prono et analyse : {title}",
+            "canonical": f"{base}/posts/{post.slug}",
+            "json_ld": None,
+            "page_lang": "fr",
         },
     )
 
