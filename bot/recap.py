@@ -120,7 +120,7 @@ def collect_week_stats(ref: datetime | None = None) -> dict[str, Any]:
     settled = len(wins) + len(losses)
     hit_rate = round(100 * len(wins) / settled, 1) if settled else 0.0
 
-    brand = _cfg().get("channel_id", "@betandwin91").lstrip("@")
+    brand = _cfg().get("brand_name") or "BetandWin"
     return {
         "week_key": week_key(ref or _now()),
         "start": start.strftime("%d/%m"),

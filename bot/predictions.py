@@ -280,7 +280,7 @@ def create_tip(match: dict) -> dict:
         "selection": market["selection"],
         "selection_label": market["selection_label"],
         "confidence": market["confidence"],
-        "brand": _cfg().get("channel_id", "@betandwin91").lstrip("@"),
+        "brand": _cfg().get("brand_name") or "BetandWin",
         "footer_short": "18+ · Jouer responsable",
         "status": "pending",  # pending | posted_tg | won | lost | void
         "result": None,
@@ -404,13 +404,27 @@ def publish_new_tips(
     tips = _load_tips()
     matches = _load_fixtures()
     cands = candidates_for_tips(matches, tips)
-    max_day = int(pc.get("max_tips_per_day", 3))
+    max_day = int(pc.get("max_tips_per_day", 5))
+    min_day = int(pc.get("min_tips_per_day", 2))
+    busy_min = int(pc.get("busy_day_min_candidates", 8))
+    # Jours chargés → viser 5 ; sinon 3–4 selon le volume de matchs éligibles
+    n_cands = len(cands)
+    if n_cands >= busy_min:
+        target = max_day
+    elif n_cands >= 5:
+        target = min(max_day, 4)
+    else:
+        target = min(max_day, max(min_day, n_cands))
     today = _now().strftime("%Y-%m-%d")
     already_today = sum(1 for t in tips if (t.get("telegram_posted_at") or "").startswith(today))
-    budget = max(0, max_day - already_today)
+    budget = max(0, target - already_today)
     if budget <= 0:
-        log.info("Quota quotidien de pronos atteint (%s).", max_day)
+        log.info("Quota quotidien de pronos atteint (cible %s / max %s).", target, max_day)
         return []
+    log.info(
+        "Pronos : %s candidats, cible %s, déjà %s, budget %s",
+        n_cands, target, already_today, budget,
+    )
 
     published = []
     for match in cands[:budget]:

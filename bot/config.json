@@ -1,6 +1,7 @@
 {
   "bot_token": "",
   "channel_id": "@betandwin91",
+  "brand_name": "BetandWin",
   "primary_partner": "1xbet",
   "equal_partners": true,
   "app_base_url": "",
@@ -43,7 +44,9 @@
 
   "predictions": {
     "enabled": true,
-    "max_tips_per_day": 3,
+    "min_tips_per_day": 2,
+    "max_tips_per_day": 5,
+    "busy_day_min_candidates": 8,
     "min_hours_before_kickoff": 1,
     "max_hours_before_kickoff": 36,
     "facebook_only_wins": true,
