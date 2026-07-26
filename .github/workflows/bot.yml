@@ -1,0 +1,74 @@
+name: Foot Bot (Telegram + Facebook)
+
+# Tick toutes les 30 min : publie les posts dus + relève les photos.
+# Cron GitHub = UTC. Fuseau bot = Africa/Lome (UTC+0) → heures alignées.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Action à exécuter"
+        type: choice
+        default: tick
+        options:
+          - tick
+          - test-fb
+          - diag-fb
+          - intake
+          - test-gen
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foot-bot
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bot
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+        working-directory: .
+
+      - name: Scanner les matchs du jour (ESPN)
+        run: python update_fixtures.py --daily || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
+
+      - name: Publier les posts dus
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ADMIN_USER_IDS: ${{ secrets.ADMIN_USER_IDS }}
+          AFFILIATE_1XBET_URL: ${{ secrets.AFFILIATE_1XBET_URL }}
+          AFFILIATE_BETWINNER_URL: ${{ secrets.AFFILIATE_BETWINNER_URL }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          PRIMARY_PARTNER: 1xbet
+          USE_TRACKED_LINKS: ${{ secrets.USE_TRACKED_LINKS }}
+        run: python bot.py --${{ github.event.inputs.action || 'tick' }}
+
+      - name: Sauvegarder l'état des envois et le calendrier
+        working-directory: .
+        run: |
+          git config user.name "foot-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bot/state/ bot/fixtures.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement — rien à committer."
+          else
+            git commit -m "chore: état bot + pronos + calendrier [skip ci]"
+            git push
+          fi

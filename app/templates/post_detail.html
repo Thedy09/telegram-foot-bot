@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — {{ brand }}{% endblock %}
+{% block content %}
+<main class="wrap">
+  <article class="article">
+    <p class="muted">{{ post.week_key }} · {{ post.partner }} · {{ post.status }}</p>
+    <div>{{ html_body | safe }}</div>
+    <div class="cta-row" style="margin-top:2rem">
+      <a class="btn btn-primary" href="{{ cta }}">S’inscrire via mon lien</a>
+      <a class="btn btn-ghost" href="/posts">Retour</a>
+    </div>
+  </article>
+</main>
+{% endblock %}

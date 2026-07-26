@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Contenus — {{ brand }}{% endblock %}
+{% block content %}
+<main class="wrap">
+  <h1>Contenus de la semaine</h1>
+  <p class="muted">Articles + messages Telegram générés automatiquement.</p>
+  <table>
+    <thead>
+      <tr><th>Semaine</th><th>Titre</th><th>Partenaire</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      {% for p in posts %}
+      <tr>
+        <td>{{ p.week_key }}</td>
+        <td><a href="/posts/{{ p.slug }}">{{ p.title }}</a></td>
+        <td>{{ p.partner }}</td>
+        <td><span class="badge">{{ p.status }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="muted">Aucun post. Va sur le dashboard et lance la campagne.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</main>
+{% endblock %}

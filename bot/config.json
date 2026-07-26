@@ -1,0 +1,136 @@
+{
+  "bot_token": "",
+  "channel_id": "@betandwin91",
+  "primary_partner": "1xbet",
+  "app_base_url": "",
+
+  "partners": {
+    "1xbet": {
+      "label": "1xBet",
+      "registration_link": "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97",
+      "app_download_link": "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97",
+      "promo_code": ""
+    },
+    "betwinner": {
+      "label": "BetWinner",
+      "registration_link": "https://bwredir.com/1HZQ?p=%2Fregistration%2F",
+      "app_download_link": "https://bwredir.com/1HZS?p=%2Fmobile%2F",
+      "promo_code": "THD09"
+    }
+  },
+
+  "registration_link": "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97",
+  "app_download_link": "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97",
+  "promo_code": "THD09",
+  "telegram_channel_url": "https://t.me/betandwin91",
+
+  "facebook": {
+    "enabled": true,
+    "page_id": "103344299529682",
+    "post_images": true,
+    "funnel": "telegram"
+  },
+
+  "photo_intake": {
+    "enabled": true,
+    "generate_caption": true,
+    "admin_user_ids": []
+  },
+
+  "timezone": "Africa/Lome",
+
+  "predictions": {
+    "enabled": true,
+    "max_tips_per_day": 3,
+    "min_hours_before_kickoff": 1,
+    "max_hours_before_kickoff": 36,
+    "facebook_only_wins": true,
+    "post_affiche_on_telegram": true,
+    "tiktok_on_win": true
+  },
+
+  "weekly_recap": {
+    "enabled": true,
+    "weekday": 6,
+    "hour": 18,
+    "post_facebook": true,
+    "generate_tiktok": true,
+    "publish_if_empty": false
+  },
+
+  "fixtures_scraper": {
+    "enabled": true,
+    "source": "espn",
+    "competition": "Veille multi-compétitions",
+    "lookback_days": 1,
+    "lookahead_days": 10,
+    "daily_scan_days": 5,
+    "sources": [
+      {
+        "slug": "eng.1",
+        "label": "Premier League",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"
+      },
+      {
+        "slug": "esp.1",
+        "label": "La Liga",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard"
+      },
+      {
+        "slug": "ita.1",
+        "label": "Serie A",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard"
+      },
+      {
+        "slug": "ger.1",
+        "label": "Bundesliga",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard"
+      },
+      {
+        "slug": "fra.1",
+        "label": "Ligue 1",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard"
+      },
+      {
+        "slug": "uefa.champions",
+        "label": "Ligue des Champions",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard"
+      },
+      {
+        "slug": "uefa.europa",
+        "label": "Ligue Europa",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
+      },
+      {
+        "slug": "caf.champions",
+        "label": "CAF Champions League",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/caf.champions/scoreboard"
+      },
+      {
+        "slug": "fifa.friendly",
+        "label": "Match amical",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
+      },
+      {
+        "slug": "club.friendly",
+        "label": "Match amical clubs",
+        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
+      }
+    ]
+  },
+
+  "schedule": [
+    { "time": "09:00", "category": "prono_du_jour" },
+    { "time": "12:00", "category": "poster" },
+    { "time": "16:00", "category": "promo_joueur" },
+    { "time": "20:00", "category": "poster" }
+  ],
+
+  "ai": {
+    "provider": "openrouter",
+    "model": "openai/gpt-oss-120b:free",
+    "use_api": true
+  },
+
+  "responsible_gambling_footer": "⚠️ 18+ | Les paris comportent des risques. Jouez avec modération. Interdit aux mineurs."
+}

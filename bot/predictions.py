@@ -1,0 +1,533 @@
+#!/usr/bin/env python3
+"""
+Moteur de pronostics :
+  1) Veille matchs (fixtures.json multi-compétitions)
+  2) Crée un prono + affiche chic → Telegram
+  3) Vérifie le résultat ESPN
+  4) Si validé (gagné) → Facebook avec affiche « PRONO VALIDÉ »
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import random
+import re
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Callable
+from zoneinfo import ZoneInfo
+
+import requests
+
+try:
+    import affiche as affiche_mod
+except Exception:  # pragma: no cover
+    affiche_mod = None
+
+try:
+    import links as affiliate_links
+except Exception:  # pragma: no cover
+    affiliate_links = None
+
+log = logging.getLogger("foot-bot.predictions")
+
+BASE_DIR = Path(__file__).resolve().parent
+CONFIG_PATH = BASE_DIR / "config.json"
+FIXTURES_PATH = BASE_DIR / "fixtures.json"
+TIPS_PATH = BASE_DIR / "state" / "tips.json"
+
+ESPN_SUMMARY = (
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
+)
+
+
+def _cfg() -> dict:
+    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def _pred_cfg() -> dict:
+    return _cfg().get("predictions", {})
+
+
+def _tz() -> str:
+    return _cfg().get("timezone", "Africa/Lome")
+
+
+def _now() -> datetime:
+    return datetime.now(ZoneInfo(_tz())).replace(tzinfo=None)
+
+
+def _load_tips() -> list[dict]:
+    if not TIPS_PATH.exists():
+        return []
+    try:
+        data = json.loads(TIPS_PATH.read_text(encoding="utf-8"))
+        return data.get("tips", [])
+    except Exception:
+        return []
+
+
+def _save_tips(tips: list[dict]) -> None:
+    TIPS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "updated_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tips": tips,
+    }
+    TIPS_PATH.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _load_fixtures() -> list[dict]:
+    try:
+        data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+        return data.get("matches", [])
+    except Exception:
+        return []
+
+
+def _match_dt(m: dict) -> datetime | None:
+    if not m.get("date") or not m.get("time"):
+        return None
+    try:
+        return datetime.strptime(f"{m['date']} {m['time']}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+
+
+def _tip_id(m: dict, market: str) -> str:
+    raw = f"{m.get('id') or ''}|{m.get('date')}|{m.get('home')}|{m.get('away')}|{market}"
+    safe = re.sub(r"[^a-zA-Z0-9_-]+", "-", raw).strip("-")[:80]
+    return safe or f"tip-{int(datetime.utcnow().timestamp())}"
+
+
+def _already_tipped(tips: list[dict], match: dict) -> bool:
+    mid = match.get("id") or ""
+    key = (match.get("date"), match.get("home"), match.get("away"))
+    for t in tips:
+        if mid and t.get("event_id") == mid:
+            return True
+        if (t.get("date"), t.get("home"), t.get("away")) == key:
+            return True
+    return False
+
+
+def _pick_market(match: dict, rng: random.Random) -> dict:
+    """Choisit un marché simple et vérifiable sur le score final."""
+    home = match["home"]
+    stage = (match.get("stage") or "").lower()
+    # Amicaux / attaque → over ; ligues → 1X2 / BTTS
+    if "amical" in stage or "friendly" in stage:
+        pool = [
+            {
+                "market": "over_25",
+                "selection": "over_25",
+                "selection_label": "Plus de 2.5 buts",
+                "confidence": "moyenne",
+            },
+            {
+                "market": "btts",
+                "selection": "btts_yes",
+                "selection_label": "Les deux équipes marquent",
+                "confidence": "moyenne",
+            },
+            {
+                "market": "1x2",
+                "selection": "home",
+                "selection_label": f"Victoire {home}",
+                "confidence": "prudente",
+            },
+        ]
+    else:
+        pool = [
+            {
+                "market": "1x2",
+                "selection": "home",
+                "selection_label": f"Victoire {home}",
+                "confidence": "moyenne",
+            },
+            {
+                "market": "1x2",
+                "selection": "draw",
+                "selection_label": "Match nul",
+                "confidence": "prudente",
+            },
+            {
+                "market": "over_25",
+                "selection": "over_25",
+                "selection_label": "Plus de 2.5 buts",
+                "confidence": "moyenne",
+            },
+            {
+                "market": "btts",
+                "selection": "btts_yes",
+                "selection_label": "Les deux équipes marquent",
+                "confidence": "moyenne",
+            },
+            {
+                "market": "double_chance",
+                "selection": "home_or_draw",
+                "selection_label": f"Double chance 1X ({home} ou nul)",
+                "confidence": "bonne",
+            },
+        ]
+    return rng.choice(pool)
+
+
+def _when_label(match: dict) -> str:
+    dt = _match_dt(match)
+    if not dt:
+        return match.get("date", "")
+    now = _now()
+    delta = (dt.date() - now.date()).days
+    day = "Aujourd'hui" if delta == 0 else ("Demain" if delta == 1 else dt.strftime("%d/%m"))
+    return f"{day} · {dt.strftime('%H:%M')} (heure Lomé)"
+
+
+def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
+    tokens = (
+        affiliate_links.format_tokens(
+            source="facebook" if for_facebook else "telegram",
+            campaign=tip.get("id", "prono"),
+        )
+        if affiliate_links is not None
+        else {
+            "registration_link": _cfg().get("registration_link", ""),
+            "registration_link_secondary": _cfg().get("registration_link", ""),
+            "promo_code": _cfg().get("promo_code", ""),
+            "telegram_channel_url": _cfg().get("telegram_channel_url", ""),
+        }
+    )
+    footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
+    status_line = (
+        "✅ PRONO VALIDÉ — on enchaîne !"
+        if tip.get("result") == "won"
+        else "🎯 Prono du jour"
+    )
+    lines = [
+        status_line,
+        "",
+        f"🏆 {tip.get('competition', '')}",
+        f"⚽️ {tip['home']} vs {tip['away']}",
+        f"🗓️ {tip.get('when_label', '')}",
+        "",
+        f"📌 Sélection : *{tip.get('selection_label', '')}*",
+        f"🔥 Confiance : {tip.get('confidence', '')}",
+        "",
+    ]
+    if tip.get("score_label"):
+        lines += [f"📊 Score final : {tip['score_label']}", ""]
+    if for_facebook:
+        tg = tokens.get("telegram_channel_url", "")
+        if tg:
+            lines += [f"📲 Pronos gratuits : {tg}", ""]
+    lines += [
+        f"👉 1xBet : {tokens.get('registration_link', '')}",
+        f"🔁 BetWinner : {tokens.get('registration_link_secondary', '')}",
+        f"🎁 Code : {tokens.get('promo_code', '')}",
+        "",
+        footer,
+    ]
+    return "\n".join(lines)
+
+
+def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
+    """Matchs confirmés dans la fenêtre pré-match, pas encore tippés."""
+    pc = _pred_cfg()
+    min_h = float(pc.get("min_hours_before_kickoff", 1))
+    max_h = float(pc.get("max_hours_before_kickoff", 36))
+    now = _now()
+    out = []
+    for m in matches:
+        if m.get("tbd"):
+            continue
+        if (m.get("status") or {}).get("completed"):
+            continue
+        dt = _match_dt(m)
+        if not dt:
+            continue
+        hours = (dt - now).total_seconds() / 3600
+        if hours < min_h or hours > max_h:
+            continue
+        if _already_tipped(tips, m):
+            continue
+        out.append(m)
+    # Priorité : bientôt + compétitions « premium » en premier
+    premium = {"uefa.champions", "eng.1", "esp.1", "ita.1", "fra.1", "ger.1", "caf.champions"}
+
+    def sort_key(m: dict):
+        dt = _match_dt(m) or now
+        src = m.get("source", "")
+        return (0 if src in premium else 1, dt)
+
+    out.sort(key=sort_key)
+    return out
+
+
+def create_tip(match: dict) -> dict:
+    seed = f"{match.get('id')}|{match.get('date')}|{match.get('home')}"
+    rng = random.Random(int(hashlib_sha(seed), 16) % (2**32))
+    market = _pick_market(match, rng)
+    tip = {
+        "id": _tip_id(match, market["market"]),
+        "event_id": match.get("id") or "",
+        "source": match.get("source") or "",
+        "competition": match.get("stage") or "Football",
+        "date": match.get("date"),
+        "time": match.get("time"),
+        "home": match["home"],
+        "away": match["away"],
+        "when_label": _when_label(match),
+        "market": market["market"],
+        "selection": market["selection"],
+        "selection_label": market["selection_label"],
+        "confidence": market["confidence"],
+        "brand": _cfg().get("channel_id", "@betandwin91").lstrip("@"),
+        "footer_short": "18+ · Jouer responsable",
+        "status": "pending",  # pending | posted_tg | won | lost | void
+        "result": None,
+        "score_home": None,
+        "score_away": None,
+        "score_label": None,
+        "affiche_path": None,
+        "affiche_win_path": None,
+        "telegram_posted_at": None,
+        "facebook_posted_at": None,
+        "created_at": _now().strftime("%Y-%m-%d %H:%M"),
+    }
+    return tip
+
+
+def hashlib_sha(s: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(s.encode()).hexdigest()
+
+
+def render_affiche(tip: dict, *, won: bool = False) -> Path | None:
+    if affiche_mod is None:
+        log.warning("Module affiche indisponible (Pillow ?).")
+        return None
+    path = affiche_mod.render_tip_affiche(tip, won=won)
+    return path
+
+
+def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
+    """Retourne won | lost | void."""
+    total = score_home + score_away
+    sel = tip.get("selection")
+    market = tip.get("market")
+    if market == "1x2" or sel in {"home", "draw", "away"}:
+        if sel == "home":
+            return "won" if score_home > score_away else "lost"
+        if sel == "away":
+            return "won" if score_away > score_home else "lost"
+        if sel == "draw":
+            return "won" if score_home == score_away else "lost"
+    if market == "double_chance" or sel == "home_or_draw":
+        return "won" if score_home >= score_away else "lost"
+    if market == "over_25" or sel == "over_25":
+        return "won" if total > 2.5 else "lost"
+    if market == "under_25" or sel == "under_25":
+        return "won" if total < 2.5 else "lost"
+    if market == "btts" or sel == "btts_yes":
+        return "won" if score_home > 0 and score_away > 0 else "lost"
+    return "void"
+
+
+def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:
+    """Récupère le score final via ESPN summary ou fixtures locales."""
+    # 1) fixtures locales à jour
+    for m in _load_fixtures():
+        same_id = tip.get("event_id") and m.get("id") == tip.get("event_id")
+        same_teams = (
+            m.get("date") == tip.get("date")
+            and m.get("home") == tip.get("home")
+            and m.get("away") == tip.get("away")
+        )
+        if not (same_id or same_teams):
+            continue
+        st = m.get("status") or {}
+        if st.get("completed") and m.get("score_home") is not None and m.get("score_away") is not None:
+            return int(m["score_home"]), int(m["score_away"])
+
+    # 2) API summary si event_id + source connus
+    event_id = tip.get("event_id")
+    slug = tip.get("source")
+    if not event_id or not slug:
+        return None
+    url = ESPN_SUMMARY.format(slug=slug)
+    try:
+        r = requests.get(
+            url,
+            params={"event": event_id},
+            timeout=25,
+            headers={"User-Agent": "foot-bot-predictions/1.0"},
+        )
+        r.raise_for_status()
+        data = r.json()
+    except requests.RequestException as e:
+        log.warning("ESPN summary échoué pour %s : %s", event_id, e)
+        return None
+
+    header = data.get("header") or {}
+    competitions = header.get("competitions") or []
+    if not competitions:
+        return None
+    comp = competitions[0]
+    status = (comp.get("status") or {}).get("type") or {}
+    if not status.get("completed"):
+        return None
+    home = away = None
+    for c in comp.get("competitors", []):
+        try:
+            sc = int(c.get("score"))
+        except (TypeError, ValueError):
+            return None
+        if c.get("homeAway") == "home":
+            home = sc
+        else:
+            away = sc
+    if home is None or away is None:
+        return None
+    return home, away
+
+
+def publish_new_tips(
+    *,
+    post_photo: Callable[[Path, str], bool],
+    post_text: Callable[[str], bool] | None = None,
+) -> list[dict]:
+    """Crée et publie sur Telegram les nouveaux pronos (avec affiche)."""
+    pc = _pred_cfg()
+    if not pc.get("enabled", True):
+        return []
+
+    tips = _load_tips()
+    matches = _load_fixtures()
+    cands = candidates_for_tips(matches, tips)
+    max_day = int(pc.get("max_tips_per_day", 3))
+    today = _now().strftime("%Y-%m-%d")
+    already_today = sum(1 for t in tips if (t.get("telegram_posted_at") or "").startswith(today))
+    budget = max(0, max_day - already_today)
+    if budget <= 0:
+        log.info("Quota quotidien de pronos atteint (%s).", max_day)
+        return []
+
+    published = []
+    for match in cands[:budget]:
+        tip = create_tip(match)
+        path = render_affiche(tip, won=False)
+        caption = _build_caption(tip, for_facebook=False)
+        # Telegram caption max 1024
+        caption_tg = caption.replace("*", "")
+        ok = False
+        if path is not None:
+            tip["affiche_path"] = str(path)
+            ok = post_photo(path, caption_tg[:1024])
+        elif post_text is not None:
+            ok = post_text(caption)
+        if not ok:
+            log.error("Échec publication Telegram pour %s", tip["id"])
+            continue
+        tip["status"] = "posted_tg"
+        tip["telegram_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
+        tips.append(tip)
+        published.append(tip)
+        log.info(
+            "Prono TG publié : %s vs %s → %s",
+            tip["home"], tip["away"], tip["selection_label"],
+        )
+
+    if published:
+        _save_tips(tips)
+    return published
+
+
+def validate_and_promote(
+    *,
+    post_facebook: Callable[[str, Path | None], None],
+) -> list[dict]:
+    """Vérifie les pronos en attente ; si gagnés → Facebook + affiche validée."""
+    pc = _pred_cfg()
+    if not pc.get("enabled", True):
+        return []
+    only_wins = pc.get("facebook_only_wins", True)
+    tips = _load_tips()
+    changed = False
+    promoted = []
+
+    for tip in tips:
+        if tip.get("status") not in {"posted_tg", "pending"}:
+            continue
+        if tip.get("facebook_posted_at"):
+            continue
+        # Attendre la fin du match (+15 min de marge)
+        dt = None
+        if tip.get("date") and tip.get("time"):
+            try:
+                dt = datetime.strptime(f"{tip['date']} {tip['time']}", "%Y-%m-%d %H:%M")
+            except ValueError:
+                dt = None
+        if dt and _now() < dt + timedelta(minutes=105):
+            continue  # match probablement pas fini
+
+        score = _fetch_espn_result(tip)
+        if score is None:
+            continue
+        sh, sa = score
+        result = evaluate_tip(tip, sh, sa)
+        tip["score_home"] = sh
+        tip["score_away"] = sa
+        tip["score_label"] = f"{tip['home']} {sh}-{sa} {tip['away']}"
+        tip["result"] = result
+        tip["status"] = result
+        tip["validated_at"] = _now().strftime("%Y-%m-%d %H:%M")
+        changed = True
+        log.info("Prono %s → %s (%s)", tip["id"], result, tip["score_label"])
+
+        if result == "won" or (result == "lost" and not only_wins):
+            win_path = render_affiche(tip, won=(result == "won"))
+            if win_path:
+                tip["affiche_win_path"] = str(win_path)
+            caption = _build_caption(tip, for_facebook=True).replace("*", "")
+            try:
+                post_facebook(caption, win_path)
+                tip["facebook_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
+                promoted.append(tip)
+                log.info("Prono poussé sur Facebook : %s", tip["id"])
+            except Exception as e:  # noqa: BLE001
+                log.warning("Facebook échoué pour %s : %s", tip["id"], e)
+
+            # Clip TikTok local (upload manuel) quand un prono est gagné
+            if result == "won" and pc.get("tiktok_on_win", True):
+                try:
+                    import tiktok_video as tv
+
+                    tip["tiktok_path"] = str(tv.render_tip_tiktok(tip, won=True))
+                    log.info("Clip TikTok généré : %s", tip["tiktok_path"])
+                except Exception as e:  # noqa: BLE001
+                    log.warning("Clip TikTok non généré : %s", e)
+
+    if changed:
+        _save_tips(tips)
+    return promoted
+
+
+def run_prediction_cycle(
+    *,
+    post_photo: Callable[[Path, str], bool],
+    post_text: Callable[[str], bool] | None,
+    post_facebook: Callable[[str, Path | None], None],
+) -> dict[str, Any]:
+    """Cycle complet veille→prono TG→validation→FB."""
+    new_tips = publish_new_tips(post_photo=post_photo, post_text=post_text)
+    wins = validate_and_promote(post_facebook=post_facebook)
+    return {
+        "new_tips": len(new_tips),
+        "validated_to_facebook": len(wins),
+        "tips": [t["id"] for t in new_tips],
+        "wins": [t["id"] for t in wins],
+    }

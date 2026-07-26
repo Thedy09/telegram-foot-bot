@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ brand }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/">{{ brand }}</a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+      <a href="/posts">Contenus</a>
+      <a href="/landing">Landing</a>
+    </div>
+  </nav>
+  {% block content %}{% endblock %}
+  <footer class="footer">
+    {{ brand }} · 18+ Jouer responsable · Liens affiliés 1xBet &amp; BetWinner
+  </footer>
+</body>
+</html>

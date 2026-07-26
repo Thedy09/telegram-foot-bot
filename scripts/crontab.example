@@ -1,0 +1,5 @@
+# Chaque lundi 09:00 (Africa/Abidjan) — adapte le chemin Python/venv
+SHELL=/bin/bash
+TZ=Africa/Abidjan
+
+0 9 * * 1 cd /home/thedy/Affiliate && /home/thedy/anaconda3/bin/python scripts/run_weekly.py >> data/cron.log 2>&1
