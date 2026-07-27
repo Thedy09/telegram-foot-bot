@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-27T19:06:02Z",
+  "last_updated": "2026-07-27T20:04:02Z",
   "last_daily_scan": "2026-07-27",
   "current_phase": "Match amical clubs — Galatasaray vs Venezia",
   "matches_confirmed": 35,
@@ -104,11 +104,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -117,24 +117,6 @@
       "time": "09:30",
       "home": "Real Madrid",
       "away": "Leganés",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401898016",
-      "date": "2026-07-28",
-      "time": "18:00",
-      "home": "Al Nassr",
-      "away": "Mérida",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -173,6 +155,24 @@
       "away": "Borussia Dortmund",
       "stage": "Match amical clubs",
       "venue": "Osaka / Yodoko Sakura Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401898016",
+      "date": "2026-07-29",
+      "time": "17:00",
+      "home": "Mérida",
+      "away": "Al Nassr",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
