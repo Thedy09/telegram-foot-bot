@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-26T23:58:45Z",
-  "last_daily_scan": "2026-07-26",
-  "current_phase": "Match amical clubs — Louisville City FC vs Trinité-et-Tobago",
-  "matches_confirmed": 45,
-  "matches_today": 6,
-  "window_start": "2026-07-25",
-  "window_end": "2026-08-05",
+  "last_updated": "2026-07-27T01:27:27Z",
+  "last_daily_scan": "2026-07-27",
+  "current_phase": "Match amical clubs — Galatasaray vs Venezia",
+  "matches_confirmed": 35,
+  "matches_today": 1,
+  "window_start": "2026-07-26",
+  "window_end": "2026-08-06",
   "sources": [
     "eng.1",
     "esp.1",
@@ -21,186 +21,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401886527",
-      "date": "2026-07-25",
-      "time": "11:00",
-      "home": "Fortuna Düsseldorf",
-      "away": "Borussia Dortmund",
-      "stage": "Match amical clubs",
-      "venue": "Düsseldorf / Merkur Spiel-Arena",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401869197",
-      "date": "2026-07-25",
-      "time": "13:30",
-      "home": "SV Wehen Wiesbaden",
-      "away": "Bayern Munich",
-      "stage": "Match amical clubs",
-      "venue": "Wiesbaden / BRITA-Arena",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401891770",
-      "date": "2026-07-25",
-      "time": "14:00",
-      "home": "Bromley",
-      "away": "Crystal Palace",
-      "stage": "Match amical clubs",
-      "venue": "Bromley / RELOC8 EM Community Stadium",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401886529",
-      "date": "2026-07-25",
-      "time": "14:00",
-      "home": "Celtic",
-      "away": "AC Milan",
-      "stage": "Match amical clubs",
-      "venue": "Glasgow / Celtic Park",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401886521",
-      "date": "2026-07-25",
-      "time": "16:00",
-      "home": "PSV Eindhoven",
-      "away": "Villarreal",
-      "stage": "Match amical clubs",
-      "venue": "Eindhoven / Philips Stadion",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401886530",
-      "date": "2026-07-25",
-      "time": "18:00",
-      "home": "Standard Liege",
-      "away": "Juventus",
-      "stage": "Match amical clubs",
-      "venue": "Liege / Stade Maurice Dufrasne",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401869427",
-      "date": "2026-07-25",
-      "time": "22:00",
-      "home": "Liverpool",
-      "away": "Sunderland",
-      "stage": "Match amical clubs",
-      "venue": "Nashville, Tennessee / GEODIS Park",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 4,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401897749",
-      "date": "2026-07-25",
-      "time": "23:30",
-      "home": "Wrexham",
-      "away": "Leeds United",
-      "stage": "Match amical clubs",
-      "venue": "Tampa, Florida / Raymond James Stadium",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 3,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401898835",
-      "date": "2026-07-26",
-      "time": "00:00",
-      "home": "Louisville City FC",
-      "away": "Trinité-et-Tobago",
-      "stage": "Match amical clubs",
-      "venue": "Louisville, Kentucky / Lynn Family Stadium",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401867393",
-      "date": "2026-07-26",
-      "time": "03:00",
-      "home": "Auckland FC",
-      "away": "Tottenham Hotspur",
-      "stage": "Match amical clubs",
-      "venue": "Auckland / Eden Park",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
     {
       "id": "401886546",
       "date": "2026-07-26",
