@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-28T14:58:58Z",
+  "last_updated": "2026-07-28T16:46:14Z",
   "last_daily_scan": "2026-07-28",
   "current_phase": "Match amical clubs — Real Madrid vs Leganés",
   "matches_confirmed": 32,
-  "matches_today": 2,
+  "matches_today": 3,
   "window_start": "2026-07-27",
   "window_end": "2026-08-07",
   "sources": [
@@ -58,6 +58,24 @@
       }
     },
     {
+      "id": "401898016",
+      "date": "2026-07-28",
+      "time": "17:00",
+      "home": "Al Nassr",
+      "away": "Mérida",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401886454",
       "date": "2026-07-28",
       "time": "18:00",
@@ -94,27 +112,9 @@
       }
     },
     {
-      "id": "401898016",
-      "date": "2026-07-29",
-      "time": "17:00",
-      "home": "Mérida",
-      "away": "Al Nassr",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401896388",
       "date": "2026-07-29",
-      "time": "18:00",
+      "time": "19:30",
       "home": "Atlético Madrid",
       "away": "Getafe",
       "stage": "Match amical clubs",
