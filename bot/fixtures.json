@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-27T23:01:35Z",
-  "last_daily_scan": "2026-07-27",
-  "current_phase": "Match amical clubs — Galatasaray vs Venezia",
-  "matches_confirmed": 35,
-  "matches_today": 1,
-  "window_start": "2026-07-26",
-  "window_end": "2026-08-06",
+  "last_updated": "2026-07-28T00:55:27Z",
+  "last_daily_scan": "2026-07-28",
+  "current_phase": "Match amical clubs — Real Madrid vs Leganés",
+  "matches_confirmed": 32,
+  "matches_today": 2,
+  "window_start": "2026-07-27",
+  "window_end": "2026-08-07",
   "sources": [
     "eng.1",
     "esp.1",
@@ -21,78 +21,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401886546",
-      "date": "2026-07-26",
-      "time": "12:00",
-      "home": "Ajax Amsterdam",
-      "away": "Burnley",
-      "stage": "Match amical clubs",
-      "venue": "Amsterdam / Johan Cruijff Arena",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401898690",
-      "date": "2026-07-26",
-      "time": "13:30",
-      "home": "Eintracht Frankfurt",
-      "away": "Trabzonspor",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401886547",
-      "date": "2026-07-26",
-      "time": "14:30",
-      "home": "Karlsruher SC",
-      "away": "Internazionale",
-      "stage": "Match amical clubs",
-      "venue": "Karlsruhe / BBBank Wildpark",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401886549",
-      "date": "2026-07-26",
-      "time": "15:30",
-      "home": "AS Cannes",
-      "away": "AS Roma",
-      "stage": "Match amical clubs",
-      "venue": "Cannes / Stade Pierre de Coubertin, Cannes",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 3,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
     {
       "id": "401886548",
       "date": "2026-07-27",
@@ -641,6 +569,24 @@
       "away": "Real Betis",
       "stage": "Match amical clubs",
       "venue": "Dublin / Aviva Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401867952",
+      "date": "2026-08-07",
+      "time": "18:00",
+      "home": "Bayern Munich",
+      "away": "Aston Villa",
+      "stage": "Match amical clubs",
+      "venue": "Mongkok, Kowloon / Kai Tak Sports Park",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
