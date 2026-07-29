@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-29T20:29:51Z",
+  "last_updated": "2026-07-29T21:29:45Z",
   "last_daily_scan": "2026-07-29",
   "current_phase": "Match amical clubs — Cerezo Osaka vs Borussia Dortmund",
   "matches_confirmed": 39,
@@ -121,12 +121,12 @@
       "venue": "Madrid / Cerro del Espino",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
