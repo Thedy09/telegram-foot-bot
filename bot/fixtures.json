@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-29T19:15:12Z",
+  "last_updated": "2026-07-29T20:29:51Z",
   "last_daily_scan": "2026-07-29",
   "current_phase": "Match amical clubs — Cerezo Osaka vs Borussia Dortmund",
   "matches_confirmed": 39,
@@ -103,12 +103,12 @@
       "venue": "Bristol / Ashton Gate",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
