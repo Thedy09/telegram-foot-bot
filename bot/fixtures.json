@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-28T22:58:19Z",
-  "last_daily_scan": "2026-07-28",
-  "current_phase": "Match amical clubs — Real Madrid vs Leganés",
-  "matches_confirmed": 32,
+  "last_updated": "2026-07-29T00:03:35Z",
+  "last_daily_scan": "2026-07-29",
+  "current_phase": "Match amical clubs — Cerezo Osaka vs Borussia Dortmund",
+  "matches_confirmed": 38,
   "matches_today": 3,
-  "window_start": "2026-07-27",
-  "window_end": "2026-08-07",
+  "window_start": "2026-07-28",
+  "window_end": "2026-08-08",
   "sources": [
     "eng.1",
     "esp.1",
@@ -21,24 +21,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401886548",
-      "date": "2026-07-27",
-      "time": "18:00",
-      "home": "Galatasaray",
-      "away": "Venezia",
-      "stage": "Match amical clubs",
-      "venue": "Linz / Hofmann Personal Stadion",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
     {
       "id": "401898187",
       "date": "2026-07-28",
@@ -587,6 +569,132 @@
       "away": "Aston Villa",
       "stage": "Match amical clubs",
       "venue": "Mongkok, Kowloon / Kai Tak Sports Park",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401869429",
+      "date": "2026-08-08",
+      "time": "11:00",
+      "home": "Juventus",
+      "away": "Internazionale",
+      "stage": "Match amical clubs",
+      "venue": "Perth / Optus Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401871495",
+      "date": "2026-08-08",
+      "time": "12:00",
+      "home": "Chelsea",
+      "away": "AC Milan",
+      "stage": "Match amical clubs",
+      "venue": "Jakarta / Gelora Bung Karno Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886556",
+      "date": "2026-08-08",
+      "time": "14:00",
+      "home": "Brighton & Hove Albion",
+      "away": "AS Roma",
+      "stage": "Match amical clubs",
+      "venue": "Falmer / American Express Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886557",
+      "date": "2026-08-08",
+      "time": "14:00",
+      "home": "Tottenham Hotspur",
+      "away": "Getafe",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401868048",
+      "date": "2026-08-08",
+      "time": "15:00",
+      "home": "Paris Saint-Germain",
+      "away": "Manchester United",
+      "stage": "Match amical clubs",
+      "venue": "Gothenburg / Ullevi Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401900356",
+      "date": "2026-08-08",
+      "time": "17:00",
+      "home": "Ferencvaros",
+      "away": "Real Madrid",
+      "stage": "Match amical clubs",
+      "venue": "Budapest / Groupama Arena",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886554",
+      "date": "2026-08-08",
+      "time": "18:00",
+      "home": "Galatasaray",
+      "away": "Villarreal",
+      "stage": "Match amical clubs",
+      "venue": "Istanbul / RAMS Park",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
