@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-30T13:09:43Z",
+  "last_updated": "2026-07-30T13:20:25Z",
   "last_daily_scan": "2026-07-30",
   "current_phase": "Match amical clubs — Trabzonspor vs Al Sadd",
-  "matches_confirmed": 40,
+  "matches_confirmed": 41,
   "matches_today": 2,
   "window_start": "2026-07-29",
   "window_end": "2026-08-09",
@@ -533,6 +533,24 @@
       "away": "Real Betis",
       "stage": "Match amical clubs",
       "venue": "Dublin / Aviva Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401902745",
+      "date": "2026-08-07",
+      "time": "17:00",
+      "home": "Fulham",
+      "away": "Crystal Palace",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
