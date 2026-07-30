@@ -225,7 +225,11 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
             lines += [f"📲 Pronos gratuits : {tg}", ""]
     c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
     c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
-    lines += [c1, c2, "", footer]
+    code = tip.get("promo_code") or tokens.get("promo_code") or ""
+    lines += [c1, c2]
+    if code:
+        lines += ["", f"🎟 Code promo BetWinner : *{code}*"]
+    lines += ["", footer]
     return "\n".join(lines)
 
 
@@ -281,6 +285,11 @@ def create_tip(match: dict) -> dict:
         "selection_label": market["selection_label"],
         "confidence": market["confidence"],
         "brand": _cfg().get("brand_name") or "BetandWin",
+        "promo_code": (
+            (_cfg().get("partners") or {}).get("betwinner", {}).get("promo_code")
+            or _cfg().get("promo_code")
+            or ""
+        ),
         "footer_short": "18+ · Jouer responsable",
         "status": "pending",  # pending | posted_tg | won | lost | void
         "result": None,

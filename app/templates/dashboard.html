@@ -14,22 +14,23 @@
       <input type="hidden" name="publish_telegram" value="false" />
       <button class="btn btn-ghost" type="submit">Générer sans Telegram</button>
     </form>
-    <a class="btn btn-dark" href="/landing">Ouvrir landing</a>
+    <form action="/api/share/whatsapp" method="post">
+      <button class="btn btn-dark" type="submit">Générer carte WhatsApp</button>
+    </form>
+    <a class="btn btn-ghost" href="/landing?src=dashboard&amp;c=preview">Landing</a>
+    <a class="btn btn-ghost" href="/resultats">Résultats</a>
   </div>
 
   <section class="panel">
-    <h2>Bot Telegram + Facebook (fusionné)</h2>
-    <p class="muted">Ton ancien projet <code>telegram-foot-bot</code> vit maintenant dans <code>bot/</code>. Il publie toujours via GitHub Actions ; ce dashboard mesure les clics quand tu actives le tracking.</p>
+    <h2>Bot Telegram + Facebook</h2>
     <p><strong>1xBet :</strong><br /><code>{{ base_url }}/r/1xbet?src=telegram&amp;c=prono</code></p>
     <p><strong>BetWinner :</strong><br /><code>{{ base_url }}/r/betwinner?src=telegram&amp;c=prono</code></p>
-    <p class="muted">Les deux partenaires sont à égalité (rotation d’ordre dans les posts). Tracking : <code>APP_BASE_URL</code> + <code>USE_TRACKED_LINKS=true</code>.</p>
-    <pre style="white-space:pre-wrap;font-size:0.85rem;color:var(--muted)">cd bot &amp;&amp; python update_fixtures.py --daily   # veille compétitions
-cd bot &amp;&amp; python bot.py --predictions         # pronos TG + validation FB
-cd bot &amp;&amp; python bot.py --seed-demo-wins      # wins test
-cd bot &amp;&amp; python bot.py --tiktok              # vidéo TikTok 9:16
-cd bot &amp;&amp; python bot.py --recap               # récap hebdo TG/FB + vidéo
-# Auto dimanche 18h · clips dans bot/generated/tiktok/
-# GitHub Actions → workflow « Foot Bot » toutes les 30 min</pre>
+    <p><strong>TikTok bio :</strong><br /><code>{{ base_url }}/landing?src=tiktok&amp;c=bio</code></p>
+    <p><strong>WhatsApp :</strong><br /><code>{{ base_url }}/landing?src=whatsapp&amp;c=status</code></p>
+    <pre style="white-space:pre-wrap;font-size:0.85rem;color:var(--muted)">cd bot &amp;&amp; python bot.py --predictions
+cd bot &amp;&amp; python bot.py --tiktok
+cd bot &amp;&amp; python bot.py --recap
+# Clips → file TikTok ci-dessous · poster manuellement</pre>
   </section>
 
   <div class="kpis">
@@ -45,6 +46,50 @@ cd bot &amp;&amp; python bot.py --recap               # récap hebdo TG/FB + vid
       <div class="label">Revenus enregistrés</div>
       <div class="value">{{ '%.0f'|format(revenue) }} €</div>
     </div>
+  </div>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>File TikTok (à poster)</h2>
+      <p class="muted">Télécharge le clip, publie, bio = landing <code>?src=tiktok</code>.</p>
+      <table>
+        <thead><tr><th>Fichier</th><th>Ko</th><th></th></tr></thead>
+        <tbody>
+          {% for m in tiktok_queue %}
+          <tr>
+            <td>{{ m.name }}</td>
+            <td>{{ m.size_kb }}</td>
+            <td><a href="{{ m.download_url }}">Télécharger</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3" class="muted">Aucun clip — lance <code>python bot.py --tiktok</code>.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>WhatsApp / affiches share</h2>
+      <table>
+        <thead><tr><th>Fichier</th><th></th></tr></thead>
+        <tbody>
+          {% for m in whatsapp_queue %}
+          <tr>
+            <td>{{ m.name }}</td>
+            <td><a href="{{ m.download_url }}">Télécharger</a></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="2" class="muted">Génère une carte via le bouton ci-dessus.</td></tr>
+          {% endfor %}
+          {% for m in affiches_queue[:5] %}
+          <tr>
+            <td class="muted">{{ m.name }}</td>
+            <td><a href="{{ m.download_url }}">Affiche</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
   </div>
 
   <div class="grid-2">
@@ -69,12 +114,7 @@ cd bot &amp;&amp; python bot.py --recap               # récap hebdo TG/FB + vid
     </section>
 
     <section class="panel">
-      <h2>Liens trackés</h2>
-      <p class="muted">Partage ces URLs partout (WhatsApp, Telegram, TikTok, Facebook).</p>
-      <p><strong>1xBet:</strong><br /><code>{{ base_url }}/r/1xbet?src=whatsapp&amp;c=semaine</code></p>
-      <p><strong>BetWinner:</strong><br /><code>{{ base_url }}/r/betwinner?src=telegram&amp;c=semaine</code></p>
-
-      <h3 style="margin-top:1.5rem">Clics par source</h3>
+      <h2>Clics &amp; sources</h2>
       <table>
         <thead><tr><th>Source</th><th>Clics</th></tr></thead>
         <tbody>
@@ -85,7 +125,6 @@ cd bot &amp;&amp; python bot.py --recap               # récap hebdo TG/FB + vid
           {% endfor %}
         </tbody>
       </table>
-
       <h3 style="margin-top:1.5rem">Par bookmaker</h3>
       <table>
         <thead><tr><th>Partenaire</th><th>Clics</th></tr></thead>
@@ -101,8 +140,32 @@ cd bot &amp;&amp; python bot.py --recap               # récap hebdo TG/FB + vid
   </div>
 
   <section class="panel">
+    <h2>Parrainage / invite</h2>
+    <p class="muted">Crée un code → lien <code>/invite/CODE</code> pour WhatsApp / Telegram.</p>
+    <form action="/api/referrals" method="post" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+      <input name="code" placeholder="ex: togo01" required />
+      <input name="label" placeholder="label (optionnel)" />
+      <button class="btn btn-primary" type="submit">Créer</button>
+    </form>
+    <table>
+      <thead><tr><th>Code</th><th>Clics</th><th>Lien</th></tr></thead>
+      <tbody>
+        {% for r in referrals %}
+        <tr>
+          <td>{{ r.code }}</td>
+          <td>{{ r.clicks }}</td>
+          <td><code>{{ base_url }}/invite/{{ r.code }}</code></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="muted">Aucun code encore.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
     <h2>Enregistrer une conversion</h2>
-    <p class="muted">Quand un joueur s’inscrit / dépose via ton back-office affilié, note-le ici pour suivre le ROI.</p>
+    <p class="muted">Lie optionnellement un <code>click_id</code> (cookie <code>bw_click</code> ou UTM <code>bw_click</code>).</p>
     <form action="/api/conversions" method="post" style="display:grid;gap:0.7rem;max-width:520px">
       <select name="partner" required>
         <option value="1xbet">1xBet</option>
@@ -112,6 +175,7 @@ cd bot &amp;&amp; python bot.py --recap               # récap hebdo TG/FB + vid
       <input name="revenue" type="number" step="0.01" placeholder="Commission (€)" value="0" />
       <input name="source" placeholder="source (ex: telegram)" value="manual" />
       <input name="campaign" placeholder="campagne" value="organic" />
+      <input name="click_id" placeholder="click_id (optionnel)" />
       <input name="note" placeholder="note" />
       <button class="btn btn-primary" type="submit">Ajouter</button>
     </form>

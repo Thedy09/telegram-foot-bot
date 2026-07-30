@@ -17,9 +17,11 @@ class Click(Base):
     __tablename__ = "clicks"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    click_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     partner: Mapped[str] = mapped_column(String(32), index=True)
     source: Mapped[str] = mapped_column(String(64), index=True, default="direct")
     campaign: Mapped[str] = mapped_column(String(128), index=True, default="organic")
+    ref_code: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
@@ -32,10 +34,21 @@ class Conversion(Base):
     partner: Mapped[str] = mapped_column(String(32), index=True)
     source: Mapped[str] = mapped_column(String(64), index=True, default="manual")
     campaign: Mapped[str] = mapped_column(String(128), index=True, default="organic")
+    click_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     player_ref: Mapped[str] = mapped_column(String(128), default="")
     revenue: Mapped[float] = mapped_column(Float, default=0.0)
     note: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
+
+
+class Referral(Base):
+    __tablename__ = "referrals"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    code: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    label: Mapped[str] = mapped_column(String(128), default="")
+    clicks: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
 class ContentPost(Base):
@@ -78,6 +91,17 @@ def init_db() -> None:
     Path = __import__("pathlib").Path
     Path("data").mkdir(exist_ok=True)
     Base.metadata.create_all(bind=engine)
+    # Colonnes ajoutées sur SQLite existant (best effort)
+    if settings.database_url.startswith("sqlite"):
+        with engine.begin() as conn:
+            cols_clicks = {r[1] for r in conn.exec_driver_sql("PRAGMA table_info(clicks)").fetchall()}
+            if "click_id" not in cols_clicks:
+                conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN click_id VARCHAR(64)")
+            if "ref_code" not in cols_clicks:
+                conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN ref_code VARCHAR(64)")
+            cols_conv = {r[1] for r in conn.exec_driver_sql("PRAGMA table_info(conversions)").fetchall()}
+            if "click_id" not in cols_conv:
+                conn.exec_driver_sql("ALTER TABLE conversions ADD COLUMN click_id VARCHAR(64)")
 
 
 def get_db():

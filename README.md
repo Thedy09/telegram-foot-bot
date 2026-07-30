@@ -79,10 +79,14 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 - Hub SEO : http://localhost:8000  
 - Pays : http://localhost:8000/pays · http://localhost:8000/pays/togo  
-- Dashboard : http://localhost:8000/dashboard  
-- Landing : http://localhost:8000/landing  
+- Résultats (pronos validés) : http://localhost:8000/resultats  
+- Landing conversion : http://localhost:8000/landing?src=tiktok&c=bio  
+- Invite / parrainage : http://localhost:8000/invite/CODE  
+- Dashboard (protégé) : http://localhost:8000/dashboard?token=APP_SECRET  
 - Sitemap : http://localhost:8000/sitemap.xml  
 - Redirect tracké : http://localhost:8000/r/1xbet?src=telegram&c=test  
+
+Tests smoke growth : `python scripts/test_growth.py`
 
 ## Bot (comme avant)
 
@@ -120,13 +124,22 @@ Workflows :
 
 Sans déploiement : le bot utilise directement ton lien reffpa (toujours OK pour convertir).
 
-## Croissance (ce que le code ne peut pas faire seul)
+## Croissance (produit + distribution)
 
-1. **WhatsApp Status / Communautés** — souvent #1 en Afrique de l’Ouest  
-2. **Boost Facebook payant** (5–10 € ciblé Togo/CI/SN) — l’organique ne pousse presque plus les liens gambling  
-3. **TikTok / Reels** « prono du jour » → lien bio = landing  
-4. **Invite 20–50 personnes/semaine** dans `@betandwin91` (amis, groupes foot)  
-5. **Note les FTD** du back-office 1xBet dans le dashboard (formulaire conversion)
+Déjà dans le code :
+- **`/resultats`** — archive publique des wins/losses  
+- **Landing** complète (CTAs, code promo, wins, pays)  
+- **File TikTok / WhatsApp** dans le dashboard (+ carte share générée)  
+- **`/invite/{code}`** parrainage  
+- **Pixels** GA4 / Meta / TikTok via env (`GA4_MEASUREMENT_ID`, `META_PIXEL_ID`, `TIKTOK_PIXEL_ID`)  
+- Posters avec **liens trackés** + repli affiche promo  
+
+Ce que le code ne peut pas faire seul :
+1. Poster 1 clip TikTok/Reels par jour (bio → `/landing?src=tiktok`)  
+2. Partager les cartes WhatsApp Status  
+3. Boost Facebook ciblé Togo/CI/SN  
+4. Inviter 20–50 personnes/semaine dans `@betandwin91`  
+5. Noter les FTD affiliés dans le dashboard (formulaire conversion + `click_id`)
 
 ## Conformité
 

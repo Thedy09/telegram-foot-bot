@@ -2,14 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import secrets
+import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import markdown
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
-from fastapi import Depends, FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi import Depends, FastAPI, Form, Header, HTTPException, Query, Request
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func
@@ -18,16 +20,33 @@ from zoneinfo import ZoneInfo
 
 from app.config import Settings, get_settings
 from app.data.markets import all_markets, get_market, markets_by_region, priority_markets
-from app.models.db import Click, ContentPost, Conversion, SessionLocal, WeeklyRun, get_db, init_db
+from app.models.db import (
+    Click,
+    ContentPost,
+    Conversion,
+    Referral,
+    SessionLocal,
+    WeeklyRun,
+    get_db,
+    init_db,
+)
 from app.services.content_generator import week_key_for
 from app.services.content_store import get_file_post, list_file_posts
 from app.services.guides_store import get_guide, list_guides
+from app.services.media_queue import (
+    generate_whatsapp_card,
+    list_affiches,
+    list_tiktok,
+    list_whatsapp,
+    resolve_media,
+)
+from app.services.tips_store import get_tip, list_tips, results_stats
 from app.services.weekly_campaign import run_weekly_campaign
 
 BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
-app = FastAPI(title="Affiliate Growth Engine", version="1.0.0")
+app = FastAPI(title="Affiliate Growth Engine", version="1.1.0")
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "templates" / "static")), name="static")
 
 scheduler: BackgroundScheduler | None = None
@@ -37,13 +56,37 @@ def _hash_ip(ip: str, secret: str) -> str:
     return hashlib.sha256(f"{secret}:{ip}".encode()).hexdigest()[:32]
 
 
+def _require_admin(
+    request: Request,
+    settings: Settings,
+    x_admin_token: str | None = None,
+    token: str | None = None,
+) -> None:
+    """Protège dashboard + API admin. En local (dev-secret) on laisse passer si host local."""
+    expected = settings.effective_admin_token
+    if not expected or expected == "dev-secret":
+        host = (request.client.host if request.client else "") or ""
+        if host in {"127.0.0.1", "::1", "localhost", "testclient"}:
+            return
+        # Render / prod sans token fort : on exige quand même le secret configuré
+    provided = (
+        x_admin_token
+        or token
+        or request.cookies.get("bw_admin")
+        or request.headers.get("authorization", "").removeprefix("Bearer ").strip()
+    )
+    if not expected:
+        raise HTTPException(status_code=503, detail="ADMIN_TOKEN / APP_SECRET non configuré")
+    if not provided or not secrets.compare_digest(str(provided), expected):
+        raise HTTPException(status_code=401, detail="Admin auth required")
+
+
 @app.on_event("startup")
 def on_startup() -> None:
     global scheduler
     init_db()
     settings = get_settings()
     scheduler = BackgroundScheduler(timezone=ZoneInfo(settings.content_tz))
-    # Chaque lundi 09:00 — génère + publie la campagne de la semaine
     scheduler.add_job(
         _scheduled_weekly,
         CronTrigger(day_of_week="mon", hour=9, minute=0, timezone=settings.content_tz),
@@ -72,8 +115,39 @@ def _base(settings: Settings) -> str:
     return settings.app_base_url.rstrip("/")
 
 
-def _track(settings: Settings, partner: str, src: str, campaign: str) -> str:
-    return f"{_base(settings)}/r/{partner}?src={src}&c={campaign}"
+def _track(settings: Settings, partner: str, src: str, campaign: str, ref: str = "") -> str:
+    url = f"{_base(settings)}/r/{partner}?src={src}&c={campaign}"
+    if ref:
+        url += f"&ref={ref}"
+    return url
+
+
+def _seo_ctx(
+    request: Request,
+    settings: Settings,
+    *,
+    meta_title: str,
+    meta_description: str,
+    canonical: str,
+    json_ld: str | None = None,
+    page_lang: str = "fr",
+    **extra,
+) -> dict:
+    return {
+        "request": request,
+        "brand": settings.brand_name,
+        "meta_title": meta_title,
+        "meta_description": meta_description,
+        "canonical": canonical,
+        "json_ld": json_ld,
+        "page_lang": page_lang,
+        "telegram": settings.telegram_public_url,
+        "promo_code": settings.promo_code,
+        "ga4_id": settings.ga4_measurement_id,
+        "meta_pixel_id": settings.meta_pixel_id,
+        "tiktok_pixel_id": settings.tiktok_pixel_id,
+        **extra,
+    }
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -83,9 +157,10 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
     markets = all_markets()
     meta_title = f"{brand} — 1xBet & BetWinner | Pronos et inscription sécurisée"
     meta_description = (
-        "BetandWin : inscription 1xBet et BetWinner, casino, code THD09, "
+        f"BetandWin : inscription 1xBet et BetWinner, casino, code {settings.promo_code}, "
         "Binance Pay sans frais sur BetWinner, et pronos pour l'Afrique et +40 pays."
     )
+    stats = results_stats()
     json_ld = json.dumps(
         {
             "@context": "https://schema.org",
@@ -93,38 +168,39 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
             "name": brand,
             "url": base + "/",
             "description": meta_description,
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": base + "/pays/{search_term_string}",
-                "query-input": "required name=search_term_string",
-            },
         },
         ensure_ascii=False,
     )
     return templates.TemplateResponse(
         "seo_home.html",
-        {
-            "request": request,
-            "brand": brand,
-            "meta_title": meta_title,
-            "meta_description": meta_description,
-            "canonical": base + "/",
-            "json_ld": json_ld,
-            "page_lang": "fr",
-            "priority": priority_markets(),
-            "markets": markets,
-            "by_region": markets_by_region(),
-            "url_1x": _track(settings, "1xbet", "seo-home", "hero"),
-            "url_bw": _track(settings, "betwinner", "seo-home", "hero"),
-            "telegram": "https://t.me/betandwin91",
-            "promo_code": "THD09",
-        },
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=meta_title,
+            meta_description=meta_description,
+            canonical=base + "/",
+            json_ld=json_ld,
+            priority=priority_markets(),
+            markets=markets,
+            by_region=markets_by_region(),
+            url_1x=_track(settings, "1xbet", "seo-home", "hero"),
+            url_bw=_track(settings, "betwinner", "seo-home", "hero"),
+            stats=stats,
+        ),
     )
 
 
 @app.get("/dashboard", response_class=HTMLResponse)
-def dashboard(request: Request, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
+def dashboard(
+    request: Request,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    token: str | None = Query(default=None),
+):
+    _require_admin(request, settings, x_admin_token, token)
     since = datetime.utcnow() - timedelta(days=30)
+    # cookie posé plus bas si token query valide
     clicks = db.query(func.count(Click.id)).filter(Click.created_at >= since).scalar() or 0
     conversions = db.query(func.count(Conversion.id)).filter(Conversion.created_at >= since).scalar() or 0
     revenue = db.query(func.coalesce(func.sum(Conversion.revenue), 0.0)).filter(
@@ -145,12 +221,11 @@ def dashboard(request: Request, db: Session = Depends(get_db), settings: Setting
         .limit(8)
         .all()
     )
-    recent_posts = (
-        db.query(ContentPost).order_by(ContentPost.created_at.desc()).limit(12).all()
-    )
+    recent_posts = db.query(ContentPost).order_by(ContentPost.created_at.desc()).limit(12).all()
     last_run = db.query(WeeklyRun).order_by(WeeklyRun.created_at.desc()).first()
+    referrals = db.query(Referral).order_by(Referral.clicks.desc()).limit(12).all()
 
-    return templates.TemplateResponse(
+    resp = templates.TemplateResponse(
         "dashboard.html",
         {
             "request": request,
@@ -165,8 +240,18 @@ def dashboard(request: Request, db: Session = Depends(get_db), settings: Setting
             "last_run": last_run,
             "base_url": settings.app_base_url,
             "telegram_ok": bool(settings.telegram_bot_token and settings.telegram_channel_id),
+            "tiktok_queue": list_tiktok(15),
+            "whatsapp_queue": list_whatsapp(10),
+            "affiches_queue": list_affiches(10),
+            "referrals": referrals,
+            "promo_code": settings.promo_code,
         },
     )
+    provided = token or x_admin_token
+    expected = settings.effective_admin_token
+    if provided and expected and secrets.compare_digest(str(provided), expected):
+        resp.set_cookie("bw_admin", expected, max_age=60 * 60 * 24 * 14, httponly=True, samesite="lax")
+    return resp
 
 
 @app.get("/pays", response_class=HTMLResponse)
@@ -174,19 +259,17 @@ def seo_countries(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
     return templates.TemplateResponse(
         "seo_countries.html",
-        {
-            "request": request,
-            "brand": settings.brand_name,
-            "meta_title": "Pays 1xBet & BetWinner — liste complète des marchés",
-            "meta_description": (
+        _seo_ctx(
+            request,
+            settings,
+            meta_title="Pays 1xBet & BetWinner — liste complète des marchés",
+            meta_description=(
                 "Découvre tous les pays où tu peux t'inscrire à 1xBet et BetWinner "
                 "via mon lien affilié : Afrique, Asie, Amérique latine…"
             ),
-            "canonical": f"{base}/pays",
-            "by_region": markets_by_region(),
-            "page_lang": "fr",
-            "json_ld": None,
-        },
+            canonical=f"{base}/pays",
+            by_region=markets_by_region(),
+        ),
     )
 
 
@@ -204,7 +287,7 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
     )
     meta_description = (
         f"Bonus 1xBet {market.name} et BetWinner {market.name}. "
-        f"Inscription rapide, code promo THD09, pronos gratuits. Devise {market.currency}."
+        f"Inscription rapide, code promo {settings.promo_code}, pronos gratuits. Devise {market.currency}."
     )
     faq = [
         (
@@ -214,7 +297,7 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
         ),
         (
             f"BetWinner fonctionne-t-il au {market.name} ?",
-            f"Oui — utilise mon lien BetWinner et le code THD09 si le champ code promo apparaît.",
+            f"Oui — utilise mon lien BetWinner et le code {settings.promo_code} si le champ code promo apparaît.",
         ),
         (
             "Quel bookmaker choisir ?",
@@ -243,49 +326,44 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
     related = [m for m in all_markets() if m.region == market.region and m.slug != market.slug][:8]
     return templates.TemplateResponse(
         "seo_country.html",
-        {
-            "request": request,
-            "brand": brand,
-            "market": market,
-            "h1": h1,
-            "intro": intro,
-            "meta_title": f"{h1} | {brand}",
-            "meta_description": meta_description,
-            "canonical": f"{base}/pays/{market.slug}",
-            "url_1x": _track(settings, "1xbet", "seo-country", market.slug),
-            "url_bw": _track(settings, "betwinner", "seo-country", market.slug),
-            "promo_code": "THD09",
-            "faq": faq,
-            "related": related,
-            "json_ld": json_ld,
-            "page_lang": "fr" if market.lang == "fr" else "en",
-            "og_locale": "fr_FR" if market.lang == "fr" else "en_US",
-        },
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{h1} | {brand}",
+            meta_description=meta_description,
+            canonical=f"{base}/pays/{market.slug}",
+            json_ld=json_ld,
+            page_lang="fr" if market.lang == "fr" else "en",
+            market=market,
+            h1=h1,
+            intro=intro,
+            url_1x=_track(settings, "1xbet", "seo-country", market.slug),
+            url_bw=_track(settings, "betwinner", "seo-country", market.slug),
+            faq=faq,
+            related=related,
+            og_locale="fr_FR" if market.lang == "fr" else "en_US",
+        ),
     )
 
 
 @app.get("/guides", response_class=HTMLResponse)
 def guides_index(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
-    guides = list_guides()
     return templates.TemplateResponse(
         "guides.html",
-        {
-            "request": request,
-            "brand": settings.brand_name,
-            "guides": guides,
-            "meta_title": f"Guides 1xBet & BetWinner — tutoriel, casino, Binance Pay | {settings.brand_name}",
-            "meta_description": (
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Guides 1xBet & BetWinner — tutoriel, casino, Binance Pay | {settings.brand_name}",
+            meta_description=(
                 "Tutoriel d'inscription, avantages 1xBet et BetWinner, casino en ligne, "
-                "et recharge BetWinner avec Binance Pay sans frais. Code THD09."
+                f"et recharge BetWinner avec Binance Pay sans frais. Code {settings.promo_code}."
             ),
-            "canonical": f"{base}/guides",
-            "url_1x": _track(settings, "1xbet", "guides", "index"),
-            "url_bw": _track(settings, "betwinner", "guides", "index"),
-            "promo_code": "THD09",
-            "json_ld": None,
-            "page_lang": "fr",
-        },
+            canonical=f"{base}/guides",
+            guides=list_guides(),
+            url_1x=_track(settings, "1xbet", "guides", "index"),
+            url_bw=_track(settings, "betwinner", "guides", "index"),
+        ),
     )
 
 
@@ -299,22 +377,19 @@ def guide_detail(slug: str, request: Request, settings: Settings = Depends(get_s
     related = [g for g in list_guides() if g.slug != slug][:4]
     return templates.TemplateResponse(
         "guide_detail.html",
-        {
-            "request": request,
-            "brand": settings.brand_name,
-            "guide": guide,
-            "html_body": html_body,
-            "related": related,
-            "meta_title": f"{guide.title} | {settings.brand_name}",
-            "meta_description": guide.description
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{guide.title} | {settings.brand_name}",
+            meta_description=guide.description
             or f"{guide.title} — guides BetandWin 1xBet & BetWinner.",
-            "canonical": f"{base}/guides/{guide.slug}",
-            "url_1x": _track(settings, "1xbet", "guide", guide.slug),
-            "url_bw": _track(settings, "betwinner", "guide", guide.slug),
-            "promo_code": "THD09",
-            "json_ld": None,
-            "page_lang": "fr",
-        },
+            canonical=f"{base}/guides/{guide.slug}",
+            guide=guide,
+            html_body=html_body,
+            related=related,
+            url_1x=_track(settings, "1xbet", "guide", guide.slug),
+            url_bw=_track(settings, "betwinner", "guide", guide.slug),
+        ),
     )
 
 
@@ -323,27 +398,25 @@ def seo_1xbet(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
     return templates.TemplateResponse(
         "seo_brand.html",
-        {
-            "request": request,
-            "brand": settings.brand_name,
-            "h1": "Bonus 1xBet — inscription via mon lien partenaire",
-            "intro": (
-                "1xBet est l’un de mes deux partenaires officiels (avec BetWinner). "
-                "Choisis ton pays, crée ton compte via mon lien et profite du bonus bienvenue."
-            ),
-            "meta_title": "Bonus 1xBet — lien partenaire & inscription par pays",
-            "meta_description": (
+        _seo_ctx(
+            request,
+            settings,
+            meta_title="Bonus 1xBet — lien partenaire & inscription par pays",
+            meta_description=(
                 "Lien d'affiliation 1xBet, bonus bienvenue et guide d'inscription "
                 "pour Togo, CI, Sénégal, Nigeria et +40 pays."
             ),
-            "canonical": f"{base}/bonus-1xbet",
-            "cta_url": _track(settings, "1xbet", "seo-brand", "1xbet"),
-            "cta_label": "Ouvrir 1xBet",
-            "priority": priority_markets(),
-            "promo_code": None,
-            "json_ld": None,
-            "page_lang": "fr",
-        },
+            canonical=f"{base}/bonus-1xbet",
+            h1="Bonus 1xBet — inscription via mon lien partenaire",
+            intro=(
+                "1xBet est l’un de mes deux partenaires officiels (avec BetWinner). "
+                "Choisis ton pays, crée ton compte via mon lien et profite du bonus bienvenue."
+            ),
+            cta_url=_track(settings, "1xbet", "seo-brand", "1xbet"),
+            cta_label="Ouvrir 1xBet",
+            priority=priority_markets(),
+            promo_code=None,
+        ),
     )
 
 
@@ -352,43 +425,219 @@ def seo_betwinner(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
     return templates.TemplateResponse(
         "seo_brand.html",
-        {
-            "request": request,
-            "brand": settings.brand_name,
-            "h1": "Bonus BetWinner — code promo THD09",
-            "intro": (
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Bonus BetWinner — code {settings.promo_code} & Binance Pay sans frais",
+            meta_description=(
+                f"Code promo BetWinner {settings.promo_code}, Binance Pay sans frais, casino et sport. "
+                "Lien partenaire pour Togo, Afrique de l'Ouest, Nigeria…"
+            ),
+            canonical=f"{base}/bonus-betwinner",
+            h1=f"Bonus BetWinner — code promo {settings.promo_code}",
+            intro=(
                 "BetWinner est mon partenaire au même niveau que 1xBet. "
-                "Inscris-toi via mon lien, utilise le code THD09, "
+                f"Inscris-toi via mon lien, utilise le code {settings.promo_code}, "
                 "et recharge avec Binance Pay sans frais quand l’option est disponible. "
                 "Sport et casino sur le même compte."
             ),
-            "meta_title": "Bonus BetWinner — code THD09 & Binance Pay sans frais",
-            "meta_description": (
-                "Code promo BetWinner THD09, Binance Pay sans frais, casino et sport. "
-                "Lien partenaire pour Togo, Afrique de l'Ouest, Nigeria…"
-            ),
-            "canonical": f"{base}/bonus-betwinner",
-            "cta_url": _track(settings, "betwinner", "seo-brand", "betwinner"),
-            "cta_label": "Ouvrir BetWinner",
-            "priority": priority_markets(),
-            "promo_code": "THD09",
-            "json_ld": None,
-            "page_lang": "fr",
-        },
+            cta_url=_track(settings, "betwinner", "seo-brand", "betwinner"),
+            cta_label="Ouvrir BetWinner",
+            priority=priority_markets(),
+        ),
     )
 
 
 @app.get("/landing", response_class=HTMLResponse)
-def landing(request: Request, settings: Settings = Depends(get_settings)):
+def landing(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+    src: str = "landing",
+    c: str = "hero",
+    ref: str = "",
+):
+    base = _base(settings)
+    stats = results_stats()
+    src = (src or "landing")[:64]
+    campaign = (c or "hero")[:128]
     return templates.TemplateResponse(
         "landing.html",
-        {
-            "request": request,
-            "brand": settings.brand_name,
-            "url_1x": _track(settings, "1xbet", "landing", "hero"),
-            "url_bw": _track(settings, "betwinner", "landing", "hero"),
-        },
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{settings.brand_name} — Bonus 1xBet & BetWinner + pronos gratuits",
+            meta_description=(
+                f"Inscris-toi sur 1xBet ou BetWinner (code {settings.promo_code}), "
+                "rejoins Telegram pour les pronos validés et joue responsable."
+            ),
+            canonical=f"{base}/landing",
+            url_1x=_track(settings, "1xbet", src, campaign, ref),
+            url_bw=_track(settings, "betwinner", src, campaign, ref),
+            stats=stats,
+            recent_wins=stats.get("recent_wins") or [],
+            priority=priority_markets()[:8],
+            src=src,
+            campaign=campaign,
+            ref=ref,
+        ),
     )
+
+
+@app.get("/resultats", response_class=HTMLResponse)
+def resultats_index(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    stats = results_stats()
+    tips = list_tips(settled_only=True, limit=40)
+    return templates.TemplateResponse(
+        "resultats.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Pronos validés & résultats — {settings.brand_name}",
+            meta_description=(
+                f"Archives des pronos BetandWin : {stats['n_wins']} wins / "
+                f"{stats['n_settled']} settled · taux {stats['hit_rate']}%."
+            ),
+            canonical=f"{base}/resultats",
+            tips=tips,
+            stats=stats,
+            url_1x=_track(settings, "1xbet", "resultats", "index"),
+            url_bw=_track(settings, "betwinner", "resultats", "index"),
+        ),
+    )
+
+
+@app.get("/resultats/{tip_id}", response_class=HTMLResponse)
+def resultats_detail(tip_id: str, request: Request, settings: Settings = Depends(get_settings)):
+    tip = get_tip(tip_id)
+    if not tip:
+        return HTMLResponse("Prono introuvable", status_code=404)
+    base = _base(settings)
+    title = f"{tip.home} vs {tip.away} — {tip.selection_label}"
+    status_label = "Validé ✅" if tip.won else ("Perdu" if (tip.result or tip.status) == "lost" else tip.status)
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": title,
+            "datePublished": tip.created_at or tip.date,
+            "dateModified": tip.validated_at or tip.created_at or tip.date,
+            "author": {"@type": "Organization", "name": settings.brand_name},
+            "description": f"{status_label} · {tip.score_label or ''}",
+        },
+        ensure_ascii=False,
+    )
+    return templates.TemplateResponse(
+        "resultat_detail.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{title} | {settings.brand_name}",
+            meta_description=f"Résultat prono : {status_label}. {tip.score_label or tip.competition}",
+            canonical=f"{base}/resultats/{tip.id}",
+            json_ld=json_ld,
+            tip=tip,
+            status_label=status_label,
+            url_1x=_track(settings, "1xbet", "resultats", tip.id[:40]),
+            url_bw=_track(settings, "betwinner", "resultats", tip.id[:40]),
+        ),
+    )
+
+
+@app.get("/jeu-responsable", response_class=HTMLResponse)
+def jeu_responsable(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "legal_page.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Jeu responsable — {settings.brand_name}",
+            meta_description="Conseils de jeu responsable, 18+, limites et ressources d'aide.",
+            canonical=f"{base}/jeu-responsable",
+            page_title="Jeu responsable",
+            page_body=(
+                "<p>Les paris sportifs comportent des risques. Interdit aux mineurs (18+).</p>"
+                "<ul>"
+                "<li>Fixe un budget avant de jouer et ne le dépasse jamais.</li>"
+                "<li>Ne mise jamais pour récupérer une perte.</li>"
+                "<li>Fais des pauses ; le jeu ne doit pas remplacer tes priorités.</li>"
+                "<li>Utilise les outils de limite / auto-exclusion de ton bookmaker.</li>"
+                "</ul>"
+                "<p>Si tu sens une perte de contrôle, parle à un proche et contacte des "
+                "ressources d’aide locales. BetandWin fournit des analyses et des liens "
+                "affiliés — jamais un encouragement à jouer au-delà de tes moyens.</p>"
+            ),
+        ),
+    )
+
+
+@app.get("/conditions", response_class=HTMLResponse)
+def conditions(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "legal_page.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Conditions — {settings.brand_name}",
+            meta_description="Conditions d'utilisation et mentions affiliées BetandWin.",
+            canonical=f"{base}/conditions",
+            page_title="Conditions d'utilisation",
+            page_body=(
+                "<p>BetandWin est un média d’affiliation et de conseils sportifs. "
+                "Les liens vers 1xBet et BetWinner sont des liens partenaires : "
+                "nous pouvons percevoir une commission si tu t’inscris.</p>"
+                "<p>Les bonus, cotes et disponibilités dépendent du bookmaker et de ton pays. "
+                "Vérifie toujours les conditions sur le site officiel avant de déposer.</p>"
+                "<p>Le contenu (pronos, analyses) est informatif / divertissement — "
+                "aucun gain n’est garanti.</p>"
+                f"<p>Contact : <a href='mailto:{settings.contact_email}'>{settings.contact_email}</a></p>"
+            ),
+        ),
+    )
+
+
+@app.get("/contact", response_class=HTMLResponse)
+def contact(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "legal_page.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Contact — {settings.brand_name}",
+            meta_description="Contacter BetandWin (Telegram, email).",
+            canonical=f"{base}/contact",
+            page_title="Contact",
+            page_body=(
+                f"<p>Telegram : <a href='{settings.telegram_public_url}'>{settings.telegram_public_url}</a></p>"
+                f"<p>Email : <a href='mailto:{settings.contact_email}'>{settings.contact_email}</a></p>"
+                "<p>Pour les inscriptions et le support compte bookmaker, "
+                "passe par le service client 1xBet ou BetWinner.</p>"
+            ),
+        ),
+    )
+
+
+@app.get("/invite/{code}")
+def invite(code: str, request: Request, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
+    """Lien de parrainage → landing trackée."""
+    clean = re_code(code)
+    row = db.query(Referral).filter(Referral.code == clean).first()
+    if row is None:
+        row = Referral(code=clean, label=clean)
+        db.add(row)
+    row.clicks = int(row.clicks or 0) + 1
+    db.commit()
+    return RedirectResponse(f"/landing?src=ref&c={clean}&ref={clean}", status_code=302)
+
+
+def re_code(code: str) -> str:
+    import re
+
+    c = re.sub(r"[^a-zA-Z0-9_-]", "", code or "")[:64]
+    return c or "ami"
 
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
@@ -399,6 +648,7 @@ def robots(settings: Settings = Depends(get_settings)):
         "Allow: /\n"
         "Disallow: /dashboard\n"
         "Disallow: /api/\n"
+        "Disallow: /media/\n"
         f"Sitemap: {base}/sitemap.xml\n"
     )
 
@@ -412,13 +662,21 @@ def sitemap(settings: Settings = Depends(get_settings)):
         ("/guides", "0.95", "weekly"),
         ("/bonus-1xbet", "0.9", "weekly"),
         ("/bonus-betwinner", "0.9", "weekly"),
-        ("/landing", "0.8", "weekly"),
-        ("/posts", "0.7", "daily"),
+        ("/landing", "0.85", "weekly"),
+        ("/posts", "0.8", "daily"),
+        ("/resultats", "0.9", "daily"),
+        ("/jeu-responsable", "0.5", "monthly"),
+        ("/conditions", "0.4", "monthly"),
+        ("/contact", "0.4", "monthly"),
     ]
     for g in list_guides():
         urls.append((f"/guides/{g.slug}", "0.85", "weekly"))
     for m in all_markets():
         urls.append((f"/pays/{m.slug}", "0.8", "weekly"))
+    for p in list_file_posts(200):
+        urls.append((f"/posts/{p.slug}", "0.75", "weekly"))
+    for t in list_tips(settled_only=True, limit=100):
+        urls.append((f"/resultats/{t.id}", "0.7", "weekly"))
     today = datetime.utcnow().strftime("%Y-%m-%d")
     body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -443,6 +701,7 @@ def redirect_partner(
     request: Request,
     src: str = "direct",
     c: str = "organic",
+    ref: str = "",
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
 ):
@@ -451,44 +710,54 @@ def redirect_partner(
     except ValueError:
         return RedirectResponse("/", status_code=302)
 
+    click_id = uuid.uuid4().hex
     ip = request.client.host if request.client else ""
+    ref_code = re_code(ref) if ref else None
     db.add(
         Click(
+            click_id=click_id,
             partner=partner.lower(),
             source=src[:64],
             campaign=c[:128],
+            ref_code=ref_code,
             ip_hash=_hash_ip(ip, settings.app_secret) if ip else None,
             user_agent=(request.headers.get("user-agent") or "")[:500],
         )
     )
+    if ref_code:
+        row = db.query(Referral).filter(Referral.code == ref_code).first()
+        if row:
+            row.clicks = int(row.clicks or 0) + 1
     db.commit()
-    # UTM pour analytics bookmaker si supporté
+
     sep = "&" if "?" in dest else "?"
-    dest = f"{dest}{sep}utm_source={src}&utm_campaign={c}&utm_medium=affiliate"
-    return RedirectResponse(dest, status_code=302)
+    dest = f"{dest}{sep}utm_source={src}&utm_campaign={c}&utm_medium=affiliate&bw_click={click_id}"
+    response = RedirectResponse(dest, status_code=302)
+    response.set_cookie(
+        "bw_click",
+        click_id,
+        max_age=60 * 60 * 24 * 30,
+        httponly=True,
+        samesite="lax",
+    )
+    return response
 
 
 @app.get("/posts", response_class=HTMLResponse)
 def list_posts(request: Request, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
-    # Priorité aux .md versionnés (fiable sur Render) ; fallback SQLite local
     file_posts = list_file_posts(60)
-    if file_posts:
-        posts = file_posts
-    else:
-        posts = db.query(ContentPost).order_by(ContentPost.created_at.desc()).limit(50).all()
+    posts = file_posts or db.query(ContentPost).order_by(ContentPost.created_at.desc()).limit(50).all()
     base = _base(settings)
     return templates.TemplateResponse(
         "posts.html",
-        {
-            "request": request,
-            "posts": posts,
-            "brand": settings.brand_name,
-            "meta_title": f"Pronos & analyses — {settings.brand_name}",
-            "meta_description": "Pronos foot et analyses BetandWin avec liens 1xBet et BetWinner.",
-            "canonical": f"{base}/posts",
-            "json_ld": None,
-            "page_lang": "fr",
-        },
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"Pronos & analyses — {settings.brand_name}",
+            meta_description="Pronos foot et analyses BetandWin avec liens 1xBet et BetWinner.",
+            canonical=f"{base}/posts",
+            posts=posts,
+        ),
     )
 
 
@@ -508,21 +777,96 @@ def view_post(
     partner = getattr(post, "partner", None) or "1xbet"
     base = _base(settings)
     title = getattr(post, "title", post.slug)
+    published = getattr(post, "published_at", None) or getattr(post, "created_at", None)
+    date_str = published.isoformat() if hasattr(published, "isoformat") else str(published or "")
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": title,
+            "datePublished": date_str,
+            "author": {"@type": "Organization", "name": settings.brand_name},
+            "mainEntityOfPage": f"{base}/posts/{post.slug}",
+            "description": f"Prono et analyse : {title}",
+        },
+        ensure_ascii=False,
+    )
     return templates.TemplateResponse(
         "post_detail.html",
-        {
-            "request": request,
-            "post": post,
-            "html_body": html_body,
-            "brand": settings.brand_name,
-            "cta": f"{base}/r/{partner}?src=blog&c={post.slug}",
-            "meta_title": f"{title} — {settings.brand_name}",
-            "meta_description": f"Prono et analyse : {title}",
-            "canonical": f"{base}/posts/{post.slug}",
-            "json_ld": None,
-            "page_lang": "fr",
-        },
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{title} — {settings.brand_name}",
+            meta_description=f"Prono et analyse : {title}",
+            canonical=f"{base}/posts/{post.slug}",
+            json_ld=json_ld,
+            post=post,
+            html_body=html_body,
+            cta=f"{base}/r/{partner}?src=blog&c={post.slug}",
+        ),
     )
+
+
+@app.get("/media/{kind}/{name}")
+def media_download(
+    kind: str,
+    name: str,
+    request: Request,
+    settings: Settings = Depends(get_settings),
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    token: str | None = Query(default=None),
+):
+    _require_admin(request, settings, x_admin_token, token)
+    path = resolve_media(kind, name)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Media not found")
+    return FileResponse(path, filename=path.name)
+
+
+@app.post("/api/share/whatsapp")
+def api_whatsapp_card(
+    request: Request,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    token: str | None = Query(default=None),
+):
+    _require_admin(request, settings, x_admin_token, token)
+    path = generate_whatsapp_card(settings.promo_code, settings.brand_name)
+    if path is None:
+        raise HTTPException(status_code=500, detail="Génération affiche impossible (Pillow ?)")
+    accept = request.headers.get("accept", "")
+    if "text/html" in accept:
+        return RedirectResponse("/dashboard?ok=whatsapp", status_code=303)
+    return {
+        "ok": True,
+        "path": str(path),
+        "download": f"/media/whatsapp/{path.name}",
+        "landing": f"{_base(settings)}/landing?src=whatsapp&c=share",
+    }
+
+
+@app.post("/api/referrals")
+def api_create_referral(
+    request: Request,
+    code: str = Form(...),
+    label: str = Form(""),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    token: str | None = Query(default=None),
+):
+    _require_admin(request, settings, x_admin_token, token)
+    clean = re_code(code)
+    row = db.query(Referral).filter(Referral.code == clean).first()
+    if row is None:
+        row = Referral(code=clean, label=label or clean)
+        db.add(row)
+        db.commit()
+    invite_url = f"{_base(settings)}/invite/{clean}"
+    if "application/x-www-form-urlencoded" in (request.headers.get("content-type") or ""):
+        return RedirectResponse("/dashboard?ok=referral", status_code=303)
+    return {"ok": True, "code": clean, "url": invite_url}
 
 
 @app.post("/api/weekly/run")
@@ -532,7 +876,10 @@ def api_weekly_run(
     force: str = Form("false"),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    token: str | None = Query(default=None),
 ):
+    _require_admin(request, settings, x_admin_token, token)
     result = run_weekly_campaign(
         db,
         settings,
@@ -555,29 +902,38 @@ def api_add_conversion(
     player_ref: str = Form(""),
     source: str = Form("manual"),
     campaign: str = Form("organic"),
+    click_id: str = Form(""),
     note: str = Form(""),
     db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+    token: str | None = Query(default=None),
 ):
+    _require_admin(request, settings, x_admin_token, token)
+    cid = (click_id or request.cookies.get("bw_click") or "").strip() or None
+    if cid:
+        prev = db.query(Click).filter(Click.click_id == cid).first()
+        if prev:
+            source = source if source != "manual" else prev.source
+            campaign = campaign if campaign != "organic" else prev.campaign
+            if not partner:
+                partner = prev.partner
     row = Conversion(
         partner=partner.lower(),
         revenue=revenue,
         player_ref=player_ref,
         source=source,
         campaign=campaign,
+        click_id=cid,
         note=note or None,
     )
     db.add(row)
     db.commit()
     if "application/x-www-form-urlencoded" in (request.headers.get("content-type") or ""):
         return RedirectResponse("/dashboard?ok=conversion", status_code=303)
-    return {"ok": True, "id": row.id}
+    return {"ok": True, "id": row.id, "click_id": cid}
 
 
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health():
-    """Liveness pour Render + UptimeRobot.
-
-    UptimeRobot (plan gratuit) envoie un HEAD par défaut sur les monitors HTTP.
-    Sans HEAD → 405 Method Not Allowed → moniteur « Down » alors que GET marche.
-    """
     return {"status": "ok", "week": week_key_for()}

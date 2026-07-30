@@ -121,11 +121,17 @@ def collect_week_stats(ref: datetime | None = None) -> dict[str, Any]:
     hit_rate = round(100 * len(wins) / settled, 1) if settled else 0.0
 
     brand = _cfg().get("brand_name") or "BetandWin"
+    promo_code = (
+        (_cfg().get("partners") or {}).get("betwinner", {}).get("promo_code")
+        or _cfg().get("promo_code")
+        or ""
+    )
     return {
         "week_key": week_key(ref or _now()),
         "start": start.strftime("%d/%m"),
         "end": end.strftime("%d/%m"),
         "brand": brand,
+        "promo_code": promo_code,
         "total": len(in_week),
         "wins": wins,
         "losses": losses,

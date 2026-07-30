@@ -1,44 +1,34 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from typing import Literal
+from pathlib import Path
+from typing import Any, Literal
 
 from app.config import Settings
 
 Partner = Literal["1xbet", "betwinner"]
 
-LEAGUES = [
-    ("Ligue 1", "France"),
-    ("Premier League", "Angleterre"),
-    ("La Liga", "Espagne"),
-    ("Serie A", "Italie"),
-    ("Bundesliga", "Allemagne"),
-    ("CAF Champions League", "Afrique"),
-    ("Ligue des Champions", "Europe"),
-    ("Botola Pro", "Maroc"),
-    ("Ligue 1 Côte d'Ivoire", "Côte d'Ivoire"),
-    ("Ligue Pro Sénégal", "Sénégal"),
-]
+ROOT = Path(__file__).resolve().parents[2]
+FIXTURES_PATH = ROOT / "bot" / "fixtures.json"
 
-MATCH_TEMPLATES = [
-    ("{home} vs {away}", "{home}", "{away}"),
+# Repli si fixtures.json vide / indisponible
+LEAGUES = [
+    ("Match amical clubs", "Amical"),
+    ("Premier League", "Angleterre"),
+    ("Ligue 1", "France"),
+    ("CAF Champions League", "Afrique"),
 ]
 
 TEAMS = {
-    "France": ["PSG", "Marseille", "Lyon", "Monaco", "Lille", "Nice"],
+    "Amical": ["PSV", "Ajax", "Galatasaray", "Fenerbahce", "Benfica", "Porto"],
     "Angleterre": ["Arsenal", "Man City", "Liverpool", "Chelsea", "Tottenham", "Newcastle"],
-    "Espagne": ["Real Madrid", "Barcelone", "Atlético", "Seville", "Real Sociedad"],
-    "Italie": ["Inter", "Milan", "Juventus", "Napoli", "Roma", "Lazio"],
-    "Allemagne": ["Bayern", "Dortmund", "Leipzig", "Leverkusen", "Frankfurt"],
+    "France": ["PSG", "Marseille", "Lyon", "Monaco", "Lille", "Nice"],
     "Afrique": ["Al Ahly", "Espérance", "Wydad", "Mamelodi Sundowns", "TP Mazembe"],
-    "Europe": ["Real Madrid", "Man City", "Bayern", "PSG", "Inter", "Arsenal"],
-    "Maroc": ["Wydad", "Raja", "AS FAR", "RS Berkane", "FUS Rabat"],
-    "Côte d'Ivoire": ["ASEC Mimosas", "Africa Sports", "Stade d'Abidjan", "SOA"],
-    "Sénégal": ["Génération Foot", "ASC Jaraaf", "Teungueth FC", "Casa Sports"],
 }
 
 ANGLES = [
@@ -53,7 +43,7 @@ ANGLES = [
 
 CTA_LINES = {
     "1xbet": "Inscription rapide + bonus bienvenue via mon lien partenaire 1xBet.",
-    "betwinner": "Profite du bonus BetWinner et des cotes boostées via mon lien affilié.",
+    "betwinner": "Profite du bonus BetWinner (code THD09) via mon lien affilié.",
 }
 
 
@@ -86,11 +76,53 @@ def _seeded_rng(week_key: str, index: int) -> random.Random:
     return random.Random(seed)
 
 
-def _pick_fixture(rng: random.Random) -> tuple[str, str, str, str]:
+def _load_real_fixtures() -> list[dict[str, Any]]:
+    if not FIXTURES_PATH.exists():
+        return []
+    try:
+        data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    matches = data.get("matches") if isinstance(data, dict) else data
+    if not isinstance(matches, list):
+        return []
+    out = []
+    for m in matches:
+        if not isinstance(m, dict):
+            continue
+        if m.get("tbd"):
+            continue
+        home, away = m.get("home"), m.get("away")
+        if not home or not away:
+            continue
+        # Exclure scores déjà joués si statut completed
+        status = m.get("status") or {}
+        if isinstance(status, dict) and status.get("completed"):
+            continue
+        out.append(m)
+    return out
+
+
+def _pick_fixture(rng: random.Random, real: list[dict[str, Any]] | None = None) -> tuple[str, str, str, str, str]:
+    """Retourne league, country/market, home, away, date_label."""
+    real = real if real is not None else _load_real_fixtures()
+    if real:
+        m = rng.choice(real)
+        league = str(m.get("stage") or m.get("competition") or m.get("source") or "Football")
+        country = str(m.get("source") or "calendrier")
+        home = str(m["home"])
+        away = str(m["away"])
+        date_label = ""
+        if m.get("date"):
+            date_label = str(m["date"])
+            if m.get("time"):
+                date_label += f" {m['time']}"
+        return league, country, home, away, date_label or "prochainement"
+
     league, country = rng.choice(LEAGUES)
     pool = TEAMS[country]
     home, away = rng.sample(pool, 2)
-    return league, country, home, away
+    return league, country, home, away, "semaine en cours"
 
 
 def generate_post(
@@ -98,13 +130,18 @@ def generate_post(
     week_key: str,
     index: int,
     partner: Partner | None = None,
+    real_fixtures: list[dict[str, Any]] | None = None,
 ) -> GeneratedPost:
     rng = _seeded_rng(week_key, index)
-    league, country, home, away = _pick_fixture(rng)
+    league, country, home, away, date_label = _pick_fixture(rng, real_fixtures)
     angle = ANGLES[index % len(ANGLES)]
     partner = partner or rng.choice(["1xbet", "betwinner"])  # type: ignore[assignment]
     day_offset = index % 7
-    publish_day = datetime.strptime(week_key + "-1", "%G-W%V-%u") + timedelta(days=day_offset)
+    try:
+        publish_day = datetime.strptime(week_key + "-1", "%G-W%V-%u") + timedelta(days=day_offset)
+        publish_str = publish_day.strftime("%d/%m/%Y")
+    except ValueError:
+        publish_str = date_label
 
     title = f"{home} vs {away} — {angle.title()} ({league})"
     slug = _slugify(f"{week_key}-{home}-vs-{away}-{angle}")
@@ -112,26 +149,34 @@ def generate_post(
     tip_type = rng.choice(
         [
             f"Double chance {home} ou nul",
-            f"Over 2.5 buts",
-            f"Les deux équipes marquent (BTTS)",
+            "Over 2.5 buts",
+            "Les deux équipes marquent (BTTS)",
             f"Victoire {home}",
-            f"Under 3.5 buts",
+            "Under 3.5 buts",
         ]
     )
     confidence = rng.choice(["moyenne", "bonne", "élevée"])
     markets = ", ".join(settings.markets)
+    code = settings.promo_code or "THD09"
 
-    track_1x = f"{settings.app_base_url}/r/1xbet?src=content&c={slug}"
-    track_bw = f"{settings.app_base_url}/r/betwinner?src=content&c={slug}"
+    track_1x = f"{settings.app_base_url.rstrip('/')}/r/1xbet?src=content&c={slug}"
+    track_bw = f"{settings.app_base_url.rstrip('/')}/r/betwinner?src=content&c={slug}"
     primary = track_1x if partner == "1xbet" else track_bw
+
+    real_note = (
+        f"Calendrier réel ({country}) — coup d'envoi indicatif **{date_label}**."
+        if real_fixtures or _load_real_fixtures()
+        else f"Fenêtre éditoriale autour du **{publish_str}**."
+    )
 
     body = f"""# {title}
 
-> Contenu automatisé — semaine {week_key} · marché cible: {markets}
+> Contenu BetandWin — semaine {week_key} · marchés : {markets}
 
 ## Contexte
-Match de **{league}** ({country}) prévu autour du **{publish_day.strftime('%d/%m/%Y')}**.
-Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Cameroun…).
+Match **{league}** : **{home}** vs **{away}**.
+{real_note}
+Analyse orientée lecteurs Afrique francophone (Togo, Côte d'Ivoire, Sénégal, Cameroun…).
 
 ## Pronostic principal
 - **Sélection:** {tip_type}
@@ -142,18 +187,20 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 1. Forme récente et motivation des deux équipes.
 2. Historique des confrontations et style de jeu.
 3. Lecture des cotes pour trouver une value éventuelle.
-4. Gestion de mise: 1–2% de la bankroll max.
+4. Gestion de mise : 1–2% de la bankroll max.
 
 ## Où parier ?
 **{partner.upper()}** — {CTA_LINES[partner]}
 
 👉 [Ouvrir mon lien sécurisé]({primary})
 
+Code promo BetWinner : **{code}**
+
 ### Comparatif rapide
 | Bookmaker | Lien tracké |
 |-----------|-------------|
 | 1xBet | [S'inscrire]({track_1x}) |
-| BetWinner | [S'inscrire]({track_bw}) |
+| BetWinner | [S'inscrire]({track_bw}) · code {code} |
 
 ## Message Telegram (prêt à poster)
 ⚽ **{home} vs {away}** ({league})
@@ -162,6 +209,7 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 
 💸 Bonus via mon lien:
 {primary}
+🎟 Code BetWinner: {code}
 
 ⚠️ Jouer responsable. 18+ seulement. Ne mise jamais plus que tu peux perdre.
 
@@ -187,10 +235,13 @@ def generate_week(
     week_key = week_key or week_key_for()
     count = count or settings.weekly_posts_count
     partners: list[Partner] = ["1xbet", "betwinner"]
+    real = _load_real_fixtures()
     posts: list[GeneratedPost] = []
     for i in range(count):
         partner = partners[i % 2]
-        posts.append(generate_post(settings, week_key, i, partner=partner))
+        posts.append(
+            generate_post(settings, week_key, i, partner=partner, real_fixtures=real or None)
+        )
     return posts
 
 
@@ -202,7 +253,7 @@ def telegram_caption(post: GeneratedPost, settings: Settings) -> str:
         chunk = chunk.split("---", 1)[0].strip()
         return chunk
 
-    url = f"{settings.app_base_url}/r/{post.partner}?src=telegram&c={post.slug}"
+    url = f"{settings.app_base_url.rstrip('/')}/r/{post.partner}?src=telegram&c={post.slug}"
     return (
         f"⚽ {post.title}\n\n"
         f"👉 Lien: {url}\n\n"

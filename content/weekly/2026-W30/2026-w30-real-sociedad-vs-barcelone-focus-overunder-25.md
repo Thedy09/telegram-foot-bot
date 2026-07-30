@@ -20,13 +20,13 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 ## Où parier ?
 **BETWINNER** — Profite du bonus BetWinner et des cotes boostées via mon lien affilié.
 
-👉 [Ouvrir mon lien sécurisé](http://localhost:8000/r/betwinner?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25)
+👉 [Ouvrir mon lien sécurisé](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25)
 
 ### Comparatif rapide
 | Bookmaker | Lien tracké |
 |-----------|-------------|
-| 1xBet | [S'inscrire](http://localhost:8000/r/1xbet?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25) |
-| BetWinner | [S'inscrire](http://localhost:8000/r/betwinner?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25) |
+| 1xBet | [S'inscrire](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25) |
+| BetWinner | [S'inscrire](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25) |
 
 ## Message Telegram (prêt à poster)
 ⚽ **Real Sociedad vs Barcelone** (La Liga)
@@ -34,7 +34,7 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 🔥 Confiance: bonne
 
 💸 Bonus via mon lien:
-http://localhost:8000/r/betwinner?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25
+https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-real-sociedad-vs-barcelone-focus-overunder-25
 
 ⚠️ Jouer responsable. 18+ seulement. Ne mise jamais plus que tu peux perdre.
 
