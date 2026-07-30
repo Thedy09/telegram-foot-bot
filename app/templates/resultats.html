@@ -1,0 +1,66 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <header class="home-section__head" style="margin-bottom:1.5rem">
+    <h1>Pronos validés</h1>
+    <p>Archives publiques des sélections BetandWin — transparence wins / pertes.</p>
+  </header>
+
+  <div class="kpis" style="margin-bottom:2rem">
+    <div class="kpi">
+      <div class="label">Settled</div>
+      <div class="value">{{ stats.n_settled }}</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Wins</div>
+      <div class="value">{{ stats.n_wins }}</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Réussite</div>
+      <div class="value">{{ stats.hit_rate }}%</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Match</th>
+          <th>Sélection</th>
+          <th>Score</th>
+          <th>Résultat</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tips %}
+        <tr>
+          <td>
+            <a href="/resultats/{{ t.id }}">{{ t.home }} vs {{ t.away }}</a>
+            <div class="muted" style="font-size:0.85rem">{{ t.competition }} · {{ t.date or '' }}</div>
+          </td>
+          <td>{{ t.selection_label }}</td>
+          <td>{{ t.score_label or '—' }}</td>
+          <td>
+            {% if t.won %}
+            <span class="badge">WIN</span>
+            {% elif (t.result or t.status) == 'lost' %}
+            <span class="badge error">LOSS</span>
+            {% else %}
+            <span class="badge ready">{{ t.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="muted">Aucun prono settled pour l’instant.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cta-row" style="margin-top:2rem">
+    <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_1x }}">Ouvrir 1xBet</a>
+    <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_bw }}">BetWinner · {{ promo_code }}</a>
+    <a class="btn btn-ghost" href="{{ telegram }}">Telegram</a>
+  </div>
+</main>
+{% endblock %}

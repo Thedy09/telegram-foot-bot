@@ -393,22 +393,63 @@ def send_promo(category: str = "promo_joueur") -> None:
         publish_facebook(_facebook_from_telegram(text))
 
 
+def _poster_caption(raw: str, campaign: str = "poster") -> str:
+    """Formate la légende poster avec liens trackés (1xBet + BetWinner)."""
+    tokens = (
+        affiliate_links.format_tokens(source="telegram", campaign=campaign)
+        if affiliate_links is not None
+        else {
+            "link_1xbet": CONFIG.get("registration_link", ""),
+            "link_betwinner": (CONFIG.get("partners") or {})
+            .get("betwinner", {})
+            .get("registration_link", ""),
+            "promo_code": CONFIG.get("promo_code", ""),
+            "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
+        }
+    )
+    try:
+        return raw.format(**tokens)
+    except Exception:
+        return raw
+
+
 def send_poster() -> None:
-    """Envoie un poster (image + légende) en rotation depuis posters.json."""
+    """Envoie un poster (image + légende) en rotation depuis posters.json.
+
+    Si le fichier image manque → affiche promo générée (même créneau acquis).
+    """
     if not POSTERS:
-        log.warning("Aucun poster défini dans posters.json")
+        log.warning("Aucun poster défini dans posters.json — repli affiche promo.")
+        send_promo("promo_joueur")
         return
-    # Rotation persistée : indispensable en mode --tick (process neuf à chaque
-    # exécution) sinon on republierait toujours le premier poster.
     rot = _load_rotation()
     idx = (rot.get("poster", -1) + 1) % len(POSTERS)
     rot["poster"] = idx
     _save_rotation(rot)
     poster = POSTERS[idx]
     image_path = POSTER_DIR / poster["file"]
-    if _post_photo(image_path, poster.get("caption", "")):
-        log.info("Publié [poster] %s sur %s", poster["file"], CONFIG["channel_id"])
-        publish_facebook(_facebook_from_telegram(poster.get("caption", "")), image_path=image_path)
+    caption = _poster_caption(poster.get("caption", ""), campaign=f"poster-{idx}")
+
+    if not image_path.is_file():
+        log.warning("Poster manquant %s — génération affiche promo.", image_path.name)
+        if affiche_mod is not None:
+            try:
+                image_path = affiche_mod.render_promo_affiche(
+                    {**_promo_affiche_payload("poster"), "id": f"poster-fallback-{idx}"}
+                )
+            except Exception as e:
+                log.warning("Affiche promo KO (%s) — envoi texte.", e)
+                if caption and _post_text(caption, markdown=True):
+                    publish_facebook(_facebook_from_telegram(caption))
+                return
+        else:
+            if caption and _post_text(caption, markdown=True):
+                publish_facebook(_facebook_from_telegram(caption))
+            return
+
+    if _post_photo(image_path, caption):
+        log.info("Publié [poster] %s sur %s", image_path.name, CONFIG["channel_id"])
+        publish_facebook(_facebook_from_telegram(caption), image_path=image_path)
 
 
 # ---------------------------------------------------------------------------

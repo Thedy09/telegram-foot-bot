@@ -1,0 +1,25 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <article class="article">
+    <p class="muted">{{ tip.competition }} · {{ tip.date or tip.when_label }}</p>
+    <h1>{{ tip.home }} vs {{ tip.away }}</h1>
+    <p><strong>Sélection :</strong> {{ tip.selection_label }}</p>
+    <p><strong>Confiance :</strong> {{ tip.confidence or '—' }}</p>
+    <p><strong>Résultat :</strong> {{ status_label }}</p>
+    {% if tip.score_label %}
+    <p><strong>Score :</strong> {{ tip.score_label }}</p>
+    {% endif %}
+    {% if tip.validated_at %}
+    <p class="muted">Validé le {{ tip.validated_at }}</p>
+    {% endif %}
+
+    <div class="cta-row" style="margin-top:2rem">
+      <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_1x }}">Jouer sur 1xBet</a>
+      <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_bw }}">BetWinner · {{ promo_code }}</a>
+      <a class="btn btn-ghost" href="/resultats">Tous les résultats</a>
+      <a class="btn btn-dark" href="{{ telegram }}">Pronos gratuits</a>
+    </div>
+  </article>
+</main>
+{% endblock %}

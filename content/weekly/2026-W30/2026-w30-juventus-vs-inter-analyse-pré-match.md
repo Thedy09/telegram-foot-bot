@@ -20,13 +20,13 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 ## Où parier ?
 **1XBET** — Inscription rapide + bonus bienvenue via mon lien partenaire 1xBet.
 
-👉 [Ouvrir mon lien sécurisé](http://localhost:8000/r/1xbet?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match)
+👉 [Ouvrir mon lien sécurisé](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match)
 
 ### Comparatif rapide
 | Bookmaker | Lien tracké |
 |-----------|-------------|
-| 1xBet | [S'inscrire](http://localhost:8000/r/1xbet?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match) |
-| BetWinner | [S'inscrire](http://localhost:8000/r/betwinner?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match) |
+| 1xBet | [S'inscrire](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match) |
+| BetWinner | [S'inscrire](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match) |
 
 ## Message Telegram (prêt à poster)
 ⚽ **Juventus vs Inter** (Serie A)
@@ -34,7 +34,7 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 🔥 Confiance: moyenne
 
 💸 Bonus via mon lien:
-http://localhost:8000/r/1xbet?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match
+https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-juventus-vs-inter-analyse-pré-match
 
 ⚠️ Jouer responsable. 18+ seulement. Ne mise jamais plus que tu peux perdre.
 

@@ -20,13 +20,13 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 ## Où parier ?
 **BETWINNER** — Profite du bonus BetWinner et des cotes boostées via mon lien affilié.
 
-👉 [Ouvrir mon lien sécurisé](http://localhost:8000/r/betwinner?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour)
+👉 [Ouvrir mon lien sécurisé](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour)
 
 ### Comparatif rapide
 | Bookmaker | Lien tracké |
 |-----------|-------------|
-| 1xBet | [S'inscrire](http://localhost:8000/r/1xbet?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour) |
-| BetWinner | [S'inscrire](http://localhost:8000/r/betwinner?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour) |
+| 1xBet | [S'inscrire](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour) |
+| BetWinner | [S'inscrire](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour) |
 
 ## Message Telegram (prêt à poster)
 ⚽ **ASEC Mimosas vs Africa Sports** (Ligue 1 Côte d'Ivoire)
@@ -34,7 +34,7 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 🔥 Confiance: bonne
 
 💸 Bonus via mon lien:
-http://localhost:8000/r/betwinner?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour
+https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-asec-mimosas-vs-africa-sports-value-bet-du-jour
 
 ⚠️ Jouer responsable. 18+ seulement. Ne mise jamais plus que tu peux perdre.
 

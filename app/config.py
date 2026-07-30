@@ -22,18 +22,32 @@ class Settings(BaseSettings):
     telegram_channel_id: str = ""
 
     app_secret: str = "dev-secret"
+    admin_token: str = ""  # si vide → APP_SECRET utilisé pour protéger /dashboard + /api
     app_base_url: str = "http://localhost:8000"
     database_url: str = f"sqlite:///{ROOT / 'data' / 'affiliate.db'}"
 
     brand_name: str = "BetandWin"
+    promo_code: str = "THD09"
     default_locale: str = "fr"
     target_markets: str = "CI,SN,CM,BJ,TG"
     weekly_posts_count: int = 7
     content_tz: str = "Africa/Abidjan"
 
+    # Analytics / pixels (vides = désactivés)
+    ga4_measurement_id: str = ""
+    meta_pixel_id: str = ""
+    tiktok_pixel_id: str = ""
+
+    contact_email: str = "tdorvi@gmail.com"
+    telegram_public_url: str = "https://t.me/betandwin91"
+
     @property
     def markets(self) -> list[str]:
         return [m.strip() for m in self.target_markets.split(",") if m.strip()]
+
+    @property
+    def effective_admin_token(self) -> str:
+        return (self.admin_token or self.app_secret or "").strip()
 
     def partner_url(self, partner: str) -> str:
         key = partner.lower().strip()

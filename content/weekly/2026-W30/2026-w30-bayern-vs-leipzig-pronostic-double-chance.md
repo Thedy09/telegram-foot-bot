@@ -20,13 +20,13 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 ## Où parier ?
 **1XBET** — Inscription rapide + bonus bienvenue via mon lien partenaire 1xBet.
 
-👉 [Ouvrir mon lien sécurisé](http://localhost:8000/r/1xbet?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance)
+👉 [Ouvrir mon lien sécurisé](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance)
 
 ### Comparatif rapide
 | Bookmaker | Lien tracké |
 |-----------|-------------|
-| 1xBet | [S'inscrire](http://localhost:8000/r/1xbet?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance) |
-| BetWinner | [S'inscrire](http://localhost:8000/r/betwinner?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance) |
+| 1xBet | [S'inscrire](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance) |
+| BetWinner | [S'inscrire](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance) |
 
 ## Message Telegram (prêt à poster)
 ⚽ **Bayern vs Leipzig** (Bundesliga)
@@ -34,7 +34,7 @@ Analyse orientée lecteur africophone francophone (Côte d'Ivoire, Sénégal, Ca
 🔥 Confiance: bonne
 
 💸 Bonus via mon lien:
-http://localhost:8000/r/1xbet?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance
+https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w30-bayern-vs-leipzig-pronostic-double-chance
 
 ⚠️ Jouer responsable. 18+ seulement. Ne mise jamais plus que tu peux perdre.
 

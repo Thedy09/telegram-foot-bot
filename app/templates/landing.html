@@ -1,36 +1,104 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ brand }} — Bonus &amp; Pronos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css" />
-</head>
-<body>
-  <section class="hero">
-    <h1 class="hero-brand">{{ brand }}</h1>
-    <p>Pronos clairs, bonus bookmakers, liens sécurisés. Rejoins les joueurs qui misent mieux chaque semaine.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="{{ url_1x }}">Bonus 1xBet</a>
-      <a class="btn btn-primary" href="{{ url_bw }}">Bonus BetWinner</a>
+{% extends "seo_base.html" %}
+{% block body_class %}landing-page{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="home-hero__veil" aria-hidden="true"></div>
+  <div class="home-hero__inner">
+    <p class="home-kicker">Bonus · Pronos · Afrique</p>
+    <h1 class="home-brand">{{ brand }}</h1>
+    <p class="home-tagline">Inscris-toi sur 1xBet ou BetWinner, utilise le code promo, et suis les pronos validés sur Telegram.</p>
+    <div class="home-cta">
+      <a class="btn btn-gold" rel="sponsored nofollow" href="{{ url_1x }}">Ouvrir 1xBet</a>
+      <a class="btn btn-gold-outline" rel="sponsored nofollow" href="{{ url_bw }}">BetWinner · {{ promo_code }}</a>
+    </div>
+    <p class="home-sub">
+      Code <span class="home-code">{{ promo_code }}</span>
+      · <a href="{{ telegram }}">@betandwin91</a>
+      · <a href="/pays">Choisir mon pays</a>
+    </p>
+  </div>
+</section>
+
+<main class="home-main">
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>En 3 étapes</h2>
+      <p>Du clic à ton premier prono.</p>
+    </header>
+    <div class="home-steps">
+      <article>
+        <h3>1. Choisis</h3>
+        <p>1xBet ou BetWinner — mêmes partenaires, tu décides.</p>
+      </article>
+      <article>
+        <h3>2. Code {{ promo_code }}</h3>
+        <p>À l’inscription BetWinner quand le champ est proposé.</p>
+      </article>
+      <article>
+        <h3>3. Telegram</h3>
+        <p>Pronos du jour + wins validés, gratuitement.</p>
+      </article>
     </div>
   </section>
 
-  <main class="wrap">
-    <h2>Pourquoi passer par ici ?</h2>
-    <p class="muted" style="max-width:52ch">Un seul endroit pour t’inscrire avec le bon lien partenaire, suivre les tips de la semaine, et jouer sur des plateformes fiables.</p>
-    <div class="cta-row" style="margin-top:1.5rem">
-      <a class="btn btn-dark" href="/posts">Voir les pronos</a>
-      <a class="btn btn-primary" href="{{ url_1x }}">Compte 1xBet</a>
-      <a class="btn btn-primary" href="{{ url_bw }}">Compte BetWinner</a>
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>1xBet ou BetWinner ?</h2>
+      <p>Les deux, à égalité — selon ton habitude.</p>
+    </header>
+    <div class="home-steps">
+      <article>
+        <h3>1xBet</h3>
+        <p>Sport + casino, large couverture, bonus bienvenue via mon lien.</p>
+        <p style="margin-top:0.8rem"><a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_1x }}">Lien 1xBet</a></p>
+      </article>
+      <article>
+        <h3>BetWinner</h3>
+        <p>Code <strong>{{ promo_code }}</strong>, Binance Pay sans frais quand dispo.</p>
+        <p style="margin-top:0.8rem"><a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_bw }}">Lien BetWinner</a></p>
+      </article>
     </div>
-  </main>
+  </section>
 
-  <footer class="footer">
-    18+ uniquement. Jouer comporte des risques. Liens affiliés — {{ brand }}.
-  </footer>
-</body>
-</html>
+  {% if recent_wins %}
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Derniers wins</h2>
+      <p>Taux {{ stats.hit_rate }}% sur {{ stats.n_settled }} pronos settled.</p>
+    </header>
+    <ul class="muted" style="list-style:none;padding:0;display:grid;gap:0.75rem">
+      {% for t in recent_wins %}
+      <li>
+        <a href="/resultats/{{ t.id }}"><strong>{{ t.home }} vs {{ t.away }}</strong></a>
+        — {{ t.selection_label }}
+        {% if t.score_label %}<span class="muted">({{ t.score_label }})</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <p style="margin-top:1rem"><a href="/resultats">Voir tous les résultats →</a></p>
+  </section>
+  {% endif %}
+
+  {% if priority %}
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Ton pays</h2>
+      <p>Inscription adaptée à ta devise.</p>
+    </header>
+    <div class="cta-row">
+      {% for m in priority %}
+      <a class="btn btn-ghost" href="/pays/{{ m.slug }}">{{ m.name }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Jouer responsable</h2>
+      <p>18+ uniquement. Les paris comportent des risques.</p>
+    </header>
+    <p><a href="/jeu-responsable">Lire les conseils</a> · <a href="/conditions">Conditions</a> · <a href="/contact">Contact</a></p>
+  </section>
+</main>
+{% endblock %}
