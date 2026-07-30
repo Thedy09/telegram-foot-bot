@@ -75,6 +75,11 @@ except Exception:  # pragma: no cover
     predictions_engine = None
 
 try:
+    import affiche as affiche_mod
+except Exception:  # pragma: no cover
+    affiche_mod = None
+
+try:
     import recap as recap_engine
 except Exception:  # pragma: no cover
     recap_engine = None
@@ -326,6 +331,9 @@ def send(category: str) -> None:
     if category == "poster":
         send_poster()
         return
+    if category in ("promo_joueur", "bonus"):
+        send_promo(category)
+        return
     send_text(category)
 
 
@@ -336,6 +344,52 @@ def send_text(category: str) -> None:
         return
     if _post_text(text, markdown=True):
         log.info("Publié [%s] sur %s", category, CONFIG["channel_id"])
+        publish_facebook(_facebook_from_telegram(text))
+
+
+def _promo_affiche_payload(category: str) -> dict:
+    """Données pour l'affiche promo (code BetWinner mis en avant)."""
+    code = CONFIG.get("promo_code", "")
+    partners = CONFIG.get("partners") or {}
+    bw = partners.get("betwinner") or {}
+    if bw.get("promo_code"):
+        code = bw["promo_code"]
+    return {
+        "id": f"promo-{category}",
+        "brand": CONFIG.get("brand_name") or "BetandWin",
+        "headline": "Bonus & inscription",
+        "home": "1xBet",
+        "away": "BetWinner",
+        "when_label": "Offre du moment",
+        "offer": "BONUS BIENVENUE",
+        "tagline": "Inscris-toi avec le code",
+        "promo_code": code,
+        "footer_short": "18+ · Jouer responsable",
+    }
+
+
+def send_promo(category: str = "promo_joueur") -> None:
+    """Publie une affiche promo premium (code visible) + légende texte."""
+    text = build_message(category)
+    if not text:
+        log.warning("Aucun post pour la catégorie '%s'", category)
+        return
+
+    image_path = None
+    if affiche_mod is not None:
+        try:
+            image_path = affiche_mod.render_promo_affiche(_promo_affiche_payload(category))
+        except Exception as e:
+            log.warning("Affiche promo indisponible (%s) — envoi texte seul.", e)
+
+    if image_path is not None:
+        if _post_photo(image_path, text):
+            log.info("Publié [%s] affiche+texte sur %s", category, CONFIG["channel_id"])
+            publish_facebook(_facebook_from_telegram(text), image_path=image_path)
+        return
+
+    if _post_text(text, markdown=True):
+        log.info("Publié [%s] texte sur %s", category, CONFIG["channel_id"])
         publish_facebook(_facebook_from_telegram(text))
 
 
@@ -1009,22 +1063,30 @@ if __name__ == "__main__":
     elif args.recap:
         _run_weekly_recap(force=True)
     elif args.test_affiche:
-        if predictions_engine is None:
-            raise SystemExit("Module predictions indisponible.")
+        if predictions_engine is None and affiche_mod is None:
+            raise SystemExit("Module affiche/predictions indisponible.")
         demo = {
             "id": "demo-affiche",
-            "competition": "Premier League",
-            "home": "Arsenal",
-            "away": "Chelsea",
-            "when_label": "Aujourd'hui · 17:00 (heure Lomé)",
-            "selection_label": "Plus de 2.5 buts",
-            "confidence": "bonne",
-            "brand": "BetAndWin91",
+            "competition": "Match amical clubs",
+            "home": "PSV Eindhoven",
+            "away": "FC Eindhoven",
+            "when_label": "Demain · 18:00 (heure Lomé)",
+            "selection_label": "Victoire PSV Eindhoven",
+            "confidence": "prudente",
+            "brand": "BetandWin",
+            "promo_code": CONFIG.get("promo_code", "THD09"),
             "footer_short": "18+ · Jouer responsable",
         }
-        path = predictions_engine.render_affiche(demo, won=False)
-        path_w = predictions_engine.render_affiche({**demo, "result": "won"}, won=True)
-        log.info("Affiches générées : %s | %s", path, path_w)
+        if predictions_engine is not None:
+            path = predictions_engine.render_affiche(demo, won=False)
+            path_w = predictions_engine.render_affiche({**demo, "result": "won"}, won=True)
+        else:
+            path = affiche_mod.render_tip_affiche(demo, won=False)
+            path_w = affiche_mod.render_tip_affiche({**demo, "result": "won"}, won=True)
+        promo_path = None
+        if affiche_mod is not None:
+            promo_path = affiche_mod.render_promo_affiche(_promo_affiche_payload("promo_joueur"))
+        log.info("Affiches générées : %s | %s | promo=%s", path, path_w, promo_path)
     elif args.predictions:
         _run_predictions_pipeline()
     elif args.test_gen:
