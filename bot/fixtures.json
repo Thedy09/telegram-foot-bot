@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-29T23:59:04Z",
-  "last_daily_scan": "2026-07-29",
-  "current_phase": "Match amical clubs — Cerezo Osaka vs Borussia Dortmund",
+  "last_updated": "2026-07-30T01:10:36Z",
+  "last_daily_scan": "2026-07-30",
+  "current_phase": "Match amical clubs — Trabzonspor vs Al Sadd",
   "matches_confirmed": 39,
-  "matches_today": 4,
-  "window_start": "2026-07-28",
-  "window_end": "2026-08-08",
+  "matches_today": 2,
+  "window_start": "2026-07-29",
+  "window_end": "2026-08-09",
   "sources": [
     "eng.1",
     "esp.1",
@@ -21,60 +21,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401898187",
-      "date": "2026-07-28",
-      "time": "16:00",
-      "home": "Real Madrid",
-      "away": "Leganés",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 4,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401898016",
-      "date": "2026-07-28",
-      "time": "17:00",
-      "home": "Al Nassr",
-      "away": "Mérida",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401886454",
-      "date": "2026-07-28",
-      "time": "18:00",
-      "home": "PSV Eindhoven",
-      "away": "FC Eindhoven",
-      "stage": "Match amical clubs",
-      "venue": "Eindhoven / Philips Stadion",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
     {
       "id": "401872736",
       "date": "2026-07-29",
@@ -139,12 +85,12 @@
       "venue": "New York City / Yankee Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -713,6 +659,60 @@
       "away": "Villarreal",
       "stage": "Match amical clubs",
       "venue": "Istanbul / RAMS Park",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886560",
+      "date": "2026-08-09",
+      "time": "11:00",
+      "home": "Manchester City",
+      "away": "Atlético Madrid",
+      "stage": "Match amical clubs",
+      "venue": "Seoul / Seoul World Cup Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886559",
+      "date": "2026-08-09",
+      "time": "12:00",
+      "home": "Johor Darul Ta'zim",
+      "away": "Chelsea",
+      "stage": "Match amical clubs",
+      "venue": "Iskandar Puteri, Johor / Sultan Ibrahim Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886533",
+      "date": "2026-08-09",
+      "time": "13:30",
+      "home": "Liverpool",
+      "away": "AS Monaco",
+      "stage": "Match amical clubs",
+      "venue": "Liverpool / Anfield",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
