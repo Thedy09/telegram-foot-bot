@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-07-31T01:23:13Z",
+  "last_updated": "2026-07-31T04:59:16Z",
   "last_daily_scan": "2026-07-31",
   "current_phase": "Match amical clubs — Juventus vs Nice",
   "matches_confirmed": 37,
@@ -52,9 +52,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
