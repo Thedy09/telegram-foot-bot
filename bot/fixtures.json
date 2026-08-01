@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-01T16:59:06Z",
+  "last_updated": "2026-08-01T18:05:38Z",
   "last_daily_scan": "2026-08-01",
   "current_phase": "Match amical clubs — FC Tokyo vs Borussia Dortmund",
   "matches_confirmed": 36,
@@ -158,11 +158,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 2,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -175,12 +175,12 @@
       "venue": "Amadora / Estádio José Gomes",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -196,9 +196,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
