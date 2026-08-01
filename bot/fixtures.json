@@ -1,9 +1,9 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-01T12:46:47Z",
+  "last_updated": "2026-08-01T14:25:38Z",
   "last_daily_scan": "2026-08-01",
-  "current_phase": "Match amical clubs — FC TOKYO vs Borussia Dortmund",
+  "current_phase": "Match amical clubs — FC Tokyo vs Borussia Dortmund",
   "matches_confirmed": 36,
   "matches_today": 7,
   "window_start": "2026-07-31",
@@ -79,7 +79,7 @@
       "id": "401872737",
       "date": "2026-08-01",
       "time": "10:00",
-      "home": "FC TOKYO",
+      "home": "FC Tokyo",
       "away": "Borussia Dortmund",
       "stage": "Match amical clubs",
       "venue": "Tokyo / Japan National Stadium",
@@ -106,9 +106,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -121,12 +121,12 @@
       "venue": "Stockholm / Friends Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -139,12 +139,12 @@
       "venue": "Cardiff / Cardiff City Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
