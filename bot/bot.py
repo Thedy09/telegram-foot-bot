@@ -1075,6 +1075,11 @@ if __name__ == "__main__":
         help="Génère une affiche chic de démo (ne publie rien).",
     )
     parser.add_argument(
+        "--test-stats",
+        action="store_true",
+        help="Génère une affiche stats (ESPN) de démo (ne publie rien).",
+    )
+    parser.add_argument(
         "--recap",
         action="store_true",
         help="Force le récap hebdo (TG + FB + vidéo TikTok).",
@@ -1128,6 +1133,37 @@ if __name__ == "__main__":
         if affiche_mod is not None:
             promo_path = affiche_mod.render_promo_affiche(_promo_affiche_payload("promo_joueur"))
         log.info("Affiches générées : %s | %s | promo=%s", path, path_w, promo_path)
+    elif args.test_stats:
+        if predictions_engine is None or affiche_mod is None:
+            raise SystemExit("Modules predictions/affiche indisponibles.")
+        demo_tip = {
+            "id": "demo-stats",
+            "event_id": "401886548",
+            "source": "club.friendly",
+            "competition": "Match amical clubs",
+            "home": "Galatasaray",
+            "away": "Venezia",
+            "home_team_id": "432",
+            "away_team_id": "17530",
+            "selection_label": "Victoire Galatasaray",
+            "confidence": "bonne",
+            "brand": CONFIG.get("brand_name") or "BetandWin",
+            "promo_code": CONFIG.get("promo_code", "THD09"),
+            "footer_short": "18+ · Jouer responsable",
+            "result": "lost",
+        }
+        summary = predictions_engine._fetch_espn_summary(demo_tip)
+        if not summary or not summary.get("stats"):
+            raise SystemExit("Impossible de récupérer les stats ESPN de démo.")
+        demo_tip["score_home"] = summary["score_home"]
+        demo_tip["score_away"] = summary["score_away"]
+        demo_tip["score_label"] = (
+            f"{demo_tip['home']} {summary['score_home']}-{summary['score_away']} {demo_tip['away']}"
+        )
+        demo_tip["match_stats"] = summary["stats"]
+        path = affiche_mod.render_stats_affiche(demo_tip)
+        caption = predictions_engine._build_caption(demo_tip, for_facebook=False)
+        log.info("Affiche stats : %s\n%s", path, caption)
     elif args.predictions:
         _run_predictions_pipeline()
     elif args.test_gen:

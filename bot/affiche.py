@@ -894,3 +894,194 @@ def render_weekly_recap(stats: dict[str, Any]) -> Path:
     out = OUT_DIR / f"recap_{week}.png"
     img.save(out, "PNG", optimize=True)
     return out
+
+
+def render_stats_affiche(tip: dict[str, Any]) -> Path:
+    """Affiche stats du match : clubs individuels + colonnes totaux."""
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    tip_id = tip.get("id") or "stats"
+    ms = tip.get("match_stats") or {}
+    rows = list(ms.get("rows") or [])
+    if not rows:
+        raise ValueError("match_stats.rows manquant pour l'affiche stats")
+
+    img = _stadium_base(won=bool(tip.get("result") == "won"))
+    draw = ImageDraw.Draw(img)
+
+    brand = str(tip.get("brand", "BetandWin"))
+    home = str(tip.get("home", "Domicile"))
+    away = str(tip.get("away", "Extérieur"))
+    competition = tip.get("competition", "Football")
+    score_h = tip.get("score_home")
+    score_a = tip.get("score_away")
+    footer = tip.get("footer_short", "18+ · Jouer responsable")
+    promo_code = str(tip.get("promo_code") or "").strip()
+
+    f_brand = _font(36, weight="bold")
+    f_badge = _font(20, weight="bold")
+    f_meta = _font(22, weight="medium")
+    f_team = _font(34, weight="bold")
+    f_score = _font(64, weight="bold")
+    f_col = _font(18, weight="bold")
+    f_val = _font(28, weight="bold")
+    f_label = _font(22, weight="medium")
+    f_total = _font(24, weight="bold")
+    f_foot = _font(18, weight="regular")
+    f_age = _font(16, weight="bold")
+
+    pad = 48
+    y = 48
+    _draw_brand(draw, brand, (pad, y), f_brand)
+
+    badge = "STATS DU MATCH"
+    bw = draw.textlength(badge, font=f_badge) + 36
+    bx0, by0 = W - pad - bw, y + 4
+    draw.rounded_rectangle(
+        [bx0, by0, W - pad, by0 + 40],
+        radius=8,
+        outline=GOLD,
+        fill=PANEL_GOLD,
+        width=2,
+    )
+    draw.text(
+        ((bx0 + W - pad) / 2, by0 + 20),
+        badge,
+        font=f_badge,
+        fill=GOLD,
+        anchor="mm",
+    )
+
+    y = 108
+    draw.ellipse([pad, y + 4, pad + 12, y + 16], fill=GOLD)
+    draw.text(
+        (pad + 22, y),
+        _fit_text(draw, str(competition).upper(), f_meta, W - 2 * pad - 22),
+        font=f_meta,
+        fill=MUTED,
+    )
+
+    # Logos + score
+    home_logo, away_logo = _resolve_side_logos(tip)
+    home_main, _ = _split_team(home)
+    away_main, _ = _split_team(away)
+    mid_y = 250
+    left_x, right_x = W // 2 - 300, W // 2 + 300
+    img = _paste_club_logo(
+        img, home_logo, cx=left_x, cy=mid_y - 10, r=48, ring=GOLD, fallback_text=home_main
+    )
+    img = _paste_club_logo(
+        img, away_logo, cx=right_x, cy=mid_y - 10, r=48, ring=GOLD_SOFT, fallback_text=away_main
+    )
+    draw = ImageDraw.Draw(img)
+
+    score_txt = (
+        f"{score_h}-{score_a}"
+        if score_h is not None and score_a is not None
+        else "—"
+    )
+    draw.text((W // 2, mid_y - 10), score_txt, font=f_score, fill=CREAM, anchor="mm")
+    draw.text(
+        (left_x, mid_y + 55),
+        _fit_text(draw, home.upper(), f_team, 300),
+        font=f_team,
+        fill=CREAM,
+        anchor="mt",
+    )
+    draw.text(
+        (right_x, mid_y + 55),
+        _fit_text(draw, away.upper(), f_team, 300),
+        font=f_team,
+        fill=CREAM,
+        anchor="mt",
+    )
+
+    # Tableau stats
+    table_top = 360
+    table_bot = 1120 if promo_code else 1180
+    img = _rounded_panel(
+        img,
+        (pad, table_top, W - pad, table_bot),
+        fill=(*PANEL, 230),
+        border=GOLD,
+        radius=18,
+        border_width=2,
+    )
+    draw = ImageDraw.Draw(img)
+
+    # En-têtes colonnes (noms clubs + total)
+    col_home_x = pad + 120
+    col_label_x = W // 2
+    col_away_x = W - pad - 140
+    col_tot_x = W - pad - 40
+    header_y = table_top + 28
+    home_h = _fit_text(draw, home.upper(), f_col, 200)
+    away_h = _fit_text(draw, away.upper(), f_col, 200)
+    draw.text((col_home_x, header_y), home_h, font=f_col, fill=GOLD, anchor="mm")
+    draw.text((col_label_x, header_y), "STATISTIQUE", font=f_col, fill=MUTED, anchor="mm")
+    draw.text((col_away_x, header_y), away_h, font=f_col, fill=GOLD, anchor="mm")
+    draw.text((col_tot_x, header_y), "TOTAL", font=f_col, fill=GOLD_BRIGHT, anchor="mm")
+    draw.line(
+        [(pad + 24, header_y + 22), (W - pad - 24, header_y + 22)],
+        fill=(55, 70, 58),
+        width=1,
+    )
+
+    # Limiter aux lignes utiles pour tenir dans le cadre
+    max_rows = 10
+    visible = rows[:max_rows]
+    row_area_top = header_y + 36
+    row_area_bot = table_bot - 24
+    row_h = (row_area_bot - row_area_top) / max(len(visible), 1)
+
+    for i, row in enumerate(visible):
+        cy = row_area_top + row_h * i + row_h / 2
+        if i % 2 == 0:
+            draw.rectangle(
+                [pad + 10, cy - row_h / 2 + 2, W - pad - 10, cy + row_h / 2 - 2],
+                fill=(16, 32, 24),
+            )
+        hv, av, tv = row.get("home"), row.get("away"), row.get("total")
+        hv_s = "—" if hv is None else str(hv)
+        av_s = "—" if av is None else str(av)
+        tv_s = "—" if tv is None else str(tv)
+
+        # Mettre en avant le club leader sur la ligne
+        home_fill = CREAM
+        away_fill = CREAM
+        if hv is not None and av is not None and row.get("key") != "possession":
+            if hv > av:
+                home_fill = GOLD_BRIGHT
+            elif av > hv:
+                away_fill = GOLD_BRIGHT
+
+        draw.text((col_home_x, cy), hv_s, font=f_val, fill=home_fill, anchor="mm")
+        draw.text(
+            (col_label_x, cy),
+            str(row.get("label", "")),
+            font=f_label,
+            fill=MUTED,
+            anchor="mm",
+        )
+        draw.text((col_away_x, cy), av_s, font=f_val, fill=away_fill, anchor="mm")
+        draw.text((col_tot_x, cy), tv_s, font=f_total, fill=GOLD_SOFT, anchor="mm")
+
+    # Mini bande partenaires / code
+    if promo_code:
+        y = table_bot + 24
+        draw.text((W // 2, y), "1xBet & BetWinner", font=f_col, fill=GOLD, anchor="mt")
+        draw.text(
+            (W // 2, y + 28),
+            f"CODE {promo_code.upper()}",
+            font=_font(28, weight="bold"),
+            fill=GOLD_BRIGHT,
+            anchor="mt",
+        )
+
+    age_y = H - 48
+    draw.ellipse([pad, age_y - 12, pad + 34, age_y + 20], outline=GOLD, width=2)
+    draw.text((pad + 17, age_y + 4), "18+", font=f_age, fill=GOLD, anchor="mm")
+    draw.text((pad + 46, age_y + 4), str(footer).upper(), font=f_foot, fill=MUTED, anchor="lm")
+
+    out = OUT_DIR / f"{tip_id}_stats.png"
+    img.save(out, "PNG", optimize=True)
+    return out
