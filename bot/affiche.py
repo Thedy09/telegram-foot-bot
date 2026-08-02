@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Affiches matchday BetandWin — stade, logos clubs, partenaires 1xBet + BetWinner."""
+"""Affiches matchday BetandWin — night ticket sombre, logos clubs, 1xBet + BetWinner."""
 
 from __future__ import annotations
 
@@ -27,20 +27,22 @@ FIXTURES_PATH = BASE_DIR / "fixtures.json"
 # Portrait Instagram / Facebook
 W, H = 1080, 1350
 
-# Palette BetandWin — nuit + or, avec accent 1xBet
-GOLD = (201, 162, 39)        # #c9a227
-GOLD_SOFT = (228, 199, 107)  # #e4c76b
-GOLD_BRIGHT = (242, 196, 48) # code promo / accents punchy
-GOLD_DARK = (140, 110, 24)
-PITCH = (12, 36, 26)         # vert forêt BetWinner
-XBET_BLUE = (20, 90, 180)    # accent 1xBet
-XBET_BLUE_SOFT = (70, 140, 220)
-INK = (8, 18, 14)
-CREAM = (251, 250, 247)
-MUTED = (176, 188, 178)
-DARK = (6, 14, 10)
-PANEL = (10, 24, 18)
-PANEL_GOLD = (22, 20, 10)
+# Palette « night ticket » — fond quasi noir, texte clair lisible, or en accent
+GOLD = (212, 175, 55)        # #d4af37
+GOLD_SOFT = (230, 200, 110)
+GOLD_BRIGHT = (245, 205, 70)
+GOLD_DARK = (120, 95, 30)
+PITCH = (14, 22, 18)
+XBET_BLUE = (30, 100, 190)
+XBET_BLUE_SOFT = (90, 155, 230)
+INK = (6, 7, 10)             # noir bleuté
+CREAM = (236, 232, 224)      # ivoire (jamais sur fond clair / stade nu)
+MUTED = (152, 158, 168)      # gris lisible sur noir
+DARK = (8, 9, 12)
+PANEL = (16, 18, 24)         # charcoal opaque
+PANEL_GOLD = (28, 24, 14)
+PANEL_DEEP = (12, 13, 18)
+RULE = (48, 52, 62)
 ESPN_LOGO = "https://a.espncdn.com/i/teamlogos/soccer/500/{team_id}.png"
 
 FONT_FALLBACKS = [
@@ -235,15 +237,14 @@ def _paste_club_logo(
     ring: tuple[int, int, int] = GOLD,
     fallback_text: str = "?",
 ) -> Image.Image:
-    """Colle un logo circulaire avec anneau or ; sinon initiales."""
+    """Colle un logo circulaire sur disque noir + anneau or ; sinon initiales."""
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     ld = ImageDraw.Draw(layer)
-    # Disque support crème (lisibilité sur fond sombre)
-    ld.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(248, 248, 246, 235))
+    # Disque charcoal opaque (meilleur contraste que le crème)
+    ld.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*PANEL_DEEP, 250))
     if logo is not None:
-        size = int(r * 2 * 0.78)
+        size = int(r * 2 * 0.82)
         crest = ImageOps.contain(logo, (size, size), method=Image.Resampling.LANCZOS)
-        # Masque circulaire
         mask = Image.new("L", crest.size, 0)
         ImageDraw.Draw(mask).ellipse([0, 0, crest.size[0] - 1, crest.size[1] - 1], fill=255)
         px = cx - crest.size[0] // 2
@@ -251,7 +252,7 @@ def _paste_club_logo(
         layer.paste(crest, (px, py), mask)
     else:
         initials = (fallback_text[:3] if fallback_text else "?").upper()
-        ld.text((cx, cy), initials, font=_font(28, weight="bold"), fill=INK + (255,), anchor="mm")
+        ld.text((cx, cy), initials, font=_font(28, weight="bold"), fill=(*CREAM, 255), anchor="mm")
     ld.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(*ring, 255), width=3)
     return Image.alpha_composite(base.convert("RGBA"), layer).convert("RGB")
 
@@ -268,9 +269,9 @@ def _draw_partners_block(
     img = _rounded_panel(
         base,
         (pad, top, W - pad, bot),
-        fill=(*PANEL_GOLD, 240),
+        fill=(*PANEL_DEEP, 250),
         border=GOLD,
-        radius=18,
+        radius=14,
         border_width=2,
     )
     draw = ImageDraw.Draw(img)
@@ -290,7 +291,7 @@ def _draw_partners_block(
     right_box = (mid + gap // 2, chip_top, W - pad - 20, chip_bot)
 
     # 1xBet
-    draw.rounded_rectangle(left_box, radius=12, fill=(12, 28, 48), outline=XBET_BLUE_SOFT, width=2)
+    draw.rounded_rectangle(left_box, radius=10, fill=(10, 22, 40), outline=XBET_BLUE_SOFT, width=2)
     draw.text(
         ((left_box[0] + left_box[2]) / 2, (left_box[1] + left_box[3]) / 2),
         "1xBet",
@@ -299,7 +300,7 @@ def _draw_partners_block(
         anchor="mm",
     )
     # BetWinner
-    draw.rounded_rectangle(right_box, radius=12, fill=DARK, outline=GOLD_BRIGHT, width=2)
+    draw.rounded_rectangle(right_box, radius=10, fill=PANEL_GOLD, outline=GOLD_BRIGHT, width=2)
     draw.text(
         ((right_box[0] + right_box[2]) / 2, (right_box[1] + right_box[3]) / 2),
         "BetWinner",
@@ -340,51 +341,56 @@ def _draw_partners_block(
 
 
 def _stadium_base(*, won: bool = False) -> Image.Image:
-    """Fond stade cinématique + voile vert nuit + glow or."""
+    """Fond night-ticket : quasi noir, stade très assombri, cadre or fin."""
+    canvas = Image.new("RGB", (W, H), DARK)
+
     if STADIUM.exists():
-        bg = Image.open(STADIUM).convert("RGB")
-        bg = ImageOps.fit(bg, (W, H), method=Image.Resampling.LANCZOS)
-        bg = bg.filter(ImageFilter.GaussianBlur(radius=4))
-    else:
-        bg = Image.new("RGB", (W, H), DARK)
+        stadium = Image.open(STADIUM).convert("RGB")
+        stadium = ImageOps.fit(stadium, (W, H), method=Image.Resampling.LANCZOS)
+        stadium = stadium.filter(ImageFilter.GaussianBlur(radius=8))
+        # Stade à faible opacité — texture seulement, jamais sous le texte
+        canvas = Image.blend(canvas, stadium, alpha=0.18)
 
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
 
-    # Voile vertical vert nuit (teinte BetWinner)
+    # Voile noir dense (lisibilité absolue)
     for y in range(H):
         t = y / (H - 1)
-        a = int(150 + 80 * t)
+        a = int(210 + 35 * t)
         od.line([(0, y), (W, y)], fill=(INK[0], INK[1], INK[2], a))
 
-    # Halo pitch subtil (vert) derrière le matchup
+    # Vignette coins
+    od.rectangle([0, 0, W, H], outline=None)
+    od.ellipse([-W * 0.2, -H * 0.15, W * 1.2, H * 0.55], fill=(0, 0, 0, 40))
+
+    # Lueur or très discrète en haut (pas un wash)
     od.ellipse(
-        [-W * 0.1, 160, W * 1.1, 780],
-        fill=(PITCH[0], PITCH[1], PITCH[2], 70),
+        [W * 0.15, -H * 0.12, W * 0.85, H * 0.18],
+        fill=(*GOLD_DARK, 28 if won else 16),
     )
 
-    # Glow or symétrique (gauche / droite) — sans bleu hors-marque
-    for x in range(W):
-        dx = abs((x - W / 2) / (W / 2))
-        strength = int(42 * (1 - dx) ** 2 + 12)
-        od.line([(x, 180), (x, 720)], fill=(*GOLD, strength))
+    # Cadre or intérieur
+    inset = 22
+    od.rectangle(
+        [inset, inset, W - inset, H - inset],
+        outline=(*GOLD, 160),
+        width=2,
+    )
+    od.rectangle(
+        [inset + 6, inset + 6, W - inset - 6, H - inset - 6],
+        outline=(*GOLD_DARK, 90),
+        width=1,
+    )
 
-    # Streak central (VS)
-    for i, a in enumerate((70, 40, 18)):
-        x0 = W // 2 - 2 + i
-        od.line([(x0, 200), (x0, 700)], fill=(*GOLD_SOFT, a), width=2)
-
-    # Halo or haut
-    gold_a = 52 if won else 30
-    od.ellipse([-W * 0.15, -H * 0.32, W * 1.15, H * 0.42], fill=(*GOLD, gold_a))
     if won:
-        od.rectangle([0, 0, W, 8], fill=(*GOLD_BRIGHT, 230))
+        od.rectangle([inset, inset, W - inset, inset + 6], fill=(*GOLD_BRIGHT, 230))
 
-    return Image.alpha_composite(bg.convert("RGBA"), overlay).convert("RGB")
+    return Image.alpha_composite(canvas.convert("RGBA"), overlay).convert("RGB")
 
 
 def _draw_brand(draw: ImageDraw.ImageDraw, brand: str, xy: tuple[int, int], font) -> None:
-    """BETAND en crème + WIN (ou suffixe) en or — langage BetWinner."""
+    """BETAND en ivoire + WIN en or — lisible sur fond noir."""
     text = brand.upper().replace(" ", "")
     x, y = xy
     if "WIN" in text:
@@ -394,7 +400,7 @@ def _draw_brand(draw: ImageDraw.ImageDraw, brand: str, xy: tuple[int, int], font
         w = draw.textlength(left, font=font)
         draw.text((x + w, y), right, font=font, fill=GOLD_BRIGHT)
     else:
-        draw.text((x, y), text, font=font, fill=GOLD)
+        draw.text((x, y), text, font=font, fill=GOLD_BRIGHT)
 
 
 def _rounded_panel(
@@ -589,17 +595,17 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
         )
 
     # VS métallique
-    draw.text((W // 2 + 2, mid_y + 2), "VS", font=f_vs, fill=(40, 44, 55), anchor="mm")
-    draw.text((W // 2, mid_y), "VS", font=f_vs, fill=CREAM, anchor="mm")
+    draw.text((W // 2 + 2, mid_y + 2), "VS", font=f_vs, fill=PANEL_DEEP, anchor="mm")
+    draw.text((W // 2, mid_y), "VS", font=f_vs, fill=GOLD_BRIGHT, anchor="mm")
 
     # —— Bandeau SÉLECTION (un peu plus compact pour laisser place aux partenaires)
     sel_top, sel_bot = 540, 700
     img = _rounded_panel(
         img,
         (pad, sel_top, W - pad, sel_bot),
-        fill=(*PANEL, 225),
+        fill=(*PANEL, 250),
         border=GOLD,
-        radius=20,
+        radius=14,
         border_width=2,
     )
     draw = ImageDraw.Draw(img)
@@ -654,8 +660,7 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
 
     # —— Footer 3 colonnes
     foot_y = 960
-    rule = (48, 62, 52)
-    draw.line([(pad, foot_y), (W - pad, foot_y)], fill=rule, width=1)
+    draw.line([(pad, foot_y), (W - pad, foot_y)], fill=RULE, width=1)
     col_w = (W - 2 * pad) // 3
     cols = [
         (pad + col_w // 2, "ANALYSE EXPERTE", "Données & stats à jour"),
@@ -665,7 +670,7 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
     # Séparateurs verticaux
     for i in (1, 2):
         x = pad + i * col_w
-        draw.line([(x, foot_y + 24), (x, foot_y + 130)], fill=rule, width=1)
+        draw.line([(x, foot_y + 24), (x, foot_y + 130)], fill=RULE, width=1)
 
     _draw_footer_icons(draw, cols, foot_y + 36)
 
@@ -755,9 +760,9 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
     img = _rounded_panel(
         img,
         (pad, sel_top, W - pad, sel_bot),
-        fill=(*PANEL, 225),
+        fill=(*PANEL, 250),
         border=GOLD,
-        radius=20,
+        radius=14,
         border_width=2,
     )
     draw = ImageDraw.Draw(img)
@@ -786,8 +791,7 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
     draw = ImageDraw.Draw(img)
 
     foot_y = 900
-    rule = (48, 62, 52)
-    draw.line([(pad, foot_y), (W - pad, foot_y)], fill=rule, width=1)
+    draw.line([(pad, foot_y), (W - pad, foot_y)], fill=RULE, width=1)
     col_w = (W - 2 * pad) // 3
     cols = [
         (pad + col_w // 2, "ANALYSE EXPERTE", "Données & stats à jour"),
@@ -796,7 +800,7 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
     ]
     for i in (1, 2):
         x = pad + i * col_w
-        draw.line([(x, foot_y + 24), (x, foot_y + 130)], fill=rule, width=1)
+        draw.line([(x, foot_y + 24), (x, foot_y + 130)], fill=RULE, width=1)
     _draw_footer_icons(draw, cols, foot_y + 36)
 
     age_y = H - 52
@@ -855,7 +859,7 @@ def render_weekly_recap(stats: dict[str, Any]) -> Path:
         draw.text((cx, y + 78), label, font=f_label, fill=GOLD, anchor="mt")
 
     y = 480
-    draw.line([(pad, y), (W - pad, y)], fill=(60, 58, 52), width=1)
+    draw.line([(pad, y), (W - pad, y)], fill=RULE, width=1)
     y = 520
     draw.text((pad, y), "TOP WINS", font=f_label, fill=GOLD)
     y += 48
@@ -880,9 +884,9 @@ def render_weekly_recap(stats: dict[str, Any]) -> Path:
         img = _rounded_panel(
             img,
             (pad, box_top, W - pad, H - 80),
-            fill=(*PANEL_GOLD, 235),
+            fill=(*PANEL_DEEP, 250),
             border=GOLD,
-            radius=16,
+            radius=14,
             border_width=2,
         )
         draw = ImageDraw.Draw(img)
@@ -1001,9 +1005,9 @@ def render_stats_affiche(tip: dict[str, Any]) -> Path:
     img = _rounded_panel(
         img,
         (pad, table_top, W - pad, table_bot),
-        fill=(*PANEL, 230),
+        fill=(*PANEL_DEEP, 252),
         border=GOLD,
-        radius=18,
+        radius=14,
         border_width=2,
     )
     draw = ImageDraw.Draw(img)
@@ -1022,7 +1026,7 @@ def render_stats_affiche(tip: dict[str, Any]) -> Path:
     draw.text((col_tot_x, header_y), "TOTAL", font=f_col, fill=GOLD_BRIGHT, anchor="mm")
     draw.line(
         [(pad + 24, header_y + 22), (W - pad - 24, header_y + 22)],
-        fill=(55, 70, 58),
+        fill=RULE,
         width=1,
     )
 
@@ -1038,7 +1042,7 @@ def render_stats_affiche(tip: dict[str, Any]) -> Path:
         if i % 2 == 0:
             draw.rectangle(
                 [pad + 10, cy - row_h / 2 + 2, W - pad - 10, cy + row_h / 2 - 2],
-                fill=(16, 32, 24),
+                fill=PANEL,
             )
         hv, av, tv = row.get("home"), row.get("away"), row.get("total")
         hv_s = "—" if hv is None else str(hv)
