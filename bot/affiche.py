@@ -1,35 +1,47 @@
 #!/usr/bin/env python3
-"""Affiches matchday BetandWin — design premium stade + bandeau sélection + code promo."""
+"""Affiches matchday BetandWin — stade, logos clubs, partenaires 1xBet + BetWinner."""
 
 from __future__ import annotations
 
+import io
+import json
+import logging
 import math
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+log = logging.getLogger("foot-bot.affiche")
+
 BASE_DIR = Path(__file__).resolve().parent
 OUT_DIR = BASE_DIR / "generated" / "affiches"
+LOGO_DIR = BASE_DIR / "generated" / "logos"
 ASSETS = BASE_DIR / "assets"
 STADIUM = ASSETS / "stadium.jpg"
 FONTS = ASSETS / "fonts"
+FIXTURES_PATH = BASE_DIR / "fixtures.json"
 
 # Portrait Instagram / Facebook
 W, H = 1080, 1350
 
-# Palette BetandWin × BetWinner — vert nuit + or (aligné marque & site)
+# Palette BetandWin — nuit + or, avec accent 1xBet
 GOLD = (201, 162, 39)        # #c9a227
 GOLD_SOFT = (228, 199, 107)  # #e4c76b
 GOLD_BRIGHT = (242, 196, 48) # code promo / accents punchy
 GOLD_DARK = (140, 110, 24)
 PITCH = (12, 36, 26)         # vert forêt BetWinner
+XBET_BLUE = (20, 90, 180)    # accent 1xBet
+XBET_BLUE_SOFT = (70, 140, 220)
 INK = (8, 18, 14)
 CREAM = (251, 250, 247)
 MUTED = (176, 188, 178)
 DARK = (6, 14, 10)
 PANEL = (10, 24, 18)
 PANEL_GOLD = (22, 20, 10)
+ESPN_LOGO = "https://a.espncdn.com/i/teamlogos/soccer/500/{team_id}.png"
 
 FONT_FALLBACKS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -82,6 +94,249 @@ def _split_team(name: str) -> tuple[str, str]:
     if len(parts) == 1:
         return parts[0].upper(), ""
     return parts[0].upper(), " ".join(parts[1:]).upper()
+
+
+def _logo_url(team_id: str | None, logo_url: str | None = None) -> str:
+    url = (logo_url or "").strip()
+    if url:
+        return url
+    tid = str(team_id or "").strip()
+    if tid:
+        return ESPN_LOGO.format(team_id=tid)
+    return ""
+
+
+def _load_cached_logo(team_id: str | None, logo_url: str | None = None) -> Image.Image | None:
+    """Télécharge/cache un logo club ESPN (RGBA)."""
+    url = _logo_url(team_id, logo_url)
+    if not url:
+        return None
+    LOGO_DIR.mkdir(parents=True, exist_ok=True)
+    tid = str(team_id or "").strip() or "x"
+    cache = LOGO_DIR / f"{tid}.png"
+    if not cache.exists():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "foot-bot-affiche/1.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw = resp.read()
+            Image.open(io.BytesIO(raw)).convert("RGBA").save(cache, "PNG")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log.warning("Logo indisponible (%s): %s", url, e)
+            return None
+    try:
+        return Image.open(cache).convert("RGBA")
+    except OSError:
+        return None
+
+
+def _logos_from_fixtures(event_id: str) -> tuple[dict[str, str], dict[str, str]]:
+    """Retrouve home/away ids+logos dans fixtures.json."""
+    empty = ({}, {})
+    if not event_id or not FIXTURES_PATH.exists():
+        return empty
+    try:
+        data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return empty
+    for m in data.get("matches") or []:
+        if str(m.get("id") or "") != str(event_id):
+            continue
+        home = {
+            "team_id": str(m.get("home_team_id") or ""),
+            "logo": str(m.get("home_logo") or ""),
+        }
+        away = {
+            "team_id": str(m.get("away_team_id") or ""),
+            "logo": str(m.get("away_logo") or ""),
+        }
+        return home, away
+    return empty
+
+
+def _logos_from_espn(event_id: str, source: str) -> tuple[dict[str, str], dict[str, str]]:
+    """Fallback summary ESPN si fixtures sans logo."""
+    empty = ({}, {})
+    if not event_id:
+        return empty
+    slug = (source or "club.friendly").strip() or "club.friendly"
+    url = (
+        f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
+        f"?event={event_id}"
+    )
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "foot-bot-affiche/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode())
+    except (urllib.error.URLError, OSError, json.JSONDecodeError, ValueError) as e:
+        log.warning("ESPN logos summary échoué (%s): %s", event_id, e)
+        return empty
+    comps = (data.get("header") or {}).get("competitions") or []
+    if not comps:
+        return empty
+    home: dict[str, str] = {}
+    away: dict[str, str] = {}
+    for c in comps[0].get("competitors") or []:
+        team = c.get("team") or {}
+        tid = str(team.get("id") or "").strip()
+        logo = (team.get("logo") or "").strip()
+        if not logo:
+            for item in team.get("logos") or []:
+                href = (item.get("href") or "").strip()
+                if href:
+                    logo = href
+                    break
+        if not logo and tid:
+            logo = ESPN_LOGO.format(team_id=tid)
+        payload = {"team_id": tid, "logo": logo}
+        if c.get("homeAway") == "home":
+            home = payload
+        else:
+            away = payload
+    return home, away
+
+
+def _resolve_side_logos(tip: dict[str, Any]) -> tuple[Image.Image | None, Image.Image | None]:
+    """Résout logos home/away : tip → fixtures → ESPN summary."""
+    home_id = tip.get("home_team_id") or ""
+    away_id = tip.get("away_team_id") or ""
+    home_url = tip.get("home_logo") or ""
+    away_url = tip.get("away_logo") or ""
+
+    if not (home_id or home_url) or not (away_id or away_url):
+        fx_home, fx_away = _logos_from_fixtures(str(tip.get("event_id") or ""))
+        home_id = home_id or fx_home.get("team_id", "")
+        away_id = away_id or fx_away.get("team_id", "")
+        home_url = home_url or fx_home.get("logo", "")
+        away_url = away_url or fx_away.get("logo", "")
+
+    if not (home_id or home_url) or not (away_id or away_url):
+        es_home, es_away = _logos_from_espn(
+            str(tip.get("event_id") or ""),
+            str(tip.get("source") or ""),
+        )
+        home_id = home_id or es_home.get("team_id", "")
+        away_id = away_id or es_away.get("team_id", "")
+        home_url = home_url or es_home.get("logo", "")
+        away_url = away_url or es_away.get("logo", "")
+
+    return (
+        _load_cached_logo(str(home_id) or None, str(home_url) or None),
+        _load_cached_logo(str(away_id) or None, str(away_url) or None),
+    )
+
+
+def _paste_club_logo(
+    base: Image.Image,
+    logo: Image.Image | None,
+    *,
+    cx: int,
+    cy: int,
+    r: int = 52,
+    ring: tuple[int, int, int] = GOLD,
+    fallback_text: str = "?",
+) -> Image.Image:
+    """Colle un logo circulaire avec anneau or ; sinon initiales."""
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    # Disque support crème (lisibilité sur fond sombre)
+    ld.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(248, 248, 246, 235))
+    if logo is not None:
+        size = int(r * 2 * 0.78)
+        crest = ImageOps.contain(logo, (size, size), method=Image.Resampling.LANCZOS)
+        # Masque circulaire
+        mask = Image.new("L", crest.size, 0)
+        ImageDraw.Draw(mask).ellipse([0, 0, crest.size[0] - 1, crest.size[1] - 1], fill=255)
+        px = cx - crest.size[0] // 2
+        py = cy - crest.size[1] // 2
+        layer.paste(crest, (px, py), mask)
+    else:
+        initials = (fallback_text[:3] if fallback_text else "?").upper()
+        ld.text((cx, cy), initials, font=_font(28, weight="bold"), fill=INK + (255,), anchor="mm")
+    ld.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(*ring, 255), width=3)
+    return Image.alpha_composite(base.convert("RGBA"), layer).convert("RGB")
+
+
+def _draw_partners_block(
+    base: Image.Image,
+    *,
+    top: int,
+    bot: int,
+    pad: int,
+    promo_code: str,
+) -> Image.Image:
+    """Bloc dual 1xBet + BetWinner (code promo BetWinner si présent)."""
+    img = _rounded_panel(
+        base,
+        (pad, top, W - pad, bot),
+        fill=(*PANEL_GOLD, 240),
+        border=GOLD,
+        radius=18,
+        border_width=2,
+    )
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([pad + 2, top + 2, W - pad - 2, top + 6], fill=GOLD_BRIGHT)
+
+    f_label = _font(18, weight="bold")
+    f_partner = _font(28, weight="bold")
+    f_code = _font(42, weight="bold")
+    f_hint = _font(18, weight="regular")
+
+    draw.text((W // 2, top + 26), "PARTENAIRES", font=f_label, fill=GOLD, anchor="mt")
+
+    mid = W // 2
+    gap = 18
+    chip_top, chip_bot = top + 48, top + 108
+    left_box = (pad + 20, chip_top, mid - gap // 2, chip_bot)
+    right_box = (mid + gap // 2, chip_top, W - pad - 20, chip_bot)
+
+    # 1xBet
+    draw.rounded_rectangle(left_box, radius=12, fill=(12, 28, 48), outline=XBET_BLUE_SOFT, width=2)
+    draw.text(
+        ((left_box[0] + left_box[2]) / 2, (left_box[1] + left_box[3]) / 2),
+        "1xBet",
+        font=f_partner,
+        fill=CREAM,
+        anchor="mm",
+    )
+    # BetWinner
+    draw.rounded_rectangle(right_box, radius=12, fill=DARK, outline=GOLD_BRIGHT, width=2)
+    draw.text(
+        ((right_box[0] + right_box[2]) / 2, (right_box[1] + right_box[3]) / 2),
+        "BetWinner",
+        font=f_partner,
+        fill=GOLD_BRIGHT,
+        anchor="mm",
+    )
+
+    code = promo_code.upper().strip() if promo_code else ""
+    if code:
+        code_w = draw.textlength(code, font=f_code) + 64
+        cx0 = (W - code_w) / 2
+        cy0, cy1 = top + 120, top + 178
+        draw.rounded_rectangle(
+            [cx0, cy0, cx0 + code_w, cy1],
+            radius=12,
+            fill=DARK,
+            outline=GOLD_BRIGHT,
+            width=2,
+        )
+        draw.text((W // 2, (cy0 + cy1) / 2), code, font=f_code, fill=GOLD_BRIGHT, anchor="mm")
+        draw.text(
+            (W // 2, bot - 18),
+            "Code BetWinner · Bonus 1xBet & BetWinner",
+            font=f_hint,
+            fill=MUTED,
+            anchor="mm",
+        )
+    else:
+        draw.text(
+            (W // 2, bot - 28),
+            "Bonus bienvenue · 1xBet & BetWinner",
+            font=f_hint,
+            fill=MUTED,
+            anchor="mm",
+        )
+    return img
 
 
 def _stadium_base(*, won: bool = False) -> Image.Image:
@@ -274,25 +529,48 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
         draw.line([(hx + 10, y + 12), (hx + 15, y + 12)], fill=MUTED, width=2)
         draw.text((W - pad, y), when_txt, font=f_meta, fill=MUTED, anchor="rt")
 
-    # —— Matchup VS (gauche / droite)
+    # —— Matchup VS (gauche / droite) + logos clubs
     home_main, home_sub = _split_team(home)
     away_main, away_sub = _split_team(away)
     mid_y = 380
-
-    # Initiales cercles — accents or des deux côtés (marque unique)
-    for side, main, accent in ((-1, home_main, GOLD), (1, away_main, GOLD_SOFT)):
-        cx = W // 2 + side * 280
-        cy = mid_y - 70
-        draw.ellipse([cx - 52, cy - 52, cx + 52, cy + 52], outline=accent, width=3)
-        initials = (main[:3] if len(main) >= 3 else main)[:3]
-        draw.text((cx, cy), initials, font=_font(28, weight="bold"), fill=CREAM, anchor="mm")
+    home_logo, away_logo = _resolve_side_logos(tip)
 
     left_x = W // 2 - 280
     right_x = W // 2 + 280
-    home_main_t = _fit_text(draw, home_main, f_team_main, 360)
-    away_main_t = _fit_text(draw, away_main, f_team_main, 360)
-    draw.text((left_x, mid_y + 10), home_main_t, font=f_team_main, fill=CREAM, anchor="mt")
-    draw.text((right_x, mid_y + 10), away_main_t, font=f_team_main, fill=CREAM, anchor="mt")
+    logo_y = mid_y - 70
+    img = _paste_club_logo(
+        img,
+        home_logo,
+        cx=left_x,
+        cy=logo_y,
+        r=54,
+        ring=GOLD,
+        fallback_text=home_main,
+    )
+    img = _paste_club_logo(
+        img,
+        away_logo,
+        cx=right_x,
+        cy=logo_y,
+        r=54,
+        ring=GOLD_SOFT,
+        fallback_text=away_main,
+    )
+    draw = ImageDraw.Draw(img)
+
+    def _team_font(name: str):
+        """Réduit la taille si le nom est trop long pour éviter GALATASAR…"""
+        for size in (56, 48, 40, 34):
+            font = _font(size, weight="bold")
+            if draw.textlength(name, font=font) <= 360:
+                return font, name
+        font = _font(34, weight="bold")
+        return font, _fit_text(draw, name, font, 360)
+
+    home_font, home_main_t = _team_font(home_main)
+    away_font, away_main_t = _team_font(away_main)
+    draw.text((left_x, mid_y + 10), home_main_t, font=home_font, fill=CREAM, anchor="mt")
+    draw.text((right_x, mid_y + 10), away_main_t, font=away_font, fill=CREAM, anchor="mt")
     if home_sub:
         draw.text(
             (left_x, mid_y + 72),
@@ -314,8 +592,8 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
     draw.text((W // 2 + 2, mid_y + 2), "VS", font=f_vs, fill=(40, 44, 55), anchor="mm")
     draw.text((W // 2, mid_y), "VS", font=f_vs, fill=CREAM, anchor="mm")
 
-    # —— Bandeau SÉLECTION
-    sel_top, sel_bot = 560, 760
+    # —— Bandeau SÉLECTION (un peu plus compact pour laisser place aux partenaires)
+    sel_top, sel_bot = 540, 700
     img = _rounded_panel(
         img,
         (pad, sel_top, W - pad, sel_bot),
@@ -330,15 +608,15 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
     label = "SÉLECTION"
     lw = draw.textlength(label, font=f_sel_label)
     lx = (W - lw) / 2 + 18
-    _draw_target_icon(draw, int(lx - 28), sel_top + 36, r=12)
-    draw.text((lx, sel_top + 36), label, font=f_sel_label, fill=GOLD, anchor="lm")
+    _draw_target_icon(draw, int(lx - 28), sel_top + 30, r=12)
+    draw.text((lx, sel_top + 30), label, font=f_sel_label, fill=GOLD, anchor="lm")
 
-    _draw_laurel_badge(draw, pad + 78, (sel_top + sel_bot) // 2 + 10)
+    _draw_laurel_badge(draw, pad + 78, (sel_top + sel_bot) // 2 + 8)
 
     pick = _fit_text(draw, str(selection).upper(), f_pick, W - 2 * pad - 220)
     # « VICTOIRE » blanc + reste or si présent
     pick_x = pad + 170
-    pick_y = (sel_top + sel_bot) // 2 + 4
+    pick_y = (sel_top + sel_bot) // 2 + 2
     words = pick.split()
     if words and words[0] in {"VICTOIRE", "NUL", "DOUBLE", "PLUS", "MOINS"}:
         draw.text((pick_x, pick_y), words[0], font=f_pick, fill=CREAM, anchor="lm")
@@ -350,7 +628,7 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
         draw.text((pick_x, pick_y), pick, font=f_pick, fill=CREAM, anchor="lm")
 
     if confidence:
-        conf_y = sel_bot - 36
+        conf_y = sel_bot - 28
         conf_txt = f"Confiance : {str(confidence).capitalize()}"
         cw = draw.textlength(conf_txt, font=f_conf)
         sx = int(W // 2 - cw / 2 - 22)
@@ -363,58 +641,19 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
         )
         draw.text((W // 2 + 8, conf_y), conf_txt, font=f_conf, fill=GOLD_SOFT, anchor="mm")
 
-    # —— Zone CODE PROMO
-    promo_top, promo_bot = 788, 940
-    img = _rounded_panel(
+    # —— Zone partenaires 1xBet + BetWinner
+    promo_top, promo_bot = 720, 930
+    img = _draw_partners_block(
         img,
-        (pad, promo_top, W - pad, promo_bot),
-        fill=(*PANEL_GOLD, 240),
-        border=GOLD,
-        radius=18,
-        border_width=2,
+        top=promo_top,
+        bot=promo_bot,
+        pad=pad,
+        promo_code=promo_code,
     )
     draw = ImageDraw.Draw(img)
 
-    # Bande or fine en haut du bloc
-    draw.rectangle([pad + 2, promo_top + 2, W - pad - 2, promo_top + 6], fill=GOLD_BRIGHT)
-
-    draw.text(
-        (W // 2, promo_top + 32),
-        "CODE PROMO BETWINNER",
-        font=f_promo_label,
-        fill=GOLD,
-        anchor="mt",
-    )
-
-    code_display = promo_code.upper() if promo_code else "—"
-    # Pill du code — jaune marque (comme les affiches BetWinner)
-    code_w = draw.textlength(code_display, font=f_promo_code) + 64
-    cx0 = (W - code_w) / 2
-    cy0, cy1 = promo_top + 58, promo_top + 118
-    draw.rounded_rectangle(
-        [cx0, cy0, cx0 + code_w, cy1],
-        radius=12,
-        fill=DARK,
-        outline=GOLD_BRIGHT,
-        width=2,
-    )
-    draw.text(
-        (W // 2, (cy0 + cy1) / 2),
-        code_display,
-        font=f_promo_code,
-        fill=GOLD_BRIGHT,
-        anchor="mm",
-    )
-    draw.text(
-        (W // 2, promo_bot - 22),
-        "À saisir à l'inscription · Bonus bienvenue",
-        font=f_promo_hint,
-        fill=MUTED,
-        anchor="mm",
-    )
-
     # —— Footer 3 colonnes
-    foot_y = 980
+    foot_y = 960
     rule = (48, 62, 52)
     draw.line([(pad, foot_y), (W - pad, foot_y)], fill=rule, width=1)
     col_w = (W - 2 * pad) // 3
@@ -446,41 +685,20 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
 
 
 def render_promo_affiche(promo: dict[str, Any]) -> Path:
-    """Affiche acquisition / promo — même langage visuel, focus code promo."""
+    """Affiche acquisition — 1xBet & BetWinner à égalité + code promo."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    promo_id = promo.get("id") or "promo"
+    tip_id = promo.get("id") or "promo"
 
-    tip_like = {
-        "id": promo_id,
-        "brand": promo.get("brand", "BetandWin"),
-        "competition": promo.get("headline", "Bonus & inscription"),
-        "home": promo.get("home", "1xBet"),
-        "away": promo.get("away", "BetWinner"),
-        "when_label": promo.get("when_label", "Offre du moment"),
-        "selection_label": promo.get(
-            "selection_label",
-            promo.get("offer", "BONUS BIENVENUE"),
-        ),
-        "confidence": promo.get("tagline", "Inscris-toi maintenant"),
-        "promo_code": promo.get("promo_code", ""),
-        "footer_short": promo.get("footer_short", "18+ · Jouer responsable"),
-    }
-    # Réutilise le rendu tip (badge PROMO)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    tip_id = tip_like["id"]
+    brand = str(promo.get("brand", "BetandWin"))
+    competition = promo.get("headline", "Bonus & inscription")
+    when = promo.get("when_label", "Offre du moment")
+    selection = promo.get("selection_label", promo.get("offer", "BONUS BIENVENUE"))
+    confidence = promo.get("tagline", "Inscris-toi maintenant")
+    promo_code = str(promo.get("promo_code") or "").strip()
+    footer = promo.get("footer_short", "18+ · Jouer responsable")
 
     img = _stadium_base(won=False)
     draw = ImageDraw.Draw(img)
-
-    brand = str(tip_like["brand"])
-    competition = tip_like["competition"]
-    home = tip_like["home"]
-    away = tip_like["away"]
-    when = tip_like["when_label"]
-    selection = tip_like["selection_label"]
-    confidence = tip_like["confidence"]
-    promo_code = str(tip_like.get("promo_code") or "").strip()
-    footer = tip_like["footer_short"]
 
     f_brand = _font(40, weight="bold")
     f_badge = _font(22, weight="bold")
@@ -490,9 +708,6 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
     f_sel_label = _font(22, weight="bold")
     f_pick = _font(38, weight="bold")
     f_conf = _font(24, weight="medium")
-    f_promo_label = _font(20, weight="bold")
-    f_promo_code = _font(52, weight="bold")
-    f_promo_hint = _font(20, weight="regular")
     f_foot = _font(18, weight="regular")
     f_age = _font(16, weight="bold")
 
@@ -530,12 +745,13 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
         draw.line([(hx + 10, y + 12), (hx + 15, y + 12)], fill=MUTED, width=2)
         draw.text((W - pad, y), when_txt, font=f_meta, fill=MUTED, anchor="rt")
 
-    mid_y = 360
-    draw.text((W // 2 - 220, mid_y), str(home).upper(), font=f_team_main, fill=CREAM, anchor="mm")
+    # 1xBet (bleu) & BetWinner (or) — partenaires égaux
+    mid_y = 340
+    draw.text((W // 2 - 220, mid_y), "1XBET", font=f_team_main, fill=XBET_BLUE_SOFT, anchor="mm")
     draw.text((W // 2, mid_y), "&", font=f_vs, fill=GOLD_BRIGHT, anchor="mm")
-    draw.text((W // 2 + 220, mid_y), str(away).upper(), font=f_team_main, fill=CREAM, anchor="mm")
+    draw.text((W // 2 + 220, mid_y), "BETWINNER", font=f_team_main, fill=GOLD_BRIGHT, anchor="mm")
 
-    sel_top, sel_bot = 480, 660
+    sel_top, sel_bot = 430, 600
     img = _rounded_panel(
         img,
         (pad, sel_top, W - pad, sel_bot),
@@ -558,52 +774,18 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
             anchor="mm",
         )
 
-    # Code promo — bloc dominant
-    promo_top, promo_bot = 700, 920
-    img = _rounded_panel(
+    # Partenaires + code
+    promo_top, promo_bot = 630, 860
+    img = _draw_partners_block(
         img,
-        (pad, promo_top, W - pad, promo_bot),
-        fill=(*PANEL_GOLD, 245),
-        border=GOLD,
-        radius=20,
-        border_width=3,
+        top=promo_top,
+        bot=promo_bot,
+        pad=pad,
+        promo_code=promo_code,
     )
     draw = ImageDraw.Draw(img)
-    draw.rectangle([pad + 2, promo_top + 2, W - pad - 2, promo_top + 8], fill=GOLD_BRIGHT)
-    draw.text(
-        (W // 2, promo_top + 40),
-        "TON CODE PROMO",
-        font=f_promo_label,
-        fill=GOLD,
-        anchor="mt",
-    )
-    code_display = promo_code.upper() if promo_code else "—"
-    code_w = draw.textlength(code_display, font=f_promo_code) + 80
-    cx0 = (W - code_w) / 2
-    cy0, cy1 = promo_top + 78, promo_top + 160
-    draw.rounded_rectangle(
-        [cx0, cy0, cx0 + code_w, cy1],
-        radius=14,
-        fill=DARK,
-        outline=GOLD_BRIGHT,
-        width=3,
-    )
-    draw.text(
-        (W // 2, (cy0 + cy1) / 2),
-        code_display,
-        font=f_promo_code,
-        fill=GOLD_BRIGHT,
-        anchor="mm",
-    )
-    draw.text(
-        (W // 2, promo_bot - 36),
-        "BetWinner · À saisir à l'inscription",
-        font=f_promo_hint,
-        fill=MUTED,
-        anchor="mm",
-    )
 
-    foot_y = 960
+    foot_y = 900
     rule = (48, 62, 52)
     draw.line([(pad, foot_y), (W - pad, foot_y)], fill=rule, width=1)
     col_w = (W - 2 * pad) // 3
@@ -704,8 +886,8 @@ def render_weekly_recap(stats: dict[str, Any]) -> Path:
             border_width=2,
         )
         draw = ImageDraw.Draw(img)
-        draw.text((W // 2, box_top + 28), "CODE PROMO", font=f_label, fill=GOLD, anchor="mt")
-        draw.text((W // 2, box_top + 78), code.upper(), font=f_promo, fill=GOLD_BRIGHT, anchor="mt")
+        draw.text((W // 2, box_top + 22), "1xBET & BETWINNER", font=f_label, fill=GOLD, anchor="mt")
+        draw.text((W // 2, box_top + 70), code.upper(), font=f_promo, fill=GOLD_BRIGHT, anchor="mt")
     else:
         draw.text((W // 2, H - 48), "18+ · Jouer responsable", font=f_foot, fill=MUTED, anchor="mt")
 

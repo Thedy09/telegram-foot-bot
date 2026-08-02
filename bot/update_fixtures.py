@@ -202,6 +202,21 @@ def _is_placeholder(name: str) -> bool:
     return bool(_PLACEHOLDER_RE.search(name))
 
 
+def _team_logo_url(team: dict) -> str:
+    """URL logo ESPN (scoreboard `logo` ou CDN par id)."""
+    logo = (team.get("logo") or "").strip()
+    if logo:
+        return logo
+    for item in team.get("logos") or []:
+        href = (item.get("href") or "").strip()
+        if href:
+            return href
+    team_id = str(team.get("id") or "").strip()
+    if team_id:
+        return f"https://a.espncdn.com/i/teamlogos/soccer/500/{team_id}.png"
+    return ""
+
+
 def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | None:
     comps = event.get("competitions") or []
     if not comps:
@@ -209,12 +224,21 @@ def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | Non
     comp = comps[0]
 
     home_en = away_en = ""
+    home_team_id = away_team_id = ""
+    home_logo = away_logo = ""
     for c in comp.get("competitors", []):
-        name = (c.get("team") or {}).get("displayName", "")
+        team = c.get("team") or {}
+        name = team.get("displayName", "")
+        tid = str(team.get("id") or "").strip()
+        logo = _team_logo_url(team)
         if c.get("homeAway") == "home":
             home_en = name
+            home_team_id = tid
+            home_logo = logo
         else:
             away_en = name
+            away_team_id = tid
+            away_logo = logo
     if not home_en or not away_en:
         return None
 
@@ -261,6 +285,10 @@ def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | Non
         "time": dt_local.strftime("%H:%M"),
         "home": home_fr,
         "away": away_fr,
+        "home_team_id": home_team_id,
+        "away_team_id": away_team_id,
+        "home_logo": home_logo,
+        "away_logo": away_logo,
         "stage": stage_label,
         "venue": venue_label,
         "tbd": not confirmed,
