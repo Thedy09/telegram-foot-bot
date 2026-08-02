@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-02T14:08:04Z",
+  "last_updated": "2026-08-02T15:37:48Z",
   "last_daily_scan": "2026-08-02",
   "current_phase": "Match amical clubs — FC Volendam vs Ajax Amsterdam",
   "matches_confirmed": 36,
@@ -157,12 +157,12 @@
       "venue": "Volendam / Kras Stadion",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -175,12 +175,12 @@
       "venue": "Rotterdam / De Kuip",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -193,12 +193,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
