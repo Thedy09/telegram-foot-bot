@@ -348,7 +348,7 @@ def send_text(category: str) -> None:
 
 
 def _promo_affiche_payload(category: str) -> dict:
-    """Données pour l'affiche promo (code BetWinner mis en avant)."""
+    """Données pour l'affiche promo (1xBet + BetWinner, code BetWinner)."""
     code = CONFIG.get("promo_code", "")
     partners = CONFIG.get("partners") or {}
     bw = partners.get("betwinner") or {}
@@ -362,7 +362,7 @@ def _promo_affiche_payload(category: str) -> dict:
         "away": "BetWinner",
         "when_label": "Offre du moment",
         "offer": "BONUS BIENVENUE",
-        "tagline": "Inscris-toi avec le code",
+        "tagline": "1xBet & BetWinner — inscris-toi avec le code",
         "promo_code": code,
         "footer_short": "18+ · Jouer responsable",
     }

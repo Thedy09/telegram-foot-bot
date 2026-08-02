@@ -270,6 +270,7 @@ def create_tip(match: dict) -> dict:
     seed = f"{match.get('id')}|{match.get('date')}|{match.get('home')}"
     rng = random.Random(int(hashlib_sha(seed), 16) % (2**32))
     market = _pick_market(match, rng)
+    partners = _cfg().get("partners") or {}
     tip = {
         "id": _tip_id(match, market["market"]),
         "event_id": match.get("id") or "",
@@ -279,14 +280,19 @@ def create_tip(match: dict) -> dict:
         "time": match.get("time"),
         "home": match["home"],
         "away": match["away"],
+        "home_team_id": match.get("home_team_id") or "",
+        "away_team_id": match.get("away_team_id") or "",
+        "home_logo": match.get("home_logo") or "",
+        "away_logo": match.get("away_logo") or "",
         "when_label": _when_label(match),
         "market": market["market"],
         "selection": market["selection"],
         "selection_label": market["selection_label"],
         "confidence": market["confidence"],
         "brand": _cfg().get("brand_name") or "BetandWin",
+        "partners": ["1xBet", "BetWinner"],
         "promo_code": (
-            (_cfg().get("partners") or {}).get("betwinner", {}).get("promo_code")
+            (partners.get("betwinner") or {}).get("promo_code")
             or _cfg().get("promo_code")
             or ""
         ),
