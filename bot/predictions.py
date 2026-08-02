@@ -3,8 +3,8 @@
 Moteur de pronostics :
   1) Veille matchs (fixtures.json multi-compétitions)
   2) Crée un prono + affiche chic → Telegram
-  3) Vérifie le résultat ESPN
-  4) Si validé (gagné) → Facebook avec affiche « PRONO VALIDÉ »
+  3) Vérifie le résultat ESPN + stats boxscore (tirs, corners, fautes…)
+  4) Partage stats clubs + totaux sur Telegram ET Facebook (chaque match)
 """
 
 from __future__ import annotations
@@ -40,6 +40,21 @@ TIPS_PATH = BASE_DIR / "state" / "tips.json"
 ESPN_SUMMARY = (
     "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
 )
+
+# Stats boxscore ESPN → clés FR (touches = throw-ins, souvent absent chez ESPN)
+STAT_ROWS: list[tuple[str, str, str, str]] = [
+    # espn_name, key, label_fr, mode: sum | avg | none
+    ("totalShots", "shots", "Tirs", "sum"),
+    ("shotsOnTarget", "shots_on_target", "Tirs cadrés", "sum"),
+    ("wonCorners", "corners", "Corners", "sum"),
+    ("foulsCommitted", "fouls", "Fautes", "sum"),
+    ("throwIns", "throw_ins", "Touches", "sum"),
+    ("yellowCards", "yellow_cards", "Cartons jaunes", "sum"),
+    ("redCards", "red_cards", "Cartons rouges", "sum"),
+    ("offsides", "offsides", "Hors-jeu", "sum"),
+    ("saves", "saves", "Arrêts", "sum"),
+    ("possessionPct", "possession", "Possession %", "none"),
+]
 
 
 def _cfg() -> dict:
@@ -186,6 +201,30 @@ def _when_label(match: dict) -> str:
     return f"{day} · {dt.strftime('%H:%M')} (heure Lomé)"
 
 
+def _format_stats_block(tip: dict) -> list[str]:
+    """Bloc texte stats clubs + totaux pour légendes TG/FB."""
+    ms = tip.get("match_stats") or {}
+    rows = ms.get("rows") or []
+    if not rows:
+        return []
+    home = tip.get("home", "Domicile")
+    away = tip.get("away", "Extérieur")
+    lines = [
+        "📈 Statistiques du match",
+        f"{home}  |  Total  |  {away}",
+    ]
+    for row in rows:
+        h, a, t = row.get("home"), row.get("away"), row.get("total")
+        if h is None and a is None:
+            continue
+        hv = "—" if h is None else h
+        av = "—" if a is None else a
+        tv = "—" if t is None else t
+        label = row.get("label", row.get("key", ""))
+        lines.append(f"{hv}  {label}  {av}  (Σ {tv})")
+    return lines
+
+
 def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
     tokens = (
         affiliate_links.format_tokens(
@@ -201,11 +240,13 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
         }
     )
     footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
-    status_line = (
-        "✅ PRONO VALIDÉ — on enchaîne !"
-        if tip.get("result") == "won"
-        else "🎯 Prono du jour"
-    )
+    if tip.get("result") == "won":
+        status_line = "✅ PRONO VALIDÉ — stats du match"
+    elif tip.get("match_stats") or tip.get("score_label"):
+        # Chaque match (gagné ou non) : informer les followers
+        status_line = "📊 Résultat & statistiques du match"
+    else:
+        status_line = "🎯 Prono du jour"
     lines = [
         status_line,
         "",
@@ -219,6 +260,9 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
     ]
     if tip.get("score_label"):
         lines += [f"📊 Score final : {tip['score_label']}", ""]
+    stats_lines = _format_stats_block(tip)
+    if stats_lines:
+        lines += stats_lines + [""]
     if for_facebook:
         tg = tokens.get("telegram_channel_url", "")
         if tg:
@@ -348,9 +392,75 @@ def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
     return "void"
 
 
-def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:
-    """Récupère le score final via ESPN summary ou fixtures locales."""
-    # 1) fixtures locales à jour
+def _stat_number(raw: Any) -> int | float | None:
+    if raw is None or raw == "":
+        return None
+    try:
+        if isinstance(raw, str) and "." in raw:
+            return round(float(raw), 1)
+        return int(float(raw))
+    except (TypeError, ValueError):
+        return None
+
+
+def _team_stats_map(statistics: list[dict]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for s in statistics or []:
+        name = s.get("name")
+        if not name:
+            continue
+        out[name] = _stat_number(s.get("displayValue") if s.get("displayValue") not in (None, "") else s.get("value"))
+    return out
+
+
+def parse_match_stats(summary: dict) -> dict[str, Any] | None:
+    """Extrait stats home/away + totaux depuis un summary ESPN."""
+    teams = (summary.get("boxscore") or {}).get("teams") or []
+    if len(teams) < 2:
+        return None
+    by_side: dict[str, dict[str, Any]] = {}
+    for t in teams:
+        side = t.get("homeAway")
+        if side not in {"home", "away"}:
+            continue
+        by_side[side] = _team_stats_map(t.get("statistics") or [])
+    if "home" not in by_side or "away" not in by_side:
+        return None
+
+    home: dict[str, Any] = {}
+    away: dict[str, Any] = {}
+    totals: dict[str, Any] = {}
+    rows: list[dict[str, Any]] = []
+    for espn_name, key, label, mode in STAT_ROWS:
+        hv = by_side["home"].get(espn_name)
+        av = by_side["away"].get(espn_name)
+        # Ignore les lignes totalement absentes (ex. touches / throwIns)
+        if hv is None and av is None:
+            continue
+        home[key] = hv
+        away[key] = av
+        total = None
+        if mode == "sum" and hv is not None and av is not None:
+            total = hv + av
+            # garder int si les deux sont int
+            if isinstance(hv, int) and isinstance(av, int):
+                total = int(total)
+        totals[key] = total
+        rows.append(
+            {
+                "key": key,
+                "label": label,
+                "home": hv,
+                "away": av,
+                "total": total,
+            }
+        )
+    if not rows:
+        return None
+    return {"home": home, "away": away, "totals": totals, "rows": rows}
+
+
+def _score_from_fixtures(tip: dict) -> tuple[int, int] | None:
     for m in _load_fixtures():
         same_id = tip.get("event_id") and m.get("id") == tip.get("event_id")
         same_teams = (
@@ -363,47 +473,73 @@ def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:
         st = m.get("status") or {}
         if st.get("completed") and m.get("score_home") is not None and m.get("score_away") is not None:
             return int(m["score_home"]), int(m["score_away"])
+    return None
 
-    # 2) API summary si event_id + source connus
+
+def _fetch_espn_summary(tip: dict) -> dict[str, Any] | None:
+    """Score final + stats boxscore via ESPN summary (fixtures en repli score)."""
     event_id = tip.get("event_id")
     slug = tip.get("source")
-    if not event_id or not slug:
-        return None
-    url = ESPN_SUMMARY.format(slug=slug)
-    try:
-        r = requests.get(
-            url,
-            params={"event": event_id},
-            timeout=25,
-            headers={"User-Agent": "foot-bot-predictions/1.0"},
-        )
-        r.raise_for_status()
-        data = r.json()
-    except requests.RequestException as e:
-        log.warning("ESPN summary échoué pour %s : %s", event_id, e)
-        return None
-
-    header = data.get("header") or {}
-    competitions = header.get("competitions") or []
-    if not competitions:
-        return None
-    comp = competitions[0]
-    status = (comp.get("status") or {}).get("type") or {}
-    if not status.get("completed"):
-        return None
-    home = away = None
-    for c in comp.get("competitors", []):
+    data = None
+    if event_id and slug:
+        url = ESPN_SUMMARY.format(slug=slug)
         try:
-            sc = int(c.get("score"))
-        except (TypeError, ValueError):
+            r = requests.get(
+                url,
+                params={"event": event_id},
+                timeout=25,
+                headers={"User-Agent": "foot-bot-predictions/1.0"},
+            )
+            r.raise_for_status()
+            data = r.json()
+        except requests.RequestException as e:
+            log.warning("ESPN summary échoué pour %s : %s", event_id, e)
+
+    score_home = score_away = None
+    stats = None
+    if data:
+        header = data.get("header") or {}
+        competitions = header.get("competitions") or []
+        if competitions:
+            comp = competitions[0]
+            status = (comp.get("status") or {}).get("type") or {}
+            if status.get("completed"):
+                for c in comp.get("competitors", []):
+                    try:
+                        sc = int(c.get("score"))
+                    except (TypeError, ValueError):
+                        sc = None
+                    if c.get("homeAway") == "home":
+                        score_home = sc
+                    else:
+                        score_away = sc
+                stats = parse_match_stats(data)
+
+    if score_home is None or score_away is None:
+        fx = _score_from_fixtures(tip)
+        if fx is None:
             return None
-        if c.get("homeAway") == "home":
-            home = sc
-        else:
-            away = sc
-    if home is None or away is None:
+        score_home, score_away = fx
+
+    return {
+        "score_home": int(score_home),
+        "score_away": int(score_away),
+        "stats": stats,
+    }
+
+
+def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:
+    """Compat : score final uniquement."""
+    summary = _fetch_espn_summary(tip)
+    if not summary:
         return None
-    return home, away
+    return int(summary["score_home"]), int(summary["score_away"])
+
+
+def render_stats_affiche(tip: dict) -> Path | None:
+    if affiche_mod is None or not hasattr(affiche_mod, "render_stats_affiche"):
+        return None
+    return affiche_mod.render_stats_affiche(tip)
 
 
 def publish_new_tips(
@@ -474,12 +610,15 @@ def publish_new_tips(
 def validate_and_promote(
     *,
     post_facebook: Callable[[str, Path | None], None],
+    post_photo: Callable[[Path, str], bool] | None = None,
 ) -> list[dict]:
-    """Vérifie les pronos en attente ; si gagnés → Facebook + affiche validée."""
+    """Vérifie les pronos ; partage score + stats sur TG et Facebook (chaque match)."""
     pc = _pred_cfg()
     if not pc.get("enabled", True):
         return []
-    only_wins = pc.get("facebook_only_wins", True)
+    share_stats_tg = pc.get("share_stats_telegram", True)
+    # Par défaut : stats de CHAQUE match sur Facebook (followers informés)
+    share_stats_fb = pc.get("share_stats_facebook", True)
     tips = _load_tips()
     changed = False
     promoted = []
@@ -487,7 +626,7 @@ def validate_and_promote(
     for tip in tips:
         if tip.get("status") not in {"posted_tg", "pending"}:
             continue
-        if tip.get("facebook_posted_at"):
+        if tip.get("facebook_posted_at") and tip.get("telegram_stats_posted_at"):
             continue
         # Attendre la fin du match (+15 min de marge)
         dt = None
@@ -499,10 +638,10 @@ def validate_and_promote(
         if dt and _now() < dt + timedelta(minutes=105):
             continue  # match probablement pas fini
 
-        score = _fetch_espn_result(tip)
-        if score is None:
+        summary = _fetch_espn_summary(tip)
+        if summary is None:
             continue
-        sh, sa = score
+        sh, sa = int(summary["score_home"]), int(summary["score_away"])
         result = evaluate_tip(tip, sh, sa)
         tip["score_home"] = sh
         tip["score_away"] = sa
@@ -510,31 +649,70 @@ def validate_and_promote(
         tip["result"] = result
         tip["status"] = result
         tip["validated_at"] = _now().strftime("%Y-%m-%d %H:%M")
+        if summary.get("stats"):
+            tip["match_stats"] = summary["stats"]
         changed = True
         log.info("Prono %s → %s (%s)", tip["id"], result, tip["score_label"])
 
-        if result == "won" or (result == "lost" and not only_wins):
-            win_path = render_affiche(tip, won=(result == "won"))
-            if win_path:
-                tip["affiche_win_path"] = str(win_path)
+        stats_path = None
+        if tip.get("match_stats"):
+            try:
+                stats_path = render_stats_affiche(tip)
+                if stats_path:
+                    tip["affiche_stats_path"] = str(stats_path)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Affiche stats non générée : %s", e)
+
+        # Affiche win en complément (badge PRONO VALIDÉ) — utile si pas de stats
+        win_path = None
+        if result == "won":
+            try:
+                win_path = render_affiche(tip, won=True)
+                if win_path:
+                    tip["affiche_win_path"] = str(win_path)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Affiche win non générée : %s", e)
+
+        # Telegram : stats dès que le match est bouclé
+        if (
+            share_stats_tg
+            and stats_path
+            and post_photo is not None
+            and not tip.get("telegram_stats_posted_at")
+        ):
+            caption_tg = _build_caption(tip, for_facebook=False).replace("*", "")
+            try:
+                if post_photo(stats_path, caption_tg[:1024]):
+                    tip["telegram_stats_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
+                    log.info("Stats TG publiées : %s", tip["id"])
+            except Exception as e:  # noqa: BLE001
+                log.warning("Publication stats TG échouée pour %s : %s", tip["id"], e)
+
+        # Facebook : stats de CHAQUE match (won ou lost) pour informer les followers
+        if share_stats_fb and not tip.get("facebook_posted_at"):
+            fb_image = stats_path or win_path
             caption = _build_caption(tip, for_facebook=True).replace("*", "")
             try:
-                post_facebook(caption, win_path)
+                post_facebook(caption, fb_image)
                 tip["facebook_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
                 promoted.append(tip)
-                log.info("Prono poussé sur Facebook : %s", tip["id"])
+                log.info(
+                    "Stats Facebook publiées (%s) : %s",
+                    result,
+                    tip["id"],
+                )
             except Exception as e:  # noqa: BLE001
                 log.warning("Facebook échoué pour %s : %s", tip["id"], e)
 
-            # Clip TikTok local (upload manuel) quand un prono est gagné
-            if result == "won" and pc.get("tiktok_on_win", True):
-                try:
-                    import tiktok_video as tv
+        # Clip TikTok local (upload manuel) quand un prono est gagné
+        if result == "won" and pc.get("tiktok_on_win", True):
+            try:
+                import tiktok_video as tv
 
-                    tip["tiktok_path"] = str(tv.render_tip_tiktok(tip, won=True))
-                    log.info("Clip TikTok généré : %s", tip["tiktok_path"])
-                except Exception as e:  # noqa: BLE001
-                    log.warning("Clip TikTok non généré : %s", e)
+                tip["tiktok_path"] = str(tv.render_tip_tiktok(tip, won=True))
+                log.info("Clip TikTok généré : %s", tip["tiktok_path"])
+            except Exception as e:  # noqa: BLE001
+                log.warning("Clip TikTok non généré : %s", e)
 
     if changed:
         _save_tips(tips)
@@ -547,9 +725,9 @@ def run_prediction_cycle(
     post_text: Callable[[str], bool] | None,
     post_facebook: Callable[[str, Path | None], None],
 ) -> dict[str, Any]:
-    """Cycle complet veille→prono TG→validation→FB."""
+    """Cycle complet veille→prono TG→validation→FB (+ stats)."""
     new_tips = publish_new_tips(post_photo=post_photo, post_text=post_text)
-    wins = validate_and_promote(post_facebook=post_facebook)
+    wins = validate_and_promote(post_facebook=post_facebook, post_photo=post_photo)
     return {
         "new_tips": len(new_tips),
         "validated_to_facebook": len(wins),
