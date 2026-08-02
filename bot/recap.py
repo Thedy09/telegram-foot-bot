@@ -200,7 +200,7 @@ def render_recap_affiche(stats: dict[str, Any]) -> Path | None:
 
 
 def should_auto_publish(stats: dict[str, Any]) -> bool:
-    """Dimanche à partir de l'heure configurée, une fois par semaine."""
+    """Dimanche à l'heure configurée uniquement (une fois), jamais toute la soirée."""
     cfg = _cfg().get("weekly_recap", {})
     if not cfg.get("enabled", True):
         return False
@@ -208,7 +208,8 @@ def should_auto_publish(stats: dict[str, Any]) -> bool:
     # weekday: Mon=0 … Sun=6
     publish_day = int(cfg.get("weekday", 6))  # dimanche
     publish_hour = int(cfg.get("hour", 18))
-    if now.weekday() != publish_day or now.hour < publish_hour:
+    # Fenêtre stricte = l'heure pile (ex. 18:00–18:59), pas « à partir de 18h »
+    if now.weekday() != publish_day or now.hour != publish_hour:
         return False
     state = _load_recap_state()
     if state.get("last_week_key") == stats["week_key"]:
