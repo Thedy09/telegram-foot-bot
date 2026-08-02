@@ -846,7 +846,7 @@ def diag_facebook() -> None:
 
 
 def _run_predictions_pipeline() -> None:
-    """Veille → prono Telegram (affiche chic) → validation → Facebook si gagné."""
+    """Veille → prono Telegram → validation → stats Facebook (chaque match)."""
     if predictions_engine is None:
         log.warning("Module predictions indisponible — pipeline pronos ignoré.")
         return
@@ -862,7 +862,7 @@ def _run_predictions_pipeline() -> None:
         post_facebook=post_fb,
     )
     log.info(
-        "Pipeline pronos : %s nouveau(x) TG · %s validé(s) → Facebook",
+        "Pipeline pronos : %s nouveau(x) TG · %s stats/résultats → Facebook",
         result.get("new_tips"),
         result.get("validated_to_facebook"),
     )
