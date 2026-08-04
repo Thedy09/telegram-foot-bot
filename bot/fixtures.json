@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-04T11:39:46Z",
+  "last_updated": "2026-08-04T13:30:26Z",
   "last_daily_scan": "2026-08-04",
   "current_phase": "Match amical clubs — Jeju United vs Bayern Munich",
   "matches_confirmed": 24,
@@ -36,11 +36,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
