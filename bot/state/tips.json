@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-04T00:14:15Z",
+  "updated_at": "2026-08-04T14:10:42Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -698,16 +698,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Jeju United 1-2 Bayern Munich",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401867951-2026-08-04-Jeju-United-Bayern-Munich-over_25_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401867951-2026-08-04-Jeju-United-Bayern-Munich-over_25_win.png",
       "telegram_posted_at": "2026-08-03 00:01",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-03 00:01"
+      "facebook_posted_at": "2026-08-04 14:10",
+      "created_at": "2026-08-03 00:01",
+      "validated_at": "2026-08-04 14:10",
+      "match_stats": {
+        "home": {
+          "shots": 5,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 4,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 31.3
+        },
+        "away": {
+          "shots": 25,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 68.7
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 13,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 5,
+            "away": 25,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 4,
+            "away": 9,
+            "total": 13
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 31.3,
+            "away": 68.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401867951-2026-08-04-Jeju-United-Bayern-Munich-over_25_stats.png",
+      "telegram_stats_posted_at": "2026-08-04 14:10",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401867951-2026-08-04-Jeju-United-Bayern-Munich-over_25_win.mp4"
     },
     {
       "id": "401898014-2026-08-04-Al-Nassr-Almer-a-over_25",
