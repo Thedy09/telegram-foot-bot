@@ -20,6 +20,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from espn_client import ESPN_HEADERS, summary_url
+
 try:
     import affiche as affiche_mod
 except Exception:  # pragma: no cover
@@ -36,10 +38,6 @@ BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
 FIXTURES_PATH = BASE_DIR / "fixtures.json"
 TIPS_PATH = BASE_DIR / "state" / "tips.json"
-
-ESPN_SUMMARY = (
-    "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
-)
 
 # Stats boxscore ESPN → clés FR (touches = throw-ins, souvent absent chez ESPN)
 STAT_ROWS: list[tuple[str, str, str, str]] = [
@@ -482,13 +480,13 @@ def _fetch_espn_summary(tip: dict) -> dict[str, Any] | None:
     slug = tip.get("source")
     data = None
     if event_id and slug:
-        url = ESPN_SUMMARY.format(slug=slug)
+        url = summary_url(slug)
         try:
             r = requests.get(
                 url,
                 params={"event": event_id},
                 timeout=25,
-                headers={"User-Agent": "foot-bot-predictions/1.0"},
+                headers=ESPN_HEADERS,
             )
             r.raise_for_status()
             data = r.json()

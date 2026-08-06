@@ -61,16 +61,16 @@ except Exception:  # pragma: no cover - fichier absent/illisible
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # Modèles gratuits de secours : si le modèle configuré est saturé (429) ou
-# indisponible, on bascule sur les suivants. Identifiants valides au 06/2026
-# (vérifiés via https://openrouter.ai/api/v1/models). On varie les fournisseurs
-# pour maximiser les chances qu'au moins un soit disponible.
+# indisponible (404 = retiré du catalogue), on bascule sur les suivants.
+# Identifiants vérifiés via https://openrouter.ai/api/v1/models (08/2026).
 _FALLBACK_MODELS = [
-    "openai/gpt-oss-120b:free",
-    "qwen/qwen3-next-80b-a3b-instruct:free",
+    "openai/gpt-oss-20b:free",
     "google/gemma-4-31b-it:free",
-    "nousresearch/hermes-3-llama-3.1-405b:free",
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "meta-llama/llama-3.2-3b-instruct:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-nano-9b-v2:free",
+    "nvidia/nemotron-3-nano-30b-a3b:free",
+    "inclusionai/ling-3.0-flash:free",
+    "openrouter/free",
 ]
 
 # Brief par catégorie : guide le style du post sans figer le contenu.
@@ -179,6 +179,15 @@ def _is_confirmed_match(m: dict) -> bool:
     return True
 
 
+def _load_fixtures() -> list:
+    """Recharge fixtures.json à chaque appel (le scrape peut l'avoir rafraîchi)."""
+    try:
+        data = json.loads((BASE_DIR / "fixtures.json").read_text(encoding="utf-8"))
+        return data.get("matches", [])
+    except Exception:
+        return FIXTURES
+
+
 def upcoming_matches(window_hours: int = 72) -> list:
     """Vrais matchs à venir (heure de Lomé), triés chronologiquement.
 
@@ -190,10 +199,11 @@ def upcoming_matches(window_hours: int = 72) -> list:
     Les affiches encore indéterminées (tbd ou placeholder) sont exclues."""
     now = _now_local()
     today = now.date()
+    fixtures = _load_fixtures()
 
     def _collect(max_hours: int, max_days_no_time: int) -> list:
         chosen = []
-        for m in FIXTURES:
+        for m in fixtures:
             if not _is_confirmed_match(m):
                 continue
             dt = _match_dt(m)
@@ -316,10 +326,10 @@ def fixtures_fallback_post(category: str) -> str:
 
 
 def _call_with_fallback(models: list, messages: list, headers: dict) -> str:
-    """Appelle OpenRouter en réessayant (429/5xx) et en basculant de modèle.
+    """Appelle OpenRouter en basculant de modèle sur 404/429/5xx.
 
-    Pour chaque modèle : 3 tentatives avec petite attente progressive. Si tous
-    les modèles échouent, lève la dernière exception rencontrée.
+    404 = modèle retiré du catalogue. 429 = saturé. On saute immédiatement
+    au modèle suivant. Si tous échouent, lève la dernière exception.
     """
     last_err = None
     for model in models:
@@ -327,12 +337,14 @@ def _call_with_fallback(models: list, messages: list, headers: dict) -> str:
             try:
                 payload = {"model": model, "max_tokens": 600, "messages": messages}
                 r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=60)
-                if r.status_code in (429, 500, 502, 503, 504):
-                    # Saturé/indisponible : court répit puis on bascule de modèle.
+                if r.status_code in (404, 429, 500, 502, 503, 504):
                     log.warning("Modèle %s indisponible (HTTP %s).", model, r.status_code)
                     last_err = RuntimeError(f"{model}: HTTP {r.status_code}")
-                    time.sleep(1)
-                    break  # on passe directement au modèle suivant
+                    # 404 : modèle mort → pas la peine de réessayer.
+                    if r.status_code == 404:
+                        break
+                    time.sleep(1.5 if r.status_code == 429 else 1)
+                    break
                 r.raise_for_status()
                 text = r.json()["choices"][0]["message"]["content"].strip()
                 if text:
@@ -373,6 +385,8 @@ def _generate(brief: str) -> str:
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/Thedy09/telegram-foot-bot",
+        "X-Title": "Telegram-Foot-Bot",
     }
 
     # On essaie le modèle configuré d'abord, puis les modèles de secours.

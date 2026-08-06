@@ -14,6 +14,8 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+from espn_client import ESPN_HEADERS, summary_url
+
 log = logging.getLogger("foot-bot.affiche")
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -118,7 +120,7 @@ def _load_cached_logo(team_id: str | None, logo_url: str | None = None) -> Image
     cache = LOGO_DIR / f"{tid}.png"
     if not cache.exists():
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "foot-bot-affiche/1.0"})
+            req = urllib.request.Request(url, headers=dict(ESPN_HEADERS))
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw = resp.read()
             Image.open(io.BytesIO(raw)).convert("RGBA").save(cache, "PNG")
@@ -161,12 +163,9 @@ def _logos_from_espn(event_id: str, source: str) -> tuple[dict[str, str], dict[s
     if not event_id:
         return empty
     slug = (source or "club.friendly").strip() or "club.friendly"
-    url = (
-        f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
-        f"?event={event_id}"
-    )
+    url = f"{summary_url(slug)}?event={event_id}"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "foot-bot-affiche/1.0"})
+        req = urllib.request.Request(url, headers=dict(ESPN_HEADERS))
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode())
     except (urllib.error.URLError, OSError, json.JSONDecodeError, ValueError) as e:

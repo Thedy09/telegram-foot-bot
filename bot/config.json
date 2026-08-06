@@ -76,52 +76,52 @@
       {
         "slug": "eng.1",
         "label": "Premier League",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"
       },
       {
         "slug": "esp.1",
         "label": "La Liga",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard"
       },
       {
         "slug": "ita.1",
         "label": "Serie A",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard"
       },
       {
         "slug": "ger.1",
         "label": "Bundesliga",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard"
       },
       {
         "slug": "fra.1",
         "label": "Ligue 1",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard"
       },
       {
         "slug": "uefa.champions",
         "label": "Ligue des Champions",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard"
       },
       {
         "slug": "uefa.europa",
         "label": "Ligue Europa",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
       },
       {
         "slug": "caf.champions",
         "label": "CAF Champions League",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/caf.champions/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.champions/scoreboard"
       },
       {
         "slug": "fifa.friendly",
         "label": "Match amical",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
       },
       {
         "slug": "club.friendly",
         "label": "Match amical clubs",
-        "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
       }
     ]
   },
@@ -135,7 +135,7 @@
 
   "ai": {
     "provider": "openrouter",
-    "model": "openai/gpt-oss-120b:free",
+    "model": "openai/gpt-oss-20b:free",
     "use_api": true
   },
 
