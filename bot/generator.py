@@ -117,6 +117,10 @@ _SYSTEM = (
     "réelles te sont fournies dans le brief, base-toi UNIQUEMENT dessus. Sinon, ne "
     "cite aucune affiche précise.\n"
     "\n"
+    "DATES / HORAIRES : recopie EXACTEMENT le libellé fourni (ex. « aujourd'hui à "
+    "16:00 », « vendredi 07/08 à 17:00 »). N'écris PAS le mot « demain » sauf si "
+    "ce libellé contient déjà « demain ». Préfère les matchs d'aujourd'hui.\n"
+    "\n"
     "Chaque post DOIT impérativement contenir, intégrés naturellement :\n"
     "1. Le lien 1xBet fourni (aussi important que BetWinner).\n"
     "2. Le lien BetWinner fourni + le CODE PROMO BetWinner.\n"
@@ -220,25 +224,51 @@ def upcoming_matches(window_hours: int = 72) -> list:
         chosen.sort(key=lambda x: x[0])
         return [m for _, m in chosen]
 
+    def _prefer_today(matches: list) -> list:
+        """Jour J d'abord — évite que l'IA ne parle que de « demain »."""
+        today_m = []
+        later = []
+        for m in matches:
+            try:
+                d = datetime.strptime(m["date"], "%Y-%m-%d").date()
+            except (ValueError, KeyError):
+                later.append(m)
+                continue
+            (today_m if d == today else later).append(m)
+        if today_m:
+            return today_m + later[: max(0, 5 - len(today_m))]
+        return matches[:5]
+
     near = _collect(window_hours, 1)
     if near:
-        return near
+        return _prefer_today(near)
     fortnight = _collect(24 * 14, 14)
     if fortnight:
-        return fortnight
+        return _prefer_today(fortnight)
     # Hors fenêtre FIFA proche : on expose quand même les prochains amicaux
     # du calendrier (jusqu'à 90 jours) pour les annoncer à l'avance.
-    return _collect(24 * 90, 90)[:5]
+    return _prefer_today(_collect(24 * 90, 90)[:5])
+
+
+_JOURS_FR = (
+    "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche",
+)
 
 
 def _when_label(m: dict) -> str:
-    """Repère temporel lisible : « aujourd'hui à 19:00 », « demain (heure à confirmer »…"""
+    """Repère temporel : « aujourd'hui à 19:00 » ou « vendredi 07/08 à 17:00 ».
+
+    On n'utilise plus « demain » (trop souvent recopié tel quel par l'IA).
+    """
     try:
         d = datetime.strptime(m["date"], "%Y-%m-%d").date()
     except (ValueError, KeyError):
         return ""
     delta = (d - _now_local().date()).days
-    day = "aujourd'hui" if delta == 0 else ("demain" if delta == 1 else d.strftime("%d/%m"))
+    if delta == 0:
+        day = "aujourd'hui"
+    else:
+        day = f"{_JOURS_FR[d.weekday()]} {d.strftime('%d/%m')}"
     return f"{day} à {m['time']}" if m.get("time") else f"{day} (heure à confirmer)"
 
 
@@ -273,18 +303,20 @@ def _generate_match_post(category: str) -> str:
     )
     if category == "gros_match":
         brief = intro + (
-            "Choisis LE match amical le plus attractif de cette liste et rédige un post "
-            "Telegram pour l'annoncer : mini-analyse de 2-3 lignes et un pari coup de "
-            "cœur réaliste. Utilise UNIQUEMENT un match de la liste, indique son horaire, "
-            "et pousse à s'inscrire pour jouer le pari."
+            "Choisis LE match amical le plus attractif de cette liste (priorité "
+            "aujourd'hui) et rédige un post Telegram pour l'annoncer : mini-analyse "
+            "de 2-3 lignes et un pari coup de cœur réaliste. Utilise UNIQUEMENT un "
+            "match de la liste, recopie son libellé horaire tel quel (sans écrire "
+            "« demain » si ce n'est pas dans le libellé), et pousse à s'inscrire."
         )
     else:
         brief = intro + (
             "Rédige un post Telegram de PRONOSTIC FOOT court et accrocheur basé sur ces "
-            "matchs amicaux. Choisis 1 à 3 affiches de la liste, propose un pari simple "
-            "par match (ex: plus de 2,5 buts, victoire d'une équipe, double chance) et "
-            "une cote estimée réaliste. Utilise UNIQUEMENT des matchs de la liste, "
-            "mentionne leur horaire (heure de Lomé), et invite clairement à s'inscrire."
+            "matchs amicaux. Priorise les matchs d'aujourd'hui. Choisis 1 à 3 affiches "
+            "de la liste, propose un pari simple par match (ex: plus de 2,5 buts, "
+            "victoire d'une équipe, double chance) et une cote estimée réaliste. "
+            "Utilise UNIQUEMENT des matchs de la liste, recopie leur libellé horaire "
+            "tel quel (n'invente pas « demain »), et invite clairement à s'inscrire."
         )
     return _generate(brief)
 

@@ -21,13 +21,16 @@ on:
 permissions:
   contents: write
 
+# Groupe dédié (pas partagé avec le scraper) pour éviter qu'un scan long
+# bloque / fasse attendre les ticks — les runners hébergés annulent après ~15 min.
 concurrency:
-  group: foot-bot
+  group: foot-bot-tick
   cancel-in-progress: false
 
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: bot
@@ -44,8 +47,9 @@ jobs:
         run: pip install -r requirements.txt
         working-directory: .
 
+      # Skip si fixtures < 3h : le scrape quotidien / 6h suffit, et ça raccourcit le tick.
       - name: Scanner les matchs du jour (ESPN)
-        run: python update_fixtures.py --daily || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
+        run: python update_fixtures.py --daily --if-stale 3 || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
 
       - name: Publier les posts dus
         env:

@@ -189,13 +189,23 @@ def _pick_market(match: dict, rng: random.Random) -> dict:
     return rng.choice(pool)
 
 
+_JOURS_FR = (
+    "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche",
+)
+
+
 def _when_label(match: dict) -> str:
+    """Libellé horaire. « Aujourd'hui » seulement le jour J — jamais « Demain »
+    (figé trop tôt dans tips.json et répété partout dans les posts)."""
     dt = _match_dt(match)
     if not dt:
         return match.get("date", "")
     now = _now()
     delta = (dt.date() - now.date()).days
-    day = "Aujourd'hui" if delta == 0 else ("Demain" if delta == 1 else dt.strftime("%d/%m"))
+    if delta == 0:
+        day = "Aujourd'hui"
+    else:
+        day = f"{_JOURS_FR[dt.weekday()]} {dt.strftime('%d/%m')}"
     return f"{day} · {dt.strftime('%H:%M')} (heure Lomé)"
 
 
@@ -245,12 +255,15 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
         status_line = "📊 Résultat & statistiques du match"
     else:
         status_line = "🎯 Prono du jour"
+    # Toujours recalculer (évite un « Demain » figé la veille).
+    when = _when_label(tip)
+    tip["when_label"] = when
     lines = [
         status_line,
         "",
         f"🏆 {tip.get('competition', '')}",
         f"⚽️ {tip['home']} vs {tip['away']}",
-        f"🗓️ {tip.get('when_label', '')}",
+        f"🗓️ {when}",
         "",
         f"📌 Sélection : *{tip.get('selection_label', '')}*",
         f"🔥 Confiance : {tip.get('confidence', '')}",
@@ -276,11 +289,16 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
 
 
 def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
-    """Matchs confirmés dans la fenêtre pré-match, pas encore tippés."""
+    """Matchs confirmés dans la fenêtre pré-match, pas encore tippés.
+
+    Priorité forte au jour J : s'il reste des matchs aujourd'hui, on ignore
+    ceux de demain (sinon tous les posts disent « demain »).
+    """
     pc = _pred_cfg()
     min_h = float(pc.get("min_hours_before_kickoff", 1))
     max_h = float(pc.get("max_hours_before_kickoff", 36))
     now = _now()
+    today = now.date()
     out = []
     for m in matches:
         if m.get("tbd"):
@@ -296,7 +314,12 @@ def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
         if _already_tipped(tips, m):
             continue
         out.append(m)
-    # Priorité : bientôt + compétitions « premium » en premier
+
+    same_day = [m for m in out if (_match_dt(m) or now).date() == today]
+    if same_day:
+        out = same_day
+
+    # Priorité : jour J (déjà filtré) → premium → bientôt
     premium = {"uefa.champions", "eng.1", "esp.1", "ita.1", "fra.1", "ger.1", "caf.champions"}
 
     def sort_key(m: dict):
@@ -578,6 +601,7 @@ def publish_new_tips(
     published = []
     for match in cands[:budget]:
         tip = create_tip(match)
+        tip["when_label"] = _when_label(tip)
         path = render_affiche(tip, won=False)
         caption = _build_caption(tip, for_facebook=False)
         # Telegram caption max 1024

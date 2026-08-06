@@ -18,12 +18,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: foot-bot
+  group: foot-bot-scrape
   cancel-in-progress: false
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: bot

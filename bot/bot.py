@@ -1116,7 +1116,7 @@ if __name__ == "__main__":
             "competition": "Match amical clubs",
             "home": "PSV Eindhoven",
             "away": "FC Eindhoven",
-            "when_label": "Demain · 18:00 (heure Lomé)",
+            "when_label": "Aujourd'hui · 18:00 (heure Lomé)",
             "selection_label": "Victoire PSV Eindhoven",
             "confidence": "prudente",
             "brand": "BetandWin",

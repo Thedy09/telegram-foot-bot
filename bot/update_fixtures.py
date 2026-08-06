@@ -448,8 +448,39 @@ def _save_scraper_state(
     )
 
 
-def update_fixtures(dry_run: bool = False, daily: bool = False) -> int:
+def _fixtures_age_hours() -> float | None:
+    """Âge de fixtures.json via last_updated (heures), ou None si inconnu."""
+    if not FIXTURES_PATH.exists():
+        return None
+    try:
+        data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+        raw = data.get("last_updated") or ""
+        if not raw:
+            return None
+        ts = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        now = datetime.now(ZoneInfo("UTC"))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=ZoneInfo("UTC"))
+        return max(0.0, (now - ts.astimezone(ZoneInfo("UTC"))).total_seconds() / 3600)
+    except Exception:
+        return None
+
+
+def update_fixtures(
+    dry_run: bool = False,
+    daily: bool = False,
+    if_stale: float | None = None,
+) -> int:
     """Point d'entrée principal. Retourne 0 si OK, 1 si erreur."""
+    if if_stale is not None:
+        age = _fixtures_age_hours()
+        if age is not None and age < if_stale:
+            log.info(
+                "fixtures.json encore frais (%.1fh < %.1fh) — scrape ignoré.",
+                age, if_stale,
+            )
+            return 0
+
     window = _window_dates()
     if window is None:
         log.info("Scraper désactivé — aucune mise à jour.")
@@ -581,9 +612,18 @@ def main() -> int:
         help="Mode scan quotidien (même logique, libellé dédié).",
     )
     parser.add_argument("--dry-run", action="store_true", help="Affiche sans écrire")
+    parser.add_argument(
+        "--if-stale",
+        type=float,
+        default=None,
+        metavar="HOURS",
+        help="Ne scrape que si fixtures.json a plus de N heures (sinon exit 0).",
+    )
     args = parser.parse_args()
     try:
-        return update_fixtures(dry_run=args.dry_run, daily=args.daily)
+        return update_fixtures(
+            dry_run=args.dry_run, daily=args.daily, if_stale=args.if_stale
+        )
     except requests.RequestException as e:
         log.error("Erreur réseau ESPN : %s", e)
         try:
