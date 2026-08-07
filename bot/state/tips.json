@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-07T00:24:53Z",
+  "updated_at": "2026-08-07T14:32:16Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -1421,7 +1421,7 @@
       "away_team_id": "362",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-      "when_label": "Demain · 12:00 (heure Lomé)",
+      "when_label": "Aujourd'hui · 12:00 (heure Lomé)",
       "market": "over_25",
       "selection": "over_25",
       "selection_label": "Plus de 2.5 buts",
@@ -1433,16 +1433,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Bayern Munich 2-1 Aston Villa",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401867952-2026-08-07-Bayern-Munich-Aston-Villa-over_25_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401867952-2026-08-07-Bayern-Munich-Aston-Villa-over_25_win.png",
       "telegram_posted_at": "2026-08-06 12:04",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-06 12:03"
+      "facebook_posted_at": "2026-08-07 14:31",
+      "created_at": "2026-08-06 12:03",
+      "validated_at": "2026-08-07 14:31",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 8,
+          "corners": 7,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 55.8
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 44.2
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 11,
+          "corners": 10,
+          "fouls": 27,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 8,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 3,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 18,
+            "away": 9,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 55.8,
+            "away": 44.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401867952-2026-08-07-Bayern-Munich-Aston-Villa-over_25_stats.png",
+      "telegram_stats_posted_at": "2026-08-07 14:31",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401867952-2026-08-07-Bayern-Munich-Aston-Villa-over_25_win.mp4"
     },
     {
       "id": "401902745-2026-08-07-Fulham-Crystal-Palace-1x2",
