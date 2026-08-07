@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-07T06:56:03Z",
+  "last_updated": "2026-08-07T10:52:00Z",
   "last_daily_scan": "2026-08-07",
-  "current_phase": "Match amical clubs — Bayern Munich vs Aston Villa",
-  "matches_confirmed": 83,
-  "matches_today": 9,
+  "current_phase": "Match amical clubs — CF Intercity vs Villarreal B",
+  "matches_confirmed": 88,
+  "matches_today": 11,
   "window_start": "2026-08-06",
   "window_end": "2026-08-17",
   "sources": [
@@ -305,6 +305,50 @@
         "state": "post",
         "completed": true,
         "detail": "Final Score - After Penalties"
+      }
+    },
+    {
+      "id": "401906314",
+      "date": "2026-08-07",
+      "time": "08:00",
+      "home": "CF Intercity",
+      "away": "Villarreal B",
+      "home_team_id": "20187",
+      "away_team_id": "9322",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20187.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9322.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906242",
+      "date": "2026-08-07",
+      "time": "08:30",
+      "home": "Córdoba",
+      "away": "Almería",
+      "home_team_id": "8447",
+      "away_team_id": "6832",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
+      "stage": "Match amical clubs",
+      "venue": "Malaga / Marbella Football Center",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
       }
     },
     {
@@ -704,6 +748,28 @@
       }
     },
     {
+      "id": "401906116",
+      "date": "2026-08-08",
+      "time": "15:00",
+      "home": "NK Bratstvo Gracanica",
+      "away": "Sloboda Tuzla",
+      "home_team_id": "132905",
+      "away_team_id": "8069",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132905.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8069.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401868048",
       "date": "2026-08-08",
       "time": "15:00",
@@ -792,17 +858,17 @@
       }
     },
     {
-      "id": "401906116",
+      "id": "401906317",
       "date": "2026-08-08",
       "time": "16:00",
-      "home": "NK Bratstvo Gracanica",
-      "away": "Sloboda Tuzla",
-      "home_team_id": "132905",
-      "away_team_id": "8069",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132905.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8069.png",
+      "home": "Kasimpasa",
+      "away": "Samsunspor",
+      "home_team_id": "6870",
+      "away_team_id": "11429",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6870.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11429.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Istanbul / Recep Tayyip Erdogan Stadium",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -935,6 +1001,50 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "stage": "Match amical clubs",
       "venue": "Istanbul / RAMS Park",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906316",
+      "date": "2026-08-08",
+      "time": "18:00",
+      "home": "Sant Andreu",
+      "away": "CE Europa",
+      "home_team_id": "5424",
+      "away_team_id": "21290",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5424.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21290.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906243",
+      "date": "2026-08-08",
+      "time": "18:00",
+      "home": "UD Ibiza",
+      "away": "Ibiza Islas Pitiusas",
+      "home_team_id": "20229",
+      "away_team_id": "20823",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20229.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20823.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
