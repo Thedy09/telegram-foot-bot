@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-08T06:29:23Z",
+  "last_updated": "2026-08-08T09:37:16Z",
   "last_daily_scan": "2026-08-08",
-  "current_phase": "Match amical clubs — AD Alcorcón vs CD Artistico Navalcarnero",
-  "matches_confirmed": 184,
-  "matches_today": 97,
+  "current_phase": "Match amical clubs — L'ENTREGU CLUB DE FÚTBOL vs CD Cuarte",
+  "matches_confirmed": 185,
+  "matches_today": 98,
   "window_start": "2026-08-07",
   "window_end": "2026-08-18",
   "sources": [
@@ -459,6 +459,28 @@
         "state": "post",
         "completed": true,
         "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401906698",
+      "date": "2026-08-08",
+      "time": "07:00",
+      "home": "L'ENTREGU CLUB DE FÚTBOL",
+      "away": "CD Cuarte",
+      "home_team_id": "132958",
+      "away_team_id": "22432",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132958.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22432.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
       }
     },
     {
@@ -1276,28 +1298,6 @@
       }
     },
     {
-      "id": "401906425",
-      "date": "2026-08-08",
-      "time": "15:00",
-      "home": "Lorient",
-      "away": "Angers",
-      "home_team_id": "273",
-      "away_team_id": "7868",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906282",
       "date": "2026-08-08",
       "time": "15:00",
@@ -1439,6 +1439,28 @@
       "away_team_id": "22320",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20752.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22320.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906425",
+      "date": "2026-08-08",
+      "time": "15:30",
+      "home": "Lorient",
+      "away": "Angers",
+      "home_team_id": "273",
+      "away_team_id": "7868",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
