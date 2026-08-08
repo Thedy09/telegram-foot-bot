@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-08T15:29:12Z",
+  "last_updated": "2026-08-08T18:18:13Z",
   "last_daily_scan": "2026-08-08",
   "current_phase": "Match amical clubs — L'ENTREGU CLUB DE FÚTBOL vs CD Cuarte",
-  "matches_confirmed": 194,
-  "matches_today": 99,
+  "matches_confirmed": 195,
+  "matches_today": 100,
   "window_start": "2026-08-07",
   "window_end": "2026-08-18",
   "sources": [
@@ -475,12 +475,34 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 1,
+      "score_home": 0,
+      "score_away": 0,
       "status": {
         "state": "post",
         "completed": true,
         "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401906728",
+      "date": "2026-08-08",
+      "time": "07:00",
+      "home": "Pineto",
+      "away": "L'ENTREGU CLUB DE FÚTBOL",
+      "home_team_id": "20755",
+      "away_team_id": "132958",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20755.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132958.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
       }
     },
     {
@@ -585,12 +607,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -704,28 +726,6 @@
       }
     },
     {
-      "id": "401906701",
-      "date": "2026-08-08",
-      "time": "09:00",
-      "home": "Renate",
-      "away": "L'ENTREGU CLUB DE FÚTBOL",
-      "home_team_id": "10432",
-      "away_team_id": "132958",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10432.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132958.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
       "id": "401905994",
       "date": "2026-08-08",
       "time": "09:30",
@@ -805,12 +805,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -827,12 +827,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "post",
-        "completed": false,
-        "detail": "Canceled"
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1116,9 +1116,9 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1135,12 +1135,12 @@
       "venue": "Leverkusen / BayArena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1179,12 +1179,12 @@
       "venue": "Cologne / RheinEnergieStadion",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1204,9 +1204,9 @@
       "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1223,12 +1223,12 @@
       "venue": "Ipswich / Portman Road",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1246,11 +1246,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
         "state": "post",
-        "completed": false,
-        "detail": "Canceled"
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1298,6 +1298,28 @@
       }
     },
     {
+      "id": "401906701",
+      "date": "2026-08-08",
+      "time": "15:00",
+      "home": "Albinoleffe",
+      "away": "L'ENTREGU CLUB DE FÚTBOL",
+      "home_team_id": "3291",
+      "away_team_id": "132958",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3291.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132958.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 3,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
       "id": "401906442",
       "date": "2026-08-08",
       "time": "15:00",
@@ -1311,12 +1333,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1355,12 +1377,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1377,12 +1399,12 @@
       "venue": "Achna / Stadio Dasaki Achnas",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1400,11 +1422,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1422,11 +1444,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1443,12 +1465,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1465,12 +1487,12 @@
       "venue": "Gijón / Estadio El Molinón-Enrique Castro \"Quini\"",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1487,12 +1509,12 @@
       "venue": "Rennes / Roazhon Park",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1509,12 +1531,12 @@
       "venue": "Stuttgart / MHPArena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1532,11 +1554,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1553,12 +1575,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1575,12 +1597,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1597,12 +1619,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1622,9 +1644,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -1672,6 +1694,28 @@
       }
     },
     {
+      "id": "401906713",
+      "date": "2026-08-08",
+      "time": "16:00",
+      "home": "Grosseto",
+      "away": "L'ENTREGU CLUB DE FÚTBOL",
+      "home_team_id": "3955",
+      "away_team_id": "132958",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3955.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132958.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401905352",
       "date": "2026-08-08",
       "time": "16:00",
@@ -1685,12 +1729,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1707,12 +1751,12 @@
       "venue": "Istanbul / Recep Tayyip Erdogan Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1732,9 +1776,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -1795,12 +1839,12 @@
       "venue": "Paris / Stade de l'Aube",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2015,12 +2059,12 @@
       "venue": "Budapest / Groupama Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2037,12 +2081,12 @@
       "venue": "Izmir / Göztepe Gürsel Aksel Stadi",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2279,12 +2323,12 @@
       "venue": "Istanbul / RAMS Park",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2618,28 +2662,6 @@
       }
     },
     {
-      "id": "401905995",
-      "date": "2026-08-08",
-      "time": "19:30",
-      "home": "Cádiz",
-      "away": "Las Palmas",
-      "home_team_id": "3842",
-      "away_team_id": "98",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/98.png",
-      "stage": "Match amical clubs",
-      "venue": "La Línea de la Concepción / Nuevo Mirandilla",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906288",
       "date": "2026-08-09",
       "time": "10:00",
@@ -2798,7 +2820,7 @@
       "date": "2026-08-09",
       "time": "15:30",
       "home": "RADNIK HADŽIĆI",
-      "away": "STUPČANICA OLOVO",
+      "away": "Stupcanica Olovo",
       "home_team_id": "132952",
       "away_team_id": "132953",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132952.png",
@@ -3500,7 +3522,7 @@
     {
       "id": "401906430",
       "date": "2026-08-15",
-      "time": "09:00",
+      "time": "12:30",
       "home": "Werder Bremen",
       "away": "AJ Auxerre",
       "home_team_id": "137",
@@ -3508,7 +3530,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Bremen / Weserstadion",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -4070,6 +4092,28 @@
       }
     },
     {
+      "id": "401886535",
+      "date": "2026-08-16",
+      "time": "11:00",
+      "home": "Liverpool",
+      "away": "Como",
+      "home_team_id": "364",
+      "away_team_id": "2572",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401906461",
       "date": "2026-08-16",
       "time": "13:00",
@@ -4171,28 +4215,6 @@
       "venue": "Barcelona / RCDE Stadium",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401886535",
-      "date": "2026-08-16",
-      "time": "17:00",
-      "home": "Liverpool",
-      "away": "Como",
-      "home_team_id": "364",
-      "away_team_id": "2572",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
-      "stage": "Match amical clubs",
-      "venue": "Liverpool / Anfield",
-      "tbd": false,
-      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
