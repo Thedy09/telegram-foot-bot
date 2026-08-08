@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-07T21:38:28Z",
-  "last_daily_scan": "2026-08-07",
-  "current_phase": "Match amical clubs — Melbourne City FC vs Palermo",
-  "matches_confirmed": 164,
-  "matches_today": 21,
-  "window_start": "2026-08-06",
-  "window_end": "2026-08-17",
+  "last_updated": "2026-08-08T00:38:57Z",
+  "last_daily_scan": "2026-08-08",
+  "current_phase": "Match amical clubs — Elche vs Toulouse",
+  "matches_confirmed": 169,
+  "matches_today": 83,
+  "window_start": "2026-08-07",
+  "window_end": "2026-08-18",
   "sources": [
     "eng.1",
     "esp.1",
@@ -21,292 +21,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401906028",
-      "date": "2026-08-06",
-      "time": "07:00",
-      "home": "Fiorentina",
-      "away": "Deportivo La Coruña",
-      "home_team_id": "109",
-      "away_team_id": "90",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906029",
-      "date": "2026-08-06",
-      "time": "07:00",
-      "home": "Real Jaen CF",
-      "away": "Córdoba",
-      "home_team_id": "5401",
-      "away_team_id": "8447",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5401.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8447.png",
-      "stage": "Match amical clubs",
-      "venue": "Jaén / Nuevo Estadio Municipal de La Victoria",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401905353",
-      "date": "2026-08-06",
-      "time": "08:00",
-      "home": "Reus FC Reddis",
-      "away": "Petro de Luanda",
-      "home_team_id": "131470",
-      "away_team_id": "19436",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131470.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401905984",
-      "date": "2026-08-06",
-      "time": "14:00",
-      "home": "Cremonese",
-      "away": "Iraklis",
-      "home_team_id": "4050",
-      "away_team_id": "2575",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4050.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Canceled"
-      }
-    },
-    {
-      "id": "401905989",
-      "date": "2026-08-06",
-      "time": "15:00",
-      "home": "Aris Limassol",
-      "away": "Al Sadd",
-      "home_team_id": "21530",
-      "away_team_id": "7135",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21530.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7135.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401905955",
-      "date": "2026-08-06",
-      "time": "16:00",
-      "home": "AEL",
-      "away": "Atromitos",
-      "home_team_id": "8357",
-      "away_team_id": "6790",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8357.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906044",
-      "date": "2026-08-06",
-      "time": "16:00",
-      "home": "AF Elbasani",
-      "away": "KS Pogradeci",
-      "home_team_id": "131797",
-      "away_team_id": "132895",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131797.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132895.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Canceled"
-      }
-    },
-    {
-      "id": "401906022",
-      "date": "2026-08-06",
-      "time": "16:30",
-      "home": "Real Zaragoza",
-      "away": "FC Andorra",
-      "home_team_id": "91",
-      "away_team_id": "20179",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/91.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906030",
-      "date": "2026-08-06",
-      "time": "17:00",
-      "home": "AF Elbasani",
-      "away": "Partizani Tirana",
-      "home_team_id": "131797",
-      "away_team_id": "2551",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131797.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2551.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906026",
-      "date": "2026-08-06",
-      "time": "18:00",
-      "home": "AS Monaco",
-      "away": "Getafe",
-      "home_team_id": "174",
-      "away_team_id": "2922",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-      "stage": "Match amical clubs",
-      "venue": "Monaco / Stade Louis II",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906027",
-      "date": "2026-08-06",
-      "time": "18:00",
-      "home": "Málaga",
-      "away": "Al Arabi",
-      "home_team_id": "99",
-      "away_team_id": "132897",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132897.png",
-      "stage": "Match amical clubs",
-      "venue": "Malaga / Marbella Football Center",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 4,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906023",
-      "date": "2026-08-06",
-      "time": "18:30",
-      "home": "Cavese",
-      "away": "Juve Stabia",
-      "home_team_id": "3974",
-      "away_team_id": "3975",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3974.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3975.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906046",
-      "date": "2026-08-06",
-      "time": "18:30",
-      "home": "Lorca Deportiva",
-      "away": "Aguilas",
-      "home_team_id": "18337",
-      "away_team_id": "21299",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18337.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21299.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Final Score - After Penalties"
-      }
-    },
     {
       "id": "401906388",
       "date": "2026-08-07",
@@ -717,12 +431,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -761,12 +475,12 @@
       "venue": "Monza / U-Power Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2750,6 +2464,28 @@
       }
     },
     {
+      "id": "401906619",
+      "date": "2026-08-09",
+      "time": "15:30",
+      "home": "STUPČANICA OLOVO",
+      "away": "RADNIK HADŽIĆI",
+      "home_team_id": "132953",
+      "away_team_id": "132952",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132953.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132952.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401905356",
       "date": "2026-08-09",
       "time": "16:00",
@@ -2970,6 +2706,50 @@
       }
     },
     {
+      "id": "401906298",
+      "date": "2026-08-12",
+      "time": "16:30",
+      "home": "FSV Frankfurt",
+      "away": "Eintracht Frankfurt",
+      "home_team_id": "6608",
+      "away_team_id": "125",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6608.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906431",
+      "date": "2026-08-12",
+      "time": "18:00",
+      "home": "Paris FC",
+      "away": "AJ Auxerre",
+      "home_team_id": "6851",
+      "away_team_id": "172",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401886555",
       "date": "2026-08-12",
       "time": "18:30",
@@ -3014,6 +2794,28 @@
       }
     },
     {
+      "id": "401906432",
+      "date": "2026-08-12",
+      "time": "18:45",
+      "home": "Nottingham Forest",
+      "away": "Bayer Leverkusen",
+      "home_team_id": "393",
+      "away_team_id": "131",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "stage": "Match amical clubs",
+      "venue": "Nottingham / The City Ground",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401887955",
       "date": "2026-08-12",
       "time": "19:00",
@@ -3025,6 +2827,50 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
       "stage": "Match amical clubs",
       "venue": "La Coruña / Riazor",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906416",
+      "date": "2026-08-12",
+      "time": "19:00",
+      "home": "Málaga",
+      "away": "Fulham",
+      "home_team_id": "99",
+      "away_team_id": "370",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "stage": "Match amical clubs",
+      "venue": "Malaga / La Rosaleda",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906428",
+      "date": "2026-08-12",
+      "time": "19:00",
+      "home": "Napoli",
+      "away": "Aris",
+      "home_team_id": "114",
+      "away_team_id": "11553",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11553.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -3080,6 +2926,72 @@
       }
     },
     {
+      "id": "401906297",
+      "date": "2026-08-14",
+      "time": "17:00",
+      "home": "Troyes",
+      "away": "Panetolikos",
+      "home_team_id": "170",
+      "away_team_id": "11431",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
+      "stage": "Match amical clubs",
+      "venue": "Paris / Stade de l'Aube",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906447",
+      "date": "2026-08-14",
+      "time": "18:00",
+      "home": "Coventry City",
+      "away": "AS Monaco",
+      "home_team_id": "388",
+      "away_team_id": "174",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      "stage": "Match amical clubs",
+      "venue": "Coventry / Coventry Building Society Arena",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906430",
+      "date": "2026-08-15",
+      "time": "09:00",
+      "home": "Werder Bremen",
+      "away": "AJ Auxerre",
+      "home_team_id": "137",
+      "away_team_id": "172",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401900324",
       "date": "2026-08-15",
       "time": "13:00",
@@ -3113,6 +3025,50 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
       "stage": "Match amical clubs",
       "venue": "Leeds / Elland Road",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906438",
+      "date": "2026-08-15",
+      "time": "13:00",
+      "home": "SV Elversberg",
+      "away": "Lorient",
+      "home_team_id": "10388",
+      "away_team_id": "273",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+      "stage": "Match amical clubs",
+      "venue": "Spiesen-Elversberg / URSAPHARM-Arena an der Kaiserlinde",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906457",
+      "date": "2026-08-15",
+      "time": "13:30",
+      "home": "1. FC Union Berlin",
+      "away": "Ipswich Town",
+      "home_team_id": "598",
+      "away_team_id": "373",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "stage": "Match amical clubs",
+      "venue": "Berlin / Stadion An der Alten Försterei",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -3212,6 +3168,28 @@
       }
     },
     {
+      "id": "401906452",
+      "date": "2026-08-15",
+      "time": "14:00",
+      "home": "Brighton & Hove Albion",
+      "away": "Bologna",
+      "home_team_id": "331",
+      "away_team_id": "107",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+      "stage": "Match amical clubs",
+      "venue": "Falmer / American Express Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401905958",
       "date": "2026-08-15",
       "time": "14:00",
@@ -3278,6 +3256,28 @@
       }
     },
     {
+      "id": "401906443",
+      "date": "2026-08-15",
+      "time": "14:00",
+      "home": "Sunderland",
+      "away": "Stade Rennais",
+      "home_team_id": "366",
+      "away_team_id": "169",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "stage": "Match amical clubs",
+      "venue": "Sunderland / Stadium of Light",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401886534",
       "date": "2026-08-15",
       "time": "14:00",
@@ -3311,6 +3311,50 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
       "stage": "Match amical clubs",
       "venue": "Wroclaw / Municipal Stadium Wroclaw",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906280",
+      "date": "2026-08-15",
+      "time": "15:00",
+      "home": "Fulham",
+      "away": "VfB Stuttgart",
+      "home_team_id": "370",
+      "away_team_id": "134",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "stage": "Match amical clubs",
+      "venue": "London / Craven Cottage",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906285",
+      "date": "2026-08-15",
+      "time": "15:30",
+      "home": "Angers",
+      "away": "Paris FC",
+      "home_team_id": "7868",
+      "away_team_id": "6851",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+      "stage": "Match amical clubs",
+      "venue": "Angers / Stade Raymond Kopa",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -3432,6 +3476,28 @@
       }
     },
     {
+      "id": "401906290",
+      "date": "2026-08-15",
+      "time": "18:00",
+      "home": "Real Madrid Castilla",
+      "away": "Mirandés",
+      "home_team_id": "7000",
+      "away_team_id": "4515",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7000.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4515.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401882918",
       "date": "2026-08-15",
       "time": "19:30",
@@ -3465,6 +3531,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906461",
+      "date": "2026-08-16",
+      "time": "13:00",
+      "home": "Nottingham Forest",
+      "away": "Brest",
+      "home_team_id": "393",
+      "away_team_id": "6997",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+      "stage": "Match amical clubs",
+      "venue": "Nottingham / The City Ground",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -3621,6 +3709,28 @@
       "venue": "La Coruña / Riazor",
       "tbd": false,
       "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401905956",
+      "date": "2026-08-18",
+      "time": "16:00",
+      "home": "1. FC Heidenheim 1846",
+      "away": "Bayern Munich",
+      "home_team_id": "6418",
+      "away_team_id": "132",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6418.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "stage": "Match amical clubs",
+      "venue": "Heidenheim / Voith-Arena",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
