@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-08T00:38:57Z",
+  "last_updated": "2026-08-08T04:35:08Z",
   "last_daily_scan": "2026-08-08",
   "current_phase": "Match amical clubs — Elche vs Toulouse",
   "matches_confirmed": 169,
@@ -1232,28 +1232,6 @@
       }
     },
     {
-      "id": "401906116",
-      "date": "2026-08-08",
-      "time": "15:00",
-      "home": "NK Bratstvo Gracanica",
-      "away": "Sloboda Tuzla",
-      "home_team_id": "132905",
-      "away_team_id": "8069",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132905.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8069.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401868048",
       "date": "2026-08-08",
       "time": "15:00",
@@ -1373,6 +1351,28 @@
       "away_team_id": "22320",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20752.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22320.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906116",
+      "date": "2026-08-08",
+      "time": "16:00",
+      "home": "NK Bratstvo Gracanica",
+      "away": "Sloboda Tuzla",
+      "home_team_id": "132905",
+      "away_team_id": "8069",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132905.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8069.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
