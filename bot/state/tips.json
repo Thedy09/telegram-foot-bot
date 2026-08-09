@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-09T13:02:12Z",
+  "updated_at": "2026-08-09T14:07:25Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -2060,16 +2060,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Manchester City 3-1 Atlético Madrid",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401886560-2026-08-09-Manchester-City-Atl-tico-Madrid-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401886560-2026-08-09-Manchester-City-Atl-tico-Madrid-btts_win.png",
       "telegram_posted_at": "2026-08-09 01:57",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-09 01:57"
+      "facebook_posted_at": "2026-08-09 14:06",
+      "created_at": "2026-08-09 01:57",
+      "validated_at": "2026-08-09 14:06",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 9,
+          "corners": 3,
+          "fouls": 5,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 53.5
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": 46.5
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 12,
+          "corners": 8,
+          "fouls": 16,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 13,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 3,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 11,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 53.5,
+            "away": 46.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401886560-2026-08-09-Manchester-City-Atl-tico-Madrid-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-09 14:06",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401886560-2026-08-09-Manchester-City-Atl-tico-Madrid-btts_win.mp4"
     },
     {
       "id": "401886559-2026-08-09-Johor-Darul-Ta-zim-Chelsea-btts",
@@ -2096,16 +2200,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 3,
+      "score_label": "Johor Darul Ta'zim 3-3 Chelsea",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401886559-2026-08-09-Johor-Darul-Ta-zim-Chelsea-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401886559-2026-08-09-Johor-Darul-Ta-zim-Chelsea-btts_win.png",
       "telegram_posted_at": "2026-08-09 01:57",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-09 01:57"
+      "facebook_posted_at": "2026-08-09 14:07",
+      "created_at": "2026-08-09 01:57",
+      "validated_at": "2026-08-09 14:06",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 6,
+          "corners": 0,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 39.9
+        },
+        "away": {
+          "shots": 17,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 15,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 60.1
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 11,
+          "corners": 4,
+          "fouls": 34,
+          "yellow_cards": 8,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 17,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 5,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 15,
+            "total": 34
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.9,
+            "away": 60.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401886559-2026-08-09-Johor-Darul-Ta-zim-Chelsea-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-09 14:06",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401886559-2026-08-09-Johor-Darul-Ta-zim-Chelsea-btts_win.mp4"
     },
     {
       "id": "401886533-2026-08-09-Liverpool-AS-Monaco-btts",
