@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-09T12:21:38Z",
+  "last_updated": "2026-08-09T15:57:09Z",
   "last_daily_scan": "2026-08-09",
   "current_phase": "Match amical clubs — Radomiak Radom vs AEL",
-  "matches_confirmed": 190,
+  "matches_confirmed": 191,
   "matches_today": 17,
   "window_start": "2026-08-08",
   "window_end": "2026-08-19",
@@ -114,7 +114,7 @@
       "date": "2026-08-08",
       "time": "08:00",
       "home": "NK Karlovac 1919",
-      "away": "Lucko",
+      "away": "NK Lucko",
       "home_team_id": "132961",
       "away_team_id": "132962",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132961.png",
@@ -858,6 +858,28 @@
       }
     },
     {
+      "id": "401906674",
+      "date": "2026-08-08",
+      "time": "15:00",
+      "home": "AC Libertas",
+      "away": "San Marino",
+      "home_team_id": "17501",
+      "away_team_id": "588",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17501.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/smr.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": false,
+        "detail": "Canceled"
+      }
+    },
+    {
       "id": "401906442",
       "date": "2026-08-08",
       "time": "15:00",
@@ -877,28 +899,6 @@
         "state": "post",
         "completed": true,
         "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401906674",
-      "date": "2026-08-08",
-      "time": "15:00",
-      "home": "Libertas Borgo Maggiore",
-      "away": "San Marino",
-      "home_team_id": "17501",
-      "away_team_id": "588",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17501.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/smr.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Canceled"
       }
     },
     {
@@ -1653,7 +1653,7 @@
       "id": "401906732",
       "date": "2026-08-08",
       "time": "17:00",
-      "home": "GRAMA",
+      "home": "Grama",
       "away": "Manresa",
       "home_team_id": "132988",
       "away_team_id": "21722",
@@ -2235,12 +2235,12 @@
       "venue": "Gdansk / Stadion MOSiR",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2257,12 +2257,12 @@
       "venue": "Seoul / Seoul World Cup Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2279,12 +2279,12 @@
       "venue": "Iskandar Puteri, Johor / Sultan Ibrahim Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2301,12 +2301,12 @@
       "venue": "Liverpool / Anfield",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2600,7 +2600,7 @@
       "date": "2026-08-10",
       "time": "16:00",
       "home": "US Sestri Levante",
-      "away": "VADO FC",
+      "away": "Vado FC",
       "home_team_id": "17898",
       "away_team_id": "132872",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17898.png",
@@ -2709,7 +2709,7 @@
       "id": "401906718",
       "date": "2026-08-11",
       "time": "17:30",
-      "home": "ROYAL STOCKAY SAINT-GEORGES-SUR-MEUSE",
+      "home": "Royal Stockay Saint-Georges-sur-Meuse",
       "away": "Olympic Charleroi",
       "home_team_id": "132745",
       "away_team_id": "132966",
@@ -3894,6 +3894,28 @@
       }
     },
     {
+      "id": "401907180",
+      "date": "2026-08-16",
+      "time": "01:00",
+      "home": "Shimizu S-Pulse",
+      "away": "Shonan Bellmare",
+      "home_team_id": "7104",
+      "away_team_id": "6902",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7104.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6902.png",
+      "stage": "Match amical clubs",
+      "venue": "Shimzu / IAI Stadium Nihondaira",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401886558",
       "date": "2026-08-16",
       "time": "11:00",
@@ -4139,7 +4161,7 @@
       "id": "401906697",
       "date": "2026-08-18",
       "time": "17:00",
-      "home": "SPELLE-VENHAUS",
+      "home": "Spelle-Venhaus",
       "away": "VfL Osnabruck",
       "home_team_id": "132946",
       "away_team_id": "7013",
