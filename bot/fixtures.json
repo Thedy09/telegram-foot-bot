@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-10T18:38:30Z",
+  "last_updated": "2026-08-10T22:06:53Z",
   "last_daily_scan": "2026-08-10",
-  "current_phase": "Match amical clubs — US Sestri Levante vs Vado FC",
-  "matches_confirmed": 100,
-  "matches_today": 2,
+  "current_phase": "Match amical clubs — Panionios vs OLYMPIAKOS PIRAEUS II",
+  "matches_confirmed": 102,
+  "matches_today": 4,
   "window_start": "2026-08-09",
   "window_end": "2026-08-20",
   "sources": [
@@ -396,6 +396,28 @@
       }
     },
     {
+      "id": "401908161",
+      "date": "2026-08-10",
+      "time": "15:30",
+      "home": "Panionios",
+      "away": "OLYMPIAKOS PIRAEUS II",
+      "home_team_id": "2789",
+      "away_team_id": "133047",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2789.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133047.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 3,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
       "id": "401906722",
       "date": "2026-08-10",
       "time": "16:00",
@@ -418,6 +440,28 @@
       }
     },
     {
+      "id": "401908180",
+      "date": "2026-08-10",
+      "time": "17:30",
+      "home": "CD COLUNGA",
+      "away": "Real Sporting de Gijón II",
+      "home_team_id": "133042",
+      "away_team_id": "132937",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133042.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132937.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401906246",
       "date": "2026-08-10",
       "time": "18:00",
@@ -432,11 +476,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2071,7 +2115,7 @@
       "id": "401882923",
       "date": "2026-08-17",
       "time": "19:00",
-      "home": "Deportivo La Coruña",
+      "home": "Deportivo A Coruña",
       "away": "Elche",
       "home_team_id": "90",
       "away_team_id": "3751",
