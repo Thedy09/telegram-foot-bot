@@ -91,46 +91,98 @@ def _fit_text(draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -> str
 
 
 def _split_team(name: str) -> tuple[str, str]:
-    """Découpe 'PSV Eindhoven' → ('PSV', 'EINDHOVEN')."""
-    parts = str(name).strip().split()
-    if not parts:
+    """Découpe un nom de club en (ligne principale, sous-ligne).
+
+    Ex. 'PSV Eindhoven' → ('PSV', 'EINDHOVEN')
+        '1. FC Union Berlin' → ('UNION', 'BERLIN')  — ignore le préfixe '1. FC'
+        'Aris Limassol' → ('ARIS', 'LIMASSOL')
+    """
+    raw = str(name).strip()
+    if not raw:
         return "?", ""
+    # Normalise préfixes fréquents (Allemagne, etc.)
+    cleaned = raw
+    for prefix in (
+        "1. FC ",
+        "1.FC ",
+        "1. FSV ",
+        "1.FSV ",
+        "FC ",
+        "CF ",
+        "AC ",
+        "AS ",
+        "SC ",
+        "SV ",
+        "SS ",
+        "US ",
+        "CD ",
+        "RC ",
+        "BK ",
+        "IF ",
+        "FK ",
+        "NK ",
+        "SK ",
+    ):
+        if cleaned.upper().startswith(prefix.upper()):
+            cleaned = cleaned[len(prefix) :].strip()
+            break
+    # Préfixe numérique seul : "1. Foo" / "1899 Hoffenheim"
+    parts = cleaned.split()
+    if parts and parts[0].rstrip(".").isdigit():
+        parts = parts[1:]
+    if not parts:
+        parts = raw.split()
     if len(parts) == 1:
         return parts[0].upper(), ""
+    # 2 mots : premier / second. 3+ : premier mot principal, reste en sous-ligne
+    # sauf si 1er mot très court (≤3) et 2e significatif → garder 2 premiers
+    if len(parts) >= 3 and len(parts[0]) <= 3:
+        return f"{parts[0]} {parts[1]}".upper(), " ".join(parts[2:]).upper()
     return parts[0].upper(), " ".join(parts[1:]).upper()
 
 
-def _logo_url(team_id: str | None, logo_url: str | None = None) -> str:
-    url = (logo_url or "").strip()
-    if url:
-        return url
-    tid = str(team_id or "").strip()
-    if tid:
-        return ESPN_LOGO.format(team_id=tid)
-    return ""
+def _logo_candidates(team_id: str | None, logo_url: str | None = None) -> list[str]:
+    """URLs logo à essayer (CDN ESPN parfois 404 selon l'id)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for u in (
+        (logo_url or "").strip(),
+        ESPN_LOGO.format(team_id=tid) if (tid := str(team_id or "").strip()) else "",
+        f"https://a.espncdn.com/i/teamlogos/soccer/500-dark/{tid}.png" if tid else "",
+    ):
+        if u and u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out
 
 
 def _load_cached_logo(team_id: str | None, logo_url: str | None = None) -> Image.Image | None:
     """Télécharge/cache un logo club ESPN (RGBA)."""
-    url = _logo_url(team_id, logo_url)
-    if not url:
+    candidates = _logo_candidates(team_id, logo_url)
+    if not candidates:
         return None
     LOGO_DIR.mkdir(parents=True, exist_ok=True)
     tid = str(team_id or "").strip() or "x"
     cache = LOGO_DIR / f"{tid}.png"
-    if not cache.exists():
+    if cache.exists():
+        try:
+            return Image.open(cache).convert("RGBA")
+        except OSError:
+            cache.unlink(missing_ok=True)
+
+    last_err: Exception | None = None
+    for url in candidates:
         try:
             req = urllib.request.Request(url, headers=dict(ESPN_HEADERS))
             with urllib.request.urlopen(req, timeout=15) as resp:
                 raw = resp.read()
             Image.open(io.BytesIO(raw)).convert("RGBA").save(cache, "PNG")
+            return Image.open(cache).convert("RGBA")
         except (urllib.error.URLError, OSError, ValueError) as e:
-            log.warning("Logo indisponible (%s): %s", url, e)
-            return None
-    try:
-        return Image.open(cache).convert("RGBA")
-    except OSError:
-        return None
+            last_err = e
+            continue
+    log.warning("Logo indisponible (%s): %s", candidates[0], last_err)
+    return None
 
 
 def _logos_from_fixtures(event_id: str) -> tuple[dict[str, str], dict[str, str]]:
@@ -274,25 +326,31 @@ def _draw_partners_block(
         border_width=2,
     )
     draw = ImageDraw.Draw(img)
-    draw.rectangle([pad + 2, top + 2, W - pad - 2, top + 6], fill=GOLD_BRIGHT)
 
     f_label = _font(18, weight="bold")
     f_partner = _font(28, weight="bold")
     f_code = _font(42, weight="bold")
     f_hint = _font(18, weight="regular")
 
-    draw.text((W // 2, top + 26), "PARTENAIRES", font=f_label, fill=GOLD, anchor="mt")
+    # Label centré qui coupe le bord (évite la barre or flottante)
+    label = "PARTENAIRES"
+    lw = draw.textlength(label, font=f_label)
+    lx0 = (W - lw) / 2 - 12
+    lx1 = (W + lw) / 2 + 12
+    draw.rectangle([lx0, top - 2, lx1, top + 6], fill=PANEL_DEEP)
+    draw.text((W // 2, top), label, font=f_label, fill=GOLD, anchor="mm")
 
     mid = W // 2
     gap = 18
-    chip_top, chip_bot = top + 48, top + 108
+    # Chips un peu plus hautes pour centrer le libellé sans le coller au bord
+    chip_top, chip_bot = top + 50, top + 118
     left_box = (pad + 20, chip_top, mid - gap // 2, chip_bot)
     right_box = (mid + gap // 2, chip_top, W - pad - 20, chip_bot)
 
     # 1xBet
     draw.rounded_rectangle(left_box, radius=10, fill=(10, 22, 40), outline=XBET_BLUE_SOFT, width=2)
     draw.text(
-        ((left_box[0] + left_box[2]) / 2, (left_box[1] + left_box[3]) / 2),
+        ((left_box[0] + left_box[2]) / 2, (left_box[1] + left_box[3]) / 2 + 1),
         "1xBet",
         font=f_partner,
         fill=CREAM,
@@ -301,7 +359,7 @@ def _draw_partners_block(
     # BetWinner
     draw.rounded_rectangle(right_box, radius=10, fill=PANEL_GOLD, outline=GOLD_BRIGHT, width=2)
     draw.text(
-        ((right_box[0] + right_box[2]) / 2, (right_box[1] + right_box[3]) / 2),
+        ((right_box[0] + right_box[2]) / 2, (right_box[1] + right_box[3]) / 2 + 1),
         "BetWinner",
         font=f_partner,
         fill=GOLD_BRIGHT,
@@ -312,7 +370,7 @@ def _draw_partners_block(
     if code:
         code_w = draw.textlength(code, font=f_code) + 64
         cx0 = (W - code_w) / 2
-        cy0, cy1 = top + 120, top + 178
+        cy0, cy1 = top + 130, top + 188
         draw.rounded_rectangle(
             [cx0, cy0, cx0 + code_w, cy1],
             radius=12,
@@ -325,7 +383,7 @@ def _draw_partners_block(
             (W // 2, bot - 18),
             "Code BetWinner · Bonus 1xBet & BetWinner",
             font=f_hint,
-            fill=MUTED,
+            fill=GOLD_SOFT,
             anchor="mm",
         )
     else:
@@ -333,7 +391,7 @@ def _draw_partners_block(
             (W // 2, bot - 28),
             "Bonus bienvenue · 1xBet & BetWinner",
             font=f_hint,
-            fill=MUTED,
+            fill=GOLD_SOFT,
             anchor="mm",
         )
     return img
@@ -449,14 +507,49 @@ def _draw_laurel_badge(draw: ImageDraw.ImageDraw, cx: int, cy: int) -> None:
             draw.line([(x1, y1), (x2, y2)], fill=GOLD_SOFT, width=2)
 
 
+def _draw_footer_glyph(draw: ImageDraw.ImageDraw, kind: str, cx: int, cy: int) -> None:
+    """Pictogramme rempli (pas un cadre vide) pour le footer 3 colonnes."""
+    box = [cx - 18, cy - 18, cx + 18, cy + 18]
+    draw.rounded_rectangle(box, radius=8, outline=GOLD, width=2, fill=PANEL_DEEP)
+
+    if kind == "analyse":
+        # Mini histogramme
+        base = cy + 10
+        bars = [(-10, 10), (-2, 18), (6, 14)]
+        for x_off, h in bars:
+            draw.rectangle(
+                [cx + x_off, base - h, cx + x_off + 6, base],
+                fill=GOLD_BRIGHT,
+            )
+        draw.line([(cx - 12, base), (cx + 12, base)], fill=GOLD_SOFT, width=2)
+    elif kind == "pronos":
+        # Cible / focus
+        draw.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], outline=GOLD, width=2)
+        draw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], outline=GOLD_SOFT, width=2)
+        draw.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=GOLD_BRIGHT)
+    else:
+        # Bouclier jeu responsable
+        shield = [
+            (cx, cy - 12),
+            (cx + 12, cy - 6),
+            (cx + 10, cy + 6),
+            (cx, cy + 13),
+            (cx - 10, cy + 6),
+            (cx - 12, cy - 6),
+        ]
+        draw.polygon(shield, outline=GOLD, fill=PANEL_GOLD)
+        draw.line([(cx, cy - 6), (cx, cy + 6)], fill=GOLD_BRIGHT, width=2)
+        draw.line([(cx - 5, cy), (cx + 5, cy)], fill=GOLD_BRIGHT, width=2)
+
+
 def _draw_footer_icons(draw: ImageDraw.ImageDraw, cols: list[tuple[int, str, str]], y: int) -> None:
     f_title = _font(18, weight="bold")
     f_sub = _font(15, weight="regular")
-    for cx, title, sub in cols:
-        # Petit pictogramme géométrique
-        draw.rounded_rectangle([cx - 16, y - 6, cx + 16, y + 26], radius=6, outline=GOLD, width=2)
+    kinds = ("analyse", "pronos", "responsable")
+    for (cx, title, sub), kind in zip(cols, kinds):
+        _draw_footer_glyph(draw, kind, cx, y + 8)
         draw.text((cx, y + 44), title, font=f_title, fill=GOLD, anchor="mt")
-        draw.text((cx, y + 68), sub, font=f_sub, fill=MUTED, anchor="mt")
+        draw.text((cx, y + 68), sub, font=f_sub, fill=GOLD_SOFT, anchor="mt")
 
 
 def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
@@ -1048,21 +1141,26 @@ def render_stats_affiche(tip: dict[str, Any]) -> Path:
         av_s = "—" if av is None else str(av)
         tv_s = "—" if tv is None else str(tv)
 
-        # Mettre en avant le club leader sur la ligne
+        # Mettre en avant le club leader (y compris possession %)
         home_fill = CREAM
         away_fill = CREAM
-        if hv is not None and av is not None and row.get("key") != "possession":
-            if hv > av:
-                home_fill = GOLD_BRIGHT
-            elif av > hv:
-                away_fill = GOLD_BRIGHT
+        if hv is not None and av is not None:
+            try:
+                h_cmp, a_cmp = float(hv), float(av)
+            except (TypeError, ValueError):
+                h_cmp = a_cmp = None
+            if h_cmp is not None and a_cmp is not None:
+                if h_cmp > a_cmp:
+                    home_fill = GOLD_BRIGHT
+                elif a_cmp > h_cmp:
+                    away_fill = GOLD_BRIGHT
 
         draw.text((col_home_x, cy), hv_s, font=f_val, fill=home_fill, anchor="mm")
         draw.text(
             (col_label_x, cy),
             str(row.get("label", "")),
             font=f_label,
-            fill=MUTED,
+            fill=GOLD_SOFT,
             anchor="mm",
         )
         draw.text((col_away_x, cy), av_s, font=f_val, fill=away_fill, anchor="mm")
