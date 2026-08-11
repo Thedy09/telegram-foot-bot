@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-11T05:50:25Z",
+  "last_updated": "2026-08-11T06:42:01Z",
   "last_daily_scan": "2026-08-11",
   "current_phase": "Match amical clubs — Juventus vs Palermo",
   "matches_confirmed": 93,
@@ -1080,7 +1080,7 @@
     {
       "id": "401906430",
       "date": "2026-08-15",
-      "time": "12:30",
+      "time": "09:00",
       "home": "Werder Bremen",
       "away": "AJ Auxerre",
       "home_team_id": "137",
@@ -1088,7 +1088,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
       "stage": "Match amical clubs",
-      "venue": "Bremen / Weserstadion",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1650,28 +1650,6 @@
       }
     },
     {
-      "id": "401886535",
-      "date": "2026-08-16",
-      "time": "11:00",
-      "home": "Liverpool",
-      "away": "Como",
-      "home_team_id": "364",
-      "away_team_id": "2572",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401886558",
       "date": "2026-08-16",
       "time": "11:00",
@@ -1817,6 +1795,28 @@
       "venue": "Barcelona / RCDE Stadium",
       "tbd": false,
       "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401886535",
+      "date": "2026-08-16",
+      "time": "17:00",
+      "home": "Liverpool",
+      "away": "Como",
+      "home_team_id": "364",
+      "away_team_id": "2572",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "stage": "Match amical clubs",
+      "venue": "Liverpool / Anfield",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
