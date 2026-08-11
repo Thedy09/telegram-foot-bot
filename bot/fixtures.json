@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-11T18:42:06Z",
+  "last_updated": "2026-08-11T21:46:07Z",
   "last_daily_scan": "2026-08-11",
   "current_phase": "Match amical clubs — Juventus vs Palermo",
   "matches_confirmed": 100,
@@ -26,7 +26,7 @@
       "date": "2026-08-10",
       "time": "15:30",
       "home": "Panionios",
-      "away": "OLYMPIAKOS PIRAEUS II",
+      "away": "Olympiakos Piraeus II",
       "home_team_id": "2789",
       "away_team_id": "133047",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2789.png",
@@ -69,7 +69,7 @@
       "id": "401908180",
       "date": "2026-08-10",
       "time": "17:30",
-      "home": "CD COLUNGA",
+      "home": "CD Colunga",
       "away": "Real Sporting de Gijón II",
       "home_team_id": "133042",
       "away_team_id": "132937",
@@ -145,12 +145,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -212,11 +212,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -233,12 +233,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -255,12 +255,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -444,7 +444,7 @@
       "date": "2026-08-12",
       "time": "16:00",
       "home": "Pro Patria",
-      "away": "GOZZANO",
+      "away": "Gozzano",
       "home_team_id": "3963",
       "away_team_id": "133034",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3963.png",
@@ -619,8 +619,8 @@
       "id": "401907946",
       "date": "2026-08-12",
       "time": "17:30",
-      "home": "TOURING",
-      "away": "DEPORTIVO ALAVÉS III",
+      "home": "Touring",
+      "away": "Alavés III",
       "home_team_id": "133036",
       "away_team_id": "133035",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133036.png",
@@ -883,8 +883,8 @@
       "id": "401908038",
       "date": "2026-08-13",
       "time": "15:30",
-      "home": "SSC GIUGLIANO",
-      "away": "ISCHIA",
+      "home": "SSC Giugliano",
+      "away": "Ischia",
       "home_team_id": "132583",
       "away_team_id": "133033",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132583.png",
@@ -1016,7 +1016,7 @@
       "date": "2026-08-14",
       "time": "16:00",
       "home": "HNK Segesta Sisak",
-      "away": "NK DUBRAVA ZAGREB",
+      "away": "NK Dubrava Zagreb",
       "home_team_id": "133073",
       "away_team_id": "132840",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133073.png",
@@ -1804,15 +1804,15 @@
       }
     },
     {
-      "id": "401886558",
+      "id": "401886535",
       "date": "2026-08-16",
       "time": "11:00",
-      "home": "Tottenham Hotspur",
-      "away": "TSG Hoffenheim",
-      "home_team_id": "367",
-      "away_team_id": "7911",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+      "home": "Liverpool",
+      "away": "Como",
+      "home_team_id": "364",
+      "away_team_id": "2572",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -1826,15 +1826,15 @@
       }
     },
     {
-      "id": "401886535",
+      "id": "401886558",
       "date": "2026-08-16",
       "time": "11:00",
-      "home": "Liverpool",
-      "away": "Como",
-      "home_team_id": "364",
-      "away_team_id": "2572",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "home": "Tottenham Hotspur",
+      "away": "TSG Hoffenheim",
+      "home_team_id": "367",
+      "away_team_id": "7911",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
