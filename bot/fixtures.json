@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-12T16:25:20Z",
+  "last_updated": "2026-08-12T18:43:10Z",
   "last_daily_scan": "2026-08-12",
   "current_phase": "Match amical clubs — AD Alcorcón vs Rayo Majadahonda",
-  "matches_confirmed": 130,
-  "matches_today": 27,
+  "matches_confirmed": 132,
+  "matches_today": 29,
   "window_start": "2026-08-11",
   "window_end": "2026-08-22",
   "sources": [
@@ -264,6 +264,28 @@
       }
     },
     {
+      "id": "401909337",
+      "date": "2026-08-12",
+      "time": "15:00",
+      "home": "CD Laredo",
+      "away": "SODUPE UC",
+      "home_team_id": "17888",
+      "away_team_id": "133044",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17888.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133044.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 2,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
       "id": "401907092",
       "date": "2026-08-12",
       "time": "15:30",
@@ -278,11 +300,33 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401909470",
+      "date": "2026-08-12",
+      "time": "15:30",
+      "home": "TAU ALTOPASCIO",
+      "away": "Pontedera",
+      "home_team_id": "133131",
+      "away_team_id": "9882",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9882.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -299,12 +343,12 @@
       "venue": "Volos / Panthessaliko Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -322,11 +366,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -343,12 +387,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -365,12 +409,12 @@
       "venue": "Larnaca / Stadio Vitex Ammochostos Epistrofi",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -387,12 +431,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -409,12 +453,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -431,12 +475,12 @@
       "venue": "Tripoli / Theodoros Kolokotronis Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -453,12 +497,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -488,7 +532,7 @@
       "date": "2026-08-12",
       "time": "17:00",
       "home": "Caudal Deportivo",
-      "away": "CULTURAL LEONESA II",
+      "away": "Cultural Leonesa II",
       "home_team_id": "8991",
       "away_team_id": "133043",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8991.png",
@@ -654,9 +698,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -670,15 +714,15 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Dublin / Croke Park",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -758,7 +802,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11553.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Stadio Teofilo Patini",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -818,11 +862,11 @@
       "date": "2026-08-13",
       "time": "09:00",
       "home": "GS ARCONATESE 1926",
-      "away": "Uniao da Serra",
+      "away": "AC LEON MONZA E BRIANZA",
       "home_team_id": "133037",
-      "away_team_id": "132894",
+      "away_team_id": "132825",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133037.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132894.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132825.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -906,11 +950,11 @@
       "date": "2026-08-13",
       "time": "16:00",
       "home": "AS FAR",
-      "away": "Uniao da Serra",
+      "away": "Chabab Atlas Khenifra",
       "home_team_id": "21801",
-      "away_team_id": "132894",
+      "away_team_id": "133129",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21801.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132894.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133129.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -972,7 +1016,7 @@
       "date": "2026-08-14",
       "time": "10:00",
       "home": "Real Sporting de Gijón II",
-      "away": "CULTURAL LEONESA II",
+      "away": "Cultural Leonesa II",
       "home_team_id": "132937",
       "away_team_id": "133043",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132937.png",
