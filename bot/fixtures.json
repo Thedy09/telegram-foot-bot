@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-12T07:02:30Z",
+  "last_updated": "2026-08-12T10:04:17Z",
   "last_daily_scan": "2026-08-12",
   "current_phase": "Match amical clubs — AD Alcorcón vs Rayo Majadahonda",
-  "matches_confirmed": 113,
-  "matches_today": 24,
+  "matches_confirmed": 115,
+  "matches_today": 26,
   "window_start": "2026-08-11",
   "window_end": "2026-08-22",
   "sources": [
@@ -286,6 +286,28 @@
       }
     },
     {
+      "id": "401909239",
+      "date": "2026-08-12",
+      "time": "15:30",
+      "home": "Volos NFC",
+      "away": "Olympiakos Piraeus II",
+      "home_team_id": "20043",
+      "away_team_id": "133047",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20043.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133047.png",
+      "stage": "Match amical clubs",
+      "venue": "Volos / Panthessaliko Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401907770",
       "date": "2026-08-12",
       "time": "16:00",
@@ -406,7 +428,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8354.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4039.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Tripoli / Theodoros Kolokotronis Stadium",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -539,6 +561,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133035.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909223",
+      "date": "2026-08-12",
+      "time": "18:00",
+      "home": "Panionios",
+      "away": "Kalamata",
+      "home_team_id": "2789",
+      "away_team_id": "132429",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2789.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
+      "stage": "Match amical clubs",
+      "venue": "Volos / Panthessaliko Stadium",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
