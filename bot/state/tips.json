@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-12T13:57:52Z",
+  "updated_at": "2026-08-12T18:29:03Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -3028,16 +3028,17 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "KS Pogradeci 0-1 Skenderbeu Korce",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907092-2026-08-12-KS-Pogradeci-Skenderbeu-Korce-over_25_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-12 01:54",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-12 01:54"
+      "facebook_posted_at": "2026-08-12 18:28",
+      "created_at": "2026-08-12 01:54",
+      "validated_at": "2026-08-12 18:28"
     },
     {
       "id": "401907770-2026-08-12-Atromitos-Levadiakos-btts",
@@ -3064,16 +3065,17 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Atromitos 0-1 Levadiakos",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907770-2026-08-12-Atromitos-Levadiakos-btts_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-12 01:54",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-12 01:54"
+      "facebook_posted_at": "2026-08-12 18:28",
+      "created_at": "2026-08-12 01:54",
+      "validated_at": "2026-08-12 18:28"
     },
     {
       "id": "401907176-2026-08-12-Barakaldo-Athletic-Club-B-btts",
@@ -3100,16 +3102,18 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Barakaldo 3-1 Athletic Club B",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907176-2026-08-12-Barakaldo-Athletic-Club-B-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907176-2026-08-12-Barakaldo-Athletic-Club-B-btts_win.png",
       "telegram_posted_at": "2026-08-12 01:54",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-12 01:54"
+      "facebook_posted_at": "2026-08-12 18:28",
+      "created_at": "2026-08-12 01:54",
+      "validated_at": "2026-08-12 18:28",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401907176-2026-08-12-Barakaldo-Athletic-Club-B-btts_win.mp4"
     }
   ]
 }
