@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-13T15:59:10Z",
+  "updated_at": "2026-08-13T18:27:13Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -3215,16 +3215,18 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Reggina 1-2 Sanremese",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908068-2026-08-13-Reggina-Sanremese-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908068-2026-08-13-Reggina-Sanremese-btts_win.png",
       "telegram_posted_at": "2026-08-13 01:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-13 01:56"
+      "facebook_posted_at": "2026-08-13 18:26",
+      "created_at": "2026-08-13 01:56",
+      "validated_at": "2026-08-13 18:26",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401908068-2026-08-13-Reggina-Sanremese-btts_win.mp4"
     },
     {
       "id": "401908038-2026-08-13-SSC-Giugliano-Ischia-btts",
@@ -3251,16 +3253,17 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "SSC Giugliano 0-1 Ischia",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908038-2026-08-13-SSC-Giugliano-Ischia-btts_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-13 01:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-13 01:56"
+      "facebook_posted_at": "2026-08-13 18:27",
+      "created_at": "2026-08-13 01:56",
+      "validated_at": "2026-08-13 18:27"
     }
   ]
 }
