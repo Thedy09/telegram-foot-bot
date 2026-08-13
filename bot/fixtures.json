@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-13T04:14:00Z",
+  "last_updated": "2026-08-13T06:13:13Z",
   "last_daily_scan": "2026-08-13",
   "current_phase": "Match amical clubs — Athletic Club Boise vs Sporting San José",
   "matches_confirmed": 143,
@@ -456,9 +456,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
