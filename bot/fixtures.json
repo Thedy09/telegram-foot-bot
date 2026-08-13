@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-13T15:58:36Z",
+  "last_updated": "2026-08-13T18:43:51Z",
   "last_daily_scan": "2026-08-13",
   "current_phase": "Match amical clubs — Athletic Club Boise vs Sporting San José",
-  "matches_confirmed": 142,
-  "matches_today": 8,
+  "matches_confirmed": 143,
+  "matches_today": 9,
   "window_start": "2026-08-12",
   "window_end": "2026-08-23",
   "sources": [
@@ -682,6 +682,28 @@
       }
     },
     {
+      "id": "401909827",
+      "date": "2026-08-13",
+      "time": "07:00",
+      "home": "UNIONE LA ROCCA ALTAVILLA",
+      "away": "Vicenza",
+      "home_team_id": "133101",
+      "away_team_id": "120",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133101.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png",
+      "stage": "Match amical clubs",
+      "venue": "Stadio Comunale di Altavilla Vicentina",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
       "id": "401909268",
       "date": "2026-08-13",
       "time": "09:00",
@@ -739,12 +761,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -762,11 +784,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1968,7 +1990,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Enfield / Tottenham Hotspur Training Centre",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
