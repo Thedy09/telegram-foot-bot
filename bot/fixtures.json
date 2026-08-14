@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-14T15:51:28Z",
+  "last_updated": "2026-08-14T18:37:35Z",
   "last_daily_scan": "2026-08-14",
   "current_phase": "La Liga — Alavés vs Getafe",
   "matches_confirmed": 134,
@@ -277,12 +277,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -299,12 +299,12 @@
       "venue": "Marseille / Stade Vélodrome",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -321,12 +321,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -343,12 +343,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -365,12 +365,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 7,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -390,9 +390,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -412,9 +412,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -642,7 +642,7 @@
       "date": "2026-08-15",
       "time": "07:30",
       "home": "CD Minera",
-      "away": "FC CARTAGENA II",
+      "away": "FC Cartagena II",
       "home_team_id": "22437",
       "away_team_id": "133161",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22437.png",
@@ -663,8 +663,8 @@
       "id": "401909645",
       "date": "2026-08-15",
       "time": "08:00",
-      "home": "CÁDIZ II",
-      "away": "Betis Deportivo Balompié",
+      "home": "Cádiz II",
+      "away": "Betis Deportivo",
       "home_team_id": "133155",
       "away_team_id": "133164",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133155.png",
@@ -1565,7 +1565,7 @@
       "id": "401909642",
       "date": "2026-08-16",
       "time": "08:00",
-      "home": "HO CHI MINH CITY FC",
+      "home": "Ho Chi Minh City",
       "away": "Dong Tam Long An",
       "home_team_id": "133152",
       "away_team_id": "7125",
@@ -1808,7 +1808,7 @@
       "date": "2026-08-16",
       "time": "17:30",
       "home": "Móstoles",
-      "away": "BURGOS PROMESAS",
+      "away": "Burgos Promesas",
       "home_team_id": "20787",
       "away_team_id": "133165",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20787.png",
@@ -1830,7 +1830,7 @@
       "date": "2026-08-17",
       "time": "11:00",
       "home": "Hai Phong",
-      "away": "HUNG YEN",
+      "away": "Hung Yen",
       "home_team_id": "22001",
       "away_team_id": "133153",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22001.png",
