@@ -17,6 +17,8 @@ on:
           - diag-fb
           - intake
           - test-gen
+          - match-stats
+          - match-stats-dry
 
 permissions:
   contents: write

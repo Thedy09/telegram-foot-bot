@@ -36,6 +36,7 @@
   "photo_intake": {
     "enabled": true,
     "generate_caption": true,
+    "read_image": true,
     "admin_user_ids": []
   },
 
@@ -65,62 +66,95 @@
     "publish_if_empty": false
   },
 
+  "match_stats": {
+    "enabled": true,
+    "share_telegram": true,
+    "share_facebook": true,
+    "post_friendlies": false,
+    "max_posts_per_tick": 5,
+    "minutes_after_kickoff": 105,
+    "lookback_days": 1,
+    "require_boxscore": false
+  },
+
   "fixtures_scraper": {
     "enabled": true,
     "source": "espn",
     "competition": "Veille multi-compétitions",
-    "lookback_days": 1,
-    "lookahead_days": 10,
-    "daily_scan_days": 5,
+    "lookback_days": 2,
+    "lookahead_days": 14,
+    "daily_scan_days": 10,
+    "friendly_lookback_days": 1,
+    "friendly_lookahead_days": 3,
     "sources": [
       {
         "slug": "eng.1",
         "label": "Premier League",
+        "tier": "league",
+        "priority": 1,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"
       },
       {
         "slug": "esp.1",
         "label": "La Liga",
+        "tier": "league",
+        "priority": 2,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard"
       },
       {
         "slug": "ita.1",
         "label": "Serie A",
+        "tier": "league",
+        "priority": 3,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard"
       },
       {
         "slug": "ger.1",
         "label": "Bundesliga",
+        "tier": "league",
+        "priority": 4,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.1/scoreboard"
       },
       {
         "slug": "fra.1",
         "label": "Ligue 1",
+        "tier": "league",
+        "priority": 5,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard"
       },
       {
         "slug": "uefa.champions",
         "label": "Ligue des Champions",
+        "tier": "league",
+        "priority": 6,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard"
       },
       {
         "slug": "uefa.europa",
         "label": "Ligue Europa",
+        "tier": "league",
+        "priority": 7,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
       },
       {
         "slug": "caf.champions",
         "label": "CAF Champions League",
+        "tier": "league",
+        "priority": 8,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.champions/scoreboard"
       },
       {
         "slug": "fifa.friendly",
         "label": "Match amical",
+        "tier": "friendly",
+        "priority": 90,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.friendly/scoreboard"
       },
       {
         "slug": "club.friendly",
         "label": "Match amical clubs",
+        "tier": "friendly",
+        "priority": 91,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
       }
     ]
@@ -136,6 +170,7 @@
   "ai": {
     "provider": "openrouter",
     "model": "openai/gpt-oss-20b:free",
+    "vision_model": "google/gemma-4-31b-it:free",
     "use_api": true
   },
 

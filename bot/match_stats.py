@@ -1,0 +1,756 @@
+#!/usr/bin/env python3
+"""Stats boxscore ESPN pour CHAQUE match terminé (pas seulement les pronos).
+
+- Parse tirs, corners, fautes, cartons, possession…
+- Publie un post Telegram (+ Facebook si activé) après full-time
+- Dédup persistée dans state/match_stats.json
+- Ignore les matchs déjà couverts par le post résultat d'un prono
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any, Callable
+from zoneinfo import ZoneInfo
+
+import requests
+
+from espn_client import ESPN_HEADERS, summary_url
+
+try:
+    import affiche as affiche_mod
+except Exception:  # pragma: no cover
+    affiche_mod = None
+
+try:
+    import links as affiliate_links
+except Exception:  # pragma: no cover
+    affiliate_links = None
+
+log = logging.getLogger("foot-bot.match_stats")
+
+BASE_DIR = Path(__file__).resolve().parent
+CONFIG_PATH = BASE_DIR / "config.json"
+FIXTURES_PATH = BASE_DIR / "fixtures.json"
+TIPS_PATH = BASE_DIR / "state" / "tips.json"
+STATE_PATH = BASE_DIR / "state" / "match_stats.json"
+
+FRIENDLY_SLUGS = frozenset({"fifa.friendly", "club.friendly"})
+LEAGUE_SLUGS = frozenset(
+    {
+        "eng.1",
+        "esp.1",
+        "ita.1",
+        "ger.1",
+        "fra.1",
+        "uefa.champions",
+        "uefa.europa",
+        "caf.champions",
+    }
+)
+
+# Stats boxscore ESPN → clés FR (touches = throw-ins, souvent absent chez ESPN)
+STAT_ROWS: list[tuple[str, str, str, str]] = [
+    # espn_name, key, label_fr, mode: sum | avg | none
+    ("totalShots", "shots", "Tirs", "sum"),
+    ("shotsOnTarget", "shots_on_target", "Tirs cadrés", "sum"),
+    ("wonCorners", "corners", "Corners", "sum"),
+    ("foulsCommitted", "fouls", "Fautes", "sum"),
+    ("throwIns", "throw_ins", "Touches", "sum"),
+    ("yellowCards", "yellow_cards", "Cartons jaunes", "sum"),
+    ("redCards", "red_cards", "Cartons rouges", "sum"),
+    ("offsides", "offsides", "Hors-jeu", "sum"),
+    ("saves", "saves", "Arrêts", "sum"),
+    ("possessionPct", "possession", "Possession %", "none"),
+]
+
+_JOURS_FR = (
+    "Lundi",
+    "Mardi",
+    "Mercredi",
+    "Jeudi",
+    "Vendredi",
+    "Samedi",
+    "Dimanche",
+)
+
+
+def _cfg() -> dict:
+    return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+
+def _ms_cfg() -> dict:
+    return _cfg().get("match_stats", {})
+
+
+def _tz() -> str:
+    return _cfg().get("timezone", "Africa/Lome")
+
+
+def _now() -> datetime:
+    return datetime.now(ZoneInfo(_tz())).replace(tzinfo=None)
+
+
+def _load_json_list(path: Path, key: str) -> list[dict]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        items = data.get(key, [])
+        return items if isinstance(items, list) else []
+    except Exception:
+        return []
+
+
+def _load_tips() -> list[dict]:
+    return _load_json_list(TIPS_PATH, "tips")
+
+
+def _load_fixtures() -> list[dict]:
+    return _load_json_list(FIXTURES_PATH, "matches")
+
+
+def _load_state() -> list[dict]:
+    return _load_json_list(STATE_PATH, "posts")
+
+
+def _save_state(posts: list[dict]) -> None:
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    cutoff = (_now() - timedelta(days=60)).strftime("%Y-%m-%d")
+    kept = [p for p in posts if str(p.get("date") or "9999") >= cutoff]
+    payload = {
+        "updated_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "posts": kept,
+    }
+    STATE_PATH.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def match_post_id(match: dict) -> str:
+    mid = str(match.get("id") or match.get("event_id") or "").strip()
+    if mid:
+        return mid
+    raw = f"{match.get('date')}|{match.get('home')}|{match.get('away')}"
+    safe = re.sub(r"[^a-zA-Z0-9_-]+", "-", raw).strip("-")[:80]
+    return safe or f"stats-{int(datetime.utcnow().timestamp())}"
+
+
+def is_friendly_source(slug: str | None) -> bool:
+    s = (slug or "").strip().lower()
+    if s in FRIENDLY_SLUGS:
+        return True
+    return "friendly" in s or "amical" in s
+
+
+def _match_dt(m: dict) -> datetime | None:
+    if not m.get("date") or not m.get("time"):
+        return None
+    try:
+        return datetime.strptime(f"{m['date']} {m['time']}", "%Y-%m-%d %H:%M")
+    except ValueError:
+        return None
+
+
+def when_label(match: dict) -> str:
+    dt = _match_dt(match)
+    if not dt:
+        return str(match.get("date") or "")
+    now = _now()
+    delta = (dt.date() - now.date()).days
+    if delta == 0:
+        day = "Aujourd'hui"
+    else:
+        day = f"{_JOURS_FR[dt.weekday()]} {dt.strftime('%d/%m')}"
+    return f"{day} · {dt.strftime('%H:%M')} (heure Lomé)"
+
+
+def _stat_number(raw: Any) -> int | float | None:
+    if raw is None or raw == "":
+        return None
+    try:
+        if isinstance(raw, str) and "." in raw:
+            return round(float(raw), 1)
+        return int(float(raw))
+    except (TypeError, ValueError):
+        return None
+
+
+def _team_stats_map(statistics: list[dict]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for s in statistics or []:
+        name = s.get("name")
+        if not name:
+            continue
+        raw = s.get("displayValue") if s.get("displayValue") not in (None, "") else s.get("value")
+        out[name] = _stat_number(raw)
+    return out
+
+
+def parse_match_stats(summary: dict) -> dict[str, Any] | None:
+    """Extrait stats home/away + totaux depuis un summary ESPN."""
+    teams = (summary.get("boxscore") or {}).get("teams") or []
+    if len(teams) < 2:
+        return None
+    by_side: dict[str, dict[str, Any]] = {}
+    for t in teams:
+        side = t.get("homeAway")
+        if side not in {"home", "away"}:
+            continue
+        by_side[side] = _team_stats_map(t.get("statistics") or [])
+    if "home" not in by_side or "away" not in by_side:
+        return None
+
+    home: dict[str, Any] = {}
+    away: dict[str, Any] = {}
+    totals: dict[str, Any] = {}
+    rows: list[dict[str, Any]] = []
+    for espn_name, key, label, mode in STAT_ROWS:
+        hv = by_side["home"].get(espn_name)
+        av = by_side["away"].get(espn_name)
+        if hv is None and av is None:
+            continue
+        home[key] = hv
+        away[key] = av
+        total = None
+        if mode == "sum" and hv is not None and av is not None:
+            total = hv + av
+            if isinstance(hv, int) and isinstance(av, int):
+                total = int(total)
+        totals[key] = total
+        rows.append(
+            {
+                "key": key,
+                "label": label,
+                "home": hv,
+                "away": av,
+                "total": total,
+            }
+        )
+    if not rows:
+        return None
+    return {"home": home, "away": away, "totals": totals, "rows": rows}
+
+
+def format_stats_block(home: str, away: str, match_stats: dict) -> list[str]:
+    """Bloc texte stats clubs + totaux pour légendes TG/FB."""
+    rows = (match_stats or {}).get("rows") or []
+    if not rows:
+        return []
+    lines = [
+        "📈 Statistiques du match",
+        f"{home}  |  Total  |  {away}",
+    ]
+    for row in rows:
+        h, a, t = row.get("home"), row.get("away"), row.get("total")
+        if h is None and a is None:
+            continue
+        hv = "—" if h is None else h
+        av = "—" if a is None else a
+        tv = "—" if t is None else t
+        label = row.get("label", row.get("key", ""))
+        lines.append(f"{hv}  {label}  {av}  (Σ {tv})")
+    return lines
+
+
+def _score_from_fixtures(match: dict) -> tuple[int, int] | None:
+    event_id = str(match.get("event_id") or match.get("id") or "").strip()
+    key = (match.get("date"), match.get("home"), match.get("away"))
+    for m in _load_fixtures():
+        same_id = event_id and str(m.get("id") or "") == event_id
+        same_teams = (
+            m.get("date") == key[0]
+            and m.get("home") == key[1]
+            and m.get("away") == key[2]
+        )
+        if not (same_id or same_teams):
+            continue
+        st = m.get("status") or {}
+        if st.get("state") == "in":
+            return None
+        if st.get("completed") and m.get("score_home") is not None and m.get("score_away") is not None:
+            return int(m["score_home"]), int(m["score_away"])
+    return None
+
+
+def _espn_header_status(data: dict) -> tuple[str, bool]:
+    """Retourne (state, completed) depuis un summary ESPN."""
+    header = data.get("header") or {}
+    competitions = header.get("competitions") or []
+    if not competitions:
+        return "", False
+    status = (competitions[0].get("status") or {}).get("type") or {}
+    state = str(status.get("state") or "").lower()
+    completed = bool(status.get("completed")) or state == "post"
+    return state, completed
+
+
+def _espn_scores(data: dict) -> tuple[int | None, int | None]:
+    header = data.get("header") or {}
+    competitions = header.get("competitions") or []
+    if not competitions:
+        return None, None
+    score_home = score_away = None
+    for c in competitions[0].get("competitors", []):
+        try:
+            sc = int(c.get("score"))
+        except (TypeError, ValueError):
+            sc = None
+        if c.get("homeAway") == "home":
+            score_home = sc
+        else:
+            score_away = sc
+    return score_home, score_away
+
+
+def fetch_espn_summary(match: dict) -> dict[str, Any] | None:
+    """Score final + stats boxscore. None si match pas terminé / introuvable."""
+    event_id = str(match.get("event_id") or match.get("id") or "").strip()
+    slug = (match.get("source") or "").strip()
+    data = None
+    if event_id and slug:
+        try:
+            r = requests.get(
+                summary_url(slug),
+                params={"event": event_id},
+                timeout=25,
+                headers=ESPN_HEADERS,
+            )
+            r.raise_for_status()
+            data = r.json()
+        except requests.RequestException as e:
+            log.warning("ESPN summary échoué pour %s : %s", event_id, e)
+
+    score_home = score_away = None
+    stats = None
+    if data:
+        state, completed = _espn_header_status(data)
+        if state == "in":
+            return None
+        if completed:
+            score_home, score_away = _espn_scores(data)
+            stats = parse_match_stats(data)
+        elif state == "pre":
+            return None
+
+    if score_home is None or score_away is None:
+        fx = _score_from_fixtures(match)
+        if fx is None:
+            return None
+        score_home, score_away = fx
+
+    return {
+        "score_home": int(score_home),
+        "score_away": int(score_away),
+        "stats": stats,
+    }
+
+
+def _affiliate_tokens(campaign: str, *, for_facebook: bool) -> dict[str, str]:
+    source = "facebook" if for_facebook else "telegram"
+    if affiliate_links is not None:
+        return affiliate_links.format_tokens(source=source, campaign=campaign)
+    cfg = _cfg()
+    partners = cfg.get("partners") or {}
+    bw = partners.get("betwinner") or {}
+    return {
+        "registration_link": cfg.get("registration_link", ""),
+        "registration_link_secondary": bw.get("registration_link", cfg.get("registration_link", "")),
+        "promo_code": bw.get("promo_code") or cfg.get("promo_code", ""),
+        "telegram_channel_url": cfg.get("telegram_channel_url", ""),
+        "cta_line_1": f"👉 1xBet : {cfg.get('registration_link', '')}",
+        "cta_line_2": f"👉 BetWinner : {bw.get('registration_link', '')}",
+    }
+
+
+def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
+    """Légende FR stats (sans sélection prono) — 1xBet & BetWinner à égalité."""
+    tokens = _affiliate_tokens(payload.get("id") or "stats", for_facebook=for_facebook)
+    footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
+    when = payload.get("when_label") or when_label(payload)
+    lines = [
+        "📊 Statistiques du match",
+        "",
+        f"🏆 {payload.get('competition', '')}",
+        f"⚽️ {payload.get('home', '')} vs {payload.get('away', '')}",
+        f"🗓️ {when}",
+        "",
+    ]
+    if payload.get("score_label"):
+        lines += [f"📊 Score final : {payload['score_label']}", ""]
+    stats_lines = format_stats_block(
+        payload.get("home", "Domicile"),
+        payload.get("away", "Extérieur"),
+        payload.get("match_stats") or {},
+    )
+    if stats_lines:
+        lines += stats_lines + [""]
+    elif payload.get("score_label"):
+        lines += ["ℹ️ Boxscore ESPN indisponible pour ce match.", ""]
+    if for_facebook:
+        tg = tokens.get("telegram_channel_url", "")
+        if tg:
+            lines += [f"📲 Pronos gratuits : {tg}", ""]
+    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+    code = payload.get("promo_code") or tokens.get("promo_code") or ""
+    lines += [c1, c2]
+    if code:
+        lines += ["", f"🎟 Code promo BetWinner : *{code}*"]
+    lines += ["", footer]
+    return "\n".join(lines)
+
+
+def _payload_from_match(match: dict, summary: dict) -> dict[str, Any]:
+    cfg = _cfg()
+    partners = cfg.get("partners") or {}
+    bw = partners.get("betwinner") or {}
+    sh, sa = int(summary["score_home"]), int(summary["score_away"])
+    home = match.get("home", "Domicile")
+    away = match.get("away", "Extérieur")
+    return {
+        "id": f"stats-{match_post_id(match)}",
+        "event_id": str(match.get("id") or match.get("event_id") or ""),
+        "source": match.get("source") or "",
+        "competition": match.get("stage") or "Football",
+        "date": match.get("date"),
+        "time": match.get("time"),
+        "home": home,
+        "away": away,
+        "home_team_id": match.get("home_team_id") or "",
+        "away_team_id": match.get("away_team_id") or "",
+        "home_logo": match.get("home_logo") or "",
+        "away_logo": match.get("away_logo") or "",
+        "when_label": when_label(match),
+        "brand": cfg.get("brand_name") or "BetandWin",
+        "promo_code": bw.get("promo_code") or cfg.get("promo_code") or "",
+        "footer_short": "18+ · Jouer responsable",
+        "score_home": sh,
+        "score_away": sa,
+        "score_label": f"{home} {sh}-{sa} {away}",
+        "match_stats": summary.get("stats"),
+        "result": None,
+    }
+
+
+def _find_tip_for_match(match: dict, tips: list[dict]) -> dict | None:
+    event_id = str(match.get("id") or "").strip()
+    key = (match.get("date"), match.get("home"), match.get("away"))
+    for t in tips:
+        if event_id and str(t.get("event_id") or "") == event_id:
+            return t
+        if (t.get("date"), t.get("home"), t.get("away")) == key:
+            return t
+    return None
+
+
+def _find_state_post(match: dict, posts: list[dict]) -> dict | None:
+    pid = match_post_id(match)
+    event_id = str(match.get("id") or "").strip()
+    key = (match.get("date"), match.get("home"), match.get("away"))
+    for p in posts:
+        if str(p.get("id") or p.get("event_id") or "") == pid:
+            return p
+        if event_id and str(p.get("event_id") or "") == event_id:
+            return p
+        if (p.get("date"), p.get("home"), p.get("away")) == key:
+            return p
+    return None
+
+
+def channels_already_posted(
+    match: dict,
+    *,
+    tips: list[dict],
+    posts: list[dict],
+) -> tuple[bool, bool]:
+    """(tg_done, fb_done) si déjà publié via prono ou via ce module."""
+    tg_done = fb_done = False
+    tip = _find_tip_for_match(match, tips)
+    if tip:
+        if tip.get("telegram_stats_posted_at"):
+            tg_done = True
+        if tip.get("facebook_posted_at"):
+            fb_done = True
+    post = _find_state_post(match, posts)
+    if post:
+        if post.get("telegram_posted_at"):
+            tg_done = True
+        if post.get("facebook_posted_at"):
+            fb_done = True
+    return tg_done, fb_done
+
+
+def _league_rank(slug: str | None) -> int:
+    s = (slug or "").strip()
+    order = (
+        "eng.1",
+        "esp.1",
+        "ita.1",
+        "ger.1",
+        "fra.1",
+        "uefa.champions",
+        "uefa.europa",
+        "caf.champions",
+    )
+    try:
+        return order.index(s)
+    except ValueError:
+        return 50 if is_friendly_source(s) else 20
+
+
+def eligible_matches(
+    matches: list[dict],
+    *,
+    tips: list[dict],
+    posts: list[dict],
+    now: datetime | None = None,
+    cfg: dict | None = None,
+) -> list[dict]:
+    """Matchs terminés du jour (et lookback) encore à publier."""
+    ms = cfg or _ms_cfg()
+    post_friendlies = bool(ms.get("post_friendlies", False))
+    lookback = int(ms.get("lookback_days", 1))
+    minutes_after = int(ms.get("minutes_after_kickoff", 105))
+    now = now or _now()
+    today = now.date()
+    min_date = (today - timedelta(days=lookback)).isoformat()
+    today_s = today.isoformat()
+    out: list[dict] = []
+    for m in matches:
+        if m.get("tbd"):
+            continue
+        date_s = str(m.get("date") or "")
+        if date_s < min_date or date_s > today_s:
+            continue
+        slug = m.get("source") or ""
+        if not post_friendlies and is_friendly_source(slug):
+            continue
+        st = m.get("status") or {}
+        if st.get("state") == "in":
+            continue
+        dt = _match_dt(m)
+        if dt and now < dt:
+            continue
+        completed = bool(st.get("completed"))
+        if not completed:
+            if dt is None:
+                continue
+            if now < dt + timedelta(minutes=minutes_after):
+                continue
+        share_tg = ms.get("share_telegram", True)
+        share_fb = ms.get("share_facebook", True)
+        tg_done, fb_done = channels_already_posted(m, tips=tips, posts=posts)
+        if (not share_tg or tg_done) and (not share_fb or fb_done):
+            continue
+        out.append(m)
+
+    out.sort(
+        key=lambda m: (
+            _league_rank(m.get("source")),
+            _match_dt(m) or now,
+        )
+    )
+    return out
+
+
+def render_stats_affiche(payload: dict) -> Path | None:
+    if affiche_mod is None or not hasattr(affiche_mod, "render_stats_affiche"):
+        return None
+    if not (payload.get("match_stats") or {}).get("rows"):
+        return None
+    return affiche_mod.render_stats_affiche(payload)
+
+
+def _upsert_state_post(posts: list[dict], payload: dict, **flags: Any) -> list[dict]:
+    pid = match_post_id(payload)
+    existing = _find_state_post(payload, posts)
+    row = existing or {
+        "id": pid,
+        "event_id": payload.get("event_id") or pid,
+        "date": payload.get("date"),
+        "home": payload.get("home"),
+        "away": payload.get("away"),
+        "source": payload.get("source"),
+        "competition": payload.get("competition"),
+    }
+    row["score_label"] = payload.get("score_label")
+    row["has_boxscore"] = bool((payload.get("match_stats") or {}).get("rows"))
+    row.update(flags)
+    if existing is None:
+        posts.append(row)
+    return posts
+
+
+def publish_finished_match_stats(
+    *,
+    post_photo: Callable[[Path, str], bool],
+    post_text: Callable[[str], bool] | None = None,
+    post_facebook: Callable[[str, Path | None], None] | None = None,
+    dry_run: bool = False,
+    fetch_summary: Callable[[dict], dict | None] | None = None,
+) -> dict[str, Any]:
+    """Publie les stats des matchs terminés (un post par match, dédup)."""
+    ms = _ms_cfg()
+    if not ms.get("enabled", True):
+        return {"posted_telegram": 0, "posted_facebook": 0, "skipped": "disabled"}
+
+    share_tg = bool(ms.get("share_telegram", True))
+    share_fb = bool(ms.get("share_facebook", True))
+    max_tick = int(ms.get("max_posts_per_tick", 5))
+    require_boxscore = bool(ms.get("require_boxscore", False))
+
+    tips = _load_tips()
+    posts = _load_state()
+    matches = _load_fixtures()
+    cands = eligible_matches(matches, tips=tips, posts=posts, cfg=ms)
+    fetch = fetch_summary or fetch_espn_summary
+
+    result: dict[str, Any] = {
+        "candidates": len(cands),
+        "posted_telegram": 0,
+        "posted_facebook": 0,
+        "skipped_in_play": 0,
+        "skipped_no_summary": 0,
+        "skipped_no_boxscore": 0,
+        "dry_run": [],
+        "posted": [],
+    }
+
+    if not cands:
+        log.info("Stats matchs : aucun match éligible.")
+        return result
+
+    log.info("Stats matchs : %s candidat(s), budget %s / tick.", len(cands), max_tick)
+
+    changed = False
+    published_n = 0
+    for match in cands:
+        if not dry_run and published_n >= max_tick:
+            break
+
+        tg_done, fb_done = channels_already_posted(match, tips=tips, posts=posts)
+        need_tg = share_tg and not tg_done
+        need_fb = share_fb and not fb_done
+        if not need_tg and not need_fb:
+            continue
+
+        if dry_run:
+            label = (
+                f"{match.get('date')} {match.get('time')} "
+                f"{match.get('home')} vs {match.get('away')} "
+                f"[{match.get('stage') or match.get('source')}]"
+            )
+            result["dry_run"].append(label)
+            published_n += 1
+            continue
+
+        summary = fetch(match)
+        if summary is None:
+            result["skipped_no_summary"] += 1
+            log.info(
+                "Stats : match pas encore bouclé / summary KO — %s vs %s",
+                match.get("home"),
+                match.get("away"),
+            )
+            continue
+
+        if require_boxscore and not summary.get("stats"):
+            result["skipped_no_boxscore"] += 1
+            continue
+
+        payload = _payload_from_match(match, summary)
+        stats_path = None
+        if payload.get("match_stats"):
+            try:
+                stats_path = render_stats_affiche(payload)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Affiche stats non générée : %s", e)
+
+        caption_tg = build_stats_caption(payload, for_facebook=False).replace("*", "")
+        ok_tg = True
+        if need_tg:
+            ok_tg = False
+            if stats_path is not None:
+                ok_tg = post_photo(stats_path, caption_tg[:1024])
+            elif post_text is not None:
+                ok_tg = post_text(caption_tg)
+            else:
+                log.warning("Pas de canal texte pour stats sans affiche (%s)", payload["id"])
+            if ok_tg:
+                result["posted_telegram"] += 1
+                posts = _upsert_state_post(
+                    posts,
+                    payload,
+                    telegram_posted_at=_now().strftime("%Y-%m-%d %H:%M"),
+                )
+                changed = True
+                log.info("Stats TG : %s", payload["score_label"])
+            else:
+                log.error("Échec publication stats TG pour %s", payload["id"])
+
+        fb_ok = False
+        if need_fb and post_facebook is not None and (ok_tg or not need_tg):
+            caption_fb = build_stats_caption(payload, for_facebook=True).replace("*", "")
+            try:
+                post_facebook(caption_fb, stats_path)
+                fb_ok = True
+                result["posted_facebook"] += 1
+                posts = _upsert_state_post(
+                    posts,
+                    payload,
+                    facebook_posted_at=_now().strftime("%Y-%m-%d %H:%M"),
+                )
+                changed = True
+                log.info("Stats FB : %s", payload["score_label"])
+            except Exception as e:  # noqa: BLE001
+                log.warning("Facebook stats échoué pour %s : %s", payload["id"], e)
+
+        if (need_tg and ok_tg) or fb_ok:
+            result["posted"].append(payload["id"])
+            published_n += 1
+            if changed:
+                _save_state(posts)
+                changed = False
+
+    if changed:
+        _save_state(posts)
+    return result
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    parser = argparse.ArgumentParser(
+        description="Publie les statistiques ESPN de chaque match terminé."
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Liste les matchs éligibles sans publier ni appeler ESPN summary.",
+    )
+    args = parser.parse_args()
+    result = publish_finished_match_stats(
+        post_photo=lambda *_a, **_k: False,
+        post_text=lambda *_a, **_k: False,
+        post_facebook=None,
+        dry_run=args.dry_run,
+    )
+    if args.dry_run:
+        print(f"\n{result.get('candidates', 0)} match(s) éligible(s) (max { _ms_cfg().get('max_posts_per_tick', 5)} / tick) :")
+        for line in result.get("dry_run") or []:
+            print(f"  • {line}")
+        if not result.get("dry_run"):
+            print("  (aucun dans la fenêtre / déjà postés / amicaux exclus)")
+    else:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

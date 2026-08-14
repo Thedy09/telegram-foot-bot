@@ -1,32 +1,44 @@
 {
   "prono_du_jour": [
     {
-      "title": "⚽️ PRONOS DU JOUR — Matchs amicaux",
-      "body": "🏆 Les amicaux reprennent, mes analyses aussi !\n\nRejoins le canal pour ne rien rater des pronos match par match 📊\n\n{cta_line_1}\n{cta_line_2}"
+      "title": "Prono du jour",
+      "body": "{match_line}\n\nSélection : un marché simple, lisible avant le coup d’envoi.\nArgument : on joue le rythme du match, pas un score exact.\nMise : 1 % de la bankroll.\n\n{cta_line_1}\n{cta_line_2}"
     },
     {
-      "title": "🔥 SPÉCIAL COMBINÉ — Amicaux",
-      "body": "Prépare ton combiné sur les matchs amicaux du moment 👇\n\nAnalyses gratuites ici — joue via mes liens partenaires 📊\n\n{cta_line_1}\n{cta_line_2}"
+      "title": "Ticket du jour",
+      "body": "{match_hook} — {when_line}\n\nUn seul pari, pas de combiné à 4 matchs.\nCompare la cote sur 1xBet et BetWinner avant de valider.\n\n{cta_line_1}\n{cta_line_2}"
+    },
+    {
+      "title": "Lecture pré-match",
+      "body": "{match_line}\n\nOn reste sur un marché court (1X, BTTS ou +2,5) selon l’affiche.\nSi tu débutes : un ticket, une mise, puis on attend le sifflet.\n\n{cta_line_1}\n{cta_line_2}"
     }
   ],
   "promo_joueur": [
     {
-      "title": "🎁 NOUVEAU JOUEUR ? BONUS BIENVENUE",
-      "body": "Pas encore de compte ? Rejoins l'équipe via 1xBet ou BetWinner 👇\n\n💰 Bonus bienvenue sur les deux plateformes\n⚡️ Retraits rapides · appli simple · pronos chaque jour\n\n{cta_line_1}\n{cta_line_2}"
+      "title": "Nouveau compte — bonus bienvenue",
+      "body": "Pas encore de bookmaker ? Compte en environ 2 minutes, devise XOF, Mobile Money selon le pays.\n\n1xBet et BetWinner : mêmes marchés, cotes à comparer.\nBetWinner : saisis le code {promo_code} à l’inscription.\n\n{cta_line_1}\n{cta_line_2}"
     },
     {
-      "title": "📲 CRÉE TON COMPTE EN 2 MINUTES",
-      "body": "Les amicaux, c'est l'occasion idéale pour démarrer sans pression ⚽️\n\n1️⃣ Choisis 1xBet ou BetWinner\n2️⃣ Choisis ton pays · devise locale\n3️⃣ Dépose et active ton bonus\n\n{cta_line_1}\n{cta_line_2}"
+      "title": "Inscription en 3 étapes",
+      "body": "1. Choisis 1xBet ou BetWinner\n2. Pays + devise locale (XOF au Togo, Bénin, Côte d’Ivoire, Sénégal)\n3. Dépôt Mobile Money, puis active le bonus\n\nCode BetWinner : {promo_code}\nLes pronos du canal restent gratuits.\n\n{cta_line_1}\n{cta_line_2}"
     },
     {
-      "title": "💸 POURQUOI JOUER VIA MES LIENS",
-      "body": "✅ 1xBet — lien partenaire sécurisé\n✅ BetWinner — lien partenaire + code {promo_code}\n✅ Pronos gratuits chaque jour sur ce canal\n✅ Support WhatsApp / Telegram\n\nTu choisis la plateforme, les deux comptent 👇\n{cta_line_1}\n{cta_line_2}"
+      "title": "Pourquoi deux bookmakers",
+      "body": "1xBet — lien partenaire, inscription rapide, XOF.\nBetWinner — lien partenaire + code {promo_code}.\nUn compte sur chaque plateforme : tu prends la meilleure cote sur le même match.\n\nPronos du jour sur ce canal, sans frais.\n\n{cta_line_1}\n{cta_line_2}"
+    },
+    {
+      "title": "Premier ticket, mise courte",
+      "body": "{match_hook} — {when_line}\n\nOuvre le compte avant le coup d’envoi, compare les deux cotes, mise 1 % de ta bankroll.\nLe bonus ne justifie pas de surmiser.\n\n{cta_line_1}\n{cta_line_2}"
     }
   ],
   "gros_match": [
     {
-      "title": "🌟 LE GROS MATCH AMICAL",
-      "body": "Gros amical à suivre ! ⚡️\n\nMon analyse et mon pari coup de cœur t'attendent 👇\n\n{cta_line_1}\n{cta_line_2}"
+      "title": "Affiche à suivre",
+      "body": "{match_line}\n\nSélection coup de cœur dans le prochain message du canal — un marché, une mise.\nPrépare le compte maintenant pour coller la cote à temps.\n\n{cta_line_1}\n{cta_line_2}"
+    },
+    {
+      "title": "Le match de la soirée",
+      "body": "{match_hook}\n{when_line}{venue_line}\n\nOn évite le score exact. 1X, BTTS ou +2,5 selon le rythme attendu.\n\n{cta_line_1}\n{cta_line_2}"
     }
   ]
 }

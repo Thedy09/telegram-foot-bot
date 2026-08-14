@@ -160,17 +160,17 @@ def build_recap_caption(stats: dict[str, Any], *, for_facebook: bool = False) ->
     )
     footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
     lines = [
-        f"📊 RÉCAP SEMAINE {stats['week_key']}",
-        f"🗓️ {stats['start']} → {stats['end']}",
+        f"Récap semaine {stats['week_key']}",
+        f"{stats['start']} → {stats['end']}",
         "",
-        f"✅ Pronos validés : {stats['n_wins']}",
-        f"❌ Pronos perdus : {stats['n_losses']}",
-        f"⏳ En cours : {stats['n_pending']}",
-        f"🎯 Taux de réussite : {stats['hit_rate']}%",
+        f"Validés : {stats['n_wins']}",
+        f"Perdus : {stats['n_losses']}",
+        f"En cours : {stats['n_pending']}",
+        f"Taux de réussite : {stats['hit_rate']} %",
         "",
     ]
     if stats["highlights"]:
-        lines.append("🔥 Wins de la semaine :")
+        lines.append("Tickets gagnants :")
         for t in stats["highlights"]:
             score = t.get("score_label") or ""
             lines.append(
@@ -179,12 +179,12 @@ def build_recap_caption(stats: dict[str, Any], *, for_facebook: bool = False) ->
             )
         lines.append("")
     else:
-        lines += ["Pas encore de win cette semaine — on revient plus forts 💪", ""]
+        lines += ["Pas de ticket gagnant cette semaine. On reste sur des mises courtes.", ""]
 
     if for_facebook:
         tg = tokens.get("telegram_channel_url", "")
         if tg:
-            lines += [f"📲 Pronos gratuits chaque jour : {tg}", ""]
+            lines += [f"Pronos du canal : {tg}", ""]
 
     c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
     c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"

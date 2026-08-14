@@ -60,6 +60,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Calendrier inchangé — rien à committer."
           else
-            git commit -m "chore: scan quotidien amicaux (scrape ESPN) [skip ci]"
+            git commit -m "chore: scan quotidien calendrier ligues (scrape ESPN) [skip ci]"
             git push
           fi

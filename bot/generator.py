@@ -15,12 +15,20 @@ import os
 import re
 import time
 import json
+import base64
 import logging
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+
+try:
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+except Exception:  # pragma: no cover
+    pass
 
 try:
     import links as affiliate_links
@@ -39,11 +47,20 @@ def _promo_tokens(source: str = "telegram", campaign: str = "ai") -> dict:
     return {
         "registration_link": CONFIG["registration_link"],
         "registration_link_secondary": CONFIG.get("registration_link", ""),
+        "link_1xbet": CONFIG["registration_link"],
+        "link_betwinner": (CONFIG.get("partners") or {}).get("betwinner", {}).get(
+            "registration_link", CONFIG.get("registration_link", "")
+        ),
         "app_download_link": CONFIG["app_download_link"],
         "promo_code": CONFIG["promo_code"],
         "landing_url": CONFIG.get("telegram_channel_url", ""),
         "primary_partner": "1xbet",
         "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
+        "cta_line_1": f"1xBet : {CONFIG['registration_link']}",
+        "cta_line_2": (
+            f"BetWinner : "
+            f"{(CONFIG.get('partners') or {}).get('betwinner', {}).get('registration_link', '')}"
+        ),
     }
 
 # Calendrier officiel des matchs (fixtures.json). On s'en sert pour ne JAMAIS
@@ -73,61 +90,73 @@ _FALLBACK_MODELS = [
     "openrouter/free",
 ]
 
+# Modèles vision (OCR affiches). 404/400 → on passe au suivant.
+# gemma-4 et nemotron VL : multimodaux gratuits (catalogue 08/2026).
+_VISION_MODELS = [
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-nano-12b-v2-vl:free",
+    "google/gemini-2.0-flash-exp:free",
+    "openrouter/free",
+]
+
 # Brief par catégorie : guide le style du post sans figer le contenu.
 _BRIEFS = {
     "prono_du_jour": (
-        "Rédige un post Telegram court et accrocheur de PRONOSTIC FOOT du jour "
-        f"sur les matchs amicaux (nations + clubs, contexte : {CURRENT_PHASE}). "
-        "Mets un match réel de la liste fournie, un pari simple "
-        "(ex: plus de 2,5 buts, victoire d'une équipe) et une cote estimée réaliste. "
-        "Pousse clairement le lecteur à s'inscrire pour jouer le prono."
+        "Rédige un post Telegram de tipster (pas une pub criarde) : un pronostic foot "
+        f"sur les matchs du calendrier (ligues, UEFA, CAF, amicaux — contexte : {CURRENT_PHASE}). "
+        "Structure : affiche + compétition + horaire recopié + sélection + UN argument concret "
+        "+ confiance + mise 1% bankroll. Puis les deux liens. "
+        "Pousse à s'inscrire pour placer CE ticket, sans caps lock."
     ),
     "promo_joueur": (
-        "Rédige un post Telegram d'ACQUISITION JOUEURS : convaincre un nouveau "
-        "parieur de créer un compte sur 1xBet OU BetWinner (les deux sont "
-        "également importants — affiche les DEUX liens partenaires fournis). "
-        "Mentionne le code promo BetWinner. Mets en avant le bonus bienvenue, "
-        "la simplicité d'inscription (Afrique de l'Ouest / XOF), les retraits "
-        "rapides et les pronos gratuits. Ton direct, bénéfice clair, CTA fort."
+        "Rédige un post Telegram d'acquisition, posé et concret : convaincre un nouveau "
+        "parieur d'ouvrir un compte 1xBet ET/OU BetWinner (les deux liens, à égalité). "
+        "Bénéfices factuels : ~2 minutes, XOF, Mobile Money, code promo BetWinner, "
+        "pronos gratuits sur le canal. Pas de « NE RATE PAS », pas d'urgence artificielle. "
+        "Ton adulte, phrases courtes."
     ),
-    # Alias historique (ancienne catégorie CDM) → même brief acquisition.
     "info_cdm": (
-        "Rédige un post Telegram d'ACQUISITION JOUEURS : convaincre un nouveau "
-        "parieur de créer un compte sur 1xBet OU BetWinner (les deux sont "
-        "également importants — affiche les DEUX liens partenaires fournis). "
-        "Mentionne le code promo BetWinner. Mets en avant le bonus bienvenue, "
-        "la simplicité d'inscription (Afrique de l'Ouest / XOF), les retraits "
-        "rapides et les pronos gratuits. Ton direct, bénéfice clair, CTA fort."
+        "Rédige un post Telegram d'acquisition, posé et concret : convaincre un nouveau "
+        "parieur d'ouvrir un compte 1xBet ET/OU BetWinner (les deux liens, à égalité). "
+        "Bénéfices factuels : ~2 minutes, XOF, Mobile Money, code promo BetWinner, "
+        "pronos gratuits sur le canal. Pas de « NE RATE PAS », pas d'urgence artificielle. "
+        "Ton adulte, phrases courtes."
     ),
     "gros_match": (
-        "Rédige un post Telegram pour annoncer LE gros match amical du moment "
-        f"({CURRENT_PHASE}), avec une mini-analyse de 2-3 lignes et un "
-        "pari coup de cœur. Incite fortement à s'inscrire pour placer le pari."
+        "Rédige un post Telegram pour L'affiche la plus intéressante du calendrier "
+        f"({CURRENT_PHASE}) : mini-analyse de 2-3 lignes (stade, type de match, rythme attendu) "
+        "et un pari coup de cœur réaliste. Style tipster crédible, pas d'emojis en rafale."
     ),
 }
 
 _SYSTEM = (
-    "Tu es un copywriter spécialisé dans la promotion de paris sportifs sur Telegram, "
-    "en français, pour une audience francophone (Afrique de l'Ouest notamment).\n"
-    "Objectif n°1 : ATTIRER DE NOUVEAUX JOUEURS (inscriptions) via les matchs "
-    "amicaux et les bonus — plus de promo Coupe du Monde.\n"
-    "Style : punchy, emojis foot pertinents, 80 à 130 mots maximum, facile à lire sur mobile.\n"
+    "Tu es un tipster / copywriter paris sportifs sur Telegram, en français soigné, "
+    "pour une audience Afrique francophone (Togo, Côte d'Ivoire, Sénégal, Bénin, Cameroun).\n"
+    "Objectif : inscriptions 1xBet et BetWinner via des pronos crédibles — pas du spam.\n"
+    "Style : professionnel, phrases courtes, lisible sur mobile, 80 à 130 mots. "
+    "Maximum 4 emojis dans tout le post. Pas de CAPS lock. "
+    "Interdit : « NE RATE PAS », « 🔥🚨 », « les amicaux reprennent », "
+    "« forme récente et motivation », « gros match à suivre » sans citer l'affiche.\n"
     "\n"
     "RÈGLE ABSOLUE : n'invente JAMAIS de match ni d'équipe. Quand des rencontres "
-    "réelles te sont fournies dans le brief, base-toi UNIQUEMENT dessus. Sinon, ne "
-    "cite aucune affiche précise.\n"
+    "réelles te sont fournies, base-toi UNIQUEMENT dessus. Sinon, ne cite aucune affiche.\n"
     "\n"
     "DATES / HORAIRES : recopie EXACTEMENT le libellé fourni (ex. « aujourd'hui à "
-    "16:00 », « vendredi 07/08 à 17:00 »). N'écris PAS le mot « demain » sauf si "
-    "ce libellé contient déjà « demain ». Préfère les matchs d'aujourd'hui.\n"
+    "16:00 », « vendredi 07/08 à 17:00 »). N'écris PAS « demain » sauf si ce libellé "
+    "le contient déjà. Préfère les matchs d'aujourd'hui. Horaires = heure de Lomé.\n"
     "\n"
-    "Chaque post DOIT impérativement contenir, intégrés naturellement :\n"
+    "Structure d'un prono : titre court → affiche → compétition → horaire → "
+    "sélection → un argument (stade, type de compétition, rythme) → confiance → "
+    "mise 1% bankroll → les deux liens.\n"
+    "\n"
+    "Chaque post DOIT contenir :\n"
     "1. Le lien 1xBet fourni (aussi important que BetWinner).\n"
     "2. Le lien BetWinner fourni + le CODE PROMO BetWinner.\n"
     "3. Un CTA clair : le lecteur choisit 1xBet ou BetWinner.\n"
     "Ne présente JAMAIS l'un comme une simple alternative de l'autre.\n"
     "\n"
-    "Termine toujours par la mention de jeu responsable fournie.\n"
+    "Termine par la mention de jeu responsable fournie, sans crier.\n"
     "Réponds UNIQUEMENT avec le texte final du post, sans commentaire ni guillemets."
 )
 
@@ -140,17 +169,264 @@ def generate_custom(context: str = "") -> str:
             "Rédige un post Telegram promotionnel à partir de la consigne / du "
             "contexte suivant, fourni par l'admin (il accompagne une image) :\n"
             f"« {context.strip()} »\n"
-            "Reste fidèle à l'intention, rends-le accrocheur et adapté au foot / "
-            "aux matchs amicaux. Objectif : convertir le lecteur en nouveau joueur "
-            "(inscription + code promo)."
+            "Reste fidèle à l'intention. Ton tipster, phrases courtes, peu d'emojis. "
+            "Objectif : inscription 1xBet / BetWinner + code promo, sans crier."
         )
     else:
         brief = (
-            "Rédige un post Telegram promotionnel accrocheur pour attirer de "
-            "nouveaux joueurs autour des matchs amicaux (bonus, inscription, "
-            "pronos gratuits) pour accompagner une image."
+            "Rédige un post Telegram posé pour accompagner une image : inscription "
+            "1xBet / BetWinner, XOF, Mobile Money, code promo, pronos du canal. "
+            "Pas de caps lock, pas d'urgence artificielle."
         )
     return _generate(brief)
+
+
+_AFFICHE_JSON_SYSTEM = (
+    "Tu lis des affiches de paris sportifs (BetWinner, 1xBet, etc.). "
+    "Tu extraits UNIQUEMENT ce qui est visible. Tu n'inventes aucune équipe ni cote. "
+    "Si une cote est illisible, mets null. Réponds UNIQUEMENT avec un JSON valide, "
+    "sans markdown, sans commentaire."
+)
+
+_AFFICHE_JSON_SCHEMA = """{
+  "date": "texte tel quel (ex. 14.08) ou null",
+  "competition": "texte tel quel ou null",
+  "bookmaker": "BetWinner ou 1xBet ou autre, ou null",
+  "promo_code": "code vu sur l'image ou null",
+  "matches": [
+    {
+      "home": "équipe domicile",
+      "away": "équipe extérieur",
+      "odds_1": "cote 1 en texte (ex. 1.53)",
+      "odds_x": "cote N/X",
+      "odds_2": "cote 2"
+    }
+  ]
+}"""
+
+
+def _mime_for(path: Path) -> str:
+    return {
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".webp": "image/webp",
+        ".gif": "image/gif",
+    }.get(path.suffix.lower(), "image/jpeg")
+
+
+def _image_data_url(path: Path) -> str:
+    """JPEG compacté si possible (limite API), sinon fichier brut."""
+    path = Path(path)
+    raw = path.read_bytes()
+    mime = _mime_for(path)
+    try:
+        import io
+        from PIL import Image
+
+        im = Image.open(io.BytesIO(raw))
+        if im.mode not in {"RGB", "L"}:
+            im = im.convert("RGB")
+        elif im.mode == "L":
+            im = im.convert("RGB")
+        max_side = 1600
+        if max(im.size) > max_side:
+            im.thumbnail((max_side, max_side))
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=85, optimize=True)
+        raw = buf.getvalue()
+        mime = "image/jpeg"
+    except Exception as e:
+        log.info("Pas de recompression image (%s) — envoi brut.", e)
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
+def _parse_affiche_json(text: str) -> dict:
+    """Extrait un objet JSON d'une réponse modèle (fences markdown possibles)."""
+    raw = (text or "").strip()
+    if not raw:
+        raise ValueError("Réponse vision vide.")
+    fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw, re.DOTALL)
+    if fence:
+        raw = fence.group(1)
+    else:
+        start, end = raw.find("{"), raw.rfind("}")
+        if start == -1 or end <= start:
+            raise ValueError("Pas de JSON dans la réponse vision.")
+        raw = raw[start : end + 1]
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("JSON affiche invalide.")
+    matches = data.get("matches") or []
+    cleaned = []
+    for m in matches:
+        if not isinstance(m, dict):
+            continue
+        home = str(m.get("home") or "").strip()
+        away = str(m.get("away") or "").strip()
+        if not home or not away:
+            continue
+        cleaned.append(
+            {
+                "home": home,
+                "away": away,
+                "odds_1": m.get("odds_1"),
+                "odds_x": m.get("odds_x") or m.get("odds_n") or m.get("odds_draw"),
+                "odds_2": m.get("odds_2"),
+            }
+        )
+    data["matches"] = cleaned
+    return data
+
+
+def _fmt_odd(value) -> str:
+    if value is None or value == "":
+        return "—"
+    try:
+        n = float(str(value).replace(",", "."))
+        s = f"{n:.3f}".rstrip("0").rstrip(".")
+        return s
+    except (TypeError, ValueError):
+        return str(value)
+
+
+def _odd_float(value) -> float | None:
+    try:
+        return float(str(value).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def _short_read(matches: list) -> str:
+    """Une phrase de lecture à partir des cotes lues — jamais inventée."""
+    scored = []
+    for m in matches:
+        o1, ox, o2 = _odd_float(m.get("odds_1")), _odd_float(m.get("odds_x")), _odd_float(m.get("odds_2"))
+        if o1 is None or ox is None or o2 is None:
+            continue
+        scored.append((m, o1, ox, o2, min(o1, ox, o2), max(o1, ox, o2) - min(o1, ox, o2)))
+    if not scored:
+        return ""
+    fav = min(scored, key=lambda t: t[4])
+    m, o1, ox, o2, fav_odd, _ = fav
+    if o1 <= ox and o1 <= o2:
+        who, odd = m["home"], o1
+    elif o2 <= o1 and o2 <= ox:
+        who, odd = m["away"], o2
+    else:
+        who, odd = "le nul", ox
+    line = f"Lecture : {who} est le plus court ({_fmt_odd(odd)})."
+    if fav_odd < 1.80:
+        for other, *_rest, other_min, _spread in scored:
+            if other is not m and other_min >= 2.0:
+                line += f" {other['home']}–{other['away']} est plus ouvert."
+                break
+    return line
+
+
+def caption_from_affiche(data: dict, user_text: str = "") -> str:
+    """Légende Telegram pro à partir du JSON extrait (liens affiliés, pas betwinner.com)."""
+    tokens = _promo_tokens(source="telegram", campaign="affiche")
+    footer = CONFIG.get("responsible_gambling_footer", "18+ · Jouer responsable.")
+    matches = data.get("matches") or []
+    if not matches:
+        raise ValueError("Aucun match lu sur l'affiche.")
+
+    date_lbl = (data.get("date") or "").strip()
+    comp = (data.get("competition") or "").strip()
+    if date_lbl and comp:
+        head = f"{comp} · {date_lbl}"
+    else:
+        head = comp or date_lbl or "Cotes du jour"
+
+    lines = [head, ""]
+    for m in matches:
+        lines.append(f"{m['home']} vs {m['away']}")
+        lines.append(
+            f"1 {_fmt_odd(m.get('odds_1'))}  ·  N {_fmt_odd(m.get('odds_x'))}  ·  2 {_fmt_odd(m.get('odds_2'))}"
+        )
+        lines.append("")
+    lecture = _short_read(matches)
+    if lecture:
+        lines += [lecture, ""]
+    note = (user_text or "").strip()
+    if note and len(note) <= 200:
+        lines += [note, ""]
+
+    code = (data.get("promo_code") or "").strip() or tokens.get("promo_code") or CONFIG.get("promo_code", "")
+    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+    if code:
+        lines.append(f"Code BetWinner : {code}")
+    lines += [c1, c2, "", footer]
+    text = "\n".join(lines)
+    return _ensure_affiliate_links(text, tokens)
+
+
+def extract_affiche_from_image(image_path: Path, user_text: str = "") -> dict:
+    """OCR vision → dict structuré. Lève si aucun match lisible."""
+    api_key = os.environ.get("OPENROUTER_API_KEY")
+    if not api_key:
+        raise RuntimeError("OPENROUTER_API_KEY absente de l'environnement.")
+
+    hint = ""
+    if (user_text or "").strip():
+        hint = (
+            "\nNote admin (ne pas inventer de matchs à partir de ça ; "
+            f"l'image prime) : « {user_text.strip()[:400]} »"
+        )
+    prompt = (
+        "Lis cette affiche de cotes. Recopie les équipes et les cotes 1 / X / 2 "
+        "exactement comme écrites. N'invente rien.\n"
+        f"Schéma JSON :\n{_AFFICHE_JSON_SCHEMA}"
+        f"{hint}"
+    )
+    data_url = _image_data_url(Path(image_path))
+    messages = [
+        {"role": "system", "content": _AFFICHE_JSON_SYSTEM},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": data_url}},
+            ],
+        },
+    ]
+    ai_cfg = CONFIG.get("ai", {})
+    models = [ai_cfg.get("vision_model")] + _VISION_MODELS
+    models = list(dict.fromkeys(m for m in models if m))
+    raw = _call_with_fallback(
+        models,
+        messages,
+        _openrouter_headers(api_key),
+        max_tokens=900,
+        timeout=90,
+        skip_client_errors=True,
+    )
+    data = _parse_affiche_json(raw)
+    if not data.get("matches"):
+        raise RuntimeError("Vision : aucun match reconnu sur l'affiche.")
+    log.info(
+        "Affiche lue : %s match(s), compétition=%s, date=%s",
+        len(data["matches"]),
+        data.get("competition"),
+        data.get("date"),
+    )
+    return data
+
+
+def generate_from_image(image_path: str | Path, user_text: str = "") -> str:
+    """Analyse une affiche (vision) puis rédige un post Telegram professionnel.
+
+    Les cotes et équipes viennent de l'image. Les liens sont toujours les
+    liens affiliés (jamais betwinner.com / 1xbet.com lus sur l'affiche).
+    """
+    path = Path(image_path)
+    if not path.is_file():
+        raise FileNotFoundError(f"Image introuvable : {path}")
+    data = extract_affiche_from_image(path, user_text=user_text)
+    return caption_from_affiche(data, user_text=user_text)
 
 
 def _now_local() -> datetime:
@@ -303,82 +579,167 @@ def _generate_match_post(category: str) -> str:
     )
     if category == "gros_match":
         brief = intro + (
-            "Choisis LE match amical le plus attractif de cette liste (priorité "
-            "aujourd'hui) et rédige un post Telegram pour l'annoncer : mini-analyse "
-            "de 2-3 lignes et un pari coup de cœur réaliste. Utilise UNIQUEMENT un "
-            "match de la liste, recopie son libellé horaire tel quel (sans écrire "
-            "« demain » si ce n'est pas dans le libellé), et pousse à s'inscrire."
+            "Choisis L'affiche la plus intéressante (priorité aujourd'hui : ligue, "
+            "UEFA, CAF ou amical). Post Telegram tipster : mini-analyse 2-3 lignes "
+            "(stade, type de match, rythme) + un pari réaliste + confiance + mise 1%. "
+            "Uniquement un match de la liste, horaire recopié tel quel, sans « demain » "
+            "si ce n'est pas dans le libellé. Peu d'emojis, pas de caps lock."
         )
     else:
         brief = intro + (
-            "Rédige un post Telegram de PRONOSTIC FOOT court et accrocheur basé sur ces "
-            "matchs amicaux. Priorise les matchs d'aujourd'hui. Choisis 1 à 3 affiches "
-            "de la liste, propose un pari simple par match (ex: plus de 2,5 buts, "
-            "victoire d'une équipe, double chance) et une cote estimée réaliste. "
-            "Utilise UNIQUEMENT des matchs de la liste, recopie leur libellé horaire "
-            "tel quel (n'invente pas « demain »), et invite clairement à s'inscrire."
+            "Rédige un post Telegram de pronostic, style tipster. Priorise aujourd'hui. "
+            "1 à 3 affiches de la liste, un pari simple par match (1X, +2,5, BTTS, "
+            "victoire) et UN argument concret (pas « forme récente »). "
+            "Recopie l'horaire tel quel. Invite à s'inscrire pour placer le ticket. "
+            "Peu d'emojis, pas de caps lock."
         )
     return _generate(brief)
 
 
+def _simple_tip(m: dict) -> tuple[str, str]:
+    """Sélection + argument, sans IA — aligné sur le type de compétition."""
+    home = m.get("home") or "Domicile"
+    stage = (m.get("stage") or "").lower()
+    source = (m.get("source") or "").lower()
+    venue = m.get("venue") or ""
+    lieu = f" à {venue}" if venue else ""
+    if "amical" in stage or "friendly" in source:
+        return (
+            "Plus de 2,5 buts",
+            f"Amical{lieu} : les rotations laissent souvent des espaces. "
+            "On joue le rythme, pas le vainqueur.",
+        )
+    if "caf" in source:
+        return (
+            f"Double chance {home} ou nul (1X)",
+            f"CAF{lieu} : le bloc à domicile gère souvent le tempo. Le 1X reste prudent.",
+        )
+    if source in {"uefa.champions", "uefa.europa"} or "champions" in stage.lower() or "europa" in stage:
+        return (
+            f"Victoire {home}",
+            f"Affiche européenne{lieu}. Un 1X2 simple, mise courte, pas de combiné.",
+        )
+    if source in {"eng.1", "esp.1", "ita.1", "fra.1", "ger.1"}:
+        return (
+            "Les deux équipes marquent",
+            f"Championnat{lieu} : les deux blocs avancent. BTTS est plus lisible qu’un score exact.",
+        )
+    return (
+        f"Double chance {home} ou nul (1X)",
+        "Marché court, mise 1 % de la bankroll. On évite le score exact.",
+    )
+
+
 def fixtures_fallback_post(category: str) -> str:
-    """Prono SANS IA, construit directement depuis le calendrier réel. Sert de repli
-    quand l'API IA est indisponible, pour ne jamais retomber sur un faux match."""
+    """Prono SANS IA, construit depuis le calendrier réel. Jamais de faux match."""
     matches = upcoming_matches()
     if not matches:
         return ""
 
     footer = CONFIG.get("responsible_gambling_footer", "")
     tokens = _promo_tokens(source="telegram", campaign=category)
+    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens['registration_link'])}"
+    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens['registration_link_secondary'])}"
+    code = tokens.get("promo_code") or CONFIG.get("promo_code", "")
+
     if category == "gros_match":
         m = matches[0]
-        head = "🌟 LE GROS MATCH AMICAL (heure de Lomé)"
+        tip, why = _simple_tip(m)
+        head = "Affiche à suivre"
         lines = [
-            f"⚡️ {m['home']} 🆚 {m['away']}",
-            f"🗓️ {_when_label(m)}",
-            f"🏟️ {m['stage']} · {m['venue']}",
+            f"{m['home']} vs {m['away']}",
+            f"{m.get('stage', '')} · {_when_label(m)}",
         ]
+        if m.get("venue"):
+            lines.append(str(m["venue"]))
+        lines += ["", f"Sélection : {tip}", f"Pourquoi : {why}", "Mise : 1 % de la bankroll"]
     else:
-        head = "⚽️ PRONOS DU JOUR — Matchs amicaux"
-        lines = ["🏆 Les affiches amicales à suivre (heure de Lomé) :"]
+        head = "Pronos du jour"
+        lines = ["Horaires en heure de Lomé.", ""]
         for m in matches[:3]:
-            lines.append(f"• {m['home']} 🆚 {m['away']} — {_when_label(m)}")
+            tip, why = _simple_tip(m)
+            block = [
+                f"{m['home']} vs {m['away']}",
+                f"{m.get('stage', '')} · {_when_label(m)}",
+                f"Sélection : {tip}",
+                f"Pourquoi : {why}",
+            ]
+            lines.append("\n".join(block))
+            lines.append("")
 
     parts = [
         f"*{head}*",
         "",
-        "\n".join(lines),
+        "\n".join(line for line in lines if line is not None).rstrip(),
         "",
-        tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens['registration_link'])}",
-        tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens['registration_link_secondary'])}",
+        c1,
+        c2,
     ]
+    if code:
+        parts.append(f"Code BetWinner : {code}")
     if footer:
-        parts += ["", "—", footer]
+        parts += ["", footer]
     return "\n".join(parts)
 
 
-def _call_with_fallback(models: list, messages: list, headers: dict) -> str:
+def _openrouter_headers(api_key: str) -> dict:
+    return {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/Thedy09/telegram-foot-bot",
+        "X-Title": "Telegram-Foot-Bot",
+    }
+
+
+def _ensure_affiliate_links(text: str, tokens: dict) -> str:
+    """Garde-fou : les DEUX liens partenaires doivent être présents."""
+    link_1x = tokens.get("link_1xbet") or tokens.get("registration_link", "")
+    link_bw = tokens.get("link_betwinner") or tokens.get("registration_link_secondary", "")
+    if link_1x and link_1x not in text:
+        log.warning("Lien 1xBet manquant dans le post — ajout automatique.")
+        text += f"\n1xBet : {link_1x}"
+    if link_bw and link_bw not in text:
+        log.warning("Lien BetWinner manquant dans le post — ajout automatique.")
+        text += f"\nBetWinner : {link_bw}"
+    code = tokens.get("promo_code", "")
+    if code and code not in text:
+        text += f"\nCode BetWinner : {code}"
+    return text
+
+
+def _call_with_fallback(
+    models: list,
+    messages: list,
+    headers: dict,
+    *,
+    max_tokens: int = 600,
+    timeout: int = 60,
+    skip_client_errors: bool = False,
+) -> str:
     """Appelle OpenRouter en basculant de modèle sur 404/429/5xx.
 
     404 = modèle retiré du catalogue. 429 = saturé. On saute immédiatement
     au modèle suivant. Si tous échouent, lève la dernière exception.
+    skip_client_errors : aussi sauter les 400 (modèle texte qui refuse une image).
     """
     last_err = None
+    skip_http = {404, 429, 500, 502, 503, 504}
+    if skip_client_errors:
+        skip_http = skip_http | {400}
     for model in models:
         for _attempt in range(2):
             try:
-                payload = {"model": model, "max_tokens": 600, "messages": messages}
-                r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=60)
-                if r.status_code in (404, 429, 500, 502, 503, 504):
+                payload = {"model": model, "max_tokens": max_tokens, "messages": messages}
+                r = requests.post(OPENROUTER_URL, json=payload, headers=headers, timeout=timeout)
+                if r.status_code in skip_http:
                     log.warning("Modèle %s indisponible (HTTP %s).", model, r.status_code)
                     last_err = RuntimeError(f"{model}: HTTP {r.status_code}")
-                    # 404 : modèle mort → pas la peine de réessayer.
-                    if r.status_code == 404:
+                    if r.status_code in (400, 404):
                         break
                     time.sleep(1.5 if r.status_code == 429 else 1)
                     break
                 r.raise_for_status()
-                text = r.json()["choices"][0]["message"]["content"].strip()
+                text = (r.json()["choices"][0]["message"].get("content") or "").strip()
                 if text:
                     if model != models[0]:
                         log.info("Post généré via le modèle de secours %s.", model)
@@ -414,32 +775,11 @@ def _generate(brief: str) -> str:
         {"role": "system", "content": _SYSTEM},
         {"role": "user", "content": user_prompt},
     ]
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://github.com/Thedy09/telegram-foot-bot",
-        "X-Title": "Telegram-Foot-Bot",
-    }
 
-    # On essaie le modèle configuré d'abord, puis les modèles de secours.
     models = [ai_cfg.get("model")] + _FALLBACK_MODELS
-    models = list(dict.fromkeys(m for m in models if m))  # dédoublonne, garde l'ordre
+    models = list(dict.fromkeys(m for m in models if m))
 
-    text = _call_with_fallback(models, messages, headers)
+    text = _call_with_fallback(models, messages, _openrouter_headers(api_key))
     if not text:
         raise RuntimeError("L'API a renvoyé un post vide.")
-
-    # Garde-fou : les DEUX liens partenaires doivent être présents.
-    link_1x = tokens.get("link_1xbet") or tokens.get("registration_link", "")
-    link_bw = tokens.get("link_betwinner") or tokens.get("registration_link_secondary", "")
-    if link_1x and link_1x not in text:
-        log.warning("Lien 1xBet manquant dans le post IA — ajout automatique.")
-        text += f"\n👉 1xBet : {link_1x}"
-    if link_bw and link_bw not in text:
-        log.warning("Lien BetWinner manquant dans le post IA — ajout automatique.")
-        text += f"\n👉 BetWinner : {link_bw}"
-    code = tokens.get("promo_code", "")
-    if code and code not in text:
-        text += f"\n🎁 Code BetWinner : {code}"
-
-    return text
+    return _ensure_affiliate_links(text, tokens)

@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""Tests smoke (sans publication) : parse ESPN, dédup, éligibilité, scrape windows."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import match_stats as ms
+import update_fixtures as uf
+
+
+ESPN_SUMMARY = {
+    "boxscore": {
+        "teams": [
+            {
+                "homeAway": "home",
+                "statistics": [
+                    {"name": "totalShots", "displayValue": "14"},
+                    {"name": "shotsOnTarget", "displayValue": "6"},
+                    {"name": "wonCorners", "displayValue": "5"},
+                    {"name": "foulsCommitted", "displayValue": "11"},
+                    {"name": "yellowCards", "displayValue": "2"},
+                    {"name": "redCards", "displayValue": "0"},
+                    {"name": "possessionPct", "displayValue": "58.0"},
+                ],
+            },
+            {
+                "homeAway": "away",
+                "statistics": [
+                    {"name": "totalShots", "displayValue": "9"},
+                    {"name": "shotsOnTarget", "displayValue": "3"},
+                    {"name": "wonCorners", "displayValue": "4"},
+                    {"name": "foulsCommitted", "displayValue": "13"},
+                    {"name": "yellowCards", "displayValue": "3"},
+                    {"name": "redCards", "displayValue": "1"},
+                    {"name": "possessionPct", "displayValue": "42.0"},
+                ],
+            },
+        ]
+    }
+}
+
+
+def _match(**kwargs) -> dict:
+    base = {
+        "id": "401000001",
+        "date": "2026-08-14",
+        "time": "20:00",
+        "home": "Arsenal",
+        "away": "Chelsea",
+        "stage": "Premier League",
+        "source": "eng.1",
+        "tbd": False,
+        "status": {"state": "post", "completed": True, "detail": "Full Time"},
+        "score_home": 2,
+        "score_away": 1,
+    }
+    base.update(kwargs)
+    return base
+
+
+class ParseStatsTests(unittest.TestCase):
+    def test_parse_rows_and_totals(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        self.assertIsNotNone(parsed)
+        assert parsed is not None
+        keys = [r["key"] for r in parsed["rows"]]
+        self.assertIn("shots", keys)
+        self.assertIn("corners", keys)
+        self.assertIn("yellow_cards", keys)
+        self.assertIn("possession", keys)
+        shots = next(r for r in parsed["rows"] if r["key"] == "shots")
+        self.assertEqual(shots["home"], 14)
+        self.assertEqual(shots["away"], 9)
+        self.assertEqual(shots["total"], 23)
+        poss = next(r for r in parsed["rows"] if r["key"] == "possession")
+        self.assertEqual(poss["home"], 58.0)
+        self.assertIsNone(poss["total"])
+
+    def test_parse_missing_boxscore(self) -> None:
+        self.assertIsNone(ms.parse_match_stats({}))
+        self.assertIsNone(ms.parse_match_stats({"boxscore": {"teams": []}}))
+
+    def test_format_block_contains_labels(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        assert parsed is not None
+        lines = ms.format_stats_block("Arsenal", "Chelsea", parsed)
+        text = "\n".join(lines)
+        self.assertIn("Tirs", text)
+        self.assertIn("Corners", text)
+        self.assertIn("Arsenal", text)
+
+
+class CaptionTests(unittest.TestCase):
+    def test_caption_has_partners_and_footer(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        payload = {
+            "id": "stats-test",
+            "competition": "Premier League",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "when_label": "Aujourd'hui · 20:00 (heure Lomé)",
+            "score_label": "Arsenal 2-1 Chelsea",
+            "match_stats": parsed,
+            "promo_code": "THD09",
+        }
+        caption = ms.build_stats_caption(payload, for_facebook=False)
+        self.assertIn("1xBet", caption)
+        self.assertIn("BetWinner", caption)
+        self.assertIn("THD09", caption)
+        self.assertIn("18+", caption)
+        self.assertNotIn("Sélection", caption)
+        self.assertIn("Arsenal 2-1 Chelsea", caption)
+
+
+class DedupeTests(unittest.TestCase):
+    def test_skip_tipped_stats_already_posted(self) -> None:
+        match = _match()
+        tips = [
+            {
+                "event_id": "401000001",
+                "date": "2026-08-14",
+                "home": "Arsenal",
+                "away": "Chelsea",
+                "telegram_stats_posted_at": "2026-08-14 22:00",
+                "facebook_posted_at": "2026-08-14 22:01",
+            }
+        ]
+        tg, fb = ms.channels_already_posted(match, tips=tips, posts=[])
+        self.assertTrue(tg)
+        self.assertTrue(fb)
+
+    def test_skip_state_file(self) -> None:
+        match = _match()
+        posts = [
+            {
+                "id": "401000001",
+                "event_id": "401000001",
+                "date": "2026-08-14",
+                "home": "Arsenal",
+                "away": "Chelsea",
+                "telegram_posted_at": "2026-08-14 22:05",
+            }
+        ]
+        tg, fb = ms.channels_already_posted(match, tips=[], posts=posts)
+        self.assertTrue(tg)
+        self.assertFalse(fb)
+
+    def test_tip_without_stats_post_not_fully_done(self) -> None:
+        match = _match()
+        tips = [{"event_id": "401000001", "date": "2026-08-14", "home": "Arsenal", "away": "Chelsea"}]
+        tg, fb = ms.channels_already_posted(match, tips=tips, posts=[])
+        self.assertFalse(tg)
+        self.assertFalse(fb)
+
+
+class EligibleTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.now = datetime(2026, 8, 14, 23, 0)
+        self.cfg = {
+            "post_friendlies": False,
+            "lookback_days": 1,
+            "minutes_after_kickoff": 105,
+            "share_telegram": True,
+            "share_facebook": True,
+        }
+
+    def test_completed_league_included(self) -> None:
+        cands = ms.eligible_matches(
+            [_match()],
+            tips=[],
+            posts=[],
+            now=self.now,
+            cfg=self.cfg,
+        )
+        self.assertEqual(len(cands), 1)
+
+    def test_in_play_excluded(self) -> None:
+        m = _match(status={"state": "in", "completed": False, "detail": "45'"})
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
+    def test_not_yet_kicked_off_excluded(self) -> None:
+        m = _match(time="23:30", status={"state": "pre", "completed": False})
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
+    def test_friendly_excluded_by_default(self) -> None:
+        m = _match(source="club.friendly", stage="Match amical clubs")
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
+    def test_already_posted_excluded(self) -> None:
+        posts = [
+            {
+                "id": "401000001",
+                "event_id": "401000001",
+                "telegram_posted_at": "2026-08-14 22:00",
+                "facebook_posted_at": "2026-08-14 22:00",
+            }
+        ]
+        cands = ms.eligible_matches(
+            [_match()], tips=[], posts=posts, now=self.now, cfg=self.cfg
+        )
+        self.assertEqual(cands, [])
+
+    def test_tipped_stats_excluded(self) -> None:
+        tips = [
+            {
+                "event_id": "401000001",
+                "telegram_stats_posted_at": "2026-08-14 22:00",
+                "facebook_posted_at": "2026-08-14 22:00",
+            }
+        ]
+        cands = ms.eligible_matches(
+            [_match()], tips=tips, posts=[], now=self.now, cfg=self.cfg
+        )
+        self.assertEqual(cands, [])
+
+    def test_leagues_sorted_before_other(self) -> None:
+        other = _match(id="9", source="uefa.europa", stage="Ligue Europa", home="A", away="B")
+        pl = _match(id="1", source="eng.1")
+        cands = ms.eligible_matches(
+            [other, pl], tips=[], posts=[], now=self.now, cfg=self.cfg
+        )
+        self.assertEqual(cands[0]["source"], "eng.1")
+
+
+class PublishDryRunTests(unittest.TestCase):
+    def test_publish_mocked_no_network_writes_state(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        tmp = Path(tempfile.mkdtemp())
+        old_state = ms.STATE_PATH
+        old_fix = ms.FIXTURES_PATH
+        old_tips = ms.TIPS_PATH
+        old_affiche = ms.affiche_mod
+        try:
+            ms.affiche_mod = None
+            ms.STATE_PATH = tmp / "match_stats.json"
+            ms.FIXTURES_PATH = tmp / "fixtures.json"
+            ms.TIPS_PATH = tmp / "tips.json"
+            ms.FIXTURES_PATH.write_text(
+                json.dumps({"matches": [_match(date=ms._now().strftime("%Y-%m-%d"), time="00:05")]}),
+                encoding="utf-8",
+            )
+            ms.TIPS_PATH.write_text(json.dumps({"tips": []}), encoding="utf-8")
+
+            calls: list[str] = []
+
+            def fake_fetch(match: dict) -> dict:
+                return {"score_home": 2, "score_away": 1, "stats": parsed}
+
+            def fake_photo(path, caption: str) -> bool:
+                calls.append("photo")
+                return True
+
+            result = ms.publish_finished_match_stats(
+                post_photo=fake_photo,
+                post_text=lambda t: calls.append("text") or True,
+                post_facebook=lambda c, p: calls.append("fb"),
+                dry_run=False,
+                fetch_summary=fake_fetch,
+            )
+            self.assertEqual(result["posted_telegram"], 1)
+            self.assertTrue(ms.STATE_PATH.exists())
+            state = json.loads(ms.STATE_PATH.read_text(encoding="utf-8"))
+            self.assertEqual(len(state["posts"]), 1)
+            self.assertTrue(state["posts"][0].get("telegram_posted_at"))
+            self.assertTrue(calls)
+
+            result2 = ms.publish_finished_match_stats(
+                post_photo=fake_photo,
+                post_text=lambda t: calls.append("text") or True,
+                post_facebook=lambda c, p: calls.append("fb"),
+                dry_run=False,
+                fetch_summary=fake_fetch,
+            )
+            self.assertEqual(result2["posted_telegram"], 0)
+            self.assertEqual(result2["posted_facebook"], 0)
+        finally:
+            ms.STATE_PATH = old_state
+            ms.FIXTURES_PATH = old_fix
+            ms.TIPS_PATH = old_tips
+            ms.affiche_mod = old_affiche
+
+
+class ScraperWindowTests(unittest.TestCase):
+    def test_day_by_day_blocks(self) -> None:
+        start = date(2026, 8, 14)
+        end = date(2026, 8, 16)
+        blocks = uf._iter_scan_blocks(start, end, daily_scan_days=3)
+        self.assertEqual(blocks, [(start, start), (date(2026, 8, 15), date(2026, 8, 15)), (end, end)])
+
+    def test_friendly_window_shorter(self) -> None:
+        today = uf._today_local()
+        start = today - timedelta(days=2)
+        end = today + timedelta(days=14)
+        league = {"slug": "eng.1", "tier": "league"}
+        friendly = {"slug": "club.friendly", "tier": "friendly"}
+        self.assertEqual(uf._source_scan_window(league, start, end), (start, end))
+        f_start, f_end = uf._source_scan_window(friendly, start, end)
+        self.assertGreaterEqual(f_start, today - timedelta(days=1))
+        self.assertLessEqual(f_end, today + timedelta(days=3))
+        self.assertLess((f_end - f_start).days, (end - start).days)
+
+    def test_sources_leagues_first(self) -> None:
+        slugs = [s["slug"] for s in uf._sources()]
+        self.assertEqual(slugs[0], "eng.1")
+        self.assertIn("club.friendly", slugs)
+        self.assertGreater(slugs.index("club.friendly"), slugs.index("fra.1"))
+
+
+class ImportSmokeTests(unittest.TestCase):
+    def test_predictions_imports_fetch(self) -> None:
+        import predictions as pred
+
+        self.assertTrue(callable(pred._fetch_espn_summary))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

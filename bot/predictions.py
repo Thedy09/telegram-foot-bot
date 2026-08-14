@@ -18,10 +18,6 @@ from pathlib import Path
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
-import requests
-
-from espn_client import ESPN_HEADERS, summary_url
-
 try:
     import affiche as affiche_mod
 except Exception:  # pragma: no cover
@@ -32,27 +28,14 @@ try:
 except Exception:  # pragma: no cover
     affiliate_links = None
 
+from match_stats import fetch_espn_summary
+
 log = logging.getLogger("foot-bot.predictions")
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.json"
 FIXTURES_PATH = BASE_DIR / "fixtures.json"
 TIPS_PATH = BASE_DIR / "state" / "tips.json"
-
-# Stats boxscore ESPN → clés FR (touches = throw-ins, souvent absent chez ESPN)
-STAT_ROWS: list[tuple[str, str, str, str]] = [
-    # espn_name, key, label_fr, mode: sum | avg | none
-    ("totalShots", "shots", "Tirs", "sum"),
-    ("shotsOnTarget", "shots_on_target", "Tirs cadrés", "sum"),
-    ("wonCorners", "corners", "Corners", "sum"),
-    ("foulsCommitted", "fouls", "Fautes", "sum"),
-    ("throwIns", "throw_ins", "Touches", "sum"),
-    ("yellowCards", "yellow_cards", "Cartons jaunes", "sum"),
-    ("redCards", "red_cards", "Cartons rouges", "sum"),
-    ("offsides", "offsides", "Hors-jeu", "sum"),
-    ("saves", "saves", "Arrêts", "sum"),
-    ("possessionPct", "possession", "Possession %", "none"),
-]
 
 
 def _cfg() -> dict:
@@ -218,7 +201,7 @@ def _format_stats_block(tip: dict) -> list[str]:
     home = tip.get("home", "Domicile")
     away = tip.get("away", "Extérieur")
     lines = [
-        "📈 Statistiques du match",
+        "Statistiques du match",
         f"{home}  |  Total  |  {away}",
     ]
     for row in rows:
@@ -231,6 +214,33 @@ def _format_stats_block(tip: dict) -> list[str]:
         label = row.get("label", row.get("key", ""))
         lines.append(f"{hv}  {label}  {av}  (Σ {tv})")
     return lines
+
+
+def _why_line(tip: dict) -> str:
+    """Un argument court, lié au marché — pas de « forme récente » générique."""
+    market = tip.get("market") or ""
+    sel = tip.get("selection") or ""
+    home = tip.get("home") or "l’équipe à domicile"
+    away = tip.get("away") or "l’adversaire"
+    comp = f"{tip.get('competition') or ''} {tip.get('source') or ''}".lower()
+    if market == "over_25" or sel == "over_25":
+        if "amical" in comp or "friendly" in comp:
+            return (
+                f"Pourquoi : amical, rotations fréquentes — {home} et {away} "
+                "cherchent le rythme plus qu’un 0-0."
+            )
+        return f"Pourquoi : rythme offensif attendu. On joue le seuil de buts, pas le vainqueur."
+    if market == "btts" or sel == "btts_yes":
+        return f"Pourquoi : les deux blocs devraient se projeter. BTTS reste plus lisible qu’un score exact."
+    if market == "double_chance" or sel == "home_or_draw":
+        return f"Pourquoi : {home} a le contexte le plus favorable. Le 1X encaisse un match serré."
+    if sel == "draw":
+        return "Pourquoi : écart de niveau limité. On prend le nul plutôt qu’un favori trop court."
+    if sel == "away":
+        return f"Pourquoi : {away} peut imposer son rythme à l’extérieur. Mise courte."
+    if market == "1x2" or sel == "home":
+        return f"Pourquoi : {home} a le match dans son camp (ou le statut). 1X2 simple, pas de combiné."
+    return "Pourquoi : un seul marché, mise 1 % de la bankroll."
 
 
 def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
@@ -247,43 +257,43 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
             "telegram_channel_url": _cfg().get("telegram_channel_url", ""),
         }
     )
-    footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
+    footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
     if tip.get("result") == "won":
-        status_line = "✅ PRONO VALIDÉ — stats du match"
+        status_line = "Prono validé — stats du match"
     elif tip.get("match_stats") or tip.get("score_label"):
-        # Chaque match (gagné ou non) : informer les followers
-        status_line = "📊 Résultat & statistiques du match"
+        status_line = "Résultat et statistiques"
     else:
-        status_line = "🎯 Prono du jour"
+        status_line = "Prono du jour"
     # Toujours recalculer (évite un « Demain » figé la veille).
     when = _when_label(tip)
     tip["when_label"] = when
     lines = [
         status_line,
         "",
-        f"🏆 {tip.get('competition', '')}",
-        f"⚽️ {tip['home']} vs {tip['away']}",
-        f"🗓️ {when}",
+        f"{tip.get('competition', '')}",
+        f"{tip['home']} vs {tip['away']}",
+        when,
         "",
-        f"📌 Sélection : *{tip.get('selection_label', '')}*",
-        f"🔥 Confiance : {tip.get('confidence', '')}",
+        f"Sélection : {tip.get('selection_label', '')}",
+        f"Confiance : {tip.get('confidence', '')}",
+        _why_line(tip),
         "",
     ]
     if tip.get("score_label"):
-        lines += [f"📊 Score final : {tip['score_label']}", ""]
+        lines += [f"Score : {tip['score_label']}", ""]
     stats_lines = _format_stats_block(tip)
     if stats_lines:
         lines += stats_lines + [""]
     if for_facebook:
         tg = tokens.get("telegram_channel_url", "")
         if tg:
-            lines += [f"📲 Pronos gratuits : {tg}", ""]
-    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
-    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+            lines += [f"Pronos du canal : {tg}", ""]
+    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
     code = tip.get("promo_code") or tokens.get("promo_code") or ""
     lines += [c1, c2]
     if code:
-        lines += ["", f"🎟 Code promo BetWinner : *{code}*"]
+        lines += ["", f"Code BetWinner : {code}"]
     lines += ["", footer]
     return "\n".join(lines)
 
@@ -413,140 +423,9 @@ def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
     return "void"
 
 
-def _stat_number(raw: Any) -> int | float | None:
-    if raw is None or raw == "":
-        return None
-    try:
-        if isinstance(raw, str) and "." in raw:
-            return round(float(raw), 1)
-        return int(float(raw))
-    except (TypeError, ValueError):
-        return None
-
-
-def _team_stats_map(statistics: list[dict]) -> dict[str, Any]:
-    out: dict[str, Any] = {}
-    for s in statistics or []:
-        name = s.get("name")
-        if not name:
-            continue
-        out[name] = _stat_number(s.get("displayValue") if s.get("displayValue") not in (None, "") else s.get("value"))
-    return out
-
-
-def parse_match_stats(summary: dict) -> dict[str, Any] | None:
-    """Extrait stats home/away + totaux depuis un summary ESPN."""
-    teams = (summary.get("boxscore") or {}).get("teams") or []
-    if len(teams) < 2:
-        return None
-    by_side: dict[str, dict[str, Any]] = {}
-    for t in teams:
-        side = t.get("homeAway")
-        if side not in {"home", "away"}:
-            continue
-        by_side[side] = _team_stats_map(t.get("statistics") or [])
-    if "home" not in by_side or "away" not in by_side:
-        return None
-
-    home: dict[str, Any] = {}
-    away: dict[str, Any] = {}
-    totals: dict[str, Any] = {}
-    rows: list[dict[str, Any]] = []
-    for espn_name, key, label, mode in STAT_ROWS:
-        hv = by_side["home"].get(espn_name)
-        av = by_side["away"].get(espn_name)
-        # Ignore les lignes totalement absentes (ex. touches / throwIns)
-        if hv is None and av is None:
-            continue
-        home[key] = hv
-        away[key] = av
-        total = None
-        if mode == "sum" and hv is not None and av is not None:
-            total = hv + av
-            # garder int si les deux sont int
-            if isinstance(hv, int) and isinstance(av, int):
-                total = int(total)
-        totals[key] = total
-        rows.append(
-            {
-                "key": key,
-                "label": label,
-                "home": hv,
-                "away": av,
-                "total": total,
-            }
-        )
-    if not rows:
-        return None
-    return {"home": home, "away": away, "totals": totals, "rows": rows}
-
-
-def _score_from_fixtures(tip: dict) -> tuple[int, int] | None:
-    for m in _load_fixtures():
-        same_id = tip.get("event_id") and m.get("id") == tip.get("event_id")
-        same_teams = (
-            m.get("date") == tip.get("date")
-            and m.get("home") == tip.get("home")
-            and m.get("away") == tip.get("away")
-        )
-        if not (same_id or same_teams):
-            continue
-        st = m.get("status") or {}
-        if st.get("completed") and m.get("score_home") is not None and m.get("score_away") is not None:
-            return int(m["score_home"]), int(m["score_away"])
-    return None
-
-
 def _fetch_espn_summary(tip: dict) -> dict[str, Any] | None:
     """Score final + stats boxscore via ESPN summary (fixtures en repli score)."""
-    event_id = tip.get("event_id")
-    slug = tip.get("source")
-    data = None
-    if event_id and slug:
-        url = summary_url(slug)
-        try:
-            r = requests.get(
-                url,
-                params={"event": event_id},
-                timeout=25,
-                headers=ESPN_HEADERS,
-            )
-            r.raise_for_status()
-            data = r.json()
-        except requests.RequestException as e:
-            log.warning("ESPN summary échoué pour %s : %s", event_id, e)
-
-    score_home = score_away = None
-    stats = None
-    if data:
-        header = data.get("header") or {}
-        competitions = header.get("competitions") or []
-        if competitions:
-            comp = competitions[0]
-            status = (comp.get("status") or {}).get("type") or {}
-            if status.get("completed"):
-                for c in comp.get("competitors", []):
-                    try:
-                        sc = int(c.get("score"))
-                    except (TypeError, ValueError):
-                        sc = None
-                    if c.get("homeAway") == "home":
-                        score_home = sc
-                    else:
-                        score_away = sc
-                stats = parse_match_stats(data)
-
-    if score_home is None or score_away is None:
-        fx = _score_from_fixtures(tip)
-        if fx is None:
-            return None
-        score_home, score_away = fx
-
-    return {
-        "score_home": int(score_home),
-        "score_away": int(score_away),
-        "stats": stats,
-    }
+    return fetch_espn_summary(tip)
 
 
 def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:

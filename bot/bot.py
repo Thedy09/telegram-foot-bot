@@ -75,6 +75,11 @@ except Exception:  # pragma: no cover
     predictions_engine = None
 
 try:
+    import match_stats as match_stats_engine
+except Exception:  # pragma: no cover
+    match_stats_engine = None
+
+try:
     import affiche as affiche_mod
 except Exception:  # pragma: no cover
     affiche_mod = None
@@ -153,6 +158,61 @@ def build_message(category: str) -> str:
     return _build_from_bank(category)
 
 
+def _match_copy_tokens() -> dict:
+    """Affiche réelle pour la banque de textes — évite les posts « amicaux génériques »."""
+    empty = {
+        "match_line": "Les affiches du moment (championnats, UEFA, CAF, amicaux) sont sur le canal.",
+        "match_hook": "le match du jour",
+        "when_line": "avant le prochain coup d’envoi (heure de Lomé)",
+        "venue_line": "",
+        "top_match": "le match du jour",
+    }
+    if generator is None:
+        return empty
+    try:
+        matches = generator.upcoming_matches()
+    except Exception:
+        return empty
+    if not matches:
+        return empty
+    top = matches[0]
+    when = generator._when_label(top)
+    line = f"{top['home']} vs {top['away']}\n{top.get('stage', '')} · {when}"
+    extras = matches[1:3]
+    if extras:
+        others = " · ".join(f"{m['home']}–{m['away']}" for m in extras)
+        line += f"\nAussi : {others}"
+    venue = top.get("venue") or ""
+    return {
+        "match_line": line,
+        "match_hook": f"{top['home']} vs {top['away']}",
+        "when_line": when,
+        "venue_line": f"\n{venue}" if venue else "",
+        "top_match": f"{top['home']} vs {top['away']}",
+    }
+
+
+def _affiliate_tokens(source: str, campaign: str) -> dict:
+    if affiliate_links is not None:
+        return affiliate_links.format_tokens(source=source, campaign=campaign)
+    bw = (CONFIG.get("partners") or {}).get("betwinner") or {}
+    link_1x = CONFIG.get("registration_link", "")
+    link_bw = bw.get("registration_link", link_1x)
+    return {
+        "registration_link": link_1x,
+        "registration_link_secondary": link_bw,
+        "link_1xbet": link_1x,
+        "link_betwinner": link_bw,
+        "app_download_link": CONFIG.get("app_download_link", ""),
+        "promo_code": CONFIG.get("promo_code", ""),
+        "landing_url": CONFIG.get("telegram_channel_url", ""),
+        "primary_partner": "1xbet",
+        "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
+        "cta_line_1": f"1xBet : {link_1x}",
+        "cta_line_2": f"BetWinner : {link_bw}",
+    }
+
+
 def _build_from_bank(category: str) -> str:
     """Construit le texte d'un post à partir de la banque posts.json."""
     items = POSTS.get(category, [])
@@ -168,31 +228,18 @@ def _build_from_bank(category: str) -> str:
     _save_rotation(rot)
 
     post = items[idx]
-    tokens = (
-        affiliate_links.format_tokens(source="telegram", campaign=category)
-        if affiliate_links is not None
-        else {
-            "registration_link": CONFIG["registration_link"],
-            "registration_link_secondary": CONFIG.get("registration_link", ""),
-            "link_1xbet": CONFIG["registration_link"],
-            "link_betwinner": CONFIG.get("partners", {})
-            .get("betwinner", {})
-            .get("registration_link", CONFIG["registration_link"]),
-            "app_download_link": CONFIG["app_download_link"],
-            "promo_code": CONFIG["promo_code"],
-            "landing_url": CONFIG.get("telegram_channel_url", ""),
-            "primary_partner": "1xbet",
-            "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
-            "cta_line_1": f"👉 1xBet : {CONFIG['registration_link']}",
-            "cta_line_2": f"👉 BetWinner : {CONFIG.get('partners', {}).get('betwinner', {}).get('registration_link', '')}",
-        }
-    )
-    body = post["body"].format(**tokens)
+    tokens = {**_affiliate_tokens("telegram", category), **_match_copy_tokens()}
+    try:
+        title = post["title"].format(**tokens)
+        body = post["body"].format(**tokens)
+    except KeyError:
+        title = post["title"]
+        body = post["body"]
     footer = CONFIG.get("responsible_gambling_footer", "")
 
-    parts = [f"*{post['title']}*", "", body]
+    parts = [f"*{title}*", "", body]
     if footer:
-        parts += ["", "—", footer]
+        parts += ["", footer]
     return "\n".join(parts)
 
 
@@ -395,18 +442,7 @@ def send_promo(category: str = "promo_joueur") -> None:
 
 def _poster_caption(raw: str, campaign: str = "poster") -> str:
     """Formate la légende poster avec liens trackés (1xBet + BetWinner)."""
-    tokens = (
-        affiliate_links.format_tokens(source="telegram", campaign=campaign)
-        if affiliate_links is not None
-        else {
-            "link_1xbet": CONFIG.get("registration_link", ""),
-            "link_betwinner": (CONFIG.get("partners") or {})
-            .get("betwinner", {})
-            .get("registration_link", ""),
-            "promo_code": CONFIG.get("promo_code", ""),
-            "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
-        }
-    )
+    tokens = {**_affiliate_tokens("telegram", campaign), **_match_copy_tokens()}
     try:
         return raw.format(**tokens)
     except Exception:
@@ -591,25 +627,16 @@ def test_facebook() -> None:
     if not page_id or page_id.startswith("TON_ID"):
         raise SystemExit("page_id non configuré dans config.json.")
 
-    tokens = (
-        affiliate_links.format_tokens(source="facebook", campaign="test")
-        if affiliate_links is not None
-        else {
-            "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
-            "registration_link": CONFIG.get("registration_link", ""),
-            "promo_code": CONFIG.get("promo_code", "THD09"),
-        }
-    )
+    tokens = _affiliate_tokens("facebook", "test")
     url = tokens.get("telegram_channel_url", "")
-    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
-    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', '')}"
+    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', '')}"
     message = (
-        "⚽️ Les matchs amicaux reprennent — rejoins l'équipe ! 🌍🔥\n\n"
-        "Pronos gratuits + bonus 1xBet & BetWinner 👇\n"
-        f"📲 Canal Telegram : {url}\n"
+        "Pronos du canal + bonus d’inscription 1xBet et BetWinner.\n\n"
+        f"Telegram : {url}\n"
         f"{c1}\n"
         f"{c2}\n"
-        "⚠️ 18+ • Jouez avec modération."
+        "18+ · Jouer responsable."
     )
     try:
         res = facebook.post_text(page_id, message)
@@ -693,62 +720,69 @@ def _download_telegram_photo(file_id: str) -> "Path | None":
 
 
 def _generic_promo_caption() -> str:
-    """Légende promo générique propre (repli quand l'IA est indisponible)."""
+    """Légende promo posée (repli quand l'IA est indisponible)."""
     footer = CONFIG.get("responsible_gambling_footer", "")
-    tokens = (
-        affiliate_links.format_tokens(source="telegram", campaign="photo")
-        if affiliate_links is not None
-        else {
-            "registration_link": CONFIG["registration_link"],
-            "registration_link_secondary": CONFIG.get("registration_link", ""),
-            "promo_code": CONFIG["promo_code"],
-            "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
-        }
-    )
-    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
-    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+    tokens = {**_affiliate_tokens("telegram", "photo"), **_match_copy_tokens()}
+    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+    hook = tokens.get("match_hook") or "le prochain coup d’envoi"
     return "\n".join([
-        "🔥 Nouveau joueur ? Bonus bienvenue — 1xBet & BetWinner ⚽️",
+        f"Nouveau compte avant {hook}.",
+        "",
+        "Inscription ~2 minutes. Devise XOF. Mobile Money selon le pays.",
+        "1xBet et BetWinner : compare la cote sur le même marché.",
+        f"Code BetWinner : {tokens.get('promo_code', '')}",
         "",
         c1,
         c2,
         "",
-        f"📌 Pronos gratuits 👉 {tokens.get('telegram_channel_url', '')}",
+        f"Pronos : {tokens.get('telegram_channel_url', '')}",
         "",
-        "—",
         footer,
     ])
 
 
-def _caption_for_user_photo(user_text: str) -> str:
-    """Construit la légende d'une photo reçue.
+def _caption_for_user_photo(user_text: str, image_path: "Path | None" = None) -> str:
+    """Légende d'une photo reçue : d'abord lecture de l'affiche (vision), puis repli.
 
-    - Si generate_caption=true : l'IA rédige le post (le texte de l'admin sert de
-      consigne). En cas d'échec IA, on publie un post promo GÉNÉRIQUE propre —
-      jamais la consigne brute de l'admin.
-    - Si generate_caption=false : le texte de l'admin EST la légende publiée.
+    - generate_caption=true : vision (équipes + cotes) → post pro. Si échec,
+      consigne admin via IA, sinon légende posée (calendrier réel si possible).
+    - generate_caption=false : le texte de l'admin EST la légende publiée.
     """
     cfg = CONFIG.get("photo_intake", {})
     generate = cfg.get("generate_caption", True)
+    read_image = cfg.get("read_image", True)
+
+    if generate and generator is not None and read_image and image_path is not None:
+        try:
+            return generator.generate_from_image(image_path, user_text)
+        except Exception as e:
+            log.warning("Lecture affiche indisponible (%s) — repli texte.", e)
 
     if generate and generator is not None:
         try:
-            return generator.generate_custom(user_text)
+            if user_text.strip():
+                return generator.generate_custom(user_text)
         except Exception as e:
-            log.warning("Génération IA indisponible (%s) — repli sur un post générique.", e)
+            log.warning("Génération IA indisponible (%s) — repli légende posée.", e)
+        if user_text.strip():
+            footer = CONFIG.get("responsible_gambling_footer", "")
+            parts = [user_text.strip()]
+            if footer:
+                parts += ["", footer]
+            return "\n".join(parts)
         return _generic_promo_caption()
 
-    # Mode "légende telle quelle" : on publie le texte fourni + jeu responsable.
     footer = CONFIG.get("responsible_gambling_footer", "")
     parts = [user_text.strip()] if user_text.strip() else []
     if footer:
-        parts += ["", "—", footer]
+        parts += ["", footer]
     return "\n".join(parts) or _generic_promo_caption()
 
 
 def _publish_user_photo(image_path: Path, user_text: str) -> None:
     """Publie une photo reçue (légende générée) sur le canal ET sur Facebook."""
-    caption = _caption_for_user_photo(user_text)
+    caption = _caption_for_user_photo(user_text, image_path=image_path)
     if _post_photo(image_path, caption):
         log.info("Photo reçue publiée sur le canal %s", CONFIG["channel_id"])
         publish_facebook(_facebook_from_telegram(caption), image_path=image_path)
@@ -835,6 +869,25 @@ def test_generation() -> None:
     log.info("✅ Post généré :\n%s", text)
 
 
+def test_image_caption(image_path: str) -> None:
+    """Analyse une affiche en local et affiche la légende — ne publie rien."""
+    if generator is None:
+        raise SystemExit("Module generator indisponible.")
+    path = Path(image_path)
+    if not path.is_file():
+        raise SystemExit(f"Image introuvable : {path}")
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        log.warning("OPENROUTER_API_KEY absente — encodage image seulement, pas d’appel vision.")
+        data_url = generator._image_data_url(path)
+        log.info("Image encodée (%s caractères). Vision non appelée.", len(data_url))
+        print("Clé OpenRouter absente : pas d’analyse vision. L’encodage image est OK.")
+        return
+    log.info("Analyse affiche (vision) : %s", path)
+    text = generator.generate_from_image(path)
+    log.info("Légende (non publiée) :\n%s", text)
+    print(text)
+
+
 def diag_facebook() -> None:
     """Diagnostique le token Facebook (type, identité, permissions, accès page)."""
     if facebook is None:
@@ -866,6 +919,34 @@ def _run_predictions_pipeline() -> None:
         result.get("new_tips"),
         result.get("validated_to_facebook"),
     )
+
+
+def _run_match_stats_pipeline(*, dry_run: bool = False) -> None:
+    """Stats ESPN de chaque match terminé (hors pronos déjà postés)."""
+    if match_stats_engine is None:
+        log.warning("Module match_stats indisponible — stats matchs ignorées.")
+        return
+    if not CONFIG.get("match_stats", {}).get("enabled", True):
+        return
+
+    def post_fb(caption: str, image_path: Path = None) -> None:
+        publish_facebook(caption, image_path=image_path)
+
+    result = match_stats_engine.publish_finished_match_stats(
+        post_photo=_post_photo,
+        post_text=lambda t: _post_text(t, markdown=False),
+        post_facebook=None if dry_run else post_fb,
+        dry_run=dry_run,
+    )
+    log.info(
+        "Stats matchs : %s candidat(s) · TG=%s · FB=%s%s",
+        result.get("candidates"),
+        result.get("posted_telegram"),
+        result.get("posted_facebook"),
+        " (dry-run)" if dry_run else "",
+    )
+    for line in result.get("dry_run") or []:
+        log.info("  • %s", line)
 
 
 def _run_weekly_recap(*, force: bool = False) -> None:
@@ -971,6 +1052,9 @@ def run_once() -> None:
     # 0) Pipeline prioritaire : veille matchs + pronos + validation Facebook
     _run_predictions_pipeline()
 
+    # 0a) Stats de CHAQUE match terminé (dédup vs pronos déjà postés)
+    _run_match_stats_pipeline()
+
     # 0b) Dimanche soir : récap wins + vidéo TikTok
     _run_weekly_recap(force=False)
 
@@ -1025,6 +1109,7 @@ def main() -> None:
         now_ts = time.time()
         if now_ts - last_pred >= 900:
             _run_predictions_pipeline()
+            _run_match_stats_pipeline()
             last_pred = now_ts
         # 1) La campagne datée a la priorité tant qu'elle n'est pas terminée.
         run_campaign_tick(sent)
@@ -1065,9 +1150,24 @@ if __name__ == "__main__":
         help="Teste la génération IA et affiche le post (ne publie rien).",
     )
     parser.add_argument(
+        "--test-image",
+        metavar="PATH",
+        help="Analyse une affiche (vision) et affiche la légende. Ne publie rien.",
+    )
+    parser.add_argument(
         "--predictions",
         action="store_true",
         help="Lance uniquement le pipeline pronos (TG + validation FB).",
+    )
+    parser.add_argument(
+        "--match-stats",
+        action="store_true",
+        help="Publie les stats ESPN de chaque match terminé (hors pronos déjà postés).",
+    )
+    parser.add_argument(
+        "--match-stats-dry",
+        action="store_true",
+        help="Liste les matchs éligibles aux stats sans publier.",
     )
     parser.add_argument(
         "--test-affiche",
@@ -1171,8 +1271,14 @@ if __name__ == "__main__":
         log.info("Affiche stats : %s\n%s", path, caption)
     elif args.predictions:
         _run_predictions_pipeline()
+    elif args.match_stats_dry:
+        _run_match_stats_pipeline(dry_run=True)
+    elif args.match_stats:
+        _run_match_stats_pipeline(dry_run=False)
     elif args.test_gen:
         test_generation()
+    elif args.test_image:
+        test_image_caption(args.test_image)
     elif args.intake:
         process_incoming(_load_updates_state())
     elif args.diag_fb:
