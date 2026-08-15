@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-15T15:19:46Z",
+  "last_updated": "2026-08-15T18:09:28Z",
   "last_daily_scan": "2026-08-15",
   "current_phase": "La Liga — Alavés vs Getafe",
-  "matches_confirmed": 163,
-  "matches_today": 47,
+  "matches_confirmed": 165,
+  "matches_today": 48,
   "window_start": "2026-08-13",
   "window_end": "2026-08-29",
   "sources": [
@@ -849,12 +849,12 @@
       "venue": "Berlin / Stadion An der Alten Försterei",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -874,9 +874,9 @@
       "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -893,12 +893,12 @@
       "venue": "Mönchengladbach / BORUSSIA-PARK",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -937,12 +937,12 @@
       "venue": "Spiesen-Elversberg / URSAPHARM-Arena an der Kaiserlinde",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -959,12 +959,12 @@
       "venue": "Brentford / Gtech Community Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 5,
+      "score_home": 7,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -981,12 +981,12 @@
       "venue": "Falmer / American Express Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1003,12 +1003,12 @@
       "venue": "Liverpool / Hill Dickinson Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1028,9 +1028,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1047,12 +1047,12 @@
       "venue": "Leeds / Elland Road",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1069,12 +1069,12 @@
       "venue": "Newcastle-upon-Tyne / St. James' Park",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1091,12 +1091,12 @@
       "venue": "Sunderland / Stadium of Light",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1113,12 +1113,12 @@
       "venue": "London / Tottenham Hotspur Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1135,12 +1135,12 @@
       "venue": "Wroclaw / Municipal Stadium Wroclaw",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1157,12 +1157,12 @@
       "venue": "London / Craven Cottage",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1179,12 +1179,12 @@
       "venue": "Angers / Stade Raymond Kopa",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1201,12 +1201,12 @@
       "venue": "Aue / Signal Iduna Park",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1223,12 +1223,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1245,12 +1245,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1270,9 +1270,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1402,9 +1402,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1424,9 +1424,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1483,6 +1483,28 @@
       "away_team_id": "20825",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3748.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20825.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909663",
+      "date": "2026-08-15",
+      "time": "18:00",
+      "home": "Xerez Deportivo",
+      "away": "Mijas Las Lagunas",
+      "home_team_id": "21298",
+      "away_team_id": "22043",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21298.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22043.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -1638,7 +1660,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
       "stage": "Match amical clubs",
-      "venue": "Liverpool / Liverpool Training Centre",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1914,6 +1936,28 @@
       }
     },
     {
+      "id": "401909662",
+      "date": "2026-08-18",
+      "time": "08:00",
+      "home": "Illescas",
+      "away": "SAN SEBASTIÁN DE LOS REYES B",
+      "home_team_id": "133174",
+      "away_team_id": "133179",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133174.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133179.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401911293",
       "date": "2026-08-18",
       "time": "12:30",
@@ -2012,7 +2056,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132946.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Getränke Hoffmann Stadion",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
