@@ -169,7 +169,7 @@
 
   "ai": {
     "provider": "openrouter",
-    "model": "openai/gpt-oss-20b:free",
+    "model": "google/gemma-4-31b-it:free",
     "vision_model": "google/gemma-4-31b-it:free",
     "use_api": true
   },

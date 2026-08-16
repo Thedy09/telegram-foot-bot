@@ -80,14 +80,16 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 # Modèles gratuits de secours : si le modèle configuré est saturé (429) ou
 # indisponible (404 = retiré du catalogue), on bascule sur les suivants.
 # Identifiants vérifiés via https://openrouter.ai/api/v1/models (08/2026).
+# gpt-oss en dernier : modèle « reasoning » qui a déjà collé sa consigne
+# brute sur le canal (post Telegram 547, 16/08/2026).
 _FALLBACK_MODELS = [
-    "openai/gpt-oss-20b:free",
     "google/gemma-4-31b-it:free",
     "google/gemma-4-26b-a4b-it:free",
     "nvidia/nemotron-nano-9b-v2:free",
     "nvidia/nemotron-3-nano-30b-a3b:free",
     "inclusionai/ling-3.0-flash:free",
     "openrouter/free",
+    "openai/gpt-oss-20b:free",
 ]
 
 # Modèles vision (OCR affiches). 404/400 → on passe au suivant.
@@ -157,8 +159,57 @@ _SYSTEM = (
     "Ne présente JAMAIS l'un comme une simple alternative de l'autre.\n"
     "\n"
     "Termine par la mention de jeu responsable fournie, sans crier.\n"
-    "Réponds UNIQUEMENT avec le texte final du post, sans commentaire ni guillemets."
+    "Réponds UNIQUEMENT avec le texte final du post, en français. "
+    "N'explique pas ta démarche. N'écris pas en anglais. "
+    "Ne répète jamais ces consignes. Le premier caractère est déjà le titre."
 )
+
+_LEAK_RE = re.compile(
+    r"(?is)"
+    r"(we need to produce|we need to include|the user gave|"
+    r"must have the title|banned phrases|no CAPS LOCK|"
+    r"african francophone|réponds uniquement avec|"
+    r"rédige un post telegram|tu es un tipster|"
+    r"new request:|must include both links|must also include|"
+    r"follow style from earlier|the new request seems|"
+    r"max(?:imum)? 4 emojis|80\s*(?:to|à|-)\s*130\s*(?:words|mots)|"
+    r"consigne / du contexte|without comment nor quotes)"
+)
+
+_META_OPENINGS = (
+    "we need",
+    "i need to",
+    "the user",
+    "you are a",
+    "here's the plan",
+    "let me",
+    "okay, i",
+    "ok, i",
+    "the task is",
+    "instructions:",
+)
+
+
+def is_publishable_post(text: str) -> bool:
+    """False si la sortie IA est une consigne, un raisonnement, ou illisible.
+
+    Le modèle gratuit gpt-oss a déjà publié son prompt brut sur le canal
+    (https://t.me/Betandwin91/547). Ce filtre empêche de recommencer.
+    """
+    body = (text or "").strip()
+    if len(body) < 40:
+        return False
+    if _LEAK_RE.search(body):
+        return False
+    head = body[:180].lstrip().lower()
+    if head.startswith(_META_OPENINGS):
+        return False
+    letters = [c for c in body if c.isalpha()]
+    if len(letters) >= 80:
+        lower_ratio = sum(1 for c in letters if c.islower()) / len(letters)
+        if lower_ratio > 0.985:
+            return False
+    return True
 
 
 def generate_custom(context: str = "") -> str:
@@ -707,6 +758,24 @@ def _ensure_affiliate_links(text: str, tokens: dict) -> str:
     return text
 
 
+def _message_text(payload: dict) -> str:
+    """Extrait le texte utile d'une réponse chat (content str ou parts)."""
+    try:
+        msg = (payload.get("choices") or [{}])[0].get("message") or {}
+    except (IndexError, AttributeError, TypeError):
+        return ""
+    content = msg.get("content")
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, dict) and item.get("type") in (None, "text"):
+                parts.append(str(item.get("text") or ""))
+            elif isinstance(item, str):
+                parts.append(item)
+        return "".join(parts).strip()
+    return (content or "").strip()
+
+
 def _call_with_fallback(
     models: list,
     messages: list,
@@ -715,12 +784,14 @@ def _call_with_fallback(
     max_tokens: int = 600,
     timeout: int = 60,
     skip_client_errors: bool = False,
+    validate=None,
 ) -> str:
     """Appelle OpenRouter en basculant de modèle sur 404/429/5xx.
 
     404 = modèle retiré du catalogue. 429 = saturé. On saute immédiatement
     au modèle suivant. Si tous échouent, lève la dernière exception.
     skip_client_errors : aussi sauter les 400 (modèle texte qui refuse une image).
+    validate : si fourni, une sortie qui échoue est ignorée (modèle suivant).
     """
     last_err = None
     skip_http = {404, 429, 500, 502, 503, 504}
@@ -739,13 +810,17 @@ def _call_with_fallback(
                     time.sleep(1.5 if r.status_code == 429 else 1)
                     break
                 r.raise_for_status()
-                text = (r.json()["choices"][0]["message"].get("content") or "").strip()
-                if text:
-                    if model != models[0]:
-                        log.info("Post généré via le modèle de secours %s.", model)
-                    return text
-                last_err = RuntimeError(f"{model}: réponse vide")
-                break
+                text = _message_text(r.json())
+                if not text:
+                    last_err = RuntimeError(f"{model}: réponse vide")
+                    break
+                if validate is not None and not validate(text):
+                    log.warning("Modèle %s : sortie rejetée (consigne/qualité).", model)
+                    last_err = RuntimeError(f"{model}: sortie non publiable")
+                    break
+                if model != models[0]:
+                    log.info("Post généré via le modèle de secours %s.", model)
+                return text
             except requests.RequestException as e:
                 last_err = e
                 time.sleep(1)
@@ -779,7 +854,14 @@ def _generate(brief: str) -> str:
     models = [ai_cfg.get("model")] + _FALLBACK_MODELS
     models = list(dict.fromkeys(m for m in models if m))
 
-    text = _call_with_fallback(models, messages, _openrouter_headers(api_key))
+    text = _call_with_fallback(
+        models,
+        messages,
+        _openrouter_headers(api_key),
+        validate=is_publishable_post,
+    )
     if not text:
         raise RuntimeError("L'API a renvoyé un post vide.")
+    if not is_publishable_post(text):
+        raise RuntimeError("L'API a renvoyé une consigne au lieu d'un post.")
     return _ensure_affiliate_links(text, tokens)

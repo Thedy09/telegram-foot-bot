@@ -141,7 +141,10 @@ def build_message(category: str) -> str:
     use_api = CONFIG.get("ai", {}).get("use_api", False)
     if use_api and generator is not None:
         try:
-            return generator.generate_post(category)
+            text = generator.generate_post(category)
+            if text and generator.is_publishable_post(text):
+                return text
+            log.warning("Post IA rejeté (consigne/qualité) — repli local [%s]", category)
         except Exception as e:
             log.warning("Génération IA indisponible (%s) — repli local", e)
 
@@ -755,14 +758,20 @@ def _caption_for_user_photo(user_text: str, image_path: "Path | None" = None) ->
 
     if generate and generator is not None and read_image and image_path is not None:
         try:
-            return generator.generate_from_image(image_path, user_text)
+            caption = generator.generate_from_image(image_path, user_text)
+            if generator.is_publishable_post(caption):
+                return caption
+            raise RuntimeError("légende vision non publiable")
         except Exception as e:
             log.warning("Lecture affiche indisponible (%s) — repli texte.", e)
 
     if generate and generator is not None:
         try:
             if user_text.strip():
-                return generator.generate_custom(user_text)
+                caption = generator.generate_custom(user_text)
+                if generator.is_publishable_post(caption):
+                    return caption
+                raise RuntimeError("légende IA non publiable")
         except Exception as e:
             log.warning("Génération IA indisponible (%s) — repli légende posée.", e)
         if user_text.strip():
