@@ -76,6 +76,42 @@ class PublishablePostTests(unittest.TestCase):
         )
         self.assertTrue(gen.is_publishable_post(sample))
 
+    def test_invented_confidence_percent_rejected(self) -> None:
+        blob = (
+            "Prono du jour\n\n"
+            "Racing Santander vs Villarreal\n"
+            "Victoire Villarreal, confiance 85% mise 1% bankroll.\n"
+            "1xBet : https://example.com/1x\n"
+            "BetWinner : https://example.com/bw\n"
+            "18+ · Jouer responsable."
+        )
+        self.assertFalse(gen.is_publishable_post(blob))
+
+    def test_easy_win_hype_rejected(self) -> None:
+        blob = (
+            "Affiche à suivre\n\n"
+            "Victoire facile de Liverpool, écart technique net.\n"
+            "On gagne ce soir sans forcer.\n"
+            "1xBet : https://example.com/1x\n"
+            "BetWinner : https://example.com/bw\n"
+            "18+ · Jouer responsable."
+        )
+        self.assertFalse(gen.is_publishable_post(blob))
+
+    def test_truncate_keeps_cta_and_footer(self) -> None:
+        body = "Analyse " + ("x" * 1100)
+        text = (
+            f"{body}\n\n"
+            "1xBet : https://example.com/1x\n"
+            "BetWinner : https://example.com/bw\n"
+            "18+ · Jouer responsable."
+        )
+        out = gen.truncate_telegram_caption(text, limit=1024)
+        self.assertLessEqual(len(out), 1024)
+        self.assertIn("1xBet", out)
+        self.assertIn("BetWinner", out)
+        self.assertIn("18+", out)
+
 
 if __name__ == "__main__":
     unittest.main()

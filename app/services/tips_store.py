@@ -27,6 +27,7 @@ class TipView:
     validated_at: str | None
     created_at: str | None
     market: str
+    match_stats: dict | None = None
 
     @property
     def won(self) -> bool:
@@ -69,6 +70,7 @@ def _to_view(t: dict[str, Any]) -> TipView:
         validated_at=t.get("validated_at"),
         created_at=t.get("created_at"),
         market=str(t.get("market") or ""),
+        match_stats=t.get("match_stats") if isinstance(t.get("match_stats"), dict) else None,
     )
 
 
@@ -81,6 +83,24 @@ def list_tips(*, settled_only: bool = False, won_only: bool = False, limit: int 
         tips = [t for t in tips if t.settled]
     tips.sort(key=lambda t: t.validated_at or t.created_at or t.date or "", reverse=True)
     return tips[:limit]
+
+
+def list_open_tips_for_day(day: str | None = None, limit: int = 8) -> list[TipView]:
+    """Pronos encore ouverts pour un jour (heure Lomé)."""
+    if not day:
+        try:
+            cfg = json.loads((ROOT / "bot" / "config.json").read_text(encoding="utf-8"))
+            tz = str(cfg.get("timezone") or "Africa/Lome")
+        except Exception:
+            tz = "Africa/Lome"
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        day = datetime.now(ZoneInfo(tz)).date().isoformat()
+    tips = [_to_view(t) for t in _load_raw() if t.get("id")]
+    open_tips = [t for t in tips if t.date == day and not t.settled]
+    open_tips.sort(key=lambda t: t.when_label or t.date or "")
+    return open_tips[:limit]
 
 
 def get_tip(tip_id: str) -> TipView | None:

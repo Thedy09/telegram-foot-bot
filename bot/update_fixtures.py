@@ -30,6 +30,11 @@ import requests
 
 from espn_client import ESPN_HEADERS, normalize_espn_url, scoreboard_url
 
+try:
+    import odds as odds_mod
+except Exception:  # pragma: no cover
+    odds_mod = None
+
 log = logging.getLogger("foot-bot.update_fixtures")
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -317,7 +322,7 @@ def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | Non
         "detail": status_obj.get("description") or status_obj.get("name") or "",
     }
 
-    return {
+    parsed = {
         "id": str(event.get("id") or ""),
         "date": dt_local.strftime("%Y-%m-%d"),
         "time": dt_local.strftime("%H:%M"),
@@ -335,6 +340,11 @@ def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | Non
         "score_away": score_away,
         "status": status,
     }
+    if odds_mod is not None:
+        snap = odds_mod.snapshot_from_espn_competition(comp)
+        if snap:
+            parsed["odds_snapshot"] = snap
+    return parsed
 
 
 def _fetch_espn_range(
@@ -662,6 +672,15 @@ def update_fixtures(
     if dry_run:
         print(f"\n(dry-run) {len(matches)} match(s) non écrits.")
         return 0
+
+    if odds_mod is not None:
+        try:
+            odds_mod.ingest_snapshots(matches, persist=True)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Ingestion cotes ESPN ignorée : %s", e)
+    for m in matches:
+        m.pop("odds_snapshot", None)
+    data["matches"] = matches
 
     FIXTURES_PATH.write_text(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n",

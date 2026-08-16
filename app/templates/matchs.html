@@ -1,0 +1,55 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <header class="home-section__head" style="margin-bottom:1.25rem">
+    <h1>{{ page_h1 }}</h1>
+    <p>{{ page_intro }}</p>
+  </header>
+
+  <nav class="day-tabs" aria-label="Jour">
+    {% for d in days %}
+    <a class="day-tab{% if d.active %} is-active{% endif %}" href="{{ list_path }}?jour={{ d.iso }}{% if with_odds_only %}&cotes=1{% endif %}">{{ d.label }}</a>
+    {% endfor %}
+  </nav>
+
+  <p class="muted" style="margin:0.75rem 0 1.25rem">
+    {% if meta.has_1xbet_live %}
+    Cotes 1xBet via The Odds API (live cache). BetWinner : ouvre le lien partenaire pour la cote du moment.
+    {% else %}
+    Cotes affichées = source ESPN (indicatives, souvent DraftKings). Ce ne sont <strong>pas</strong> les cotes 1xBet / BetWinner.
+    Compare en live chez nos partenaires avant de miser.
+    {% endif %}
+    18+ · Jouer responsable.
+  </p>
+
+  {% if league_matches %}
+  <section>
+    <h2 class="matchs-h2">Championnats &amp; coupes</h2>
+    {% for m in league_matches %}
+    {% include "partials/match_card.html" %}
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if friendly_matches %}
+  <section style="margin-top:2rem">
+    <h2 class="matchs-h2">Matchs amicaux</h2>
+    {% for m in friendly_matches %}
+    {% include "partials/match_card.html" %}
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if not league_matches and not friendly_matches %}
+  <section class="panel">
+    <p class="muted" style="margin:0">Aucun match listé pour cette date. Reviens demain, ou suis les pronos sur Telegram.</p>
+  </section>
+  {% endif %}
+
+  <div class="cta-row" style="margin-top:2rem">
+    <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_1x }}">Voir la cote live · 1xBet</a>
+    <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_bw }}">Voir la cote live · BetWinner</a>
+    <a class="btn btn-ghost" href="{{ telegram }}">Pronos Telegram</a>
+  </div>
+</main>
+{% endblock %}

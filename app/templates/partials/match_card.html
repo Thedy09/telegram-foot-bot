@@ -1,0 +1,33 @@
+<article class="match-card">
+  <a class="match-card__link" href="/matchs/{{ m.id }}">
+    <div class="match-card__meta">
+      <span>{{ m.competition }}</span>
+      <span>{{ m.when_label }}</span>
+    </div>
+    <div class="match-card__teams">
+      <strong>{{ m.home }}</strong>
+      {% if m.score_label and m.kickoff_started %}
+      <span class="match-card__score">{{ m.score_home }}–{{ m.score_away }}</span>
+      {% else %}
+      <span class="muted">vs</span>
+      {% endif %}
+      <strong>{{ m.away }}</strong>
+    </div>
+    {% if m.display_book %}
+    <div class="odds-row" aria-label="Cotes 1X2">
+      <span><small>1</small> {{ m.display_book.home|odd }}</span>
+      <span><small>N</small> {{ m.display_book.draw|odd }}</span>
+      <span><small>2</small> {{ m.display_book.away|odd }}</span>
+    </div>
+    <p class="match-card__src muted">{{ m.display_book.label }}{% if not m.display_book.partner %} · indicative{% endif %}</p>
+    {% else %}
+    <p class="match-card__src muted">Cote non dispo ici — voir en live chez 1xBet / BetWinner</p>
+    {% endif %}
+    {% if m.tip_label %}
+    <p class="match-card__tip">Prono : {{ m.tip_label }}{% if m.tip_confidence %} · {{ m.tip_confidence }}{% endif %}</p>
+    {% endif %}
+    {% if m.stats_rows %}
+    <p class="match-card__src">Stats boxscore disponibles →</p>
+    {% endif %}
+  </a>
+</article>

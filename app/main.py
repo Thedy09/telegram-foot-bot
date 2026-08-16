@@ -33,6 +33,14 @@ from app.models.db import (
 from app.services.content_generator import week_key_for
 from app.services.content_store import get_file_post, list_file_posts
 from app.services.guides_store import get_guide, list_guides
+from app.services.matches_store import (
+    featured_today,
+    get_match,
+    list_matches,
+    nearby_days,
+    odds_meta,
+    today_local,
+)
 from app.services.media_queue import (
     generate_whatsapp_card,
     list_affiches,
@@ -40,11 +48,37 @@ from app.services.media_queue import (
     list_whatsapp,
     resolve_media,
 )
-from app.services.tips_store import get_tip, list_tips, results_stats
+from app.services.tips_store import get_tip, list_open_tips_for_day, list_tips, results_stats
 from app.services.weekly_campaign import run_weekly_campaign
 
 BASE_DIR = Path(__file__).resolve().parent
-templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+
+class _JinjaCompat(Jinja2Templates):
+    """Ancien appel `(name, context)` + nouvel appel `(request, name, context)`."""
+
+    def TemplateResponse(self, *args, **kwargs):  # type: ignore[override]
+        if args and isinstance(args[0], str):
+            name = args[0]
+            context = args[1] if len(args) > 1 else kwargs.pop("context", {}) or {}
+            request = context.get("request")
+            return super().TemplateResponse(request, name, context, **kwargs)
+        return super().TemplateResponse(*args, **kwargs)
+
+
+templates = _JinjaCompat(directory=str(BASE_DIR / "templates"))
+
+
+def _fmt_odd(value: object) -> str:
+    if value is None or value == "":
+        return "—"
+    try:
+        return f"{float(value):.2f}"
+    except (TypeError, ValueError):
+        return "—"
+
+
+templates.env.filters["odd"] = _fmt_odd
 
 app = FastAPI(title="Affiliate Growth Engine", version="1.1.0")
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "templates" / "static")), name="static")
@@ -186,6 +220,8 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
             url_1x=_track(settings, "1xbet", "seo-home", "hero"),
             url_bw=_track(settings, "betwinner", "seo-home", "hero"),
             stats=stats,
+            featured_matches=featured_today(4),
+            featured_tips=list_open_tips_for_day(limit=4),
         ),
     )
 
@@ -514,7 +550,7 @@ def resultats_detail(tip_id: str, request: Request, settings: Settings = Depends
         return HTMLResponse("Prono introuvable", status_code=404)
     base = _base(settings)
     title = f"{tip.home} vs {tip.away} — {tip.selection_label}"
-    status_label = "Validé ✅" if tip.won else ("Perdu" if (tip.result or tip.status) == "lost" else tip.status)
+    status_label = "Gagné" if tip.won else ("Perdu" if (tip.result or tip.status) == "lost" else tip.status)
     json_ld = json.dumps(
         {
             "@context": "https://schema.org",
@@ -540,6 +576,132 @@ def resultats_detail(tip_id: str, request: Request, settings: Settings = Depends
             status_label=status_label,
             url_1x=_track(settings, "1xbet", "resultats", tip.id[:40]),
             url_bw=_track(settings, "betwinner", "resultats", tip.id[:40]),
+        ),
+    )
+
+
+def _matchs_page(
+    request: Request,
+    settings: Settings,
+    *,
+    jour: str | None,
+    cotes: str | None,
+    list_path: str,
+    page_h1: str,
+    page_intro: str,
+    src: str,
+):
+    day = jour if jour and len(jour) == 10 else today_local()
+    if list_path == "/cotes" and cotes is None:
+        with_odds_only = True
+    else:
+        with_odds_only = (cotes or "") in {"1", "true", "oui"}
+    matches = list_matches(day=day, include_friendlies=True, with_odds_only=with_odds_only)
+    league = [m for m in matches if not m.is_friendly]
+    friendly = [m for m in matches if m.is_friendly]
+    meta = odds_meta()
+    base = _base(settings)
+    return templates.TemplateResponse(
+        "matchs.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{page_h1} | {settings.brand_name}",
+            meta_description=page_intro,
+            canonical=f"{base}{list_path}",
+            page_h1=page_h1,
+            page_intro=page_intro,
+            days=nearby_days(day),
+            league_matches=league,
+            friendly_matches=friendly,
+            meta=meta,
+            list_path=list_path,
+            with_odds_only=with_odds_only,
+            url_1x=_track(settings, "1xbet", src, "index"),
+            url_bw=_track(settings, "betwinner", src, "index"),
+        ),
+    )
+
+
+@app.get("/matchs", response_class=HTMLResponse)
+def matchs_index(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+    jour: str | None = None,
+    cotes: str | None = None,
+):
+    return _matchs_page(
+        request,
+        settings,
+        jour=jour,
+        cotes=cotes,
+        list_path="/matchs",
+        page_h1="Matchs du jour — stats & cotes",
+        page_intro=(
+            "Calendrier ESPN (heure Lomé), statistiques après match, "
+            "et cotes 1X2 quand la source les fournit. Compare en live sur 1xBet et BetWinner."
+        ),
+        src="matchs",
+    )
+
+
+@app.get("/cotes", response_class=HTMLResponse)
+def cotes_index(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+    jour: str | None = None,
+    cotes: str | None = None,
+):
+    return _matchs_page(
+        request,
+        settings,
+        jour=jour,
+        cotes=cotes,
+        list_path="/cotes",
+        page_h1="Cotes du jour",
+        page_intro=(
+            "Cotes 1X2 collectées (ESPN, et 1xBet si The Odds API est configurée). "
+            "Jamais inventées. Voir la cote live chez 1xBet et BetWinner avant de miser."
+        ),
+        src="cotes",
+    )
+
+
+@app.get("/matchs/{event_id}", response_class=HTMLResponse)
+def match_detail(event_id: str, request: Request, settings: Settings = Depends(get_settings)):
+    match = get_match(event_id)
+    if not match:
+        return HTMLResponse("Match introuvable", status_code=404)
+    base = _base(settings)
+    title = f"{match.home} vs {match.away}"
+    desc = (
+        f"{match.competition} · {match.when_label}. "
+        "Stats ESPN et cotes 1X2 (si disponibles), liens 1xBet & BetWinner."
+    )
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "SportsEvent",
+            "name": title,
+            "startDate": f"{match.date}T{match.time or '00:00'}",
+            "homeTeam": match.home,
+            "awayTeam": match.away,
+            "location": match.venue or "Stade",
+        },
+        ensure_ascii=False,
+    )
+    return templates.TemplateResponse(
+        "match_detail.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=f"{title} | {settings.brand_name}",
+            meta_description=desc,
+            canonical=f"{base}/matchs/{match.id}",
+            json_ld=json_ld,
+            match=match,
+            url_1x=_track(settings, "1xbet", "match", match.id[:40]),
+            url_bw=_track(settings, "betwinner", "match", match.id[:40]),
         ),
     )
 
@@ -665,6 +827,8 @@ def sitemap(settings: Settings = Depends(get_settings)):
         ("/landing", "0.85", "weekly"),
         ("/posts", "0.8", "daily"),
         ("/resultats", "0.9", "daily"),
+        ("/matchs", "0.9", "hourly"),
+        ("/cotes", "0.85", "hourly"),
         ("/jeu-responsable", "0.5", "monthly"),
         ("/conditions", "0.4", "monthly"),
         ("/contact", "0.4", "monthly"),
@@ -677,6 +841,9 @@ def sitemap(settings: Settings = Depends(get_settings)):
         urls.append((f"/posts/{p.slug}", "0.75", "weekly"))
     for t in list_tips(settled_only=True, limit=100):
         urls.append((f"/resultats/{t.id}", "0.7", "weekly"))
+    for m in list_matches(limit=40):
+        if m.id:
+            urls.append((f"/matchs/{m.id}", "0.65", "hourly"))
     today = datetime.utcnow().strftime("%Y-%m-%d")
     body = [
         '<?xml version="1.0" encoding="UTF-8"?>',

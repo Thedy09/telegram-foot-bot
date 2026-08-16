@@ -48,7 +48,10 @@ jobs:
             python update_fixtures.py --daily --dry-run
           else
             python update_fixtures.py --daily
+            python odds.py --refresh || echo "Cotes ESPN optionnelles — on continue."
           fi
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
 
       - name: Committer le calendrier si modifié
         if: ${{ github.event.inputs.mode != 'dry-run' }}
@@ -56,7 +59,7 @@ jobs:
         run: |
           git config user.name "foot-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add bot/fixtures.json bot/state/scraper_state.json
+          git add bot/fixtures.json bot/state/scraper_state.json bot/state/odds.json
           if git diff --cached --quiet; then
             echo "Calendrier inchangé — rien à committer."
           else

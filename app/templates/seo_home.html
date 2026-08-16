@@ -5,7 +5,7 @@
   <div class="home-hero__inner">
     <p class="home-kicker">Pronos · Bonus · Afrique &amp; monde</p>
     <h1 class="home-brand">{{ brand }}</h1>
-    <p class="home-tagline">Sport, casino et bonus — inscris-toi sur 1xBet ou BetWinner, recharge BetWinner avec Binance Pay sans frais, et suis les pronos du jour.</p>
+    <p class="home-tagline">Pronos, cotes et stats des grands championnats — inscription 1xBet ou BetWinner, code BetWinner, audience Afrique francophone.</p>
     <div class="home-cta">
       <a class="btn btn-gold" href="{{ url_1x }}">Ouvrir 1xBet</a>
       <a class="btn btn-gold-outline" href="{{ url_bw }}">Ouvrir BetWinner</a>
@@ -72,6 +72,42 @@
     </div>
     <p class="home-more"><a href="/guides">Tous les guides →</a></p>
   </section>
+
+  {% if featured_tips %}
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Pronos du jour</h2>
+      <p>Un marché par match, confiance prudente / moyenne / bonne — pas de « lock ».</p>
+    </header>
+    <div class="home-guides">
+      {% for t in featured_tips %}
+      <a href="/resultats/{{ t.id }}">
+        <strong>{{ t.home }} vs {{ t.away }}</strong>
+        <span>{{ t.selection_label }} · {{ t.confidence or 'prudente' }} · {{ t.competition }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="home-more"><a href="/resultats">Archives et résultats →</a></p>
+  </section>
+  {% endif %}
+
+  {% if featured_matches %}
+  <section class="home-section">
+    <header class="home-section__head">
+      <h2>Matchs du jour</h2>
+      <p>Stats après match, cotes collectées (jamais inventées), liens 1xBet &amp; BetWinner.</p>
+    </header>
+    <div class="home-guides">
+      {% for m in featured_matches %}
+      <a href="/matchs/{{ m.id }}">
+        <strong>{{ m.home }} vs {{ m.away }}</strong>
+        <span>{{ m.time }} · {{ m.competition }}{% if m.display_book %} · 1 {{ m.display_book.home|odd }}{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="home-more"><a href="/matchs">Tous les matchs &amp; cotes →</a></p>
+  </section>
+  {% endif %}
 
   <section class="home-section home-section--split">
     <div>

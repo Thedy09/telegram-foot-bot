@@ -20,6 +20,12 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from competitions import (
+    STATS_SLUGS,
+    is_friendly_source,
+    is_stats_source,
+    source_rank,
+)
 from espn_client import ESPN_HEADERS, summary_url
 
 try:
@@ -40,19 +46,7 @@ FIXTURES_PATH = BASE_DIR / "fixtures.json"
 TIPS_PATH = BASE_DIR / "state" / "tips.json"
 STATE_PATH = BASE_DIR / "state" / "match_stats.json"
 
-FRIENDLY_SLUGS = frozenset({"fifa.friendly", "club.friendly"})
-LEAGUE_SLUGS = frozenset(
-    {
-        "eng.1",
-        "esp.1",
-        "ita.1",
-        "ger.1",
-        "fra.1",
-        "uefa.champions",
-        "uefa.europa",
-        "caf.champions",
-    }
-)
+LEAGUE_SLUGS = STATS_SLUGS
 
 # Stats boxscore ESPN → clés FR (touches = throw-ins, souvent absent chez ESPN)
 STAT_ROWS: list[tuple[str, str, str, str]] = [
@@ -86,6 +80,15 @@ def _cfg() -> dict:
 
 def _ms_cfg() -> dict:
     return _cfg().get("match_stats", {})
+
+
+def _tg_caption(text: str) -> str:
+    try:
+        from generator import truncate_telegram_caption
+
+        return truncate_telegram_caption(text)
+    except Exception:
+        return (text or "")[:1024]
 
 
 def _tz() -> str:
@@ -140,13 +143,6 @@ def match_post_id(match: dict) -> str:
     raw = f"{match.get('date')}|{match.get('home')}|{match.get('away')}"
     safe = re.sub(r"[^a-zA-Z0-9_-]+", "-", raw).strip("-")[:80]
     return safe or f"stats-{int(datetime.utcnow().timestamp())}"
-
-
-def is_friendly_source(slug: str | None) -> bool:
-    s = (slug or "").strip().lower()
-    if s in FRIENDLY_SLUGS:
-        return True
-    return "friendly" in s or "amical" in s
 
 
 def _match_dt(m: dict) -> datetime | None:
@@ -239,23 +235,19 @@ def parse_match_stats(summary: dict) -> dict[str, Any] | None:
 
 
 def format_stats_block(home: str, away: str, match_stats: dict) -> list[str]:
-    """Bloc texte stats clubs + totaux pour légendes TG/FB."""
+    """Bloc texte stats clubs — lisible mobile, sans totaux « Σ — »."""
     rows = (match_stats or {}).get("rows") or []
     if not rows:
         return []
-    lines = [
-        "📈 Statistiques du match",
-        f"{home}  |  Total  |  {away}",
-    ]
+    lines = [f"{home} — {away}"]
     for row in rows:
-        h, a, t = row.get("home"), row.get("away"), row.get("total")
+        h, a = row.get("home"), row.get("away")
         if h is None and a is None:
             continue
         hv = "—" if h is None else h
         av = "—" if a is None else a
-        tv = "—" if t is None else t
         label = row.get("label", row.get("key", ""))
-        lines.append(f"{hv}  {label}  {av}  (Σ {tv})")
+        lines.append(f"{label} : {hv} – {av}")
     return lines
 
 
@@ -370,20 +362,20 @@ def _affiliate_tokens(campaign: str, *, for_facebook: bool) -> dict[str, str]:
 
 
 def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
-    """Légende FR stats (sans sélection prono) — 1xBet & BetWinner à égalité."""
+    """Légende FR stats (sans sélection prono) — factuelle, 1xBet & BetWinner."""
     tokens = _affiliate_tokens(payload.get("id") or "stats", for_facebook=for_facebook)
-    footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
+    footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
     when = payload.get("when_label") or when_label(payload)
     lines = [
-        "📊 Statistiques du match",
+        "Statistiques du match",
         "",
-        f"🏆 {payload.get('competition', '')}",
-        f"⚽️ {payload.get('home', '')} vs {payload.get('away', '')}",
-        f"🗓️ {when}",
+        f"{payload.get('competition', '')}",
+        f"{payload.get('home', '')} vs {payload.get('away', '')}",
+        when,
         "",
     ]
     if payload.get("score_label"):
-        lines += [f"📊 Score final : {payload['score_label']}", ""]
+        lines += [f"Score : {payload['score_label']}", ""]
     stats_lines = format_stats_block(
         payload.get("home", "Domicile"),
         payload.get("away", "Extérieur"),
@@ -392,17 +384,17 @@ def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
     if stats_lines:
         lines += stats_lines + [""]
     elif payload.get("score_label"):
-        lines += ["ℹ️ Boxscore ESPN indisponible pour ce match.", ""]
+        lines += ["Boxscore ESPN indisponible pour ce match.", ""]
     if for_facebook:
         tg = tokens.get("telegram_channel_url", "")
         if tg:
-            lines += [f"📲 Pronos gratuits : {tg}", ""]
-    c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
-    c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
+            lines += [f"Pronos du canal : {tg}", ""]
+    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
+    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
     code = payload.get("promo_code") or tokens.get("promo_code") or ""
     lines += [c1, c2]
     if code:
-        lines += ["", f"🎟 Code promo BetWinner : *{code}*"]
+        lines += ["", f"Code BetWinner : {code}"]
     lines += ["", footer]
     return "\n".join(lines)
 
@@ -488,21 +480,16 @@ def channels_already_posted(
 
 
 def _league_rank(slug: str | None) -> int:
-    s = (slug or "").strip()
-    order = (
-        "eng.1",
-        "esp.1",
-        "ita.1",
-        "ger.1",
-        "fra.1",
-        "uefa.champions",
-        "uefa.europa",
-        "caf.champions",
-    )
-    try:
-        return order.index(s)
-    except ValueError:
-        return 50 if is_friendly_source(s) else 20
+    return source_rank(slug)
+
+
+def tick_post_budget(cfg: dict | None = None, now: datetime | None = None) -> int:
+    """Plus de posts le week-end (journées chargées), sans spammer un tick."""
+    ms = cfg or _ms_cfg()
+    now = now or _now()
+    weekday = int(ms.get("max_posts_per_tick", 8))
+    weekend = int(ms.get("weekend_max_posts", 12))
+    return weekend if now.weekday() >= 5 else weekday
 
 
 def eligible_matches(
@@ -530,6 +517,8 @@ def eligible_matches(
         if date_s < min_date or date_s > today_s:
             continue
         slug = m.get("source") or ""
+        if not is_stats_source(slug):
+            continue
         if not post_friendlies and is_friendly_source(slug):
             continue
         st = m.get("status") or {}
@@ -582,6 +571,11 @@ def _upsert_state_post(posts: list[dict], payload: dict, **flags: Any) -> list[d
     }
     row["score_label"] = payload.get("score_label")
     row["has_boxscore"] = bool((payload.get("match_stats") or {}).get("rows"))
+    if payload.get("match_stats"):
+        row["match_stats"] = payload["match_stats"]
+    for key in ("score_home", "score_away", "home_logo", "away_logo", "time"):
+        if payload.get(key) not in (None, ""):
+            row[key] = payload[key]
     row.update(flags)
     if existing is None:
         posts.append(row)
@@ -603,7 +597,7 @@ def publish_finished_match_stats(
 
     share_tg = bool(ms.get("share_telegram", True))
     share_fb = bool(ms.get("share_facebook", True))
-    max_tick = int(ms.get("max_posts_per_tick", 5))
+    max_tick = tick_post_budget(ms)
     require_boxscore = bool(ms.get("require_boxscore", False))
 
     tips = _load_tips()
@@ -666,6 +660,8 @@ def publish_finished_match_stats(
             continue
 
         payload = _payload_from_match(match, summary)
+        posts = _upsert_state_post(posts, payload)
+        changed = True
         stats_path = None
         if payload.get("match_stats"):
             try:
@@ -678,7 +674,7 @@ def publish_finished_match_stats(
         if need_tg:
             ok_tg = False
             if stats_path is not None:
-                ok_tg = post_photo(stats_path, caption_tg[:1024])
+                ok_tg = post_photo(stats_path, _tg_caption(caption_tg))
             elif post_text is not None:
                 ok_tg = post_text(caption_tg)
             else:

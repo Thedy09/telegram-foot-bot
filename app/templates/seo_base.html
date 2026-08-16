@@ -57,9 +57,12 @@
   {% endif %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-  <nav class="nav nav--pro">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <nav class="nav nav--pro" aria-label="Navigation principale">
     <a class="brand" href="/">{{ brand }}</a>
     <div class="nav-links">
+      <a href="/matchs">Matchs</a>
+      <a href="/cotes">Cotes</a>
       <a href="/resultats">Résultats</a>
       <a href="/guides">Guides</a>
       <a href="/pays">Pays</a>
@@ -67,7 +70,9 @@
       <a href="{{ telegram|default('https://t.me/betandwin91') }}">Telegram</a>
     </div>
   </nav>
+  <div id="contenu">
   {% block content %}{% endblock %}
+  </div>
   <footer class="footer footer--pro">
     <div class="footer__row">
       <strong>{{ brand }}</strong>

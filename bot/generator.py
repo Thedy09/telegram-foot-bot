@@ -105,11 +105,10 @@ _VISION_MODELS = [
 # Brief par catégorie : guide le style du post sans figer le contenu.
 _BRIEFS = {
     "prono_du_jour": (
-        "Rédige un post Telegram de tipster (pas une pub criarde) : un pronostic foot "
-        f"sur les matchs du calendrier (ligues, UEFA, CAF, amicaux — contexte : {CURRENT_PHASE}). "
-        "Structure : affiche + compétition + horaire recopié + sélection + UN argument concret "
-        "+ confiance + mise 1% bankroll. Puis les deux liens. "
-        "Pousse à s'inscrire pour placer CE ticket, sans caps lock."
+        "Rédige un post Telegram d'acquisition, posé : PAS un nouveau pronostic. "
+        "Les sélections du jour viennent du moteur (tips.json), tu ne les inventes pas "
+        "et tu ne les contredis pas. Invite à lire les pronos du canal, ouvrir 1xBet "
+        "et BetWinner, mise 1 % de bankroll, 18+. Aucun % de confiance, pas de « lock »."
     ),
     "promo_joueur": (
         "Rédige un post Telegram d'acquisition, posé et concret : convaincre un nouveau "
@@ -149,8 +148,11 @@ _SYSTEM = (
     "le contient déjà. Préfère les matchs d'aujourd'hui. Horaires = heure de Lomé.\n"
     "\n"
     "Structure d'un prono : titre court → affiche → compétition → horaire → "
-    "sélection → un argument (stade, type de compétition, rythme) → confiance → "
-    "mise 1% bankroll → les deux liens.\n"
+    "sélection → un argument factuel (stade, domicile, type de compétition, cote "
+    "si elle est fournie) → confiance (uniquement prudente / moyenne / bonne, "
+    "jamais un pourcentage) → mise 1% bankroll → les deux liens.\n"
+    "Interdit : « victoire facile », « on gagne ce soir », « forme récente et "
+    "motivation », score exact, combiné.\n"
     "\n"
     "Chaque post DOIT contenir :\n"
     "1. Le lien 1xBet fourni (aussi important que BetWinner).\n"
@@ -174,6 +176,18 @@ _LEAK_RE = re.compile(
     r"follow style from earlier|the new request seems|"
     r"max(?:imum)? 4 emojis|80\s*(?:to|à|-)\s*130\s*(?:words|mots)|"
     r"consigne / du contexte|without comment nor quotes)"
+)
+
+# Certitude artificielle / copy vendeur — un tipster factuel n'écrit pas ça.
+_HYPE_RE = re.compile(
+    r"(?is)"
+    r"(confiance\s*:?\s*\d+\s*%|"
+    r"\d{2,3}\s*%\s*(?:de\s+)?confiance|"
+    r"victoire facile|"
+    r"écart technique(?:\s+net)?|"
+    r"forme récente et motivation|"
+    r"style offensif marqué|"
+    r"on gagne (?:ce soir|aujourd))"
 )
 
 _META_OPENINGS = (
@@ -201,6 +215,8 @@ def is_publishable_post(text: str) -> bool:
         return False
     if _LEAK_RE.search(body):
         return False
+    if _HYPE_RE.search(body):
+        return False
     head = body[:180].lstrip().lower()
     if head.startswith(_META_OPENINGS):
         return False
@@ -210,6 +226,54 @@ def is_publishable_post(text: str) -> bool:
         if lower_ratio > 0.985:
             return False
     return True
+
+
+TG_CAPTION_LIMIT = 1024
+_CTA_LINE_RE = re.compile(
+    r"(?i)^(👉\s*)?(1xbet|betwinner)\s*:|"
+    r"^code\s+betwinner|"
+    r"18\+|jouer responsable|jeu responsable"
+)
+
+
+def truncate_telegram_caption(text: str, limit: int = TG_CAPTION_LIMIT) -> str:
+    """Coupe une légende photo Telegram sans perdre CTA + 18+.
+
+    Telegram refuse au-delà de 1024 caractères. Un slice brut coupait souvent
+    au milieu d'un lien. On garde le bloc partenaire / jeu responsable intact.
+    """
+    body = (text or "").strip()
+    if len(body) <= limit:
+        return body
+    lines = body.split("\n")
+    footer_start: int | None = None
+    for i, line in enumerate(lines):
+        if _CTA_LINE_RE.search(line.strip()):
+            footer_start = i
+            break
+    if footer_start is None:
+        keep_tail = ""
+        for line in reversed(lines):
+            if "18+" in line or "responsable" in line.lower():
+                keep_tail = "\n\n" + line.strip()
+                break
+        room = max(0, limit - len(keep_tail) - 1)
+        return body[:room].rstrip() + "…" + keep_tail
+
+    footer = "\n".join(lines[footer_start:]).strip()
+    if len(footer) >= limit:
+        return footer[: max(0, limit - 1)] + "…"
+    sep = "\n\n"
+    room = limit - len(footer) - len(sep)
+    head = "\n".join(lines[:footer_start]).rstrip()
+    if len(head) <= room:
+        return f"{head}{sep}{footer}"
+    cut = head[: max(0, room - 1)].rstrip()
+    if "http" in cut:
+        last_nl = cut.rfind("\n")
+        if last_nl > room // 2:
+            cut = cut[:last_nl].rstrip()
+    return f"{cut}…{sep}{footer}"
 
 
 def generate_custom(context: str = "") -> str:
@@ -551,8 +615,19 @@ def upcoming_matches(window_hours: int = 72) -> list:
         chosen.sort(key=lambda x: x[0])
         return [m for _, m in chosen]
 
+    def _league_rank(m: dict) -> int:
+        try:
+            from competitions import source_rank
+
+            return source_rank(m.get("source"))
+        except Exception:
+            src = (m.get("source") or "").lower()
+            if "friendly" in src:
+                return 2
+            return 0 if src in {"eng.1", "esp.1", "ita.1", "ger.1", "fra.1"} else 1
+
     def _prefer_today(matches: list) -> list:
-        """Jour J d'abord — évite que l'IA ne parle que de « demain »."""
+        """Jour J d'abord, ligues avant amicaux."""
         today_m = []
         later = []
         for m in matches:
@@ -562,6 +637,8 @@ def upcoming_matches(window_hours: int = 72) -> list:
                 later.append(m)
                 continue
             (today_m if d == today else later).append(m)
+        today_m.sort(key=_league_rank)
+        later.sort(key=_league_rank)
         if today_m:
             return today_m + later[: max(0, 5 - len(today_m))]
         return matches[:5]
@@ -607,9 +684,20 @@ def _format_matches(matches: list) -> str:
 
 
 def generate_post(category: str) -> str:
-    """Génère un post pour la catégorie donnée. Lève une exception en cas d'échec."""
+    """Génère un post pour la catégorie donnée. Lève une exception en cas d'échec.
+
+    prono_du_jour / gros_match : jamais un 2e avis IA. Digest tips ou acquisition.
+    """
     if category in ("prono_du_jour", "gros_match"):
-        return _generate_match_post(category)
+        try:
+            import predictions as pred
+
+            digest = pred.build_daily_digest()
+            if digest:
+                return digest
+        except Exception as e:  # noqa: BLE001
+            log.info("Digest tips indisponible (%s) — acquisition, pas de prono IA.", e)
+        return _generate(_BRIEFS["promo_joueur"])
     brief = _BRIEFS.get(category, _BRIEFS["promo_joueur"])
     return _generate(brief)
 
@@ -682,55 +770,17 @@ def _simple_tip(m: dict) -> tuple[str, str]:
 
 
 def fixtures_fallback_post(category: str) -> str:
-    """Prono SANS IA, construit depuis le calendrier réel. Jamais de faux match."""
-    matches = upcoming_matches()
-    if not matches:
-        return ""
+    """Ne plus inventer de sélections : digest du moteur, sinon vide."""
+    del category
+    try:
+        import predictions as pred
 
-    footer = CONFIG.get("responsible_gambling_footer", "")
-    tokens = _promo_tokens(source="telegram", campaign=category)
-    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens['registration_link'])}"
-    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens['registration_link_secondary'])}"
-    code = tokens.get("promo_code") or CONFIG.get("promo_code", "")
-
-    if category == "gros_match":
-        m = matches[0]
-        tip, why = _simple_tip(m)
-        head = "Affiche à suivre"
-        lines = [
-            f"{m['home']} vs {m['away']}",
-            f"{m.get('stage', '')} · {_when_label(m)}",
-        ]
-        if m.get("venue"):
-            lines.append(str(m["venue"]))
-        lines += ["", f"Sélection : {tip}", f"Pourquoi : {why}", "Mise : 1 % de la bankroll"]
-    else:
-        head = "Pronos du jour"
-        lines = ["Horaires en heure de Lomé.", ""]
-        for m in matches[:3]:
-            tip, why = _simple_tip(m)
-            block = [
-                f"{m['home']} vs {m['away']}",
-                f"{m.get('stage', '')} · {_when_label(m)}",
-                f"Sélection : {tip}",
-                f"Pourquoi : {why}",
-            ]
-            lines.append("\n".join(block))
-            lines.append("")
-
-    parts = [
-        f"*{head}*",
-        "",
-        "\n".join(line for line in lines if line is not None).rstrip(),
-        "",
-        c1,
-        c2,
-    ]
-    if code:
-        parts.append(f"Code BetWinner : {code}")
-    if footer:
-        parts += ["", footer]
-    return "\n".join(parts)
+        text = pred.build_daily_digest()
+        if text:
+            return text
+    except Exception as e:  # noqa: BLE001
+        log.info("Repli digest tips KO (%s).", e)
+    return ""
 
 
 def _openrouter_headers(api_key: str) -> dict:

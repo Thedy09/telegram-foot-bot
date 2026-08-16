@@ -19,6 +19,7 @@ on:
           - test-gen
           - match-stats
           - match-stats-dry
+          - odds
 
 permissions:
   contents: write
@@ -64,6 +65,7 @@ jobs:
           APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
           PRIMARY_PARTNER: 1xbet
           USE_TRACKED_LINKS: ${{ secrets.USE_TRACKED_LINKS }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python bot.py --${{ github.event.inputs.action || 'tick' }}
 
       - name: Sauvegarder l'état des envois et le calendrier

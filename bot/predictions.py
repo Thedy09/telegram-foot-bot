@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import logging
-import random
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -28,6 +27,7 @@ try:
 except Exception:  # pragma: no cover
     affiliate_links = None
 
+from competitions import is_friendly_source, is_stats_source, source_rank
 from match_stats import fetch_espn_summary
 
 log = logging.getLogger("foot-bot.predictions")
@@ -110,66 +110,129 @@ def _already_tipped(tips: list[dict], match: dict) -> bool:
     return False
 
 
-def _pick_market(match: dict, rng: random.Random) -> dict:
-    """Choisit un marché simple et vérifiable sur le score final."""
-    home = match["home"]
-    stage = (match.get("stage") or "").lower()
-    # Amicaux / attaque → over ; ligues → 1X2 / BTTS
-    if "amical" in stage or "friendly" in stage:
-        pool = [
-            {
-                "market": "over_25",
-                "selection": "over_25",
-                "selection_label": "Plus de 2.5 buts",
-                "confidence": "moyenne",
-            },
-            {
-                "market": "btts",
-                "selection": "btts_yes",
-                "selection_label": "Les deux équipes marquent",
-                "confidence": "moyenne",
-            },
-            {
-                "market": "1x2",
-                "selection": "home",
-                "selection_label": f"Victoire {home}",
-                "confidence": "prudente",
-            },
-        ]
-    else:
-        pool = [
-            {
-                "market": "1x2",
-                "selection": "home",
-                "selection_label": f"Victoire {home}",
-                "confidence": "moyenne",
-            },
-            {
-                "market": "1x2",
-                "selection": "draw",
-                "selection_label": "Match nul",
-                "confidence": "prudente",
-            },
-            {
-                "market": "over_25",
-                "selection": "over_25",
-                "selection_label": "Plus de 2.5 buts",
-                "confidence": "moyenne",
-            },
-            {
-                "market": "btts",
-                "selection": "btts_yes",
-                "selection_label": "Les deux équipes marquent",
-                "confidence": "moyenne",
-            },
-            {
-                "market": "double_chance",
-                "selection": "home_or_draw",
-                "selection_label": f"Double chance 1X ({home} ou nul)",
-                "confidence": "bonne",
-            },
-        ]
-    return rng.choice(pool)
+_B_SIDE_RE = re.compile(
+    r"(?i)(?:^|\s|\()(u-?1[89]|u-?2[0-3]|ii|équipe\s*b)(?:\s|\)|$)|(?:\sB)$"
+)
+_CONFIDENCES = ("prudente", "moyenne", "bonne")
+
+
+def is_reserve_or_youth(match: dict) -> bool:
+    for side in (match.get("home") or "", match.get("away") or ""):
+        if _B_SIDE_RE.search(str(side).strip()):
+            return True
+    return False
+
+
+def _float_odd(value: Any) -> float | None:
+    try:
+        n = float(value)
+    except (TypeError, ValueError):
+        return None
+    return n if n > 1.0 else None
+
+
+def _odds_1x2(match: dict) -> tuple[float | None, float | None, float | None, str]:
+    """Cotes réelles du cache, jamais inventées. source = label book ou ''."""
+    eid = str(match.get("id") or match.get("event_id") or "").strip()
+    books: list[dict] = []
+    try:
+        import odds as odds_mod
+
+        if eid:
+            books = odds_mod.get_books_for_event(eid)
+    except Exception:
+        books = []
+    ordered = sorted(books, key=lambda b: (0 if b.get("partner") else 1))
+    for book in ordered:
+        home = _float_odd(book.get("home"))
+        draw = _float_odd(book.get("draw"))
+        away = _float_odd(book.get("away"))
+        if home or draw or away:
+            label = "1xBet" if book.get("partner") else str(book.get("label") or "ESPN")
+            return home, draw, away, label
+    return None, None, None, ""
+
+
+def _market(
+    market: str,
+    selection: str,
+    label: str,
+    confidence: str,
+    why_hint: str,
+) -> dict:
+    conf = confidence if confidence in _CONFIDENCES else "prudente"
+    return {
+        "market": market,
+        "selection": selection,
+        "selection_label": label,
+        "confidence": conf,
+        "why_hint": why_hint,
+    }
+
+
+def _pick_market(match: dict) -> dict | None:
+    """Un marché simple, ou None = SKIP. Confiance barème, jamais un %."""
+    pc = _pred_cfg()
+    home = match.get("home") or "Domicile"
+    away = match.get("away") or "Extérieur"
+    if is_reserve_or_youth(match):
+        return None
+    if is_friendly_source(match.get("source")) or "amical" in (match.get("stage") or "").lower():
+        if not pc.get("allow_friendlies", False):
+            return None
+        return _market("over_25", "over_25", "Plus de 2.5 buts", "prudente", "amical")
+    if not is_stats_source(match.get("source")):
+        return None
+
+    h, d, a, _src = _odds_1x2(match)
+    if h is None and a is None:
+        return _market(
+            "double_chance",
+            "home_or_draw",
+            f"Double chance 1X ({home} ou nul)",
+            "prudente",
+            "domicile",
+        )
+
+    h = h or 99.0
+    a = a or 99.0
+    d = d or 99.0
+    spread = abs(h - a)
+    open_game = spread < 0.35 and min(h, a) >= 2.35
+
+    if h <= 1.50 and h <= a and h <= d:
+        return _market(
+            "double_chance",
+            "home_or_draw",
+            f"Double chance 1X ({home} ou nul)",
+            "bonne",
+            "favori",
+        )
+    if h <= 1.85 and h <= a:
+        return _market(
+            "double_chance",
+            "home_or_draw",
+            f"Double chance 1X ({home} ou nul)",
+            "moyenne",
+            "favori",
+        )
+    if a <= 1.55 and a < h:
+        return _market("1x2", "away", f"Victoire {away}", "moyenne", "favori_ext")
+    if a <= 1.90 and a < h:
+        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente", "favori_ext")
+    if d <= 3.05 and d <= h and d <= a:
+        return _market("1x2", "draw", "Match nul", "prudente", "nul")
+    if open_game:
+        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente", "ouvert")
+    if h < a:
+        return _market(
+            "double_chance",
+            "home_or_draw",
+            f"Double chance 1X ({home} ou nul)",
+            "prudente",
+            "domicile",
+        )
+    return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente", "ouvert")
 
 
 _JOURS_FR = (
@@ -193,53 +256,69 @@ def _when_label(match: dict) -> str:
 
 
 def _format_stats_block(tip: dict) -> list[str]:
-    """Bloc texte stats clubs + totaux pour légendes TG/FB."""
+    """Bloc texte stats clubs — sans totaux « Σ — »."""
     ms = tip.get("match_stats") or {}
     rows = ms.get("rows") or []
     if not rows:
         return []
     home = tip.get("home", "Domicile")
     away = tip.get("away", "Extérieur")
-    lines = [
-        "Statistiques du match",
-        f"{home}  |  Total  |  {away}",
-    ]
+    lines = [f"{home} — {away}"]
     for row in rows:
-        h, a, t = row.get("home"), row.get("away"), row.get("total")
+        h, a = row.get("home"), row.get("away")
         if h is None and a is None:
             continue
         hv = "—" if h is None else h
         av = "—" if a is None else a
-        tv = "—" if t is None else t
         label = row.get("label", row.get("key", ""))
-        lines.append(f"{hv}  {label}  {av}  (Σ {tv})")
+        lines.append(f"{label} : {hv} – {av}")
     return lines
 
 
 def _why_line(tip: dict) -> str:
-    """Un argument court, lié au marché — pas de « forme récente » générique."""
-    market = tip.get("market") or ""
-    sel = tip.get("selection") or ""
+    """Argument factuel : domicile, type de compétition, cote si on l’a vraiment."""
+    hint = tip.get("why_hint") or ""
     home = tip.get("home") or "l’équipe à domicile"
     away = tip.get("away") or "l’adversaire"
-    comp = f"{tip.get('competition') or ''} {tip.get('source') or ''}".lower()
+    odds = tip.get("odds") if isinstance(tip.get("odds"), dict) else {}
+    h = _float_odd(odds.get("home"))
+    src = str(odds.get("source") or "")
+    cote = ""
+    if h and src:
+        cote = f" Cote 1 ({src}) : {h:.2f}."
+    elif h:
+        cote = f" Cote 1 indicative : {h:.2f}."
+    if hint == "amical":
+        return "Pourquoi : amical, incertitude élevée. On ne force pas un 1X2."
+    if hint == "favori":
+        return (
+            f"Pourquoi : {home} est le favori à domicile.{cote} "
+            "On joue le 1X, pas le score exact."
+        )
+    if hint == "favori_ext":
+        return f"Pourquoi : {away} est le favori à l’extérieur.{cote} Mise 1 %."
+    if hint == "nul":
+        return "Pourquoi : les cotes 1 et 2 sont proches. Nul, confiance prudente."
+    if hint == "ouvert":
+        return (
+            "Pourquoi : match ouvert (1 et 2 denses). BTTS, pas de vainqueur forcé."
+        )
+    if hint == "domicile":
+        return (
+            f"Pourquoi : {home} reçoit.{cote} Sans favori net, le 1X reste le plus honnête."
+        )
+    market = tip.get("market") or ""
+    sel = tip.get("selection") or ""
     if market == "over_25" or sel == "over_25":
-        if "amical" in comp or "friendly" in comp:
-            return (
-                f"Pourquoi : amical, rotations fréquentes — {home} et {away} "
-                "cherchent le rythme plus qu’un 0-0."
-            )
-        return f"Pourquoi : rythme offensif attendu. On joue le seuil de buts, pas le vainqueur."
+        return "Pourquoi : on joue le seuil de buts, pas le vainqueur. Mise 1 %."
     if market == "btts" or sel == "btts_yes":
-        return f"Pourquoi : les deux blocs devraient se projeter. BTTS reste plus lisible qu’un score exact."
+        return "Pourquoi : BTTS, plus lisible qu’un score exact. Mise 1 %."
     if market == "double_chance" or sel == "home_or_draw":
-        return f"Pourquoi : {home} a le contexte le plus favorable. Le 1X encaisse un match serré."
+        return f"Pourquoi : {home} reçoit. Le 1X encaisse un match serré."
     if sel == "draw":
-        return "Pourquoi : écart de niveau limité. On prend le nul plutôt qu’un favori trop court."
+        return "Pourquoi : écart limité sur les cotes. Nul, confiance prudente."
     if sel == "away":
-        return f"Pourquoi : {away} peut imposer son rythme à l’extérieur. Mise courte."
-    if market == "1x2" or sel == "home":
-        return f"Pourquoi : {home} a le match dans son camp (ou le statut). 1X2 simple, pas de combiné."
+        return f"Pourquoi : {away} est mieux coté à l’extérieur.{cote}"
     return "Pourquoi : un seul marché, mise 1 % de la bankroll."
 
 
@@ -259,7 +338,9 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
     )
     footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
     if tip.get("result") == "won":
-        status_line = "Prono validé — stats du match"
+        status_line = "Prono gagné — stats du match"
+    elif tip.get("result") == "lost":
+        status_line = "Prono perdu — stats du match"
     elif tip.get("match_stats") or tip.get("score_label"):
         status_line = "Résultat et statistiques"
     else:
@@ -298,6 +379,73 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
     return "\n".join(lines)
 
 
+def _tg_caption(text: str) -> str:
+    try:
+        from generator import truncate_telegram_caption
+
+        return truncate_telegram_caption(text)
+    except Exception:
+        return (text or "")[:1024]
+
+
+def public_tips_today() -> list[dict]:
+    """Tips du jour encore ouverts — source unique pour le créneau 09:00."""
+    today = _now().strftime("%Y-%m-%d")
+    open_tips = []
+    for tip in _load_tips():
+        if tip.get("date") != today:
+            continue
+        if tip.get("result") in {"won", "lost", "void"}:
+            continue
+        open_tips.append(tip)
+    open_tips.sort(key=lambda t: (t.get("time") or "99:99", t.get("home") or ""))
+    return open_tips
+
+
+def build_daily_digest(*, max_tips: int = 5) -> str:
+    """Relais des vrais tips du moteur. Vide si aucun — jamais un 2e avis."""
+    tips = public_tips_today()
+    if not tips:
+        return ""
+    tokens = (
+        affiliate_links.format_tokens(source="telegram", campaign="digest")
+        if affiliate_links is not None
+        else {
+            "cta_line_1": f"1xBet : {_cfg().get('registration_link', '')}",
+            "cta_line_2": (
+                f"BetWinner : "
+                f"{(_cfg().get('partners') or {}).get('betwinner', {}).get('registration_link', '')}"
+            ),
+            "promo_code": _cfg().get("promo_code", ""),
+        }
+    )
+    footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
+    c1 = tokens.get("cta_line_1") or ""
+    c2 = tokens.get("cta_line_2") or ""
+    code = tokens.get("promo_code") or ""
+    lines = [
+        "Pronos du jour",
+        "",
+        "Sélections du moteur — un marché par match, mise 1 % de la bankroll.",
+        "Horaires en heure de Lomé. Confiance : prudente / moyenne / bonne.",
+        "",
+    ]
+    for tip in tips[:max_tips]:
+        lines += [
+            f"{tip.get('home')} vs {tip.get('away')}",
+            f"{tip.get('competition')} · {_when_label(tip)}",
+            f"Sélection : {tip.get('selection_label')}",
+            f"Confiance : {tip.get('confidence')}",
+            tip.get("why") or _why_line(tip),
+            "",
+        ]
+    lines += [c1, c2]
+    if code:
+        lines += ["", f"Code BetWinner : {code}"]
+    lines += ["", footer]
+    return "\n".join(lines)
+
+
 def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
     """Matchs confirmés dans la fenêtre pré-match, pas encore tippés.
 
@@ -329,22 +477,29 @@ def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
     if same_day:
         out = same_day
 
-    # Priorité : jour J (déjà filtré) → premium → bientôt
-    premium = {"uefa.champions", "eng.1", "esp.1", "ita.1", "fra.1", "ger.1", "caf.champions"}
+    allow_friendlies = bool(pc.get("allow_friendlies", False))
+    leagues = [m for m in out if is_stats_source(m.get("source"))]
+    friendlies = [m for m in out if is_friendly_source(m.get("source"))]
+    if leagues:
+        out = leagues
+    elif allow_friendlies:
+        out = friendlies
+    else:
+        out = []
 
     def sort_key(m: dict):
         dt = _match_dt(m) or now
-        src = m.get("source", "")
-        return (0 if src in premium else 1, dt)
+        return (source_rank(m.get("source")), dt)
 
     out.sort(key=sort_key)
     return out
 
 
-def create_tip(match: dict) -> dict:
-    seed = f"{match.get('id')}|{match.get('date')}|{match.get('home')}"
-    rng = random.Random(int(hashlib_sha(seed), 16) % (2**32))
-    market = _pick_market(match, rng)
+def create_tip(match: dict) -> dict | None:
+    market = _pick_market(match)
+    if market is None:
+        return None
+    h, d, a, odds_src = _odds_1x2(match)
     partners = _cfg().get("partners") or {}
     tip = {
         "id": _tip_id(match, market["market"]),
@@ -364,6 +519,12 @@ def create_tip(match: dict) -> dict:
         "selection": market["selection"],
         "selection_label": market["selection_label"],
         "confidence": market["confidence"],
+        "why_hint": market.get("why_hint") or "",
+        "odds": (
+            {"home": h, "draw": d, "away": a, "source": odds_src}
+            if (h or d or a)
+            else None
+        ),
         "brand": _cfg().get("brand_name") or "BetandWin",
         "partners": ["1xBet", "BetWinner"],
         "promo_code": (
@@ -383,6 +544,7 @@ def create_tip(match: dict) -> dict:
         "facebook_posted_at": None,
         "created_at": _now().strftime("%Y-%m-%d %H:%M"),
     }
+    tip["why"] = _why_line(tip)
     return tip
 
 
@@ -478,17 +640,25 @@ def publish_new_tips(
     )
 
     published = []
-    for match in cands[:budget]:
+    for match in cands:
+        if len(published) >= budget:
+            break
         tip = create_tip(match)
+        if tip is None:
+            log.info(
+                "Match sauté (incertitude / hors périmètre) : %s vs %s",
+                match.get("home"),
+                match.get("away"),
+            )
+            continue
         tip["when_label"] = _when_label(tip)
         path = render_affiche(tip, won=False)
         caption = _build_caption(tip, for_facebook=False)
-        # Telegram caption max 1024
-        caption_tg = caption.replace("*", "")
+        caption_tg = _tg_caption(caption.replace("*", ""))
         ok = False
         if path is not None:
             tip["affiche_path"] = str(path)
-            ok = post_photo(path, caption_tg[:1024])
+            ok = post_photo(path, caption_tg)
         elif post_text is not None:
             ok = post_text(caption)
         if not ok:
@@ -581,9 +751,9 @@ def validate_and_promote(
             and post_photo is not None
             and not tip.get("telegram_stats_posted_at")
         ):
-            caption_tg = _build_caption(tip, for_facebook=False).replace("*", "")
+            caption_tg = _tg_caption(_build_caption(tip, for_facebook=False).replace("*", ""))
             try:
-                if post_photo(stats_path, caption_tg[:1024]):
+                if post_photo(stats_path, caption_tg):
                     tip["telegram_stats_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
                     log.info("Stats TG publiées : %s", tip["id"])
             except Exception as e:  # noqa: BLE001

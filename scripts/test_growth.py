@@ -41,6 +41,10 @@ def main() -> int:
     # 3) FastAPI routes
     from fastapi.testclient import TestClient
     from app.main import app
+    from app.services.matches_store import featured_today, list_matches
+
+    today_m = list_matches(limit=5)
+    print("matchs today:", len(today_m), "featured:", len(featured_today(4)))
 
     client = TestClient(app)
     for path in (
@@ -56,12 +60,27 @@ def main() -> int:
         "/posts",
         "/guides",
         "/pays",
+        "/matchs",
+        "/cotes",
     ):
         r = client.get(path, follow_redirects=False)
         if r.status_code >= 400:
             errors.append(f"{path} -> {r.status_code}")
         else:
             print("OK", path, r.status_code)
+
+    if today_m:
+        r = client.get(f"/matchs/{today_m[0].id}")
+        if r.status_code != 200:
+            errors.append(f"match detail {r.status_code}")
+        else:
+            print("OK /matchs/{id}")
+            if "1xBet" not in r.text or "BetWinner" not in r.text:
+                errors.append("match detail missing partner CTA")
+    else:
+        r = client.get("/matchs?jour=2099-01-01")
+        if r.status_code != 200:
+            errors.append(f"matchs empty day {r.status_code}")
 
     if tips:
         r = client.get(f"/resultats/{tips[0].id}")
@@ -71,7 +90,7 @@ def main() -> int:
             print("OK /resultats/{id}")
 
     sm = client.get("/sitemap.xml").text
-    for needle in ("/resultats", "/posts/", "/jeu-responsable", "/landing"):
+    for needle in ("/resultats", "/posts/", "/jeu-responsable", "/landing", "/matchs", "/cotes"):
         if needle not in sm:
             errors.append(f"sitemap missing {needle}")
     print("sitemap bytes", len(sm))

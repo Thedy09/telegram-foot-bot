@@ -17,6 +17,21 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.75rem;
+  z-index: 40;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.skip-link:focus { left: 1rem; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -405,6 +420,106 @@ th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-s
 }
 .badge.error { background: rgba(194, 59, 42, 0.15); color: var(--danger); }
 .badge.ready { background: rgba(15, 61, 46, 0.1); }
+
+.day-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+.day-tab {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 21, 28, 0.12);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.7);
+}
+.day-tab.is-active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.matchs-h2 {
+  font-size: 1.25rem;
+  margin: 0 0 0.85rem;
+}
+
+.match-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(18, 21, 28, 0.1);
+  border-radius: var(--radius);
+  margin-bottom: 0.75rem;
+}
+.match-card__link {
+  display: block;
+  text-decoration: none;
+  padding: 1.05rem 1.15rem;
+}
+.match-card:hover { border-color: rgba(201, 162, 39, 0.55); }
+.match-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+.match-card__teams {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.65rem;
+  font-size: 1.05rem;
+}
+.match-card__score {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.odds-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.odds-row span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.3rem;
+  border-radius: 10px;
+  background: rgba(201, 162, 39, 0.1);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.odds-row small {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.match-card__src { margin: 0.55rem 0 0; font-size: 0.85rem; }
+.match-card__tip {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pitch);
+}
+.match-hero h1 { margin: 0.2rem 0 0.5rem; }
+.match-final {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin: 0.35rem 0 1rem;
+  letter-spacing: -0.03em;
+}
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 1.5rem; }
 

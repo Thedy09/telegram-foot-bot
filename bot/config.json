@@ -50,6 +50,7 @@
     "busy_day_min_candidates": 8,
     "min_hours_before_kickoff": 1,
     "max_hours_before_kickoff": 20,
+    "allow_friendlies": false,
     "facebook_only_wins": true,
     "post_affiche_on_telegram": true,
     "share_stats_telegram": true,
@@ -71,7 +72,8 @@
     "share_telegram": true,
     "share_facebook": true,
     "post_friendlies": false,
-    "max_posts_per_tick": 5,
+    "max_posts_per_tick": 8,
+    "weekend_max_posts": 12,
     "minutes_after_kickoff": 105,
     "lookback_days": 1,
     "require_boxscore": false
@@ -123,25 +125,165 @@
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard"
       },
       {
+        "slug": "por.1",
+        "label": "Primeira Liga",
+        "tier": "league",
+        "priority": 6,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard"
+      },
+      {
+        "slug": "ned.1",
+        "label": "Eredivisie",
+        "tier": "league",
+        "priority": 7,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ned.1/scoreboard"
+      },
+      {
+        "slug": "bel.1",
+        "label": "Pro League Belgique",
+        "tier": "league",
+        "priority": 8,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/bel.1/scoreboard"
+      },
+      {
+        "slug": "tur.1",
+        "label": "Super Lig",
+        "tier": "league",
+        "priority": 9,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/tur.1/scoreboard"
+      },
+      {
+        "slug": "sco.1",
+        "label": "Scottish Premiership",
+        "tier": "league",
+        "priority": 10,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard"
+      },
+      {
+        "slug": "eng.2",
+        "label": "Championship",
+        "tier": "league",
+        "priority": 11,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.2/scoreboard"
+      },
+      {
+        "slug": "gre.1",
+        "label": "Super League Grèce",
+        "tier": "league",
+        "priority": 12,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/gre.1/scoreboard"
+      },
+      {
+        "slug": "sui.1",
+        "label": "Super League Suisse",
+        "tier": "league",
+        "priority": 13,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/sui.1/scoreboard"
+      },
+      {
+        "slug": "aut.1",
+        "label": "Bundesliga Autriche",
+        "tier": "league",
+        "priority": 14,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/aut.1/scoreboard"
+      },
+      {
         "slug": "uefa.champions",
         "label": "Ligue des Champions",
         "tier": "league",
-        "priority": 6,
+        "priority": 15,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard"
       },
       {
         "slug": "uefa.europa",
         "label": "Ligue Europa",
         "tier": "league",
-        "priority": 7,
+        "priority": 16,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard"
+      },
+      {
+        "slug": "uefa.europa.conf",
+        "label": "Ligue Conférence",
+        "tier": "league",
+        "priority": 17,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard"
       },
       {
         "slug": "caf.champions",
         "label": "CAF Champions League",
         "tier": "league",
-        "priority": 8,
+        "priority": 18,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.champions/scoreboard"
+      },
+      {
+        "slug": "eng.fa",
+        "label": "FA Cup",
+        "tier": "league",
+        "priority": 19,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard"
+      },
+      {
+        "slug": "eng.league_cup",
+        "label": "EFL Cup",
+        "tier": "league",
+        "priority": 20,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard"
+      },
+      {
+        "slug": "esp.copa_del_rey",
+        "label": "Copa del Rey",
+        "tier": "league",
+        "priority": 21,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard"
+      },
+      {
+        "slug": "ita.coppa_italia",
+        "label": "Coppa Italia",
+        "tier": "league",
+        "priority": 22,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/scoreboard"
+      },
+      {
+        "slug": "ger.dfb_pokal",
+        "label": "DFB-Pokal",
+        "tier": "league",
+        "priority": 23,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ger.dfb_pokal/scoreboard"
+      },
+      {
+        "slug": "fra.coupe_de_france",
+        "label": "Coupe de France",
+        "tier": "league",
+        "priority": 24,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fra.coupe_de_france/scoreboard"
+      },
+      {
+        "slug": "por.taca.portugal",
+        "label": "Taça de Portugal",
+        "tier": "league",
+        "priority": 25,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/por.taca.portugal/scoreboard"
+      },
+      {
+        "slug": "ned.cup",
+        "label": "KNVB Beker",
+        "tier": "league",
+        "priority": 26,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/ned.cup/scoreboard"
+      },
+      {
+        "slug": "sco.tennents",
+        "label": "Scottish Cup",
+        "tier": "league",
+        "priority": 27,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/sco.tennents/scoreboard"
+      },
+      {
+        "slug": "sco.cis",
+        "label": "Scottish League Cup",
+        "tier": "league",
+        "priority": 28,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/sco.cis/scoreboard"
       },
       {
         "slug": "fifa.friendly",
@@ -158,6 +300,14 @@
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
       }
     ]
+  },
+
+  "odds": {
+    "enabled": true,
+    "cache_minutes": 20,
+    "lookahead_days": 2,
+    "espn": true,
+    "odds_api": true
   },
 
   "schedule": [

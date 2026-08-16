@@ -10,6 +10,27 @@
     {% if tip.score_label %}
     <p><strong>Score :</strong> {{ tip.score_label }}</p>
     {% endif %}
+    {% if tip.match_stats and tip.match_stats.rows %}
+    <h2>Statistiques du match</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>{{ tip.home }}</th>
+          <th></th>
+          <th>{{ tip.away }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in tip.match_stats.rows %}
+        <tr>
+          <td>{{ row.home if row.home is not none else '—' }}</td>
+          <td class="muted">{{ row.label }}</td>
+          <td>{{ row.away if row.away is not none else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
     {% if tip.validated_at %}
     <p class="muted">Validé le {{ tip.validated_at }}</p>
     {% endif %}

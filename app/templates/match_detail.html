@@ -1,0 +1,100 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <p class="muted"><a href="/matchs?jour={{ match.date }}">← Matchs</a> · {{ match.competition }}</p>
+  <header class="match-hero">
+    <p class="muted">{{ match.when_label }}{% if match.venue %} · {{ match.venue }}{% endif %}</p>
+    <h1>{{ match.home }} vs {{ match.away }}</h1>
+    {% if match.score_label and match.kickoff_started %}
+    <p class="match-final">{{ match.score_home }} – {{ match.score_away }}</p>
+    {% elif match.status_state == 'in' %}
+    <p class="badge ready">En cours</p>
+    {% else %}
+    <p class="muted">Pas encore commencé (heure Lomé).</p>
+    {% endif %}
+  </header>
+
+  <section class="panel">
+    <h2>Cotes 1X2</h2>
+    {% if match.books %}
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>1 ({{ match.home }})</th>
+          <th>N</th>
+          <th>2 ({{ match.away }})</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in match.books %}
+        <tr>
+          <td>
+            {{ b.label }}
+            {% if b.partner %}<span class="badge">partenaire</span>{% else %}<span class="muted">indicative</span>{% endif %}
+          </td>
+          <td>{{ b.home|odd }}</td>
+          <td>{{ b.draw|odd }}</td>
+          <td>{{ b.away|odd }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% if not match.can_compare_partners %}
+    <p class="muted" style="margin-top:0.85rem">
+      Pas de comparatif 1xBet vs BetWinner ici : on n’affiche que des cotes réellement collectées.
+      {% if not match.has_partner_odds %}
+      Les chiffres ci-dessus viennent d’ESPN, pas de nos bookmakers partenaires.
+      {% endif %}
+      Ouvre les deux comptes pour comparer la cote live avant de valider.
+    </p>
+    {% endif %}
+    {% else %}
+    <p class="muted">Pas de cote ESPN pour ce match (fréquent en amical). Vérifie en live chez les partenaires.</p>
+    {% endif %}
+    <div class="cta-row" style="margin-top:1.1rem">
+      <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_1x }}">Cote live 1xBet</a>
+      <a class="btn btn-primary" rel="sponsored nofollow" href="{{ url_bw }}">Cote live BetWinner · {{ promo_code }}</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Statistiques</h2>
+    {% if match.stats_rows %}
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ match.home }}</th>
+          <th></th>
+          <th>{{ match.away }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in match.stats_rows %}
+        <tr>
+          <td>{{ row.home if row.home is not none else '—' }}</td>
+          <td class="muted">{{ row.label }}</td>
+          <td>{{ row.away if row.away is not none else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p class="muted" style="margin-top:0.75rem">Boxscore ESPN (après match).</p>
+    {% elif match.completed or match.status_state == 'post' %}
+    <p class="muted">Match terminé — boxscore ESPN pas encore en cache. Le bot le récupère après le coup de sifflet.</p>
+    {% else %}
+    <p class="muted">Les tirs, corners et possession s’affichent ici une fois le match terminé.</p>
+    {% endif %}
+  </section>
+
+  {% if match.tip_id %}
+  <p><a href="/resultats/{{ match.tip_id }}">Voir le prono BetandWin sur ce match →</a></p>
+  {% endif %}
+
+  <p class="muted" style="margin-top:2rem">18+ · Jouer responsable. Aucun gain n’est garanti. Les cotes bougent jusqu’au coup d’envoi.</p>
+</main>
+{% endblock %}

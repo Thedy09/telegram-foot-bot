@@ -80,6 +80,11 @@ except Exception:  # pragma: no cover
     match_stats_engine = None
 
 try:
+    import odds as odds_engine
+except Exception:  # pragma: no cover
+    odds_engine = None
+
+try:
     import affiche as affiche_mod
 except Exception:  # pragma: no cover
     affiche_mod = None
@@ -137,7 +142,18 @@ def _save_rotation(state: dict) -> None:
 
 
 def build_message(category: str) -> str:
-    """Génère un post via l'IA (matchs réels), ou retombe sur un repli sans match inventé."""
+    """Génère un post. Les pronos 09:00 relaient tips.json — jamais un 2e avis."""
+    if category in ("prono_du_jour", "gros_match"):
+        if predictions_engine is not None:
+            try:
+                digest = predictions_engine.build_daily_digest()
+                if digest:
+                    return digest
+            except Exception as e:  # noqa: BLE001
+                log.warning("Digest tips indisponible (%s)", e)
+        log.info("Pas de prono moteur aujourd'hui — post acquisition (pas de 2e avis).")
+        return _build_from_bank("promo_joueur")
+
     use_api = CONFIG.get("ai", {}).get("use_api", False)
     if use_api and generator is not None:
         try:
@@ -147,16 +163,6 @@ def build_message(category: str) -> str:
             log.warning("Post IA rejeté (consigne/qualité) — repli local [%s]", category)
         except Exception as e:
             log.warning("Génération IA indisponible (%s) — repli local", e)
-
-    # Repli pour les pronos : on construit depuis le VRAI calendrier (jamais un
-    # match inventé). Si aucun match exploitable, on retombe sur la banque.
-    if generator is not None and category in ("prono_du_jour", "gros_match"):
-        try:
-            text = generator.fixtures_fallback_post(category)
-            if text:
-                return text
-        except Exception as e:
-            log.warning("Repli calendrier indisponible (%s) — repli banque", e)
 
     return _build_from_bank(category)
 
@@ -272,7 +278,7 @@ def _post_photo(image_path: Path, caption: str) -> bool:
     if not image_path.exists():
         log.error("Image introuvable : %s", image_path)
         return False
-    data = {"chat_id": CONFIG["channel_id"], "caption": caption[:1024]}
+    data = {"chat_id": CONFIG["channel_id"], "caption": _tg_caption(caption)}
     try:
         with open(image_path, "rb") as img:
             r = requests.post(
@@ -301,9 +307,17 @@ def _caption_for(file_name: str) -> str:
 # Lignes CTA partenaires héritées du post Telegram (src=telegram) — à retirer
 # avant de réinjecter les CTAs trackés Facebook, sinon le post FB double les liens.
 _PARTNER_CTA_LINE_RE = re.compile(
-    r"^👉\s*(?:1xBet|BetWinner)\s*:.*$",
+    r"^(?:👉\s*)?(?:1xBet|BetWinner)\s*:.*$",
     re.MULTILINE | re.IGNORECASE,
 )
+_SRC_TELEGRAM_RE = re.compile(r"https?://\S*src=telegram\S*", re.IGNORECASE)
+_GRATUITS_LINE_RE = re.compile(r"^.*pronos\s+gratuits.*$", re.MULTILINE | re.IGNORECASE)
+
+
+def _tg_caption(text: str) -> str:
+    if generator is not None and hasattr(generator, "truncate_telegram_caption"):
+        return generator.truncate_telegram_caption(text)
+    return (text or "")[:1024]
 
 
 def _facebook_from_telegram(text: str) -> str:
@@ -318,6 +332,8 @@ def _facebook_from_telegram(text: str) -> str:
     # Retire les CTAs partenaires Telegram pour éviter le double affichage
     # (src=telegram puis src=facebook) observé sur les posts FB du jour.
     body = _PARTNER_CTA_LINE_RE.sub("", body)
+    body = _SRC_TELEGRAM_RE.sub("", body)
+    body = _GRATUITS_LINE_RE.sub("", body)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
 
     tokens = (
@@ -343,7 +359,7 @@ def _facebook_from_telegram(text: str) -> str:
     if funnel == "landing" and landing and landing not in body:
         body += f"\n\n🌐 Bonus & inscription : {landing}"
     if tg and tg not in body:
-        body += f"\n\n📲 Pronos GRATUITS sur Telegram : {tg}"
+        body += f"\n\nPronos du canal Telegram : {tg}"
     c1 = tokens.get("cta_line_1") or ""
     c2 = tokens.get("cta_line_2") or ""
     # Après nettoyage, on ajoute toujours les CTAs Facebook (tracking propre).
@@ -776,10 +792,13 @@ def _caption_for_user_photo(user_text: str, image_path: "Path | None" = None) ->
             log.warning("Génération IA indisponible (%s) — repli légende posée.", e)
         if user_text.strip():
             footer = CONFIG.get("responsible_gambling_footer", "")
-            parts = [user_text.strip()]
+            tokens = _affiliate_tokens("telegram", "photo")
+            c1 = tokens.get("cta_line_1") or ""
+            c2 = tokens.get("cta_line_2") or ""
+            parts = [user_text.strip(), "", c1, c2]
             if footer:
                 parts += ["", footer]
-            return "\n".join(parts)
+            return _tg_caption("\n".join(p for p in parts if p is not None))
         return _generic_promo_caption()
 
     footer = CONFIG.get("responsible_gambling_footer", "")
@@ -958,6 +977,20 @@ def _run_match_stats_pipeline(*, dry_run: bool = False) -> None:
         log.info("  • %s", line)
 
 
+def _run_odds_pipeline(*, force: bool = False) -> None:
+    """Cache cotes ESPN (+ The Odds API si ODDS_API_KEY) pour le site."""
+    if odds_engine is None:
+        log.warning("Module odds indisponible — cotes site ignorées.")
+        return
+    if not CONFIG.get("odds", {}).get("enabled", True):
+        return
+    try:
+        cache = odds_engine.refresh_odds(force=force, persist=True)
+        log.info("Cotes site : %s match(s) en cache.", len(cache.get("matches") or {}))
+    except Exception as e:  # noqa: BLE001
+        log.warning("Collecte cotes ignorée : %s", e)
+
+
 def _run_weekly_recap(*, force: bool = False) -> None:
     if recap_engine is None:
         log.warning("Module recap indisponible.")
@@ -1064,6 +1097,9 @@ def run_once() -> None:
     # 0a) Stats de CHAQUE match terminé (dédup vs pronos déjà postés)
     _run_match_stats_pipeline()
 
+    # 0a2) Cotes ESPN / Odds API → site /matchs
+    _run_odds_pipeline()
+
     # 0b) Dimanche soir : récap wins + vidéo TikTok
     _run_weekly_recap(force=False)
 
@@ -1119,6 +1155,7 @@ def main() -> None:
         if now_ts - last_pred >= 900:
             _run_predictions_pipeline()
             _run_match_stats_pipeline()
+            _run_odds_pipeline()
             last_pred = now_ts
         # 1) La campagne datée a la priorité tant qu'elle n'est pas terminée.
         run_campaign_tick(sent)
@@ -1177,6 +1214,11 @@ if __name__ == "__main__":
         "--match-stats-dry",
         action="store_true",
         help="Liste les matchs éligibles aux stats sans publier.",
+    )
+    parser.add_argument(
+        "--odds",
+        action="store_true",
+        help="Rafraîchit le cache cotes (ESPN + Odds API optionnelle) pour le site.",
     )
     parser.add_argument(
         "--test-affiche",
@@ -1284,6 +1326,8 @@ if __name__ == "__main__":
         _run_match_stats_pipeline(dry_run=True)
     elif args.match_stats:
         _run_match_stats_pipeline(dry_run=False)
+    elif args.odds:
+        _run_odds_pipeline(force=True)
     elif args.test_gen:
         test_generation()
     elif args.test_image:

@@ -96,6 +96,7 @@ class ParseStatsTests(unittest.TestCase):
         self.assertIn("Tirs", text)
         self.assertIn("Corners", text)
         self.assertIn("Arsenal", text)
+        self.assertNotIn("Σ", text)
 
 
 class CaptionTests(unittest.TestCase):
@@ -171,6 +172,11 @@ class EligibleTests(unittest.TestCase):
             "share_telegram": True,
             "share_facebook": True,
         }
+
+    def test_extra_league_included(self) -> None:
+        m = _match(source="tur.1", stage="Super Lig")
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
 
     def test_completed_league_included(self) -> None:
         cands = ms.eligible_matches(
@@ -273,6 +279,8 @@ class PublishDryRunTests(unittest.TestCase):
             state = json.loads(ms.STATE_PATH.read_text(encoding="utf-8"))
             self.assertEqual(len(state["posts"]), 1)
             self.assertTrue(state["posts"][0].get("telegram_posted_at"))
+            self.assertTrue(state["posts"][0].get("match_stats"))
+            self.assertTrue(state["posts"][0]["match_stats"].get("rows"))
             self.assertTrue(calls)
 
             result2 = ms.publish_finished_match_stats(
@@ -315,6 +323,33 @@ class ScraperWindowTests(unittest.TestCase):
         self.assertEqual(slugs[0], "eng.1")
         self.assertIn("club.friendly", slugs)
         self.assertGreater(slugs.index("club.friendly"), slugs.index("fra.1"))
+        for slug in (
+            "por.1",
+            "ned.1",
+            "bel.1",
+            "tur.1",
+            "sco.1",
+            "eng.2",
+            "gre.1",
+            "sui.1",
+            "aut.1",
+            "eng.fa",
+            "por.taca.portugal",
+            "ned.cup",
+            "sco.tennents",
+            "sco.cis",
+        ):
+            self.assertIn(slug, slugs)
+        self.assertLess(slugs.index("bel.1"), slugs.index("tur.1"))
+        self.assertLess(slugs.index("aut.1"), slugs.index("eng.fa"))
+        self.assertLess(slugs.index("eng.fa"), slugs.index("club.friendly"))
+
+    def test_tick_budget_weekend(self) -> None:
+        cfg = {"max_posts_per_tick": 8, "weekend_max_posts": 12}
+        fri = datetime(2026, 8, 14, 23, 0)  # vendredi
+        sat = datetime(2026, 8, 15, 23, 0)
+        self.assertEqual(ms.tick_post_budget(cfg, now=fri), 8)
+        self.assertEqual(ms.tick_post_budget(cfg, now=sat), 12)
 
 
 class ImportSmokeTests(unittest.TestCase):
