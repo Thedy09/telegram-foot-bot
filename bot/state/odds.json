@@ -1,0 +1,1373 @@
+{
+  "updated_at": "2026-08-16T17:45:04Z",
+  "sources": [
+    "espn",
+    "odds_api"
+  ],
+  "notes": [
+    "Cotes ESPN = provider du scoreboard (souvent DraftKings), indicatives.",
+    "1xBet réel seulement si The Odds API (onexbet) est configuré.",
+    "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
+  ],
+  "matches": {
+    "401882922": {
+      "event_id": "401882922",
+      "home": "Espanyol",
+      "away": "Levante",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.1,
+          "draw": 3.25,
+          "away": 3.75,
+          "over_25": 2.2,
+          "under_25": 1.69,
+          "totals_line": 2.5,
+          "over": 2.2,
+          "under": 1.69,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "esp.1"
+    },
+    "401882923": {
+      "event_id": "401882923",
+      "home": "Deportivo",
+      "away": "Elche",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.0,
+          "away": 3.5,
+          "over_25": 2.3,
+          "under_25": 1.62,
+          "totals_line": 2.5,
+          "over": 2.3,
+          "under": 1.62,
+          "updated_at": "2026-08-16T17:45:04Z"
+        },
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.43,
+          "draw": 3.15,
+          "away": 3.5,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "esp.1"
+    },
+    "401885481": {
+      "event_id": "401885481",
+      "home": "Arouca",
+      "away": "Moreirense",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.8,
+          "draw": 3.5,
+          "away": 4.6,
+          "over_25": 2.05,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 2.05,
+          "under": 1.71,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "por.1"
+    },
+    "401885478": {
+      "event_id": "401885478",
+      "home": "FC Famalicao",
+      "away": "Maritimo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.74,
+          "draw": 3.55,
+          "away": 4.9,
+          "over_25": 2.1,
+          "under_25": 1.69,
+          "totals_line": 2.5,
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "por.1"
+    },
+    "401885479": {
+      "event_id": "401885479",
+      "home": "Casa Pia",
+      "away": "Benfica",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 11.0,
+          "draw": 6.0,
+          "away": 1.22,
+          "over_25": 1.57,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.25,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "por.1"
+    },
+    "401879025": {
+      "event_id": "401879025",
+      "home": "KV Mechelen",
+      "away": "Standard Liege",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.9,
+          "draw": 3.2,
+          "away": 2.5,
+          "over_25": 2.1,
+          "under_25": 1.67,
+          "totals_line": 2.5,
+          "over": 2.1,
+          "under": 1.67,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "bel.1"
+    },
+    "401879024": {
+      "event_id": "401879024",
+      "home": "Lommel SK",
+      "away": "Royal Charleroi SC",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.1,
+          "draw": 3.9,
+          "away": 1.8,
+          "over_25": 1.62,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "bel.1"
+    },
+    "401888324": {
+      "event_id": "401888324",
+      "home": "Istanbul Basaksehir",
+      "away": "Kocaelispor",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.65,
+          "draw": 3.8,
+          "away": 5.5,
+          "over_25": 1.91,
+          "under_25": 1.83,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.83,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "tur.1"
+    },
+    "401888392": {
+      "event_id": "401888392",
+      "home": "Amed SFK",
+      "away": "Erzurum BB",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.35,
+          "away": 3.1,
+          "over_25": 1.83,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "tur.1"
+    },
+    "401888321": {
+      "event_id": "401888321",
+      "home": "Besiktas",
+      "away": "Eyupspor",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.36,
+          "draw": 5.0,
+          "away": 8.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.59,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "tur.1"
+    },
+    "401880329": {
+      "event_id": "401880329",
+      "home": "Cardiff City",
+      "away": "Wrexham",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.45,
+          "draw": 3.55,
+          "away": 2.8,
+          "over_25": 1.8,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "eng.2"
+    },
+    "401881804": {
+      "event_id": "401881804",
+      "home": "Rapid Vienna",
+      "away": "Grazer AK",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.5,
+          "draw": 4.3,
+          "away": 6.0,
+          "over_25": 1.74,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 2.0,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "aut.1"
+    },
+    "401881681": {
+      "event_id": "401881681",
+      "home": "Frosinone",
+      "away": "Juve Stabia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.43,
+          "draw": 4.6,
+          "away": 7.0,
+          "over_25": 1.67,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "ita.coppa_italia"
+    },
+    "401906734": {
+      "event_id": "401906734",
+      "home": "Genoa",
+      "away": "Ascoli",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.43,
+          "draw": 4.7,
+          "away": 7.0,
+          "over_25": 1.77,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "ita.coppa_italia"
+    },
+    "401881680": {
+      "event_id": "401881680",
+      "home": "Hellas Verona",
+      "away": "Virtus Entella",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.65,
+          "away": 4.7,
+          "over_25": 2.0,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.0,
+          "under": 1.74,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "ita.coppa_italia"
+    },
+    "401881679": {
+      "event_id": "401881679",
+      "home": "Lazio",
+      "away": "Mantova",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.29,
+          "draw": 5.5,
+          "away": 10.0,
+          "over_25": 1.65,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.15,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "ita.coppa_italia"
+    },
+    "401881678": {
+      "event_id": "401881678",
+      "home": "Pisa",
+      "away": "Empoli",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.87,
+          "draw": 3.55,
+          "away": 4.2,
+          "over_25": 2.05,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.05,
+          "under": 1.74,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "ita.coppa_italia"
+    },
+    "401881677": {
+      "event_id": "401881677",
+      "home": "Sassuolo",
+      "away": "Cesena",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.54,
+          "draw": 4.5,
+          "away": 5.5,
+          "over_25": 1.56,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.56,
+          "under": 2.35,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "ita.coppa_italia"
+    },
+    "401881676": {
+      "event_id": "401881676",
+      "home": "Cremonese",
+      "away": "Sampdoria",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.0,
+          "draw": 3.3,
+          "away": 3.7,
+          "over_25": 2.1,
+          "under_25": 1.65,
+          "totals_line": 2.5,
+          "over": 2.1,
+          "under": 1.65,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "ita.coppa_italia"
+    },
+    "401881675": {
+      "event_id": "401881675",
+      "home": "Palermo",
+      "away": "Lecce",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.3,
+          "away": 2.85,
+          "over_25": 1.95,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.74,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-17",
+      "source": "ita.coppa_italia"
+    },
+    "401901388": {
+      "event_id": "401901388",
+      "home": "Rangers",
+      "away": "St Mirren",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.26,
+          "draw": 5.5,
+          "away": 9.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.61,
+          "updated_at": "2026-08-16T17:45:04Z"
+        }
+      ],
+      "date": "2026-08-16",
+      "source": "sco.cis"
+    },
+    "401879301": {
+      "event_id": "401879301",
+      "home": "Arsenal",
+      "away": "Coventry City",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.21,
+          "draw": 8.0,
+          "away": 16.0,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-21",
+      "source": "eng.1"
+    },
+    "401879322": {
+      "event_id": "401879322",
+      "home": "Hull City",
+      "away": "Manchester United",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 8.2,
+          "draw": 4.88,
+          "away": 1.45,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "eng.1"
+    },
+    "401879300": {
+      "event_id": "401879300",
+      "home": "Everton",
+      "away": "Crystal Palace",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.25,
+          "draw": 3.52,
+          "away": 3.5,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "eng.1"
+    },
+    "401879299": {
+      "event_id": "401879299",
+      "home": "Ipswich Town",
+      "away": "Sunderland",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.82,
+          "draw": 3.43,
+          "away": 2.7,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "eng.1"
+    },
+    "401879298": {
+      "event_id": "401879298",
+      "home": "Nottingham Forest",
+      "away": "Leeds United",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.37,
+          "draw": 3.48,
+          "away": 3.27,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "eng.1"
+    },
+    "401879321": {
+      "event_id": "401879321",
+      "home": "Brentford",
+      "away": "Tottenham Hotspur",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.54,
+          "draw": 3.71,
+          "away": 2.84,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "eng.1"
+    },
+    "401879297": {
+      "event_id": "401879297",
+      "home": "Brighton & Hove Albion",
+      "away": "Aston Villa",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.33,
+          "draw": 3.76,
+          "away": 3.13,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "eng.1"
+    },
+    "401879320": {
+      "event_id": "401879320",
+      "home": "Manchester City",
+      "away": "AFC Bournemouth",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.48,
+          "draw": 5.28,
+          "away": 6.55,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "eng.1"
+    },
+    "401879319": {
+      "event_id": "401879319",
+      "home": "Newcastle United",
+      "away": "Liverpool",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 3.73,
+          "draw": 4.16,
+          "away": 1.97,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "eng.1"
+    },
+    "401879318": {
+      "event_id": "401879318",
+      "home": "Fulham",
+      "away": "Chelsea",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 3.48,
+          "draw": 3.86,
+          "away": 2.13,
+          "updated_at": "2026-08-16T17:44:10Z"
+        }
+      ],
+      "date": "2026-08-24",
+      "source": "eng.1"
+    },
+    "401882925": {
+      "event_id": "401882925",
+      "home": "Atlético Madrid",
+      "away": "Málaga",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.33,
+          "draw": 5.64,
+          "away": 11.4,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-19",
+      "source": "esp.1"
+    },
+    "401882908": {
+      "event_id": "401882908",
+      "home": "Rayo Vallecano",
+      "away": "Alavés",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.31,
+          "draw": 3.23,
+          "away": 3.67,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-20",
+      "source": "esp.1"
+    },
+    "401882914": {
+      "event_id": "401882914",
+      "home": "Real Betis",
+      "away": "Real Sociedad",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.18,
+          "draw": 3.54,
+          "away": 3.65,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-21",
+      "source": "esp.1"
+    },
+    "401882907": {
+      "event_id": "401882907",
+      "home": "Valencia",
+      "away": "Celta Vigo",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.21,
+          "draw": 3.5,
+          "away": 3.62,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "esp.1"
+    },
+    "401882912": {
+      "event_id": "401882912",
+      "home": "Espanyol",
+      "away": "Real Madrid",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 5.94,
+          "draw": 4.46,
+          "away": 1.6,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "esp.1"
+    },
+    "401882915": {
+      "event_id": "401882915",
+      "home": "Atlético Madrid",
+      "away": "Villarreal",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.93,
+          "draw": 3.8,
+          "away": 4.26,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "esp.1"
+    },
+    "401882911": {
+      "event_id": "401882911",
+      "home": "Getafe",
+      "away": "Racing Santander",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.06,
+          "draw": 3.13,
+          "away": 4.72,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "esp.1"
+    },
+    "401882913": {
+      "event_id": "401882913",
+      "home": "Elche",
+      "away": "Barcelona",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 9.85,
+          "draw": 5.94,
+          "away": 1.34,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "esp.1"
+    },
+    "401882909": {
+      "event_id": "401882909",
+      "home": "Osasuna",
+      "away": "Levante",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.86,
+          "draw": 3.79,
+          "away": 4.67,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-24",
+      "source": "esp.1"
+    },
+    "401882910": {
+      "event_id": "401882910",
+      "home": "Málaga",
+      "away": "Deportivo",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.64,
+          "draw": 3.17,
+          "away": 3.1,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-24",
+      "source": "esp.1"
+    },
+    "401882917": {
+      "event_id": "401882917",
+      "home": "Valencia",
+      "away": "Real Betis",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.79,
+          "draw": 3.4,
+          "away": 2.77,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-25",
+      "source": "esp.1"
+    },
+    "401882919": {
+      "event_id": "401882919",
+      "home": "Real Madrid",
+      "away": "Real Sociedad",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.43,
+          "draw": 5.23,
+          "away": 7.9,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-26",
+      "source": "esp.1"
+    },
+    "401882924": {
+      "event_id": "401882924",
+      "home": "Celta Vigo",
+      "away": "Osasuna",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.12,
+          "draw": 3.54,
+          "away": 3.81,
+          "updated_at": "2026-08-16T17:44:53Z"
+        }
+      ],
+      "date": "2026-08-27",
+      "source": "esp.1"
+    },
+    "401874745": {
+      "event_id": "401874745",
+      "home": "Udinese",
+      "away": "Como",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 4.86,
+          "draw": 3.72,
+          "away": 1.85,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "ita.1"
+    },
+    "401874747": {
+      "event_id": "401874747",
+      "home": "Parma",
+      "away": "Cagliari",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.65,
+          "draw": 3.12,
+          "away": 3.15,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "ita.1"
+    },
+    "401874929": {
+      "event_id": "401874929",
+      "home": "Genoa",
+      "away": "Napoli",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 5.16,
+          "draw": 3.42,
+          "away": 1.89,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "ita.1"
+    },
+    "401874930": {
+      "event_id": "401874930",
+      "home": "Frosinone",
+      "away": "Juventus",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 7.47,
+          "draw": 4.61,
+          "away": 1.5,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "ita.1"
+    },
+    "401874946": {
+      "event_id": "401874946",
+      "home": "Venezia",
+      "away": "Lecce",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.43,
+          "draw": 3.31,
+          "away": 3.31,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "ita.1"
+    },
+    "401874932": {
+      "event_id": "401874932",
+      "home": "Torino",
+      "away": "AC Milan",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 4.65,
+          "draw": 3.88,
+          "away": 1.84,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "ita.1"
+    },
+    "401874748": {
+      "event_id": "401874748",
+      "home": "Atalanta",
+      "away": "Sassuolo",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.58,
+          "draw": 4.5,
+          "away": 6.29,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "ita.1"
+    },
+    "401874927": {
+      "event_id": "401874927",
+      "home": "Bologna",
+      "away": "Lazio",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.25,
+          "draw": 3.35,
+          "away": 3.66,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-24",
+      "source": "ita.1"
+    },
+    "401874928": {
+      "event_id": "401874928",
+      "home": "AS Roma",
+      "away": "Fiorentina",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.63,
+          "draw": 4.25,
+          "away": 6.04,
+          "updated_at": "2026-08-16T17:44:35Z"
+        }
+      ],
+      "date": "2026-08-24",
+      "source": "ita.1"
+    },
+    "401884817": {
+      "event_id": "401884817",
+      "home": "Bayern Munich",
+      "away": "VfB Stuttgart",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.34,
+          "draw": 6.45,
+          "away": 8.7,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-28",
+      "source": "ger.1"
+    },
+    "401884809": {
+      "event_id": "401884809",
+      "home": "SV Elversberg",
+      "away": "Bayer Leverkusen",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 5.64,
+          "draw": 4.72,
+          "away": 1.6,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-29",
+      "source": "ger.1"
+    },
+    "401884815": {
+      "event_id": "401884815",
+      "home": "RB Leipzig",
+      "away": "Borussia Mönchengladbach",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.6,
+          "draw": 4.72,
+          "away": 5.64,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-29",
+      "source": "ger.1"
+    },
+    "401884811": {
+      "event_id": "401884811",
+      "home": "1. FC Union Berlin",
+      "away": "Eintracht Frankfurt",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.52,
+          "draw": 3.69,
+          "away": 2.88,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-29",
+      "source": "ger.1"
+    },
+    "401884812": {
+      "event_id": "401884812",
+      "home": "Mainz",
+      "away": "SC Paderborn 07",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.75,
+          "draw": 4.21,
+          "away": 4.87,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-29",
+      "source": "ger.1"
+    },
+    "401884814": {
+      "event_id": "401884814",
+      "home": "SC Freiburg",
+      "away": "Werder Bremen",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.09,
+          "draw": 3.7,
+          "away": 3.74,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-30",
+      "source": "ger.1"
+    },
+    "401884813": {
+      "event_id": "401884813",
+      "home": "FC Augsburg",
+      "away": "Schalke 04",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.25,
+          "draw": 3.86,
+          "away": 3.21,
+          "updated_at": "2026-08-16T17:43:10Z"
+        }
+      ],
+      "date": "2026-08-30",
+      "source": "ger.1"
+    },
+    "401876489": {
+      "event_id": "401876489",
+      "home": "Marseille",
+      "away": "Strasbourg",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.79,
+          "draw": 4.37,
+          "away": 4.4,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-21",
+      "source": "fra.1"
+    },
+    "401876490": {
+      "event_id": "401876490",
+      "home": "Lens",
+      "away": "AJ Auxerre",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 1.65,
+          "draw": 4.47,
+          "away": 5.43,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "fra.1"
+    },
+    "401876491": {
+      "event_id": "401876491",
+      "home": "Le Mans",
+      "away": "Brest",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.54,
+          "draw": 3.71,
+          "away": 2.84,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "fra.1"
+    },
+    "401876488": {
+      "event_id": "401876488",
+      "home": "Nice",
+      "away": "Lorient",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.15,
+          "draw": 3.77,
+          "away": 3.49,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "fra.1"
+    },
+    "401876486": {
+      "event_id": "401876486",
+      "home": "Toulouse",
+      "away": "Lyon",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 3.15,
+          "draw": 3.75,
+          "away": 2.32,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "fra.1"
+    },
+    "401876485": {
+      "event_id": "401876485",
+      "home": "Troyes",
+      "away": "Paris FC",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 2.85,
+          "draw": 3.8,
+          "away": 2.49,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-22",
+      "source": "fra.1"
+    },
+    "401876493": {
+      "event_id": "401876493",
+      "home": "Angers",
+      "away": "Lille",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 5.28,
+          "draw": 4.0,
+          "away": 1.74,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "fra.1"
+    },
+    "401876492": {
+      "event_id": "401876492",
+      "home": "Le Havre AC",
+      "away": "AS Monaco",
+      "books": [
+        {
+          "book": "onexbet",
+          "label": "1xBet",
+          "partner": true,
+          "home": 3.78,
+          "draw": 4.07,
+          "away": 1.98,
+          "updated_at": "2026-08-16T17:44:13Z"
+        }
+      ],
+      "date": "2026-08-23",
+      "source": "fra.1"
+    }
+  }
+}
