@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-16T13:31:25Z",
+  "updated_at": "2026-08-16T17:19:10Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -4009,16 +4009,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 2,
+      "score_label": "Racing Santander 2-2 Villarreal",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882920-2026-08-16-Racing-Santander-Villarreal-1x2_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882920-2026-08-16-Racing-Santander-Villarreal-1x2_win.png",
       "telegram_posted_at": "2026-08-16 01:16",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-16 01:15"
+      "facebook_posted_at": "2026-08-16 17:18",
+      "created_at": "2026-08-16 01:15",
+      "validated_at": "2026-08-16 17:18",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 3,
+          "corners": 6,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 41.4
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 7,
+          "corners": 10,
+          "fouls": 14,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 58.6
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 10,
+          "corners": 16,
+          "fouls": 28,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 12,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 7,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 14,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.4,
+            "away": 58.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882920-2026-08-16-Racing-Santander-Villarreal-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-08-16 17:18",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882920-2026-08-16-Racing-Santander-Villarreal-1x2_win.mp4"
     },
     {
       "id": "401882922-2026-08-16-Espanyol-Levante-over_25",
