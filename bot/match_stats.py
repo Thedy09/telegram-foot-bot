@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Stats boxscore ESPN pour CHAQUE match terminé (pas seulement les pronos).
 
-- Parse tirs, corners, fautes, cartons, possession…
-- Publie un post Telegram (+ Facebook si activé) après full-time
-- Dédup persistée dans state/match_stats.json
-- Ignore les matchs déjà couverts par le post résultat d'un prono
+- Uniquement le jour J local (timezone config, ex. Africa/Lome) : pas hier, pas demain
+- Boxscore ESPN obligatoire (tirs, corners…) : pas de post « score seul »
+- Un skip sans boxscore ne marque pas le match comme posté (réessai le même jour)
+- Dédup persistée dans state/match_stats.json (et vs tips déjà postés)
 """
 
 from __future__ import annotations
@@ -152,6 +152,30 @@ def _match_dt(m: dict) -> datetime | None:
         return datetime.strptime(f"{m['date']} {m['time']}", "%Y-%m-%d %H:%M")
     except ValueError:
         return None
+
+
+def is_local_today(match: dict, now: datetime | None = None) -> bool:
+    """True si la date locale du match (fixtures, TZ config) est le jour civil de `now`.
+
+    Les fixtures stockent déjà date/heure en timezone bot (Africa/Lome).
+    À 23h59 c'est encore aujourd'hui ; à 00h01 le match d'hier ne l'est plus.
+    """
+    now = now or _now()
+    date_s = str(match.get("date") or "").strip()
+    if not date_s:
+        return False
+    return date_s == now.date().isoformat()
+
+
+def has_boxscore(summary: dict | None) -> bool:
+    """True si le summary ESPN a des lignes de boxscore (tirs, corners, etc.)."""
+    if not isinstance(summary, dict):
+        return False
+    stats = summary.get("stats")
+    if not isinstance(stats, dict):
+        return False
+    rows = stats.get("rows")
+    return isinstance(rows, list) and len(rows) > 0
 
 
 def when_label(match: dict) -> str:
@@ -500,21 +524,21 @@ def eligible_matches(
     now: datetime | None = None,
     cfg: dict | None = None,
 ) -> list[dict]:
-    """Matchs terminés du jour (et lookback) encore à publier."""
+    """Matchs terminés du jour J local encore à publier.
+
+    Fenêtre = date locale du match == aujourd'hui (timezone config).
+    ``lookback_days`` est ignoré : pas les matchs d'hier, pas ceux de demain.
+    Un match en cours (``status.state == "in"``) n'est jamais éligible.
+    """
     ms = cfg or _ms_cfg()
     post_friendlies = bool(ms.get("post_friendlies", False))
-    lookback = int(ms.get("lookback_days", 1))
     minutes_after = int(ms.get("minutes_after_kickoff", 105))
     now = now or _now()
-    today = now.date()
-    min_date = (today - timedelta(days=lookback)).isoformat()
-    today_s = today.isoformat()
     out: list[dict] = []
     for m in matches:
         if m.get("tbd"):
             continue
-        date_s = str(m.get("date") or "")
-        if date_s < min_date or date_s > today_s:
+        if not is_local_today(m, now):
             continue
         slug = m.get("source") or ""
         if not is_stats_source(slug):
@@ -589,21 +613,24 @@ def publish_finished_match_stats(
     post_facebook: Callable[[str, Path | None], None] | None = None,
     dry_run: bool = False,
     fetch_summary: Callable[[dict], dict | None] | None = None,
+    cfg: dict | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Publie les stats des matchs terminés (un post par match, dédup)."""
-    ms = _ms_cfg()
+    """Publie les stats des matchs terminés du jour J (un post par match, dédup)."""
+    ms = cfg or _ms_cfg()
     if not ms.get("enabled", True):
         return {"posted_telegram": 0, "posted_facebook": 0, "skipped": "disabled"}
 
     share_tg = bool(ms.get("share_telegram", True))
     share_fb = bool(ms.get("share_facebook", True))
-    max_tick = tick_post_budget(ms)
-    require_boxscore = bool(ms.get("require_boxscore", False))
+    now = now or _now()
+    max_tick = tick_post_budget(ms, now=now)
+    require_boxscore = bool(ms.get("require_boxscore", True))
 
     tips = _load_tips()
     posts = _load_state()
     matches = _load_fixtures()
-    cands = eligible_matches(matches, tips=tips, posts=posts, cfg=ms)
+    cands = eligible_matches(matches, tips=tips, posts=posts, cfg=ms, now=now)
     fetch = fetch_summary or fetch_espn_summary
 
     result: dict[str, Any] = {
@@ -655,13 +682,16 @@ def publish_finished_match_stats(
             )
             continue
 
-        if require_boxscore and not summary.get("stats"):
+        if require_boxscore and not has_boxscore(summary):
             result["skipped_no_boxscore"] += 1
+            log.info(
+                "Stats : boxscore ESPN indisponible — on laisse pour plus tard — %s vs %s",
+                match.get("home"),
+                match.get("away"),
+            )
             continue
 
         payload = _payload_from_match(match, summary)
-        posts = _upsert_state_post(posts, payload)
-        changed = True
         stats_path = None
         if payload.get("match_stats"):
             try:
@@ -669,6 +699,7 @@ def publish_finished_match_stats(
             except Exception as e:  # noqa: BLE001
                 log.warning("Affiche stats non générée : %s", e)
 
+        posted_at = now.strftime("%Y-%m-%d %H:%M")
         caption_tg = build_stats_caption(payload, for_facebook=False).replace("*", "")
         ok_tg = True
         if need_tg:
@@ -684,7 +715,7 @@ def publish_finished_match_stats(
                 posts = _upsert_state_post(
                     posts,
                     payload,
-                    telegram_posted_at=_now().strftime("%Y-%m-%d %H:%M"),
+                    telegram_posted_at=posted_at,
                 )
                 changed = True
                 log.info("Stats TG : %s", payload["score_label"])
@@ -701,7 +732,7 @@ def publish_finished_match_stats(
                 posts = _upsert_state_post(
                     posts,
                     payload,
-                    facebook_posted_at=_now().strftime("%Y-%m-%d %H:%M"),
+                    facebook_posted_at=posted_at,
                 )
                 changed = True
                 log.info("Stats FB : %s", payload["score_label"])

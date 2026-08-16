@@ -75,8 +75,8 @@
     "max_posts_per_tick": 8,
     "weekend_max_posts": 12,
     "minutes_after_kickoff": 105,
-    "lookback_days": 1,
-    "require_boxscore": false
+    "lookback_days": 0,
+    "require_boxscore": true
   },
 
   "fixtures_scraper": {

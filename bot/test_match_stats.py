@@ -167,11 +167,40 @@ class EligibleTests(unittest.TestCase):
         self.now = datetime(2026, 8, 14, 23, 0)
         self.cfg = {
             "post_friendlies": False,
-            "lookback_days": 1,
+            "lookback_days": 0,
+            "require_boxscore": True,
             "minutes_after_kickoff": 105,
             "share_telegram": True,
             "share_facebook": True,
         }
+
+    def test_yesterday_not_eligible(self) -> None:
+        m = _match(date="2026-08-13", time="20:00")
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
+    def test_yesterday_not_eligible_even_with_lookback_cfg(self) -> None:
+        cfg = {**self.cfg, "lookback_days": 1}
+        m = _match(date="2026-08-13", time="20:00")
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=cfg)
+        self.assertEqual(cands, [])
+
+    def test_tomorrow_not_eligible(self) -> None:
+        m = _match(date="2026-08-15", time="18:00")
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
+    def test_late_tick_today_still_eligible(self) -> None:
+        m = _match(date="2026-08-14", time="20:00")
+        now = datetime(2026, 8, 14, 23, 50)
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
+
+    def test_after_midnight_yesterday_not_eligible(self) -> None:
+        m = _match(date="2026-08-14", time="20:00")
+        now = datetime(2026, 8, 15, 0, 1)
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=self.cfg)
+        self.assertEqual(cands, [])
 
     def test_extra_league_included(self) -> None:
         m = _match(source="tur.1", stage="Super Lig")
@@ -239,7 +268,185 @@ class EligibleTests(unittest.TestCase):
         self.assertEqual(cands[0]["source"], "eng.1")
 
 
+class BoxscoreGateTests(unittest.TestCase):
+    def test_has_boxscore_requires_rows(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        self.assertTrue(ms.has_boxscore({"score_home": 1, "score_away": 0, "stats": parsed}))
+        self.assertFalse(ms.has_boxscore({"score_home": 1, "score_away": 0, "stats": None}))
+        self.assertFalse(ms.has_boxscore({"score_home": 1, "score_away": 0, "stats": {"rows": []}}))
+        self.assertFalse(ms.has_boxscore(None))
+
+    def test_is_local_today_midnight(self) -> None:
+        match = _match(date="2026-08-14")
+        self.assertTrue(ms.is_local_today(match, datetime(2026, 8, 14, 23, 59)))
+        self.assertFalse(ms.is_local_today(match, datetime(2026, 8, 15, 0, 1)))
+        self.assertFalse(ms.is_local_today(_match(date=""), datetime(2026, 8, 14, 12, 0)))
+
+
+_PUBLISH_CFG = {
+    "enabled": True,
+    "post_friendlies": False,
+    "lookback_days": 0,
+    "require_boxscore": True,
+    "minutes_after_kickoff": 105,
+    "share_telegram": True,
+    "share_facebook": True,
+    "max_posts_per_tick": 8,
+    "weekend_max_posts": 12,
+}
+
+
 class PublishDryRunTests(unittest.TestCase):
+    def _run_isolated(
+        self,
+        *,
+        fixture_match: dict,
+        fetch_fn,
+        now: datetime,
+    ) -> tuple[dict, dict | None, list[str]]:
+        tmp = Path(tempfile.mkdtemp())
+        old_state = ms.STATE_PATH
+        old_fix = ms.FIXTURES_PATH
+        old_tips = ms.TIPS_PATH
+        old_affiche = ms.affiche_mod
+        calls: list[str] = []
+        try:
+            ms.affiche_mod = None
+            ms.STATE_PATH = tmp / "match_stats.json"
+            ms.FIXTURES_PATH = tmp / "fixtures.json"
+            ms.TIPS_PATH = tmp / "tips.json"
+            ms.FIXTURES_PATH.write_text(
+                json.dumps({"matches": [fixture_match]}),
+                encoding="utf-8",
+            )
+            ms.TIPS_PATH.write_text(json.dumps({"tips": []}), encoding="utf-8")
+
+            result = ms.publish_finished_match_stats(
+                post_photo=lambda *_a, **_k: calls.append("photo") or True,
+                post_text=lambda t: calls.append("text") or True,
+                post_facebook=lambda c, p: calls.append("fb"),
+                dry_run=False,
+                fetch_summary=fetch_fn,
+                cfg=_PUBLISH_CFG,
+                now=now,
+            )
+            state = None
+            if ms.STATE_PATH.exists():
+                state = json.loads(ms.STATE_PATH.read_text(encoding="utf-8"))
+            return result, state, calls
+        finally:
+            ms.STATE_PATH = old_state
+            ms.FIXTURES_PATH = old_fix
+            ms.TIPS_PATH = old_tips
+            ms.affiche_mod = old_affiche
+
+    def test_yesterday_match_not_published(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        now = datetime(2026, 8, 15, 0, 1)
+        result, state, calls = self._run_isolated(
+            fixture_match=_match(date="2026-08-14", time="20:00"),
+            fetch_fn=lambda _m: {"score_home": 2, "score_away": 1, "stats": parsed},
+            now=now,
+        )
+        self.assertEqual(result["candidates"], 0)
+        self.assertEqual(result["posted_telegram"], 0)
+        self.assertFalse(calls)
+        self.assertTrue(state is None or not (state.get("posts") or []))
+
+    def test_today_without_boxscore_not_posted(self) -> None:
+        now = datetime(2026, 8, 14, 23, 0)
+        result, state, calls = self._run_isolated(
+            fixture_match=_match(date="2026-08-14", time="20:00"),
+            fetch_fn=lambda _m: {"score_home": 2, "score_away": 1, "stats": None},
+            now=now,
+        )
+        self.assertEqual(result["posted_telegram"], 0)
+        self.assertEqual(result["posted_facebook"], 0)
+        self.assertEqual(result["skipped_no_boxscore"], 1)
+        self.assertFalse(calls)
+        self.assertTrue(state is None or not (state.get("posts") or []))
+
+    def test_today_empty_boxscore_rows_not_marked_posted(self) -> None:
+        now = datetime(2026, 8, 14, 23, 0)
+        result, state, _calls = self._run_isolated(
+            fixture_match=_match(date="2026-08-14", time="20:00"),
+            fetch_fn=lambda _m: {
+                "score_home": 1,
+                "score_away": 0,
+                "stats": {"home": {}, "away": {}, "totals": {}, "rows": []},
+            },
+            now=now,
+        )
+        self.assertEqual(result["skipped_no_boxscore"], 1)
+        self.assertTrue(state is None or not (state.get("posts") or []))
+
+    def test_today_with_boxscore_is_posted(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        now = datetime(2026, 8, 14, 23, 0)
+        result, state, calls = self._run_isolated(
+            fixture_match=_match(date="2026-08-14", time="20:00"),
+            fetch_fn=lambda _m: {"score_home": 2, "score_away": 1, "stats": parsed},
+            now=now,
+        )
+        self.assertEqual(result["posted_telegram"], 1)
+        self.assertTrue(calls)
+        assert state is not None
+        self.assertEqual(len(state["posts"]), 1)
+        self.assertTrue(state["posts"][0].get("telegram_posted_at"))
+        self.assertTrue(state["posts"][0].get("match_stats"))
+
+    def test_skip_without_boxscore_can_retry_same_day(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        now = datetime(2026, 8, 14, 23, 0)
+        match = _match(date="2026-08-14", time="20:00")
+        tmp = Path(tempfile.mkdtemp())
+        old_state = ms.STATE_PATH
+        old_fix = ms.FIXTURES_PATH
+        old_tips = ms.TIPS_PATH
+        old_affiche = ms.affiche_mod
+        try:
+            ms.affiche_mod = None
+            ms.STATE_PATH = tmp / "match_stats.json"
+            ms.FIXTURES_PATH = tmp / "fixtures.json"
+            ms.TIPS_PATH = tmp / "tips.json"
+            ms.FIXTURES_PATH.write_text(
+                json.dumps({"matches": [match]}),
+                encoding="utf-8",
+            )
+            ms.TIPS_PATH.write_text(json.dumps({"tips": []}), encoding="utf-8")
+
+            result1 = ms.publish_finished_match_stats(
+                post_photo=lambda *_a, **_k: True,
+                post_text=lambda _t: True,
+                post_facebook=lambda _c, _p: None,
+                dry_run=False,
+                fetch_summary=lambda _m: {"score_home": 2, "score_away": 1, "stats": None},
+                cfg=_PUBLISH_CFG,
+                now=now,
+            )
+            self.assertEqual(result1["skipped_no_boxscore"], 1)
+            self.assertEqual(result1["posted_telegram"], 0)
+            self.assertFalse(ms.STATE_PATH.exists())
+
+            result2 = ms.publish_finished_match_stats(
+                post_photo=lambda *_a, **_k: True,
+                post_text=lambda _t: True,
+                post_facebook=lambda _c, _p: None,
+                dry_run=False,
+                fetch_summary=lambda _m: {"score_home": 2, "score_away": 1, "stats": parsed},
+                cfg=_PUBLISH_CFG,
+                now=now,
+            )
+            self.assertEqual(result2["posted_telegram"], 1)
+            self.assertTrue(ms.STATE_PATH.exists())
+            state = json.loads(ms.STATE_PATH.read_text(encoding="utf-8"))
+            self.assertTrue(state["posts"][0].get("telegram_posted_at"))
+        finally:
+            ms.STATE_PATH = old_state
+            ms.FIXTURES_PATH = old_fix
+            ms.TIPS_PATH = old_tips
+            ms.affiche_mod = old_affiche
+
     def test_publish_mocked_no_network_writes_state(self) -> None:
         parsed = ms.parse_match_stats(ESPN_SUMMARY)
         tmp = Path(tempfile.mkdtemp())
