@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-17T15:24:31Z",
+  "last_updated": "2026-08-17T18:19:40Z",
   "last_daily_scan": "2026-08-17",
   "current_phase": "Coppa Italia — Pisa vs Empoli",
-  "matches_confirmed": 421,
+  "matches_confirmed": 425,
   "matches_today": 9,
   "window_start": "2026-08-15",
   "window_end": "2026-08-31",
@@ -1771,12 +1771,12 @@
       "venue": "Pisa / Arena Garibaldi - Stadio Romeo Anconetani",
       "tbd": false,
       "source": "ita.coppa_italia",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1793,12 +1793,12 @@
       "venue": "Reggio Emilia / Mapei Stadium",
       "tbd": false,
       "source": "ita.coppa_italia",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2000,6 +2000,28 @@
       }
     },
     {
+      "id": "401911787",
+      "date": "2026-08-18",
+      "time": "16:00",
+      "home": "ES Setif",
+      "away": "CA Batna",
+      "home_team_id": "8525",
+      "away_team_id": "133258",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8525.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133258.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401911291",
       "date": "2026-08-18",
       "time": "17:00",
@@ -2055,6 +2077,50 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png",
       "stage": "Match amical clubs",
       "venue": "Getränke Hoffmann Stadion",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401911788",
+      "date": "2026-08-18",
+      "time": "17:30",
+      "home": "Mutilvera",
+      "away": "Peña Sport",
+      "home_team_id": "19292",
+      "away_team_id": "7041",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19292.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7041.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401911784",
+      "date": "2026-08-19",
+      "time": "08:00",
+      "home": "Barcelona B",
+      "away": "CE Europa",
+      "home_team_id": "5462",
+      "away_team_id": "21290",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5462.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21290.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -2352,6 +2418,28 @@
       }
     },
     {
+      "id": "401911789",
+      "date": "2026-08-20",
+      "time": "11:00",
+      "home": "XUAN THIEN PHÚ THO",
+      "away": "Hung Yen",
+      "home_team_id": "133233",
+      "away_team_id": "133153",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133233.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133153.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401906451",
       "date": "2026-08-20",
       "time": "18:00",
@@ -2428,7 +2516,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131787.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
       "stage": "DFB-Pokal",
-      "venue": "Lieu à confirmer",
+      "venue": "Grotenburg-Stadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
@@ -2758,7 +2846,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3849.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
       "stage": "DFB-Pokal",
-      "venue": "Lieu à confirmer",
+      "venue": "Aue / Erzgebirgsstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
@@ -2824,7 +2912,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3308.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
       "stage": "DFB-Pokal",
-      "venue": "Lieu à confirmer",
+      "venue": "Duisburg / SCHAUINSLAND-REISEN-ARENA",
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
@@ -6664,6 +6752,50 @@
       }
     },
     {
+      "id": "401906011",
+      "date": "2026-08-29",
+      "time": "16:00",
+      "home": "Clube Olimpico do Montijo",
+      "away": "Atlético CP",
+      "home_team_id": "132839",
+      "away_team_id": "22051",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132839.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22051.png",
+      "stage": "Taça de Portugal",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909815",
+      "date": "2026-08-29",
+      "time": "16:00",
+      "home": "Serpa",
+      "away": "Clube Recreativo O Grandolense",
+      "home_team_id": "21617",
+      "away_team_id": "132843",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21617.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132843.png",
+      "stage": "Taça de Portugal",
+      "venue": "Serpa / Campo Sintético Complexo Desportivo Manuel Baião",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401879013",
       "date": "2026-08-29",
       "time": "16:15",
@@ -7249,6 +7381,28 @@
       "venue": "Zwolle / MAC³PARK Stadion",
       "tbd": false,
       "source": "ned.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906004",
+      "date": "2026-08-29",
+      "time": "19:00",
+      "home": "Paços de Ferreira",
+      "away": "Fafe",
+      "home_team_id": "3713",
+      "away_team_id": "21616",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3713.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21616.png",
+      "stage": "Taça de Portugal",
+      "venue": "Pacos de Ferreira / Estádio Capital do Móvel",
+      "tbd": false,
+      "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -8094,28 +8248,6 @@
       }
     },
     {
-      "id": "401906011",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Clube Olimpico do Montijo",
-      "away": "Atlético CP",
-      "home_team_id": "132839",
-      "away_team_id": "22051",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132839.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22051.png",
-      "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401909611",
       "date": "2026-08-30",
       "time": "16:00",
@@ -8468,28 +8600,6 @@
       }
     },
     {
-      "id": "401906004",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Paços de Ferreira",
-      "away": "Fafe",
-      "home_team_id": "3713",
-      "away_team_id": "21616",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3713.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21616.png",
-      "stage": "Taça de Portugal",
-      "venue": "Pacos de Ferreira / Estádio Capital do Móvel",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906009",
       "date": "2026-08-30",
       "time": "16:00",
@@ -8545,6 +8655,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22063.png",
       "stage": "Taça de Portugal",
       "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909660",
+      "date": "2026-08-30",
+      "time": "16:00",
+      "home": "SOCIEDADE UNIÃO 1 DE DEZEMBRO",
+      "away": "Real Sport Clube",
+      "home_team_id": "133243",
+      "away_team_id": "21604",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133243.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21604.png",
+      "stage": "Taça de Portugal",
+      "venue": "Sintra / Campo Conde de Sucena",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -8622,50 +8754,6 @@
       }
     },
     {
-      "id": "401909815",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Serpa",
-      "away": "Clube Recreativo O Grandolense",
-      "home_team_id": "21617",
-      "away_team_id": "132843",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21617.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132843.png",
-      "stage": "Taça de Portugal",
-      "venue": "Serpa / Campo Sintético Complexo Desportivo Manuel Baião",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401909660",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "SOCIEDADE UNIÃO 1 DE DEZEMBRO",
-      "away": "Real Sport Clube",
-      "home_team_id": "133243",
-      "away_team_id": "21604",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133243.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21604.png",
-      "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906016",
       "date": "2026-08-30",
       "time": "16:00",
@@ -8691,11 +8779,11 @@
       "id": "401909661",
       "date": "2026-08-30",
       "time": "16:00",
-      "home": "Sporting de Lourel",
+      "home": "Sacavenense",
       "away": "Angrense",
-      "home_team_id": "133189",
+      "home_team_id": "133199",
       "away_team_id": "133191",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133189.png",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133199.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133191.png",
       "stage": "Taça de Portugal",
       "venue": "Lieu à confirmer",
