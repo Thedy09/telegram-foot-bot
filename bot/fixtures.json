@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-17T12:16:49Z",
+  "last_updated": "2026-08-17T15:24:31Z",
   "last_daily_scan": "2026-08-17",
   "current_phase": "Coppa Italia — Pisa vs Empoli",
   "matches_confirmed": 421,
@@ -1752,9 +1752,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -8006,28 +8006,6 @@
       }
     },
     {
-      "id": "401909608",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Benfica",
-      "away": "Viana Alentejo",
-      "home_team_id": "1929",
-      "away_team_id": "132862",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132862.png",
-      "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401909610",
       "date": "2026-08-30",
       "time": "16:00",
@@ -8083,6 +8061,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21693.png",
       "stage": "Taça de Portugal",
       "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909608",
+      "date": "2026-08-30",
+      "time": "16:00",
+      "home": "CF Benfica",
+      "away": "Viana Alentejo",
+      "home_team_id": "133251",
+      "away_team_id": "132862",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133251.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132862.png",
+      "stage": "Taça de Portugal",
+      "venue": "Estádio Francisco Lázaro",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -8368,7 +8368,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21686.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133198.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Estádio Dr. Diogo Alves Vaz Pereira",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -8456,7 +8456,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21628.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133197.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Oliveira de Azemeis / Estádio Carlos Osório",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -8556,28 +8556,6 @@
       }
     },
     {
-      "id": "401909660",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Sacavenense",
-      "away": "Real Sport Clube",
-      "home_team_id": "133199",
-      "away_team_id": "21604",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133199.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21604.png",
-      "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906000",
       "date": "2026-08-30",
       "time": "16:00",
@@ -8655,6 +8633,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132843.png",
       "stage": "Taça de Portugal",
       "venue": "Serpa / Campo Sintético Complexo Desportivo Manuel Baião",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909660",
+      "date": "2026-08-30",
+      "time": "16:00",
+      "home": "SOCIEDADE UNIÃO 1 DE DEZEMBRO",
+      "away": "Real Sport Clube",
+      "home_team_id": "133243",
+      "away_team_id": "21604",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133243.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21604.png",
+      "stage": "Taça de Portugal",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
