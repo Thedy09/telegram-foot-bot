@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-17T20:55:06Z",
+  "updated_at": "2026-08-17T21:27:38Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -4408,17 +4408,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Deportivo 1-1 Elche",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882923-2026-08-17-Deportivo-Elche-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882923-2026-08-17-Deportivo-Elche-double_chance_win.png",
       "telegram_posted_at": "2026-08-17 01:12",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-08-17 21:26",
       "created_at": "2026-08-17 01:12",
-      "why": "Pourquoi : Deportivo reçoit. Cote 1 (1xBet) : 2.39. Sans favori net, le 1X reste le plus honnête."
+      "why": "Pourquoi : Deportivo reçoit. Cote 1 (1xBet) : 2.39. Sans favori net, le 1X reste le plus honnête.",
+      "validated_at": "2026-08-17 21:26",
+      "match_stats": {
+        "home": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 38.8
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 61.2
+        },
+        "totals": {
+          "shots": 19,
+          "shots_on_target": 9,
+          "corners": 9,
+          "fouls": 29,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 8,
+            "away": 11,
+            "total": 19
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 12,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 38.8,
+            "away": 61.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882923-2026-08-17-Deportivo-Elche-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-17 21:26",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882923-2026-08-17-Deportivo-Elche-double_chance_win.mp4"
     },
     {
       "id": "401885479-2026-08-17-Casa-Pia-Benfica-1x2",
@@ -4452,17 +4556,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 7,
+      "score_label": "Casa Pia 0-7 Benfica",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885479-2026-08-17-Casa-Pia-Benfica-1x2_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885479-2026-08-17-Casa-Pia-Benfica-1x2_win.png",
       "telegram_posted_at": "2026-08-17 01:12",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-08-17 21:26",
       "created_at": "2026-08-17 01:12",
-      "why": "Pourquoi : Benfica est le favori à l’extérieur. Cote 1 (ESPN (DraftKings)) : 12.00. Mise 1 %."
+      "why": "Pourquoi : Benfica est le favori à l’extérieur. Cote 1 (ESPN (DraftKings)) : 12.00. Mise 1 %.",
+      "validated_at": "2026-08-17 21:26",
+      "match_stats": {
+        "home": {
+          "shots": 3,
+          "shots_on_target": 0,
+          "corners": 1,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 35.7
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 8,
+          "corners": 3,
+          "fouls": 13,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 0,
+          "possession": 64.3
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 8,
+          "corners": 4,
+          "fouls": 24,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 5,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 3,
+            "away": 20,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 8,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 13,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 35.7,
+            "away": 64.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885479-2026-08-17-Casa-Pia-Benfica-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-08-17 21:26",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401885479-2026-08-17-Casa-Pia-Benfica-1x2_win.mp4"
     },
     {
       "id": "401888320-2026-08-17-Samsunspor-Goztepe-double_chance",
@@ -4644,17 +4852,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Cardiff City 1-1 Wrexham",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880329-2026-08-17-Cardiff-City-Wrexham-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880329-2026-08-17-Cardiff-City-Wrexham-btts_win.png",
       "telegram_posted_at": "2026-08-17 01:13",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-08-17 21:27",
       "created_at": "2026-08-17 01:13",
-      "why": "Pourquoi : match ouvert (1 et 2 denses). BTTS, pas de vainqueur forcé."
+      "why": "Pourquoi : match ouvert (1 et 2 denses). BTTS, pas de vainqueur forcé.",
+      "validated_at": "2026-08-17 21:27",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 3,
+          "corners": 9,
+          "fouls": 9,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": 67.3
+        },
+        "away": {
+          "shots": 18,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 32.7
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 11,
+          "corners": 18,
+          "fouls": 22,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 18,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 8,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 9,
+            "total": 18
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 13,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 2,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 67.3,
+            "away": 32.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880329-2026-08-17-Cardiff-City-Wrexham-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-17 21:27",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401880329-2026-08-17-Cardiff-City-Wrexham-btts_win.mp4"
     },
     {
       "id": "401881678-2026-08-17-Pisa-Empoli-double_chance",
