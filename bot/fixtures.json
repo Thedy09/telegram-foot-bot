@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-18T15:31:21Z",
+  "last_updated": "2026-08-18T18:18:43Z",
   "last_daily_scan": "2026-08-18",
   "current_phase": "La Liga — Atlético Madrid vs Málaga",
-  "matches_confirmed": 405,
-  "matches_today": 8,
+  "matches_confirmed": 415,
+  "matches_today": 9,
   "window_start": "2026-08-16",
   "window_end": "2026-09-01",
   "sources": [
@@ -957,12 +957,12 @@
       "venue": "Heidenheim / Voith-Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -975,6 +975,28 @@
       "away_team_id": "133258",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8525.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133258.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": false,
+        "detail": "Canceled"
+      }
+    },
+    {
+      "id": "401912502",
+      "date": "2026-08-18",
+      "time": "17:00",
+      "home": "Atlético Tordesillas",
+      "away": "Villa Simancas",
+      "home_team_id": "131465",
+      "away_team_id": "133263",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131465.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133263.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -1085,6 +1107,72 @@
       "away_team_id": "21290",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5462.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21290.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912266",
+      "date": "2026-08-19",
+      "time": "08:00",
+      "home": "Dong Thap",
+      "away": "TP HỒ CHÍ MINH",
+      "home_team_id": "133163",
+      "away_team_id": "133261",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133163.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133261.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912264",
+      "date": "2026-08-19",
+      "time": "08:00",
+      "home": "ELCHE II",
+      "away": "FC Cartagena",
+      "home_team_id": "133265",
+      "away_team_id": "5419",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133265.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5419.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912503",
+      "date": "2026-08-19",
+      "time": "09:30",
+      "home": "EIBAR II",
+      "away": "Sestao",
+      "home_team_id": "133245",
+      "away_team_id": "6856",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133245.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6856.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -1252,6 +1340,50 @@
       }
     },
     {
+      "id": "401912269",
+      "date": "2026-08-19",
+      "time": "17:00",
+      "home": "Real Valladolid II",
+      "away": "LA CISTÉRNIGA",
+      "home_team_id": "132945",
+      "away_team_id": "133262",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132945.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133262.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912265",
+      "date": "2026-08-19",
+      "time": "17:00",
+      "home": "SANTOMERA",
+      "away": "Crevillente",
+      "home_team_id": "133266",
+      "away_team_id": "133264",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133266.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133264.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401911647",
       "date": "2026-08-19",
       "time": "17:30",
@@ -1261,6 +1393,28 @@
       "away_team_id": "6827",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21299.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6827.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912268",
+      "date": "2026-08-19",
+      "time": "17:30",
+      "home": "ATLÉTICO CORUÑA",
+      "away": "SD Compostela",
+      "home_team_id": "133260",
+      "away_team_id": "17892",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133260.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17892.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -1349,6 +1503,28 @@
       "away_team_id": "133259",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133178.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133259.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912267",
+      "date": "2026-08-19",
+      "time": "18:00",
+      "home": "Salamanca UDS",
+      "away": "UD SANTA MARTA DE TORMES",
+      "home_team_id": "22440",
+      "away_team_id": "133242",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22440.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133242.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -8578,6 +8754,28 @@
       }
     },
     {
+      "id": "401911808",
+      "date": "2026-09-01",
+      "time": "16:00",
+      "home": "Parma",
+      "away": "Cremonese",
+      "home_team_id": "115",
+      "away_team_id": "4050",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4050.png",
+      "stage": "Coppa Italia",
+      "venue": "Parma / Ennio Tardini",
+      "tbd": false,
+      "source": "ita.coppa_italia",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401881800",
       "date": "2026-09-01",
       "time": "17:30",
@@ -9053,6 +9251,28 @@
       "venue": "Stoke-on-Trent / bet365 Stadium",
       "tbd": false,
       "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909664",
+      "date": "2026-09-01",
+      "time": "19:00",
+      "home": "Torino",
+      "away": "Monza",
+      "home_team_id": "239",
+      "away_team_id": "4007",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      "stage": "Coppa Italia",
+      "venue": "Torino / Stadio Olimpico Grande Torino",
+      "tbd": false,
+      "source": "ita.coppa_italia",
       "score_home": 0,
       "score_away": 0,
       "status": {
