@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-18T06:22:08Z",
+  "last_updated": "2026-08-18T09:33:01Z",
   "last_daily_scan": "2026-08-18",
   "current_phase": "La Liga — Atlético Madrid vs Málaga",
-  "matches_confirmed": 400,
+  "matches_confirmed": 401,
   "matches_today": 8,
   "window_start": "2026-08-16",
   "window_end": "2026-09-01",
@@ -1340,6 +1340,28 @@
       }
     },
     {
+      "id": "401912456",
+      "date": "2026-08-19",
+      "time": "18:00",
+      "home": "Pozuelo Alarcón",
+      "away": "NOBLEJAS",
+      "home_team_id": "133178",
+      "away_team_id": "133259",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133178.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133259.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401882925",
       "date": "2026-08-19",
       "time": "19:00",
@@ -1519,12 +1541,12 @@
       "id": "401909241",
       "date": "2026-08-21",
       "time": "16:00",
-      "home": "Omonia 29is Maiou",
-      "away": "AEK Larnaca",
-      "home_team_id": "132827",
-      "away_team_id": "4039",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132827.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4039.png",
+      "home": "AEK Larnaca",
+      "away": "Omonia 29is Maiou",
+      "home_team_id": "4039",
+      "away_team_id": "132827",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4039.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132827.png",
       "stage": "Match amical clubs",
       "venue": "Stadio Katokopia-Epistrofi-Glafkos Kliridis",
       "tbd": false,
@@ -2836,6 +2858,28 @@
       }
     },
     {
+      "id": "401896779",
+      "date": "2026-08-22",
+      "time": "18:30",
+      "home": "Olympiacos",
+      "away": "Atromitos",
+      "home_team_id": "435",
+      "away_team_id": "6790",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
+      "stage": "Super League Grèce",
+      "venue": "Piraeus / Georgios Karaiskakis Stadium",
+      "tbd": false,
+      "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401874929",
       "date": "2026-08-22",
       "time": "18:45",
@@ -3003,28 +3047,6 @@
       "venue": "Heerenveen / Abe Lenstra Stadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401896779",
-      "date": "2026-08-22",
-      "time": "19:00",
-      "home": "Olympiacos",
-      "away": "Atromitos",
-      "home_team_id": "435",
-      "away_team_id": "6790",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
-      "stage": "Super League Grèce",
-      "venue": "Piraeus / Georgios Karaiskakis Stadium",
-      "tbd": false,
-      "source": "gre.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
