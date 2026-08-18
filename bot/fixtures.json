@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-18T03:45:07Z",
+  "last_updated": "2026-08-18T05:24:27Z",
   "last_daily_scan": "2026-08-18",
   "current_phase": "La Liga — Atlético Madrid vs Málaga",
   "matches_confirmed": 400,
@@ -1010,6 +1010,28 @@
       }
     },
     {
+      "id": "401911788",
+      "date": "2026-08-18",
+      "time": "17:00",
+      "home": "Mutilvera",
+      "away": "Peña Sport",
+      "home_team_id": "19292",
+      "away_team_id": "7041",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19292.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7041.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401911292",
       "date": "2026-08-18",
       "time": "17:00",
@@ -1043,28 +1065,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7013.png",
       "stage": "Match amical clubs",
       "venue": "Getränke Hoffmann Stadion",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401911788",
-      "date": "2026-08-18",
-      "time": "17:30",
-      "home": "Mutilvera",
-      "away": "Peña Sport",
-      "home_team_id": "19292",
-      "away_team_id": "7041",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19292.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7041.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1252,28 +1252,6 @@
       }
     },
     {
-      "id": "401911651",
-      "date": "2026-08-19",
-      "time": "17:00",
-      "home": "Terrassa",
-      "away": "San Cristobal",
-      "home_team_id": "20828",
-      "away_team_id": "133229",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20828.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133229.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401911647",
       "date": "2026-08-19",
       "time": "17:30",
@@ -1305,6 +1283,28 @@
       "away_team_id": "14257",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133228.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/14257.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401911651",
+      "date": "2026-08-19",
+      "time": "17:30",
+      "home": "Terrassa",
+      "away": "San Cristobal",
+      "home_team_id": "20828",
+      "away_team_id": "133229",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20828.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133229.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
