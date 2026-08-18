@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-18T12:18:02Z",
+  "last_updated": "2026-08-18T15:31:21Z",
   "last_daily_scan": "2026-08-18",
   "current_phase": "La Liga — Atlético Madrid vs Málaga",
   "matches_confirmed": 405,
@@ -935,12 +935,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -7642,7 +7642,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22052.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21622.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Malveira / Estádio das Seixas",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -8038,7 +8038,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21611.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9810.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Póvoa de Varzim / Estádio do Varzim",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
