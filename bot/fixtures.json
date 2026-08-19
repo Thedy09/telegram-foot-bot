@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-19T03:46:17Z",
+  "last_updated": "2026-08-19T05:26:22Z",
   "last_daily_scan": "2026-08-19",
   "current_phase": "La Liga — Atlético Madrid vs Málaga",
   "matches_confirmed": 424,
@@ -570,28 +570,6 @@
       }
     },
     {
-      "id": "401909666",
-      "date": "2026-08-19",
-      "time": "17:00",
-      "home": "Coruxo",
-      "away": "Pontevedra",
-      "home_team_id": "8961",
-      "away_team_id": "3748",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8961.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3748.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401911644",
       "date": "2026-08-19",
       "time": "17:00",
@@ -777,6 +755,28 @@
       "away_team_id": "133229",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20828.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133229.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909666",
+      "date": "2026-08-19",
+      "time": "18:00",
+      "home": "Coruxo",
+      "away": "Pontevedra",
+      "home_team_id": "8961",
+      "away_team_id": "3748",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8961.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3748.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
