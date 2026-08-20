@@ -569,12 +569,6 @@ def create_tip(match: dict) -> dict | None:
     return tip
 
 
-def hashlib_sha(s: str) -> str:
-    import hashlib
-
-    return hashlib.sha256(s.encode()).hexdigest()
-
-
 def render_affiche(tip: dict, *, won: bool = False) -> Path | None:
     if affiche_mod is None:
         log.warning("Module affiche indisponible (Pillow ?).")
@@ -609,14 +603,6 @@ def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
 def _fetch_espn_summary(tip: dict) -> dict[str, Any] | None:
     """Score final + stats boxscore via ESPN summary (fixtures en repli score)."""
     return fetch_espn_summary(tip)
-
-
-def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:
-    """Compat : score final uniquement."""
-    summary = _fetch_espn_summary(tip)
-    if not summary:
-        return None
-    return int(summary["score_home"]), int(summary["score_away"])
 
 
 def render_stats_affiche(tip: dict) -> Path | None:

@@ -11,7 +11,6 @@ import os
 import re
 import json
 import time
-import random
 import logging
 import argparse
 from datetime import datetime

@@ -238,7 +238,7 @@ def _editorial(
         confidence = "bonne"
         bullets = [
             f"Marché : 1X — {home} gagne ou match nul.",
-            f"À éviter : un combiné avec un autre match le même soir.",
+            "À éviter : un combiné avec un autre match le même soir.",
             f"Mise conseillée : {stake}.",
         ]
     elif angle == "focus over/under 2.5":

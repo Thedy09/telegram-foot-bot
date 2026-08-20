@@ -38,7 +38,8 @@ FONT_CANDIDATES = [
 
 
 def _font(size: int, bold: bool = True):
-    for path in FONT_CANDIDATES:
+    candidates = FONT_CANDIDATES if bold else list(reversed(FONT_CANDIDATES))
+    for path in candidates:
         p = Path(path)
         if p.exists():
             try:
@@ -319,16 +320,6 @@ def render_tip_tiktok(tip: dict[str, Any], *, won: bool = False) -> Path:
     """Clip court d'un seul prono (jour / win)."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     brand = tip.get("brand") or _cfg().get("channel_id", "BetAndWin91").lstrip("@")
-    stats = {
-        "brand": brand,
-        "week_key": tip.get("id", "tip"),
-        "start": tip.get("when_label", "Aujourd'hui"),
-        "end": "",
-        "n_wins": 1 if won else 0,
-        "hit_rate": 100.0 if won else 0.0,
-        "highlights": [tip] if won or tip else [],
-        "wins": [tip],
-    }
     # Intro courte + slide tip + CTA
     frames: list[Image.Image] = []
     intro = _slide_intro(brand, tip.get("when_label", ""), 1 if won else 0, 100.0 if won else 0.0)
