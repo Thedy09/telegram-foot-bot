@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -143,6 +144,118 @@ class CaptionTests(unittest.TestCase):
             self.assertIn("Sélection :", text)
             self.assertIn("Confiance :", text)
             self.assertNotIn("Pourquoi", text)
+
+
+_NOW = datetime(2026, 8, 20, 8, 0)
+
+_FIXTURES = [
+    {
+        "id": "1",
+        "date": "2026-08-20",
+        "time": "19:00",
+        "home": "Rayo Vallecano",
+        "away": "Alavés",
+        "stage": "La Liga",
+        "source": "esp.1",
+        "score_home": 2,
+        "score_away": 1,
+        "status": {"completed": True},
+    },
+    {
+        "id": "2",
+        "date": "2026-08-20",
+        "time": "18:00",
+        "home": "Arsenal",
+        "away": "Chelsea",
+        "stage": "Premier League",
+        "source": "eng.1",
+        "status": {"completed": False},
+    },
+    {
+        "id": "3",
+        "date": "2026-08-21",
+        "time": "20:00",
+        "home": "PSG",
+        "away": "Lyon",
+        "stage": "Ligue 1",
+        "source": "fra.1",
+        "status": {"completed": False},
+    },
+    {
+        "id": "4",
+        "date": "2026-08-20",
+        "time": "17:00",
+        "home": "Ajax U21",
+        "away": "PSV",
+        "stage": "Eredivisie",
+        "source": "ned.1",
+        "status": {"completed": False},
+    },
+]
+
+
+class DailyMatchesPostTests(unittest.TestCase):
+    """Programme du jour : matchs du calendrier, jamais de post creux."""
+
+    def test_lists_today_matches_only(self) -> None:
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
+        ):
+            text = pred.build_daily_matches_post()
+        self.assertIn("Programme du jour", text)
+        self.assertIn("Rayo Vallecano – Alavés", text)
+        self.assertIn("Arsenal – Chelsea", text)
+        self.assertNotIn("PSG", text)  # match de demain
+        self.assertNotIn("Ajax U21", text)  # équipe réserve
+        # Premier League (eng.1) prioritaire sur La Liga (esp.1)
+        self.assertLess(text.index("Arsenal"), text.index("Rayo Vallecano"))
+
+    def test_empty_when_no_matches(self) -> None:
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=[]),
+        ):
+            self.assertEqual(pred.build_daily_matches_post(), "")
+
+
+class DailyResultsPostTests(unittest.TestCase):
+    """Résultats du jour : scores finaux + stats clés des matchs pronostiqués."""
+
+    def test_scores_and_tip_stats(self) -> None:
+        tips = [
+            {
+                "event_id": "1",
+                "result": "won",
+                "match_stats": {
+                    "rows": [
+                        {"key": "shots_on_target", "home": 6, "away": 1},
+                        {"key": "corners", "home": 6, "away": 1},
+                        {"key": "possession", "home": 53.3, "away": 46.7},
+                    ]
+                },
+            }
+        ]
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
+            patch.object(pred, "_load_tips", return_value=tips),
+        ):
+            text = pred.build_daily_results_post()
+        self.assertIn("Résultats du jour", text)
+        self.assertIn("Rayo Vallecano 2-1 Alavés", text)
+        self.assertIn("Prono gagné", text)
+        self.assertIn("Tirs cadrés 6–1", text)
+        self.assertNotIn("Arsenal", text)  # pas encore terminé
+
+    def test_empty_when_nothing_finished(self) -> None:
+        pending = [dict(m, status={"completed": False}) for m in _FIXTURES]
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=pending),
+            patch.object(pred, "_load_tips", return_value=[]),
+        ):
+            self.assertEqual(pred.build_daily_results_post(), "")
 
 
 if __name__ == "__main__":

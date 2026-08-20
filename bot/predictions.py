@@ -348,13 +348,10 @@ def public_tips_today() -> list[dict]:
     return open_tips
 
 
-def build_daily_digest(*, max_tips: int = 5) -> str:
-    """Relais des vrais tips du moteur. Vide si aucun — jamais un 2e avis."""
-    tips = public_tips_today()
-    if not tips:
-        return ""
+def _cta_block(campaign: str) -> list[str]:
+    """Lignes CTA partenaires + code promo + footer 18+ (communes aux posts)."""
     tokens = (
-        affiliate_links.format_tokens(source="telegram", campaign="digest")
+        affiliate_links.format_tokens(source="telegram", campaign=campaign)
         if affiliate_links is not None
         else {
             "cta_line_1": f"1xBet : {_cfg().get('registration_link', '')}",
@@ -366,9 +363,19 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
         }
     )
     footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
-    c1 = tokens.get("cta_line_1") or ""
-    c2 = tokens.get("cta_line_2") or ""
+    lines = [tokens.get("cta_line_1") or "", tokens.get("cta_line_2") or ""]
     code = tokens.get("promo_code") or ""
+    if code:
+        lines += ["", f"Code BetWinner : {code}"]
+    lines += ["", footer]
+    return lines
+
+
+def build_daily_digest(*, max_tips: int = 5) -> str:
+    """Relais des vrais tips du moteur. Vide si aucun — jamais un 2e avis."""
+    tips = public_tips_today()
+    if not tips:
+        return ""
     lines = [
         "Pronos du jour",
         "",
@@ -384,10 +391,141 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
             f"Confiance : {tip.get('confidence')}",
             "",
         ]
-    lines += [c1, c2]
-    if code:
-        lines += ["", f"Code BetWinner : {code}"]
-    lines += ["", footer]
+    lines += _cta_block("digest")
+    return "\n".join(lines)
+
+
+def _fixtures_for_day(day: str) -> list[dict]:
+    """Matchs du calendrier pour une date, triés ligues d'abord puis horaire."""
+    out = []
+    for m in _load_fixtures():
+        if m.get("date") != day or m.get("tbd"):
+            continue
+        if not m.get("home") or not m.get("away"):
+            continue
+        if is_reserve_or_youth(m):
+            continue
+        out.append(m)
+    out.sort(
+        key=lambda m: (
+            source_rank(m.get("source")),
+            m.get("time") or "99:99",
+            m.get("home") or "",
+        )
+    )
+    return out
+
+
+def _grouped_match_lines(
+    matches: list[dict],
+    line_fn: Callable[[dict], list[str]],
+    *,
+    max_matches: int,
+) -> list[str]:
+    """Lignes groupées par compétition (stage), dans l'ordre de priorité."""
+    lines: list[str] = []
+    current = None
+    for m in matches[:max_matches]:
+        stage = m.get("stage") or "Football"
+        if stage != current:
+            if current is not None:
+                lines.append("")
+            lines.append(stage)
+            current = stage
+        lines += line_fn(m)
+    rest = len(matches) - max_matches
+    if rest > 0:
+        lines.append(f"… et {rest} autres matchs")
+    return lines
+
+
+def build_daily_matches_post(*, max_matches: int = 18) -> str:
+    """Programme du jour : les matchs du calendrier, ligues suivies d'abord.
+
+    Vide si aucun match aujourd'hui (on ne publie pas un post creux).
+    """
+    now = _now()
+    matches = _fixtures_for_day(now.strftime("%Y-%m-%d"))
+    leagues = [m for m in matches if is_stats_source(m.get("source"))]
+    shown = leagues or matches
+    if not shown:
+        return ""
+    day_label = f"{_JOURS_FR[now.weekday()]} {now.strftime('%d/%m')}"
+    lines = [
+        f"Programme du jour — {day_label}",
+        "",
+        "Coups d'envoi en heure de Lomé.",
+        "",
+    ]
+    lines += _grouped_match_lines(
+        shown,
+        lambda m: [f"{m.get('time') or 'À confirmer'} · {m['home']} – {m['away']}"],
+        max_matches=max_matches,
+    )
+    lines += ["", "Pronos du jour sur le canal à 09:00.", ""]
+    lines += _cta_block("programme")
+    return "\n".join(lines)
+
+
+def _tip_stats_summary(tip: dict) -> str:
+    """Stats clés d'un match pronostiqué, sur une ligne compacte."""
+    ms = tip.get("match_stats") or {}
+    rows = {r.get("key"): r for r in ms.get("rows") or []}
+    parts = []
+    for key, label in (
+        ("shots_on_target", "Tirs cadrés"),
+        ("corners", "Corners"),
+        ("possession", "Possession %"),
+    ):
+        row = rows.get(key) or {}
+        h, a = row.get("home"), row.get("away")
+        if h is None and a is None:
+            continue
+        hv = "—" if h is None else h
+        av = "—" if a is None else a
+        parts.append(f"{label} {hv}–{av}")
+    return " · ".join(parts)
+
+
+def build_daily_results_post(*, max_matches: int = 18) -> str:
+    """Résultats du jour : scores finaux + stats clés des matchs pronostiqués.
+
+    Vide si aucun match terminé aujourd'hui.
+    """
+    now = _now()
+    matches = [
+        m
+        for m in _fixtures_for_day(now.strftime("%Y-%m-%d"))
+        if (m.get("status") or {}).get("completed")
+        and m.get("score_home") is not None
+        and m.get("score_away") is not None
+    ]
+    leagues = [m for m in matches if is_stats_source(m.get("source"))]
+    shown = leagues or matches
+    if not shown:
+        return ""
+    tips_by_event = {
+        str(t.get("event_id")): t for t in _load_tips() if t.get("event_id")
+    }
+
+    def result_lines(m: dict) -> list[str]:
+        out = [f"{m['home']} {m['score_home']}-{m['score_away']} {m['away']}"]
+        tip = tips_by_event.get(str(m.get("id") or ""))
+        if tip:
+            if tip.get("result") == "won":
+                out[0] += " · Prono gagné"
+            elif tip.get("result") == "lost":
+                out[0] += " · Prono perdu"
+            stats = _tip_stats_summary(tip)
+            if stats:
+                out.append(stats)
+        return out
+
+    day_label = f"{_JOURS_FR[now.weekday()]} {now.strftime('%d/%m')}"
+    lines = [f"Résultats du jour — {day_label}", ""]
+    lines += _grouped_match_lines(shown, result_lines, max_matches=max_matches)
+    lines += ["", "Le programme et les pronos de demain arrivent sur le canal.", ""]
+    lines += _cta_block("resultats")
     return "\n".join(lines)
 
 

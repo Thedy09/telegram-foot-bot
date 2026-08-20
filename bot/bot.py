@@ -143,6 +143,20 @@ def _save_rotation(state: dict) -> None:
 
 def build_message(category: str) -> str:
     """Génère un post. Les pronos 09:00 relaient tips.json — jamais un 2e avis."""
+    if category == "matchs_du_jour":
+        if predictions_engine is not None:
+            try:
+                return predictions_engine.build_daily_matches_post()
+            except Exception as e:  # noqa: BLE001
+                log.warning("Programme du jour indisponible (%s)", e)
+        return ""
+    if category == "stats_du_jour":
+        if predictions_engine is not None:
+            try:
+                return predictions_engine.build_daily_results_post()
+            except Exception as e:  # noqa: BLE001
+                log.warning("Résultats du jour indisponibles (%s)", e)
+        return ""
     if category in ("prono_du_jour", "gros_match"):
         if predictions_engine is not None:
             try:
