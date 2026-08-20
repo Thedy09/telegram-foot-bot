@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-20T15:33:30Z",
+  "last_updated": "2026-08-20T18:20:09Z",
   "last_daily_scan": "2026-08-20",
   "current_phase": "La Liga — Rayo Vallecano vs Alavés",
   "matches_confirmed": 451,
@@ -668,7 +668,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
       "stage": "La Liga",
-      "venue": "Madrid / Estadio de Vallecas",
+      "venue": "Leganés, Madrid / Estadio Municipal de Butarque",
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
@@ -812,28 +812,6 @@
       }
     },
     {
-      "id": "401909241",
-      "date": "2026-08-21",
-      "time": "16:00",
-      "home": "AEK Larnaca",
-      "away": "Omonia 29is Maiou",
-      "home_team_id": "4039",
-      "away_team_id": "132827",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4039.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132827.png",
-      "stage": "Match amical clubs",
-      "venue": "Stadio Katokopia-Epistrofi-Glafkos Kliridis",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401912240",
       "date": "2026-08-21",
       "time": "16:00",
@@ -845,6 +823,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132677.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909241",
+      "date": "2026-08-21",
+      "time": "16:30",
+      "home": "AEK Larnaca",
+      "away": "Omonia 29is Maiou",
+      "home_team_id": "4039",
+      "away_team_id": "132827",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4039.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132827.png",
+      "stage": "Match amical clubs",
+      "venue": "Stadio Katokopia-Epistrofi-Glafkos Kliridis",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -5476,6 +5476,28 @@
       }
     },
     {
+      "id": "401905997",
+      "date": "2026-08-29",
+      "time": "10:00",
+      "home": "Oliveirense",
+      "away": "Penalva Castelo",
+      "home_team_id": "21628",
+      "away_team_id": "133197",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21628.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133197.png",
+      "stage": "Taça de Portugal",
+      "venue": "Oliveira de Azemeis / Estádio Carlos Osório",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401879314",
       "date": "2026-08-29",
       "time": "11:30",
@@ -7907,28 +7929,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132857.png",
       "stage": "Taça de Portugal",
       "venue": "Tábua / Estádio Municipal de Tábua",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401905997",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Oliveirense",
-      "away": "Penalva Castelo",
-      "home_team_id": "21628",
-      "away_team_id": "133197",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21628.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133197.png",
-      "stage": "Taça de Portugal",
-      "venue": "Oliveira de Azemeis / Estádio Carlos Osório",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
