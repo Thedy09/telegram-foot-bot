@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-20T03:46:08Z",
+  "last_updated": "2026-08-20T05:25:53Z",
   "last_daily_scan": "2026-08-20",
   "current_phase": "La Liga — Rayo Vallecano vs Alavés",
   "matches_confirmed": 433,
@@ -834,28 +834,6 @@
       }
     },
     {
-      "id": "401912459",
-      "date": "2026-08-21",
-      "time": "17:00",
-      "home": "Real Aviles Industrial",
-      "away": "Real Sporting de Gijón II",
-      "home_team_id": "9138",
-      "away_team_id": "132937",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9138.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132937.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401881803",
       "date": "2026-08-21",
       "time": "17:30",
@@ -887,6 +865,28 @@
       "away_team_id": "10629",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17567.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10629.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912459",
+      "date": "2026-08-21",
+      "time": "17:30",
+      "home": "Real Aviles Industrial",
+      "away": "Real Sporting de Gijón II",
+      "home_team_id": "9138",
+      "away_team_id": "132937",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9138.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132937.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
