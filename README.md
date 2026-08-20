@@ -16,6 +16,20 @@ Match terminé → score vérifié
 Si GAGNÉ → Facebook (affiche « PRONO VALIDÉ »)
 ```
 
+Créneaux quotidiens (heure de Lomé, `schedule` dans `bot/config.json`) :
+
+| Heure | Post |
+|-------|------|
+| 08:00 | **Programme du jour** — matchs du calendrier (ligues suivies d'abord) |
+| 09:00 | **Pronos du jour** — digest des tips du moteur |
+| 12:00 / 20:00 | Poster promo |
+| 16:00 | Promo joueur |
+
+Les statistiques (score, tirs, corners, possession…) sont publiées **match par
+match, à la fin de chaque match** (pipeline `match_stats`, tick de 30 min) :
+un post Telegram + Facebook par match terminé des compétitions suivies,
+jamais de récap groupé. Réglages : `match_stats` dans `bot/config.json`.
+
 ```bash
 cd bot
 python bot.py --test-affiche     # génère 2 PNG chic (ne publie pas)

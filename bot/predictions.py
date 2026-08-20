@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import logging
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
@@ -67,7 +67,7 @@ def _load_tips() -> list[dict]:
 def _save_tips(tips: list[dict]) -> None:
     TIPS_PATH.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "updated_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "tips": tips,
     }
     TIPS_PATH.write_text(
@@ -96,7 +96,7 @@ def _match_dt(m: dict) -> datetime | None:
 def _tip_id(m: dict, market: str) -> str:
     raw = f"{m.get('id') or ''}|{m.get('date')}|{m.get('home')}|{m.get('away')}|{market}"
     safe = re.sub(r"[^a-zA-Z0-9_-]+", "-", raw).strip("-")[:80]
-    return safe or f"tip-{int(datetime.utcnow().timestamp())}"
+    return safe or f"tip-{int(datetime.now(timezone.utc).timestamp())}"
 
 
 def _already_tipped(tips: list[dict], match: dict) -> bool:
@@ -158,7 +158,6 @@ def _market(
     selection: str,
     label: str,
     confidence: str,
-    why_hint: str,
 ) -> dict:
     conf = confidence if confidence in _CONFIDENCES else "prudente"
     return {
@@ -166,7 +165,6 @@ def _market(
         "selection": selection,
         "selection_label": label,
         "confidence": conf,
-        "why_hint": why_hint,
     }
 
 
@@ -180,7 +178,7 @@ def _pick_market(match: dict) -> dict | None:
     if is_friendly_source(match.get("source")) or "amical" in (match.get("stage") or "").lower():
         if not pc.get("allow_friendlies", False):
             return None
-        return _market("over_25", "over_25", "Plus de 2.5 buts", "prudente", "amical")
+        return _market("over_25", "over_25", "Plus de 2.5 buts", "prudente")
     if not is_stats_source(match.get("source")):
         return None
 
@@ -191,7 +189,6 @@ def _pick_market(match: dict) -> dict | None:
             "home_or_draw",
             f"Double chance 1X ({home} ou nul)",
             "prudente",
-            "domicile",
         )
 
     h = h or 99.0
@@ -206,7 +203,6 @@ def _pick_market(match: dict) -> dict | None:
             "home_or_draw",
             f"Double chance 1X ({home} ou nul)",
             "bonne",
-            "favori",
         )
     if h <= 1.85 and h <= a:
         return _market(
@@ -214,25 +210,23 @@ def _pick_market(match: dict) -> dict | None:
             "home_or_draw",
             f"Double chance 1X ({home} ou nul)",
             "moyenne",
-            "favori",
         )
     if a <= 1.55 and a < h:
-        return _market("1x2", "away", f"Victoire {away}", "moyenne", "favori_ext")
+        return _market("1x2", "away", f"Victoire {away}", "moyenne")
     if a <= 1.90 and a < h:
-        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente", "favori_ext")
+        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente")
     if d <= 3.05 and d <= h and d <= a:
-        return _market("1x2", "draw", "Match nul", "prudente", "nul")
+        return _market("1x2", "draw", "Match nul", "prudente")
     if open_game:
-        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente", "ouvert")
+        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente")
     if h < a:
         return _market(
             "double_chance",
             "home_or_draw",
             f"Double chance 1X ({home} ou nul)",
             "prudente",
-            "domicile",
         )
-    return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente", "ouvert")
+    return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente")
 
 
 _JOURS_FR = (
@@ -275,53 +269,6 @@ def _format_stats_block(tip: dict) -> list[str]:
     return lines
 
 
-def _why_line(tip: dict) -> str:
-    """Argument factuel : domicile, type de compétition, cote si on l’a vraiment."""
-    hint = tip.get("why_hint") or ""
-    home = tip.get("home") or "l’équipe à domicile"
-    away = tip.get("away") or "l’adversaire"
-    odds = tip.get("odds") if isinstance(tip.get("odds"), dict) else {}
-    h = _float_odd(odds.get("home"))
-    src = str(odds.get("source") or "")
-    cote = ""
-    if h and src:
-        cote = f" Cote 1 ({src}) : {h:.2f}."
-    elif h:
-        cote = f" Cote 1 indicative : {h:.2f}."
-    if hint == "amical":
-        return "Pourquoi : amical, incertitude élevée. On ne force pas un 1X2."
-    if hint == "favori":
-        return (
-            f"Pourquoi : {home} est le favori à domicile.{cote} "
-            "On joue le 1X, pas le score exact."
-        )
-    if hint == "favori_ext":
-        return f"Pourquoi : {away} est le favori à l’extérieur.{cote} Mise 1 %."
-    if hint == "nul":
-        return "Pourquoi : les cotes 1 et 2 sont proches. Nul, confiance prudente."
-    if hint == "ouvert":
-        return (
-            "Pourquoi : match ouvert (1 et 2 denses). BTTS, pas de vainqueur forcé."
-        )
-    if hint == "domicile":
-        return (
-            f"Pourquoi : {home} reçoit.{cote} Sans favori net, le 1X reste le plus honnête."
-        )
-    market = tip.get("market") or ""
-    sel = tip.get("selection") or ""
-    if market == "over_25" or sel == "over_25":
-        return "Pourquoi : on joue le seuil de buts, pas le vainqueur. Mise 1 %."
-    if market == "btts" or sel == "btts_yes":
-        return "Pourquoi : BTTS, plus lisible qu’un score exact. Mise 1 %."
-    if market == "double_chance" or sel == "home_or_draw":
-        return f"Pourquoi : {home} reçoit. Le 1X encaisse un match serré."
-    if sel == "draw":
-        return "Pourquoi : écart limité sur les cotes. Nul, confiance prudente."
-    if sel == "away":
-        return f"Pourquoi : {away} est mieux coté à l’extérieur.{cote}"
-    return "Pourquoi : un seul marché, mise 1 % de la bankroll."
-
-
 def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
     tokens = (
         affiliate_links.format_tokens(
@@ -357,7 +304,6 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
         "",
         f"Sélection : {tip.get('selection_label', '')}",
         f"Confiance : {tip.get('confidence', '')}",
-        _why_line(tip),
         "",
     ]
     if tip.get("score_label"):
@@ -402,13 +348,10 @@ def public_tips_today() -> list[dict]:
     return open_tips
 
 
-def build_daily_digest(*, max_tips: int = 5) -> str:
-    """Relais des vrais tips du moteur. Vide si aucun — jamais un 2e avis."""
-    tips = public_tips_today()
-    if not tips:
-        return ""
+def _cta_block(campaign: str) -> list[str]:
+    """Lignes CTA partenaires + code promo + footer 18+ (communes aux posts)."""
     tokens = (
-        affiliate_links.format_tokens(source="telegram", campaign="digest")
+        affiliate_links.format_tokens(source="telegram", campaign=campaign)
         if affiliate_links is not None
         else {
             "cta_line_1": f"1xBet : {_cfg().get('registration_link', '')}",
@@ -420,9 +363,19 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
         }
     )
     footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
-    c1 = tokens.get("cta_line_1") or ""
-    c2 = tokens.get("cta_line_2") or ""
+    lines = [tokens.get("cta_line_1") or "", tokens.get("cta_line_2") or ""]
     code = tokens.get("promo_code") or ""
+    if code:
+        lines += ["", f"Code BetWinner : {code}"]
+    lines += ["", footer]
+    return lines
+
+
+def build_daily_digest(*, max_tips: int = 5) -> str:
+    """Relais des vrais tips du moteur. Vide si aucun — jamais un 2e avis."""
+    tips = public_tips_today()
+    if not tips:
+        return ""
     lines = [
         "Pronos du jour",
         "",
@@ -436,14 +389,84 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
             f"{tip.get('competition')} · {_when_label(tip)}",
             f"Sélection : {tip.get('selection_label')}",
             f"Confiance : {tip.get('confidence')}",
-            tip.get("why") or _why_line(tip),
             "",
         ]
-    lines += [c1, c2]
-    if code:
-        lines += ["", f"Code BetWinner : {code}"]
-    lines += ["", footer]
+    lines += _cta_block("digest")
     return "\n".join(lines)
+
+
+def _fixtures_for_day(day: str) -> list[dict]:
+    """Matchs du calendrier pour une date, triés ligues d'abord puis horaire."""
+    out = []
+    for m in _load_fixtures():
+        if m.get("date") != day or m.get("tbd"):
+            continue
+        if not m.get("home") or not m.get("away"):
+            continue
+        if is_reserve_or_youth(m):
+            continue
+        out.append(m)
+    out.sort(
+        key=lambda m: (
+            source_rank(m.get("source")),
+            m.get("time") or "99:99",
+            m.get("home") or "",
+        )
+    )
+    return out
+
+
+def _grouped_match_lines(
+    matches: list[dict],
+    line_fn: Callable[[dict], list[str]],
+    *,
+    max_matches: int,
+) -> list[str]:
+    """Lignes groupées par compétition (stage), dans l'ordre de priorité."""
+    lines: list[str] = []
+    current = None
+    for m in matches[:max_matches]:
+        stage = m.get("stage") or "Football"
+        if stage != current:
+            if current is not None:
+                lines.append("")
+            lines.append(stage)
+            current = stage
+        lines += line_fn(m)
+    rest = len(matches) - max_matches
+    if rest > 0:
+        lines.append(f"… et {rest} autres matchs")
+    return lines
+
+
+def build_daily_matches_post(*, max_matches: int = 18) -> str:
+    """Programme du jour : les matchs du calendrier, ligues suivies d'abord.
+
+    Vide si aucun match aujourd'hui (on ne publie pas un post creux).
+    """
+    now = _now()
+    matches = _fixtures_for_day(now.strftime("%Y-%m-%d"))
+    leagues = [m for m in matches if is_stats_source(m.get("source"))]
+    shown = leagues or matches
+    if not shown:
+        return ""
+    day_label = f"{_JOURS_FR[now.weekday()]} {now.strftime('%d/%m')}"
+    lines = [
+        f"Programme du jour — {day_label}",
+        "",
+        "Coups d'envoi en heure de Lomé.",
+        "",
+    ]
+    lines += _grouped_match_lines(
+        shown,
+        lambda m: [f"{m.get('time') or 'À confirmer'} · {m['home']} – {m['away']}"],
+        max_matches=max_matches,
+    )
+    lines += ["", "Pronos du jour sur le canal à 09:00.", ""]
+    lines += _cta_block("programme")
+    return "\n".join(lines)
+
+
 
 
 def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
@@ -519,7 +542,6 @@ def create_tip(match: dict) -> dict | None:
         "selection": market["selection"],
         "selection_label": market["selection_label"],
         "confidence": market["confidence"],
-        "why_hint": market.get("why_hint") or "",
         "odds": (
             {"home": h, "draw": d, "away": a, "source": odds_src}
             if (h or d or a)
@@ -544,7 +566,6 @@ def create_tip(match: dict) -> dict | None:
         "facebook_posted_at": None,
         "created_at": _now().strftime("%Y-%m-%d %H:%M"),
     }
-    tip["why"] = _why_line(tip)
     return tip
 
 

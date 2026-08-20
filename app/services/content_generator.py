@@ -224,7 +224,11 @@ def _editorial(
     fx: _FixturePick,
     rng: random.Random,
 ) -> dict[str, Any]:
-    """Sélection + argument alignés sur l’angle éditorial (plus de copier-coller)."""
+    """Sélection + conseils de mise alignés sur l’angle éditorial.
+
+    Volontairement sans justification du choix : la sélection est donnée
+    telle quelle (marché, confiance, mise), sans argumentaire.
+    """
     home, away = fx.home, fx.away
     bucket = _bucket(fx.league, fx.source)
     stake = "1 % de la bankroll"
@@ -232,13 +236,8 @@ def _editorial(
     if angle == "pronostic double chance":
         tip = f"Double chance {home} ou nul (1X)"
         confidence = "bonne"
-        why = (
-            f"{home} a le match à domicile (ou le statut de favori). "
-            f"Le 1X évite de tout miser sur un écart de un but."
-        )
         bullets = [
             f"Marché : 1X — {home} gagne ou match nul.",
-            "Intérêt : on encaisse un scénario serré sans viser le score exact.",
             f"À éviter : un combiné avec un autre match le même soir.",
             f"Mise conseillée : {stake}.",
         ]
@@ -246,20 +245,11 @@ def _editorial(
         if bucket == "friendly":
             tip = "Plus de 2,5 buts"
             confidence = "bonne"
-            why = (
-                "En amical, les rotations affaiblissent souvent le pressing défensif. "
-                "Les deux équipes cherchent le rythme, pas le 0-0."
-            )
         else:
             tip = rng.choice(["Plus de 2,5 buts", "Moins de 3,5 buts"])
             confidence = "moyenne"
-            why = (
-                f"Sur {home}–{away}, le rythme de championnat penche vers un match ouvert, "
-                "sans forcément un festival. On reste sur un seuil de buts, pas sur le vainqueur."
-            )
         bullets = [
             f"Sélection : {tip}.",
-            "On lit le match par le tempo, pas par « qui va gagner ».",
             "Si le live part 0-0 très fermé après 30 min, on n’ajoute pas de mise.",
             f"Mise conseillée : {stake}.",
         ]
@@ -267,10 +257,6 @@ def _editorial(
         if bucket == "friendly":
             tip = "Les deux équipes marquent (BTTS)"
             confidence = "moyenne"
-            why = (
-                f"{home} et {away} n’ont rien à verrouiller au classement. "
-                "BTTS paie souvent mieux qu’une victoire sèche sur ce type d’affiche."
-            )
         else:
             tip = rng.choice(
                 [
@@ -279,10 +265,6 @@ def _editorial(
                 ]
             )
             confidence = "moyenne"
-            why = (
-                "On cherche un marché un peu moins joué que la victoire du favori. "
-                "La cote est l’argument, pas l’intuition."
-            )
         bullets = [
             "Comparer la cote 1xBet et BetWinner avant de valider.",
             "Si l’écart est mince, on reste sur le marché, on ne force pas un autre pari.",
@@ -293,10 +275,6 @@ def _editorial(
         tip = f"Double chance {home} ou nul (1X)"
         confidence = "bonne"
         stake = "1 % de la bankroll (plafond 2 %)"
-        why = (
-            "Objectif : rester en vie sur la semaine. "
-            "Un 1X à mise courte bat un combiné « pour se refaire »."
-        )
         bullets = [
             f"Un seul ticket sur {home}–{away}.",
             "Mise fixe : 1 % ; jamais plus de 2 %, même si la cote « paraît belle ».",
@@ -306,10 +284,6 @@ def _editorial(
     elif angle == "meilleur bonus bookmaker":
         tip = "Plus de 2,5 buts" if bucket == "friendly" else f"Victoire {home}"
         confidence = "moyenne"
-        why = (
-            "Sélection simple à suivre pour un premier ticket. "
-            "L’intérêt du jour : ouvrir le compte où le bonus et la cote sont les plus clairs."
-        )
         bullets = [
             "1xBet : inscription rapide, XOF, Mobile Money selon le pays.",
             "BetWinner : même logique + code THD09 à saisir à l’inscription.",
@@ -319,10 +293,6 @@ def _editorial(
     elif angle == "comparatif cotes":
         tip = f"Victoire {home}"
         confidence = "moyenne"
-        why = (
-            f"Sur un 1X2 {home}, l’écart de cote entre bookmakers peut valoir plus "
-            "qu’un « feeling » de dernière minute. On prend le meilleur prix."
-        )
         bullets = [
             f"Marché : victoire {home} — même sélection sur les deux bookmakers.",
             "On joue là où la cote est la plus haute au moment du ticket.",
@@ -333,20 +303,11 @@ def _editorial(
         if bucket == "friendly":
             tip = "Plus de 2,5 buts"
             confidence = "bonne"
-            why = (
-                f"{home} et {away} testent des schémas. "
-                "Les buts viennent souvent des espaces laissés par les remplaçants."
-            )
         else:
             tip = f"Victoire {home}"
             confidence = rng.choice(["moyenne", "bonne"])
-            why = (
-                f"{home} a le contexte le plus favorable (domicile ou statut). "
-                "On reste sur un 1X2 simple, sans score exact."
-            )
         bullets = [
             f"Affiche : {home} vs {away} ({fx.league}).",
-            why,
             "Pas de score exact, pas de combiné à 4 matchs.",
             f"Mise conseillée : {stake}.",
         ]
@@ -354,7 +315,6 @@ def _editorial(
     return {
         "tip": tip,
         "confidence": confidence,
-        "why": why,
         "bullets": bullets,
         "stake": stake,
     }
@@ -390,7 +350,6 @@ def _telegram_block(
         f"{kickoff}\n\n"
         f"Sélection : {editorial['tip']}\n"
         f"Confiance : {editorial['confidence']}\n\n"
-        f"{editorial['why']}\n\n"
         f"Mise : {editorial['stake']}\n\n"
         f"1xBet : {track_1x}\n"
         f"BetWinner : {track_bw} · code {code}\n\n"
@@ -430,9 +389,7 @@ def _render_body(
 - **Mise :** {editorial['stake']}
 - **Angle :** {angle}
 
-## Pourquoi ce pari
-{editorial['why']}
-
+## Conseils de mise
 {bullets}
 
 ## Où placer le ticket

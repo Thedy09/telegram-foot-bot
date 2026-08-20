@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -111,7 +112,6 @@ class DigestTests(unittest.TestCase):
             "time": "18:00",
             "selection_label": "Match nul",
             "confidence": "prudente",
-            "why": "Pourquoi : les cotes 1 et 2 sont proches. Nul, confiance prudente.",
         }
         with patch.object(pred, "public_tips_today", return_value=[tip]):
             text = pred.build_daily_digest()
@@ -119,6 +119,104 @@ class DigestTests(unittest.TestCase):
         self.assertIn("Racing Santander", text)
         self.assertNotIn("Victoire Villarreal", text)
         self.assertNotIn("85%", text)
+        self.assertNotIn("Pourquoi", text)
+
+
+class CaptionTests(unittest.TestCase):
+    """Les posts publient la sélection sans justification du choix."""
+
+    def _tip(self) -> dict:
+        return {
+            "id": "test-tip",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "competition": "Premier League",
+            "date": "2026-08-16",
+            "time": "18:00",
+            "selection_label": "Double chance 1X (Arsenal ou nul)",
+            "confidence": "moyenne",
+            "odds": {"home": 1.80, "draw": 3.60, "away": 4.20, "source": "1xBet"},
+        }
+
+    def test_caption_has_no_reason_line(self) -> None:
+        for for_facebook in (False, True):
+            text = pred._build_caption(self._tip(), for_facebook=for_facebook)
+            self.assertIn("Sélection :", text)
+            self.assertIn("Confiance :", text)
+            self.assertNotIn("Pourquoi", text)
+
+
+_NOW = datetime(2026, 8, 20, 8, 0)
+
+_FIXTURES = [
+    {
+        "id": "1",
+        "date": "2026-08-20",
+        "time": "19:00",
+        "home": "Rayo Vallecano",
+        "away": "Alavés",
+        "stage": "La Liga",
+        "source": "esp.1",
+        "score_home": 2,
+        "score_away": 1,
+        "status": {"completed": True},
+    },
+    {
+        "id": "2",
+        "date": "2026-08-20",
+        "time": "18:00",
+        "home": "Arsenal",
+        "away": "Chelsea",
+        "stage": "Premier League",
+        "source": "eng.1",
+        "status": {"completed": False},
+    },
+    {
+        "id": "3",
+        "date": "2026-08-21",
+        "time": "20:00",
+        "home": "PSG",
+        "away": "Lyon",
+        "stage": "Ligue 1",
+        "source": "fra.1",
+        "status": {"completed": False},
+    },
+    {
+        "id": "4",
+        "date": "2026-08-20",
+        "time": "17:00",
+        "home": "Ajax U21",
+        "away": "PSV",
+        "stage": "Eredivisie",
+        "source": "ned.1",
+        "status": {"completed": False},
+    },
+]
+
+
+class DailyMatchesPostTests(unittest.TestCase):
+    """Programme du jour : matchs du calendrier, jamais de post creux."""
+
+    def test_lists_today_matches_only(self) -> None:
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
+        ):
+            text = pred.build_daily_matches_post()
+        self.assertIn("Programme du jour", text)
+        self.assertIn("Rayo Vallecano – Alavés", text)
+        self.assertIn("Arsenal – Chelsea", text)
+        self.assertNotIn("PSG", text)  # match de demain
+        self.assertNotIn("Ajax U21", text)  # équipe réserve
+        # Premier League (eng.1) prioritaire sur La Liga (esp.1)
+        self.assertLess(text.index("Arsenal"), text.index("Rayo Vallecano"))
+
+    def test_empty_when_no_matches(self) -> None:
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=[]),
+        ):
+            self.assertEqual(pred.build_daily_matches_post(), "")
 
 
 if __name__ == "__main__":
