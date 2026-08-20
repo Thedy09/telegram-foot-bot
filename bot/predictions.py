@@ -467,66 +467,6 @@ def build_daily_matches_post(*, max_matches: int = 18) -> str:
     return "\n".join(lines)
 
 
-def _tip_stats_summary(tip: dict) -> str:
-    """Stats clés d'un match pronostiqué, sur une ligne compacte."""
-    ms = tip.get("match_stats") or {}
-    rows = {r.get("key"): r for r in ms.get("rows") or []}
-    parts = []
-    for key, label in (
-        ("shots_on_target", "Tirs cadrés"),
-        ("corners", "Corners"),
-        ("possession", "Possession %"),
-    ):
-        row = rows.get(key) or {}
-        h, a = row.get("home"), row.get("away")
-        if h is None and a is None:
-            continue
-        hv = "—" if h is None else h
-        av = "—" if a is None else a
-        parts.append(f"{label} {hv}–{av}")
-    return " · ".join(parts)
-
-
-def build_daily_results_post(*, max_matches: int = 18) -> str:
-    """Résultats du jour : scores finaux + stats clés des matchs pronostiqués.
-
-    Vide si aucun match terminé aujourd'hui.
-    """
-    now = _now()
-    matches = [
-        m
-        for m in _fixtures_for_day(now.strftime("%Y-%m-%d"))
-        if (m.get("status") or {}).get("completed")
-        and m.get("score_home") is not None
-        and m.get("score_away") is not None
-    ]
-    leagues = [m for m in matches if is_stats_source(m.get("source"))]
-    shown = leagues or matches
-    if not shown:
-        return ""
-    tips_by_event = {
-        str(t.get("event_id")): t for t in _load_tips() if t.get("event_id")
-    }
-
-    def result_lines(m: dict) -> list[str]:
-        out = [f"{m['home']} {m['score_home']}-{m['score_away']} {m['away']}"]
-        tip = tips_by_event.get(str(m.get("id") or ""))
-        if tip:
-            if tip.get("result") == "won":
-                out[0] += " · Prono gagné"
-            elif tip.get("result") == "lost":
-                out[0] += " · Prono perdu"
-            stats = _tip_stats_summary(tip)
-            if stats:
-                out.append(stats)
-        return out
-
-    day_label = f"{_JOURS_FR[now.weekday()]} {now.strftime('%d/%m')}"
-    lines = [f"Résultats du jour — {day_label}", ""]
-    lines += _grouped_match_lines(shown, result_lines, max_matches=max_matches)
-    lines += ["", "Le programme et les pronos de demain arrivent sur le canal.", ""]
-    lines += _cta_block("resultats")
-    return "\n".join(lines)
 
 
 def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:

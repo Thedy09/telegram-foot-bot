@@ -219,44 +219,5 @@ class DailyMatchesPostTests(unittest.TestCase):
             self.assertEqual(pred.build_daily_matches_post(), "")
 
 
-class DailyResultsPostTests(unittest.TestCase):
-    """Résultats du jour : scores finaux + stats clés des matchs pronostiqués."""
-
-    def test_scores_and_tip_stats(self) -> None:
-        tips = [
-            {
-                "event_id": "1",
-                "result": "won",
-                "match_stats": {
-                    "rows": [
-                        {"key": "shots_on_target", "home": 6, "away": 1},
-                        {"key": "corners", "home": 6, "away": 1},
-                        {"key": "possession", "home": 53.3, "away": 46.7},
-                    ]
-                },
-            }
-        ]
-        with (
-            patch.object(pred, "_now", return_value=_NOW),
-            patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
-            patch.object(pred, "_load_tips", return_value=tips),
-        ):
-            text = pred.build_daily_results_post()
-        self.assertIn("Résultats du jour", text)
-        self.assertIn("Rayo Vallecano 2-1 Alavés", text)
-        self.assertIn("Prono gagné", text)
-        self.assertIn("Tirs cadrés 6–1", text)
-        self.assertNotIn("Arsenal", text)  # pas encore terminé
-
-    def test_empty_when_nothing_finished(self) -> None:
-        pending = [dict(m, status={"completed": False}) for m in _FIXTURES]
-        with (
-            patch.object(pred, "_now", return_value=_NOW),
-            patch.object(pred, "_load_fixtures", return_value=pending),
-            patch.object(pred, "_load_tips", return_value=[]),
-        ):
-            self.assertEqual(pred.build_daily_results_post(), "")
-
-
 if __name__ == "__main__":
     unittest.main()

@@ -24,10 +24,11 @@ Créneaux quotidiens (heure de Lomé, `schedule` dans `bot/config.json`) :
 | 09:00 | **Pronos du jour** — digest des tips du moteur |
 | 12:00 / 20:00 | Poster promo |
 | 16:00 | Promo joueur |
-| 22:45 | **Résultats du jour** — scores finaux + stats clés des matchs pronostiqués |
 
-Les stats détaillées (tirs, corners, possession…) de chaque match pronostiqué
-sont aussi publiées individuellement sur Telegram et Facebook dès la fin du match.
+Les statistiques (score, tirs, corners, possession…) sont publiées **match par
+match, à la fin de chaque match** (pipeline `match_stats`, tick de 30 min) :
+un post Telegram + Facebook par match terminé des compétitions suivies,
+jamais de récap groupé. Réglages : `match_stats` dans `bot/config.json`.
 
 ```bash
 cd bot

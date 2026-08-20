@@ -50,8 +50,8 @@ jobs:
         run: pip install -r requirements.txt
         working-directory: .
 
-      # Skip si fixtures < 1h : garde les scores frais pour le post
-      # « Résultats du jour » (22:45) sans rescanner à chaque tick de 30 min.
+      # Skip si fixtures < 1h : garde les scores frais pour publier les stats
+      # de chaque match dès sa fin, sans rescanner à chaque tick de 30 min.
       - name: Scanner les matchs du jour (ESPN)
         run: python update_fixtures.py --daily --if-stale 1 || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
 

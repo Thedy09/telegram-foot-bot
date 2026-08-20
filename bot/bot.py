@@ -150,13 +150,6 @@ def build_message(category: str) -> str:
             except Exception as e:  # noqa: BLE001
                 log.warning("Programme du jour indisponible (%s)", e)
         return ""
-    if category == "stats_du_jour":
-        if predictions_engine is not None:
-            try:
-                return predictions_engine.build_daily_results_post()
-            except Exception as e:  # noqa: BLE001
-                log.warning("Résultats du jour indisponibles (%s)", e)
-        return ""
     if category in ("prono_du_jour", "gros_match"):
         if predictions_engine is not None:
             try:
