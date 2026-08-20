@@ -111,7 +111,6 @@ class DigestTests(unittest.TestCase):
             "time": "18:00",
             "selection_label": "Match nul",
             "confidence": "prudente",
-            "why": "Pourquoi : les cotes 1 et 2 sont proches. Nul, confiance prudente.",
         }
         with patch.object(pred, "public_tips_today", return_value=[tip]):
             text = pred.build_daily_digest()
@@ -119,6 +118,31 @@ class DigestTests(unittest.TestCase):
         self.assertIn("Racing Santander", text)
         self.assertNotIn("Victoire Villarreal", text)
         self.assertNotIn("85%", text)
+        self.assertNotIn("Pourquoi", text)
+
+
+class CaptionTests(unittest.TestCase):
+    """Les posts publient la sélection sans justification du choix."""
+
+    def _tip(self) -> dict:
+        return {
+            "id": "test-tip",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "competition": "Premier League",
+            "date": "2026-08-16",
+            "time": "18:00",
+            "selection_label": "Double chance 1X (Arsenal ou nul)",
+            "confidence": "moyenne",
+            "odds": {"home": 1.80, "draw": 3.60, "away": 4.20, "source": "1xBet"},
+        }
+
+    def test_caption_has_no_reason_line(self) -> None:
+        for for_facebook in (False, True):
+            text = pred._build_caption(self._tip(), for_facebook=for_facebook)
+            self.assertIn("Sélection :", text)
+            self.assertIn("Confiance :", text)
+            self.assertNotIn("Pourquoi", text)
 
 
 if __name__ == "__main__":
