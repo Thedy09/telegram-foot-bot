@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-21T18:44:45Z",
+  "updated_at": "2026-08-21T19:26:42Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -5711,7 +5711,7 @@
       "away_team_id": "130",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6610.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130.png",
-      "when_label": "Vendredi 21/08 · 16:00 (heure Lomé)",
+      "when_label": "Aujourd'hui · 16:00 (heure Lomé)",
       "market": "btts",
       "selection": "btts_yes",
       "selection_label": "Les deux équipes marquent",
@@ -5729,16 +5729,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "SV Waldhof Mannheim 0-1 Kaiserslautern",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875179-2026-08-21-SV-Waldhof-Mannheim-Kaiserslautern-btts_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-20 20:37",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-20 20:37"
+      "facebook_posted_at": "2026-08-21 19:26",
+      "created_at": "2026-08-20 20:37",
+      "validated_at": "2026-08-21 19:26",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 5,
+          "corners": 5,
+          "fouls": 16,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 46.8
+        },
+        "away": {
+          "shots": 22,
+          "shots_on_target": 5,
+          "corners": 15,
+          "fouls": 21,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 53.2
+        },
+        "totals": {
+          "shots": 40,
+          "shots_on_target": 10,
+          "corners": 20,
+          "fouls": 37,
+          "yellow_cards": 13,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 22,
+            "total": 40
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 15,
+            "total": 20
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 21,
+            "total": 37
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 46.8,
+            "away": 53.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875179-2026-08-21-SV-Waldhof-Mannheim-Kaiserslautern-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-21 19:26"
     },
     {
       "id": "401876489-2026-08-21-Marseille-Strasbourg-double_chance",

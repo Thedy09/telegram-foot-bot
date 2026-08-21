@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-21T18:18:56Z",
+  "last_updated": "2026-08-21T19:26:29Z",
   "last_daily_scan": "2026-08-21",
   "current_phase": "DFB-Pokal — Preußen Münster vs Karlsruher SC",
   "matches_confirmed": 476,
@@ -342,11 +342,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "End of Regulation"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -364,7 +364,7 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "post",
         "completed": true,
@@ -408,11 +408,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -434,7 +434,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -454,9 +454,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -473,8 +473,8 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
         "state": "pre",
         "completed": false,
@@ -562,11 +562,11 @@
       "tbd": false,
       "source": "tur.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -586,9 +586,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -608,9 +608,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -628,11 +628,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -649,12 +649,12 @@
       "venue": "London / Emirates Stadium",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -674,9 +674,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -8896,7 +8896,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11171.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132995.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Dongen / Sportpark De Biezen",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -8984,7 +8984,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132994.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/150.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Jean Nijsten Sportpark",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -9050,7 +9050,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132998.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133001.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Purmerend / Sportpark Purmersteijn",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -9270,7 +9270,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8609.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9994.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Noordwijkerhout / Sportpark De Boekhorst",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
