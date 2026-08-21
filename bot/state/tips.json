@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-21T01:15:36Z",
+  "updated_at": "2026-08-21T17:57:51Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -5467,7 +5467,7 @@
       "away_team_id": "125",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131787.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
-      "when_label": "Vendredi 21/08 · 16:00 (heure Lomé)",
+      "when_label": "Aujourd'hui · 16:00 (heure Lomé)",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (SC St. Tönis ou nul)",
@@ -5480,16 +5480,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 11,
+      "score_label": "SC St. Tönis 0-11 Eintracht Frankfurt",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875189-2026-08-21-SC-St-T-nis-Eintracht-Frankfurt-double_chance_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-20 20:37",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-20 20:37"
+      "facebook_posted_at": "2026-08-21 17:57",
+      "created_at": "2026-08-20 20:37",
+      "validated_at": "2026-08-21 17:57",
+      "match_stats": {
+        "home": {
+          "shots": 3,
+          "shots_on_target": 0,
+          "corners": 2,
+          "fouls": 6,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": 25.4
+        },
+        "away": {
+          "shots": 29,
+          "shots_on_target": 19,
+          "corners": 8,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 74.6
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 19,
+          "corners": 10,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 3,
+            "away": 29,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 19,
+            "total": 19
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 8,
+            "away": 0,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 25.4,
+            "away": 74.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875189-2026-08-21-SC-St-T-nis-Eintracht-Frankfurt-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-21 17:57"
     },
     {
       "id": "401875179-2026-08-21-SV-Waldhof-Mannheim-Kaiserslautern-btts",
@@ -5742,6 +5845,48 @@
       "telegram_posted_at": "2026-08-21 01:15",
       "facebook_posted_at": null,
       "created_at": "2026-08-21 01:15"
+    },
+    {
+      "id": "401879322-2026-08-22-Hull-City-Manchester-United-1x2",
+      "event_id": "401879322",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "date": "2026-08-22",
+      "time": "11:30",
+      "home": "Hull City",
+      "away": "Manchester United",
+      "home_team_id": "306",
+      "away_team_id": "360",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "when_label": "Samedi 22/08 · 11:30 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Manchester United",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 8.5,
+        "draw": 4.98,
+        "away": 1.43,
+        "source": "1xBet"
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879322-2026-08-22-Hull-City-Manchester-United-1x2_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-08-21 17:57",
+      "facebook_posted_at": null,
+      "created_at": "2026-08-21 17:57"
     }
   ]
 }
