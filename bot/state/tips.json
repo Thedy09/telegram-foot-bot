@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-21T19:26:42Z",
+  "updated_at": "2026-08-21T20:24:44Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -6042,16 +6042,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 4,
+      "score_label": "Erzurum BB 0-4 Galatasaray",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888313-2026-08-21-Erzurum-BB-Galatasaray-btts_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-21 01:15",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-21 01:15"
+      "facebook_posted_at": "2026-08-21 20:24",
+      "created_at": "2026-08-21 01:15",
+      "validated_at": "2026-08-21 20:24",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 2,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 48.5
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 4,
+          "corners": 2,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": 51.5
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 8,
+          "corners": 4,
+          "fouls": 23,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 10,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 12,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 48.5,
+            "away": 51.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888313-2026-08-21-Erzurum-BB-Galatasaray-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-21 20:24"
     },
     {
       "id": "401879322-2026-08-22-Hull-City-Manchester-United-1x2",
