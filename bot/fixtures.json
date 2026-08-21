@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-21T05:29:02Z",
+  "last_updated": "2026-08-21T06:22:34Z",
   "last_daily_scan": "2026-08-21",
   "current_phase": "DFB-Pokal — Preußen Münster vs Karlsruher SC",
-  "matches_confirmed": 477,
+  "matches_confirmed": 478,
   "matches_today": 21,
   "window_start": "2026-08-19",
   "window_end": "2026-09-04",
@@ -2959,6 +2959,28 @@
       "venue": "Oldenburg / Marschwegstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401913266",
+      "date": "2026-08-23",
+      "time": "11:00",
+      "home": "Ayutthaya United",
+      "away": "Buriram United",
+      "home_team_id": "131289",
+      "away_team_id": "7138",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131289.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7138.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
