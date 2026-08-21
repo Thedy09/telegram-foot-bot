@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-21T13:44:12Z",
+  "last_updated": "2026-08-21T15:33:51Z",
   "last_daily_scan": "2026-08-21",
   "current_phase": "DFB-Pokal — Preußen Münster vs Karlsruher SC",
-  "matches_confirmed": 479,
+  "matches_confirmed": 476,
   "matches_today": 21,
   "window_start": "2026-08-19",
   "window_end": "2026-09-04",
@@ -276,11 +276,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1337,72 +1337,6 @@
         "state": "pre",
         "completed": false,
         "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401878403",
-      "date": "2026-08-22",
-      "time": "14:00",
-      "home": "Falkirk",
-      "away": "Heart of Midlothian",
-      "home_team_id": "254",
-      "away_team_id": "262",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-      "stage": "Scottish Premiership",
-      "venue": "Falkirk / Falkirk Stadium",
-      "tbd": false,
-      "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401878402",
-      "date": "2026-08-22",
-      "time": "14:00",
-      "home": "Hibernian",
-      "away": "Kilmarnock",
-      "home_team_id": "258",
-      "away_team_id": "260",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
-      "stage": "Scottish Premiership",
-      "venue": "Edinburgh / Easter Road",
-      "tbd": false,
-      "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401878401",
-      "date": "2026-08-22",
-      "time": "14:00",
-      "home": "Motherwell",
-      "away": "Aberdeen",
-      "home_team_id": "266",
-      "away_team_id": "263",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png",
-      "stage": "Scottish Premiership",
-      "venue": "Motherwell / Fir Park",
-      "tbd": false,
-      "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
       }
     },
     {
