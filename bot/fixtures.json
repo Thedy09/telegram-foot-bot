@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-21T15:33:51Z",
+  "last_updated": "2026-08-21T17:28:46Z",
   "last_daily_scan": "2026-08-21",
   "current_phase": "DFB-Pokal — Preußen Münster vs Karlsruher SC",
   "matches_confirmed": 476,
@@ -297,12 +297,12 @@
       "venue": "Münster / Preußenstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -320,11 +320,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 10,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -344,9 +344,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -5696,6 +5696,50 @@
       }
     },
     {
+      "id": "401906015",
+      "date": "2026-08-29",
+      "time": "16:00",
+      "home": "Fatima",
+      "away": "Benfica e Castelo Branco",
+      "home_team_id": "133193",
+      "away_team_id": "21626",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133193.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21626.png",
+      "stage": "Taça de Portugal",
+      "venue": "Estádio Papa Francisco",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906012",
+      "date": "2026-08-29",
+      "time": "16:00",
+      "home": "Malveira",
+      "away": "Mafra",
+      "home_team_id": "22052",
+      "away_team_id": "21622",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22052.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21622.png",
+      "stage": "Taça de Portugal",
+      "venue": "Malveira / Estádio das Seixas",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401909815",
       "date": "2026-08-29",
       "time": "16:00",
@@ -5707,6 +5751,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132843.png",
       "stage": "Taça de Portugal",
       "venue": "Serpa / Campo Sintético Complexo Desportivo Manuel Baião",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906006",
+      "date": "2026-08-29",
+      "time": "16:00",
+      "home": "Varzim",
+      "away": "Trofense",
+      "home_team_id": "21611",
+      "away_team_id": "9810",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21611.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9810.png",
+      "stage": "Taça de Portugal",
+      "venue": "Póvoa de Varzim / Estádio do Varzim",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -7192,28 +7258,6 @@
       }
     },
     {
-      "id": "401906015",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Fatima",
-      "away": "Benfica e Castelo Branco",
-      "home_team_id": "133193",
-      "away_team_id": "21626",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133193.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21626.png",
-      "stage": "Taça de Portugal",
-      "venue": "Estádio Papa Francisco",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906013",
       "date": "2026-08-30",
       "time": "16:00",
@@ -7313,28 +7357,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21596.png",
       "stage": "Taça de Portugal",
       "venue": "Évora / Campo Estrela",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401906012",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Malveira",
-      "away": "Mafra",
-      "home_team_id": "22052",
-      "away_team_id": "21622",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22052.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21622.png",
-      "stage": "Taça de Portugal",
-      "venue": "Malveira / Estádio das Seixas",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -7687,28 +7709,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133195.png",
       "stage": "Taça de Portugal",
       "venue": "Estádio 1 de Maio'",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401906006",
-      "date": "2026-08-30",
-      "time": "16:00",
-      "home": "Varzim",
-      "away": "Trofense",
-      "home_team_id": "21611",
-      "away_team_id": "9810",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21611.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9810.png",
-      "stage": "Taça de Portugal",
-      "venue": "Póvoa de Varzim / Estádio do Varzim",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -8896,7 +8896,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11171.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132995.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Dongen / Sportpark De Biezen",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -8984,7 +8984,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132994.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/150.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Jean Nijsten Sportpark",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -9050,7 +9050,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132998.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133001.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Purmerend / Sportpark Purmersteijn",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -9270,7 +9270,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8609.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9994.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Noordwijkerhout / Sportpark De Boekhorst",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
