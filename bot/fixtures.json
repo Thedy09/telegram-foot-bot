@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-22T03:42:07Z",
+  "last_updated": "2026-08-22T05:23:44Z",
   "last_daily_scan": "2026-08-22",
   "current_phase": "DFB-Pokal — Energie Cottbus vs FC Augsburg",
   "matches_confirmed": 522,
@@ -80,9 +80,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -539,12 +539,12 @@
       "venue": "Sydney / Western Sydney Wanderers Academy",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2000,28 +2000,6 @@
       }
     },
     {
-      "id": "401912680",
-      "date": "2026-08-22",
-      "time": "17:00",
-      "home": "Manresa",
-      "away": "Atlètic Lleida",
-      "home_team_id": "21722",
-      "away_team_id": "131464",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21722.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131464.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401912534",
       "date": "2026-08-22",
       "time": "17:00",
@@ -2123,6 +2101,28 @@
       "venue": "Graz / Merkur Arena",
       "tbd": false,
       "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912680",
+      "date": "2026-08-22",
+      "time": "17:30",
+      "home": "Manresa",
+      "away": "Atlètic Lleida",
+      "home_team_id": "21722",
+      "away_team_id": "131464",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21722.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131464.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
