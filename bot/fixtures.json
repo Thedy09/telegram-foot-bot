@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-22T14:48:10Z",
+  "last_updated": "2026-08-22T16:23:22Z",
   "last_daily_scan": "2026-08-22",
   "current_phase": "DFB-Pokal — Energie Cottbus vs FC Augsburg",
-  "matches_confirmed": 523,
+  "matches_confirmed": 524,
   "matches_today": 93,
   "window_start": "2026-08-20",
   "window_end": "2026-09-05",
@@ -980,11 +980,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 3,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1001,12 +1001,12 @@
       "venue": "Bremen / Weserstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 7,
+      "score_home": 1,
+      "score_away": 9,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1024,11 +1024,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1046,11 +1046,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1067,12 +1067,12 @@
       "venue": "Saarbrücken / Ludwigsparkstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1089,12 +1089,12 @@
       "venue": "Köln / Sportpark Höhnberg",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1111,12 +1111,12 @@
       "venue": "Liverpool / Hill Dickinson Stadium",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1133,12 +1133,12 @@
       "venue": "Ipswich / Portman Road",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1156,11 +1156,11 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1177,12 +1177,12 @@
       "venue": "Waregem / Elindus Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 2,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1243,12 +1243,12 @@
       "venue": "Blackburn / Ewood Park",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1265,12 +1265,12 @@
       "venue": "Derby / Pride Park",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1287,12 +1287,12 @@
       "venue": "Preston / Deepdale",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1312,9 +1312,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1331,12 +1331,12 @@
       "venue": "Southampton / St. Mary's Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1356,9 +1356,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1375,12 +1375,12 @@
       "venue": "London / London Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1400,9 +1400,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1419,12 +1419,12 @@
       "venue": "Funchal / Estádio do Marítimo",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1442,11 +1442,11 @@
       "tbd": false,
       "source": "ned.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1464,11 +1464,11 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1485,12 +1485,12 @@
       "venue": "Altach / Cashpoint-Arena",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1507,12 +1507,12 @@
       "venue": "Lens / Stade Bollaert-Delelis",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1554,9 +1554,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1574,11 +1574,11 @@
       "tbd": false,
       "source": "tur.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1596,11 +1596,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1617,12 +1617,12 @@
       "venue": "Aspach / WIRmachenDRUCK Arena",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1642,9 +1642,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1774,9 +1774,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3983,15 +3983,15 @@
       "id": "401913551",
       "date": "2026-08-25",
       "time": "16:00",
-      "home": "TBD Home",
+      "home": "Kouba",
       "away": "CA Batna",
-      "home_team_id": "131556",
+      "home_team_id": "133332",
       "away_team_id": "133258",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133332.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133258.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
-      "tbd": true,
+      "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
