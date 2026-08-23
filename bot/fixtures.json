@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-23T11:45:49Z",
+  "last_updated": "2026-08-23T12:14:41Z",
   "last_daily_scan": "2026-08-23",
   "current_phase": "Eredivisie — Go Ahead Eagles vs ADO Den Haag",
   "matches_confirmed": 558,
@@ -2409,12 +2409,12 @@
       "venue": "Deventer / De Adelaarshorst",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 2,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2453,12 +2453,12 @@
       "venue": "West Bromwich / The Hawthorns",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2480,7 +2480,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2502,7 +2502,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
