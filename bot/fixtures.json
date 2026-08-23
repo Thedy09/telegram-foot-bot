@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-23T18:10:55Z",
+  "last_updated": "2026-08-23T19:28:41Z",
   "last_daily_scan": "2026-08-23",
   "current_phase": "Eredivisie — Go Ahead Eagles vs ADO Den Haag",
   "matches_confirmed": 559,
@@ -3028,9 +3028,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3048,11 +3048,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3072,9 +3072,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3094,9 +3094,9 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3116,9 +3116,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3179,12 +3179,12 @@
       "venue": "Getafe / Estadio Coliseum",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "In Progress"
+        "detail": "Second Half"
       }
     },
     {
@@ -3223,12 +3223,12 @@
       "venue": "Thessaloniki / Toumba Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -3248,9 +3248,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3270,9 +3270,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3289,12 +3289,12 @@
       "venue": "Agrinio / Panetolikos Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3311,12 +3311,12 @@
       "venue": "Bergamo / New Balance Arena",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3336,9 +3336,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3355,12 +3355,12 @@
       "venue": "Rennes / Roazhon Park",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-23T18:29:12Z",
+  "updated_at": "2026-08-23T19:29:35Z",
   "posts": [
     {
       "id": "stats-401885482",
@@ -15984,6 +15984,478 @@
       "time": "16:00",
       "telegram_posted_at": "2026-08-23 18:28",
       "facebook_posted_at": "2026-08-23 18:28"
+    },
+    {
+      "id": "stats-401874930",
+      "event_id": "401874930",
+      "date": "2026-08-23",
+      "home": "Frosinone",
+      "away": "Juventus",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "score_label": "Frosinone 0-1 Juventus",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 4,
+          "possession": 36.7
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 5,
+          "corners": 12,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 63.3
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 7,
+          "corners": 15,
+          "fouls": 33,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 20,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 12,
+            "total": 15
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 18,
+            "total": 33
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 36.7,
+            "away": 63.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "time": "16:30",
+      "telegram_posted_at": "2026-08-23 19:28",
+      "facebook_posted_at": "2026-08-23 19:28"
+    },
+    {
+      "id": "stats-401874946",
+      "event_id": "401874946",
+      "date": "2026-08-23",
+      "home": "Venezia",
+      "away": "Lecce",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "score_label": "Venezia 0-2 Lecce",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 7,
+          "corners": 5,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 71.1
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": 28.9
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 12,
+          "corners": 8,
+          "fouls": 20,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 12,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 12,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 71.1,
+            "away": 28.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+      "time": "16:30",
+      "telegram_posted_at": "2026-08-23 19:28",
+      "facebook_posted_at": "2026-08-23 19:28"
+    },
+    {
+      "id": "stats-401885468",
+      "event_id": "401885468",
+      "date": "2026-08-23",
+      "home": "Santa Clara",
+      "away": "FC Famalicao",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "score_label": "Santa Clara 1-0 FC Famalicao",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 32.1
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 3,
+          "corners": 9,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 67.9
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 5,
+          "corners": 11,
+          "fouls": 32,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 9,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 16,
+            "total": 32
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 32.1,
+            "away": 67.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "time": "17:00",
+      "telegram_posted_at": "2026-08-23 19:28",
+      "facebook_posted_at": "2026-08-23 19:28"
+    },
+    {
+      "id": "stats-401879016",
+      "event_id": "401879016",
+      "date": "2026-08-23",
+      "home": "Club Brugge",
+      "away": "Cercle Brugge KSV",
+      "source": "bel.1",
+      "competition": "Pro League Belgique",
+      "score_label": "Club Brugge 1-0 Cercle Brugge KSV",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 10,
+          "fouls": 3,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 79.9
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 20.1
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 8,
+          "corners": 14,
+          "fouls": 17,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 11,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 4,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 3,
+            "away": 14,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 79.9,
+            "away": 20.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3610.png",
+      "time": "16:30",
+      "telegram_posted_at": "2026-08-23 19:28",
+      "facebook_posted_at": "2026-08-23 19:28"
     }
   ]
 }
