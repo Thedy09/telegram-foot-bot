@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-23T17:19:57Z",
+  "updated_at": "2026-08-23T17:47:16Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -7768,16 +7768,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 2,
+      "score_label": "Newcastle United 2-2 Liverpool",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879319-2026-08-23-Newcastle-United-Liverpool-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879319-2026-08-23-Newcastle-United-Liverpool-btts_win.png",
       "telegram_posted_at": "2026-08-23 01:17",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-23 01:17"
+      "facebook_posted_at": "2026-08-23 17:46",
+      "created_at": "2026-08-23 01:17",
+      "validated_at": "2026-08-23 17:46",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 4,
+          "corners": 2,
+          "fouls": 16,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 39.1
+        },
+        "away": {
+          "shots": 27,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 60.9
+        },
+        "totals": {
+          "shots": 40,
+          "shots_on_target": 11,
+          "corners": 8,
+          "fouls": 31,
+          "yellow_cards": 8,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 27,
+            "total": 40
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 7,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 15,
+            "total": 31
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.1,
+            "away": 60.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879319-2026-08-23-Newcastle-United-Liverpool-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-23 17:46",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879319-2026-08-23-Newcastle-United-Liverpool-btts_win.mp4"
     },
     {
       "id": "401882915-2026-08-23-Atl-tico-Madrid-Villarreal-double_chance",

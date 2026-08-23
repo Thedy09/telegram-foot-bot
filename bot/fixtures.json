@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-23T16:25:20Z",
+  "last_updated": "2026-08-23T17:46:40Z",
   "last_daily_scan": "2026-08-23",
   "current_phase": "Eredivisie — Go Ahead Eagles vs ADO Den Haag",
   "matches_confirmed": 559,
@@ -2786,9 +2786,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2805,12 +2805,12 @@
       "venue": "Leeuwarden / Kooi Stadium",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 4,
+      "score_home": 2,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2827,12 +2827,12 @@
       "venue": "Madrid / Riyadh Air Metropolitano",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2852,9 +2852,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2871,12 +2871,12 @@
       "venue": "Newcastle-upon-Tyne / St. James' Park",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2894,11 +2894,11 @@
       "tbd": false,
       "source": "tur.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2915,12 +2915,12 @@
       "venue": "Trabzon / Papara Park",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2937,12 +2937,12 @@
       "venue": "Rasenplatz Lohmühle 1",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2959,12 +2959,12 @@
       "venue": "Düsseldorf / Merkur Spiel-Arena",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2981,12 +2981,12 @@
       "venue": "Essen / Stadion an der Hafenstraße",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -3026,11 +3026,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3048,11 +3048,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3069,12 +3069,12 @@
       "venue": "Brugge / Jan Breydel Stadium",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3091,12 +3091,12 @@
       "venue": "Crete / Pankritio Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3113,12 +3113,12 @@
       "venue": "Ponta Delgada / Estádio de São Miguel",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3182,9 +3182,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
