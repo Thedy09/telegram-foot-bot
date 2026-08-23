@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-23T14:50:28Z",
+  "updated_at": "2026-08-23T16:27:05Z",
   "posts": [
     {
       "id": "stats-401885482",
@@ -14096,6 +14096,950 @@
       "time": "12:30",
       "telegram_posted_at": "2026-08-23 14:50",
       "facebook_posted_at": "2026-08-23 14:50"
+    },
+    {
+      "id": "stats-401876493",
+      "event_id": "401876493",
+      "date": "2026-08-23",
+      "home": "Angers",
+      "away": "Lille",
+      "source": "fra.1",
+      "competition": "Ligue 1",
+      "score_label": "Angers 0-2 Lille",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 2,
+          "corners": 8,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": 56.7
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 8,
+          "corners": 3,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 43.3
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 10,
+          "corners": 11,
+          "fouls": 24,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 11,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 3,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 13,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 2,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 56.7,
+            "away": 43.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "time": "13:00",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401879017",
+      "event_id": "401879017",
+      "date": "2026-08-23",
+      "home": "Lommel SK",
+      "away": "KVC Westerlo",
+      "source": "bel.1",
+      "competition": "Pro League Belgique",
+      "score_label": "Lommel SK 4-0 KVC Westerlo",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 5,
+          "fouls": 5,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 44.1
+        },
+        "away": {
+          "shots": 17,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 10,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 55.9
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 10,
+          "corners": 9,
+          "fouls": 15,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 17,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 10,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 44.1,
+            "away": 55.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 4,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22269.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/606.png",
+      "time": "14:00",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401875183",
+      "event_id": "401875183",
+      "date": "2026-08-23",
+      "home": "Bahlinger SC 1929",
+      "away": "1. FC Magdeburg",
+      "source": "ger.dfb_pokal",
+      "competition": "DFB-Pokal",
+      "score_label": "Bahlinger SC 1929 0-4 1. FC Magdeburg",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 7,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 37.2
+        },
+        "away": {
+          "shots": 18,
+          "shots_on_target": 9,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 62.8
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 11,
+          "corners": 6,
+          "fouls": 28,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 7,
+            "away": 18,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 9,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 12,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 37.2,
+            "away": 62.8,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 4,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7277.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10382.png",
+      "time": "13:30",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401875185",
+      "event_id": "401875185",
+      "date": "2026-08-23",
+      "home": "FC Carl Zeiss Jena",
+      "away": "SV Darmstadt 98",
+      "source": "ger.dfb_pokal",
+      "competition": "DFB-Pokal",
+      "score_label": "FC Carl Zeiss Jena 1-2 SV Darmstadt 98",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 5,
+          "corners": 5,
+          "fouls": 16,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 47.3
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 5,
+          "corners": 5,
+          "fouls": 5,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 4,
+          "possession": 52.7
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 10,
+          "corners": 10,
+          "fouls": 21,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 13,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 5,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.3,
+            "away": 52.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9865.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png",
+      "time": "13:30",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401874889",
+      "event_id": "401874889",
+      "date": "2026-08-23",
+      "home": "Schott",
+      "away": "Borussia Mönchengladbach",
+      "source": "ger.dfb_pokal",
+      "competition": "DFB-Pokal",
+      "score_label": "Schott 0-5 Borussia Mönchengladbach",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 4,
+          "shots_on_target": 1,
+          "corners": 1,
+          "fouls": 5,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 8,
+          "possession": 22.4
+        },
+        "away": {
+          "shots": 30,
+          "shots_on_target": 13,
+          "corners": 8,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 77.6
+        },
+        "totals": {
+          "shots": 34,
+          "shots_on_target": 14,
+          "corners": 9,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 4,
+            "away": 30,
+            "total": 34
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 13,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 8,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 11,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 22.4,
+            "away": 77.6,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 5,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21508.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
+      "time": "13:30",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401875218",
+      "event_id": "401875218",
+      "date": "2026-08-23",
+      "home": "TSV Eintracht Braunschweig",
+      "away": "1. FC Union Berlin",
+      "source": "ger.dfb_pokal",
+      "competition": "DFB-Pokal",
+      "score_label": "TSV Eintracht Braunschweig 2-4 1. FC Union Berlin",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 6,
+          "possession": 63
+        },
+        "away": {
+          "shots": 17,
+          "shots_on_target": 10,
+          "corners": 9,
+          "fouls": 18,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 37
+        },
+        "totals": {
+          "shots": 33,
+          "shots_on_target": 16,
+          "corners": 16,
+          "fouls": 24,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 17,
+            "total": 33
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 9,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 18,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 63,
+            "away": 37,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 4,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+      "time": "13:30",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401875190",
+      "event_id": "401875190",
+      "date": "2026-08-23",
+      "home": "VFB Krieschow",
+      "away": "Mainz",
+      "source": "ger.dfb_pokal",
+      "competition": "DFB-Pokal",
+      "score_label": "VFB Krieschow 0-9 Mainz",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 6,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 29
+        },
+        "away": {
+          "shots": 30,
+          "shots_on_target": 12,
+          "corners": 9,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 71
+        },
+        "totals": {
+          "shots": 40,
+          "shots_on_target": 14,
+          "corners": 12,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 30,
+            "total": 40
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 12,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 9,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 29,
+            "away": 71,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 9,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131786.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png",
+      "time": "13:30",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
+    },
+    {
+      "id": "stats-401875175",
+      "event_id": "401875175",
+      "date": "2026-08-23",
+      "home": "Westfalia Rhynern",
+      "away": "Dynamo Dresden",
+      "source": "ger.dfb_pokal",
+      "competition": "DFB-Pokal",
+      "score_label": "Westfalia Rhynern 0-6 Dynamo Dresden",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 3,
+          "shots_on_target": 1,
+          "corners": 1,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 27.3
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 8,
+          "corners": 11,
+          "fouls": 1,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 72.7
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 9,
+          "corners": 12,
+          "fouls": 9,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 3,
+            "away": 19,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 8,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 11,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 27.3,
+            "away": 72.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 6,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21957.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7017.png",
+      "time": "13:30",
+      "telegram_posted_at": "2026-08-23 16:25",
+      "facebook_posted_at": "2026-08-23 16:25"
     }
   ]
 }
