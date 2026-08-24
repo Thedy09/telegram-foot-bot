@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-24T15:39:42Z",
+  "last_updated": "2026-08-24T17:30:38Z",
   "last_daily_scan": "2026-08-24",
   "current_phase": "DFB-Pokal — SC Verl 1924 vs Hamburg SV",
   "matches_confirmed": 525,
@@ -2520,11 +2520,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2541,12 +2541,12 @@
       "venue": "Stadion auf dem Wurfplatz",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -2563,12 +2563,12 @@
       "venue": "Würzburg / Akon Arena",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2588,9 +2588,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -6146,7 +6146,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132860.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132859.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Estádio Municipal de Aljustrel",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
