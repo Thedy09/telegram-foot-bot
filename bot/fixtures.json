@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-24T18:20:24Z",
+  "last_updated": "2026-08-24T19:55:55Z",
   "last_daily_scan": "2026-08-24",
   "current_phase": "DFB-Pokal — SC Verl 1924 vs Hamburg SV",
   "matches_confirmed": 525,
@@ -2541,12 +2541,12 @@
       "venue": "Stadion auf dem Wurfplatz",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 2,
-      "score_away": 2,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Overtime"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -2588,9 +2588,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2610,9 +2610,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2629,12 +2629,12 @@
       "venue": "Kocaeli / Yildiz Entegre Kocaeli Stadyumu",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2651,12 +2651,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2673,12 +2673,12 @@
       "venue": "Halle / Leuna-Chemie-Stadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2695,12 +2695,12 @@
       "venue": "London / Craven Cottage",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -2717,12 +2717,12 @@
       "venue": "Barcelos / Estádio Cidade de Barcelos",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2740,11 +2740,11 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -7412,28 +7412,6 @@
       }
     },
     {
-      "id": "401880304",
-      "date": "2026-09-01",
-      "time": "18:45",
-      "home": "Birmingham City",
-      "away": "Southampton",
-      "home_team_id": "392",
-      "away_team_id": "376",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
-      "stage": "Championship",
-      "venue": "Birmingham / St. Andrew's Stadium",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401880303",
       "date": "2026-09-01",
       "time": "18:45",
@@ -7579,6 +7557,28 @@
       "venue": "Hamburg Norderstedt / Volksparkstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401880304",
+      "date": "2026-09-01",
+      "time": "19:00",
+      "home": "Birmingham City",
+      "away": "Southampton",
+      "home_team_id": "392",
+      "away_team_id": "376",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+      "stage": "Championship",
+      "venue": "Birmingham / St. Andrew's Stadium",
+      "tbd": false,
+      "source": "eng.2",
       "score_home": 0,
       "score_away": 0,
       "status": {
