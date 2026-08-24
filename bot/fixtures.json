@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-24T19:55:55Z",
+  "last_updated": "2026-08-24T21:01:48Z",
   "last_daily_scan": "2026-08-24",
   "current_phase": "DFB-Pokal — SC Verl 1924 vs Hamburg SV",
   "matches_confirmed": 525,
@@ -2629,12 +2629,12 @@
       "venue": "Kocaeli / Yildiz Entegre Kocaeli Stadyumu",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2651,12 +2651,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2673,12 +2673,12 @@
       "venue": "Halle / Leuna-Chemie-Stadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Second Half"
+        "detail": "Overtime"
       }
     },
     {
@@ -2695,12 +2695,12 @@
       "venue": "London / Craven Cottage",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 1,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2717,12 +2717,12 @@
       "venue": "Barcelos / Estádio Cidade de Barcelos",
       "tbd": false,
       "source": "por.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2739,12 +2739,12 @@
       "venue": "Malaga / La Rosaleda",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
