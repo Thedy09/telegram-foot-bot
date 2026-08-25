@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-25T01:13:07Z",
+  "updated_at": "2026-08-25T20:28:51Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -8970,16 +8970,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Cardiff City 1-2 Norwich City",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908119-2026-08-25-Cardiff-City-Norwich-City-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908119-2026-08-25-Cardiff-City-Norwich-City-btts_win.png",
       "telegram_posted_at": "2026-08-25 01:13",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-25 01:12"
+      "facebook_posted_at": "2026-08-25 20:28",
+      "created_at": "2026-08-25 01:12",
+      "validated_at": "2026-08-25 20:27",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 65.5
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 3,
+          "corners": 3,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 34.5
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 26,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 12,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 14,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 65.5,
+            "away": 34.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908119-2026-08-25-Cardiff-City-Norwich-City-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-25 20:27",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401908119-2026-08-25-Cardiff-City-Norwich-City-btts_win.mp4"
     },
     {
       "id": "401908124-2026-08-25-Doncaster-Rovers-Middlesbrough-btts",
@@ -9012,16 +9116,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 3,
+      "score_label": "Doncaster Rovers 1-3 Middlesbrough",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908124-2026-08-25-Doncaster-Rovers-Middlesbrough-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908124-2026-08-25-Doncaster-Rovers-Middlesbrough-btts_win.png",
       "telegram_posted_at": "2026-08-25 01:13",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-25 01:13"
+      "facebook_posted_at": "2026-08-25 20:28",
+      "created_at": "2026-08-25 01:13",
+      "validated_at": "2026-08-25 20:28",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 5,
+          "corners": 1,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 33.7
+        },
+        "away": {
+          "shots": 24,
+          "shots_on_target": 8,
+          "corners": 7,
+          "fouls": 16,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 66.3
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 13,
+          "corners": 8,
+          "fouls": 29,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 24,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 8,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 16,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 33.7,
+            "away": 66.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908124-2026-08-25-Doncaster-Rovers-Middlesbrough-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-25 20:28",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401908124-2026-08-25-Doncaster-Rovers-Middlesbrough-btts_win.mp4"
     },
     {
       "id": "401908137-2026-08-25-Barnsley-Crewe-Alexandra-double_chance",
