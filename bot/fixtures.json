@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-25T19:32:00Z",
+  "last_updated": "2026-08-25T20:57:56Z",
   "last_daily_scan": "2026-08-25",
   "current_phase": "EFL Cup — Cardiff City vs Norwich City",
   "matches_confirmed": 469,
@@ -1199,12 +1199,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1243,12 +1243,12 @@
       "venue": "Cardiff / Cardiff City Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1266,11 +1266,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1287,12 +1287,12 @@
       "venue": "Doncaster / Eco-Power Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1310,11 +1310,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 3,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1331,12 +1331,12 @@
       "venue": "Blackburn / Ewood Park",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1354,11 +1354,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1378,9 +1378,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1397,12 +1397,12 @@
       "venue": "Fleetwood / Highbury Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1419,12 +1419,12 @@
       "venue": "Ipswich / Portman Road",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1441,12 +1441,12 @@
       "venue": "Plymouth / Home Park",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 1,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1464,11 +1464,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1486,11 +1486,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1508,11 +1508,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1532,9 +1532,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1556,7 +1556,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Shootout"
       }
     },
     {
@@ -1573,12 +1573,12 @@
       "venue": "Watford / Vicarage Road",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 1,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1596,11 +1596,11 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1618,11 +1618,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 6,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1640,11 +1640,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
