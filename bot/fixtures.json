@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-26T09:40:22Z",
+  "last_updated": "2026-08-26T11:29:08Z",
   "last_daily_scan": "2026-08-26",
   "current_phase": "EFL Cup — Bradford City vs Burnley",
-  "matches_confirmed": 440,
+  "matches_confirmed": 441,
   "matches_today": 10,
   "window_start": "2026-08-24",
   "window_end": "2026-09-09",
@@ -1692,6 +1692,28 @@
       }
     },
     {
+      "id": "401914228",
+      "date": "2026-08-29",
+      "time": "09:30",
+      "home": "TBD Home",
+      "away": "CD Basconia",
+      "home_team_id": "131556",
+      "away_team_id": "132940",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132940.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401905997",
       "date": "2026-08-29",
       "time": "10:00",
@@ -1767,6 +1789,72 @@
       "away_team_id": "133129",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133129.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914211",
+      "date": "2026-08-29",
+      "time": "10:15",
+      "home": "TBD Home",
+      "away": "Cayón",
+      "home_team_id": "131556",
+      "away_team_id": "21292",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21292.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914210",
+      "date": "2026-08-29",
+      "time": "11:00",
+      "home": "Buriram United",
+      "away": "Port FC",
+      "home_team_id": "7138",
+      "away_team_id": "17757",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7138.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17757.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914227",
+      "date": "2026-08-29",
+      "time": "11:00",
+      "home": "Ratchaburi FC",
+      "away": "TBD Away",
+      "home_team_id": "17760",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17760.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": true,
@@ -1859,6 +1947,72 @@
       "venue": "Wolverhampton / Molineux Stadium",
       "tbd": false,
       "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914226",
+      "date": "2026-08-29",
+      "time": "11:30",
+      "home": "TBD Home",
+      "away": "TBD Away",
+      "home_team_id": "131556",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914223",
+      "date": "2026-08-29",
+      "time": "12:00",
+      "home": "TBD Home",
+      "away": "TBD Away",
+      "home_team_id": "131556",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401909643",
+      "date": "2026-08-29",
+      "time": "13:00",
+      "home": "Persija Jakarta",
+      "away": "Brisbane Roar",
+      "home_team_id": "133156",
+      "away_team_id": "5326",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133156.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5326.png",
+      "stage": "Match amical clubs",
+      "venue": "Jakarta / Jakarta International Stadium",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -2783,28 +2937,6 @@
       "venue": "Linz / Raiffeisen Arena (Linz)",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401909643",
-      "date": "2026-08-29",
-      "time": "18:00",
-      "home": "Persija Jakarta",
-      "away": "Brisbane Roar",
-      "home_team_id": "133156",
-      "away_team_id": "5326",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133156.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5326.png",
-      "stage": "Match amical clubs",
-      "venue": "Jakarta / Jakarta International Stadium",
-      "tbd": false,
-      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -6598,28 +6730,6 @@
       }
     },
     {
-      "id": "401906217",
-      "date": "2026-09-04",
-      "time": "18:00",
-      "home": "AS Mangasport",
-      "away": "African Stars",
-      "home_team_id": "132918",
-      "away_team_id": "132919",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132918.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132919.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401911596",
       "date": "2026-09-04",
       "time": "18:00",
@@ -7069,28 +7179,6 @@
       "away_team_id": "133216",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132935.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133216.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401906218",
-      "date": "2026-09-04",
-      "time": "18:00",
-      "home": "UD Songo",
-      "away": "Petro de Luanda",
-      "home_team_id": "19222",
-      "away_team_id": "19436",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19222.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
       "stage": "CAF Champions League",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -7874,6 +7962,28 @@
       }
     },
     {
+      "id": "401906217",
+      "date": "2026-09-05",
+      "time": "14:30",
+      "home": "AS Mangasport",
+      "away": "African Stars",
+      "home_team_id": "132918",
+      "away_team_id": "132919",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132918.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132919.png",
+      "stage": "CAF Champions League",
+      "venue": "Franceville / Stade de Franceville",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401876473",
       "date": "2026-09-05",
       "time": "15:15",
@@ -8503,6 +8613,28 @@
       "venue": "Paris / Stade de l'Aube",
       "tbd": false,
       "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906218",
+      "date": "2026-09-06",
+      "time": "13:00",
+      "home": "UD Songo",
+      "away": "Petro de Luanda",
+      "home_team_id": "19222",
+      "away_team_id": "19436",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19222.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
+      "stage": "CAF Champions League",
+      "venue": "Maputo / Estádio do Zimpeto",
+      "tbd": false,
+      "source": "caf.champions",
       "score_home": 0,
       "score_away": 0,
       "status": {
