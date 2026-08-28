@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-28T17:07:37Z",
+  "last_updated": "2026-08-28T17:47:20Z",
   "last_daily_scan": "2026-08-28",
   "current_phase": "La Liga — Racing Santander vs Elche",
   "matches_confirmed": 462,
@@ -363,12 +363,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -385,12 +385,12 @@
       "venue": "Santander / El Sardineros",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "In Progress"
       }
     },
     {
@@ -454,9 +454,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
