@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-27T03:29:21Z",
+  "updated_at": "2026-08-28T00:18:04Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -10222,7 +10222,7 @@
       "away_team_id": "97",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
-      "when_label": "Aujourd'hui · 18:30 (heure Lomé)",
+      "when_label": "Jeudi 27/08 · 18:30 (heure Lomé)",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (Celta Vigo ou nul)",
@@ -10240,16 +10240,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Celta Vigo 1-2 Osasuna",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882924-2026-08-27-Celta-Vigo-Osasuna-double_chance_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-27 03:29",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-27 03:29"
+      "facebook_posted_at": "2026-08-28 00:16",
+      "created_at": "2026-08-27 03:29",
+      "validated_at": "2026-08-28 00:16",
+      "match_stats": {
+        "home": {
+          "shots": 4,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 51.5
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 1,
+          "possession": 48.5
+        },
+        "totals": {
+          "shots": 17,
+          "shots_on_target": 7,
+          "corners": 8,
+          "fouls": 23,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 7,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 4,
+            "away": 13,
+            "total": 17
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 16,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 51.5,
+            "away": 48.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882924-2026-08-27-Celta-Vigo-Osasuna-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-28 00:16"
     },
     {
       "id": "401882921-2026-08-27-Barcelona-Athletic-Club-double_chance",
@@ -10264,7 +10367,7 @@
       "away_team_id": "93",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "when_label": "Jeudi 27/08 · 19:00 (heure Lomé)",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (Barcelona ou nul)",
@@ -10282,16 +10385,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 0,
+      "score_label": "Barcelona 2-0 Athletic Club",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882921-2026-08-27-Barcelona-Athletic-Club-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882921-2026-08-27-Barcelona-Athletic-Club-double_chance_win.png",
       "telegram_posted_at": "2026-08-27 03:29",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-27 03:29"
+      "facebook_posted_at": "2026-08-28 00:16",
+      "created_at": "2026-08-27 03:29",
+      "validated_at": "2026-08-28 00:16",
+      "match_stats": {
+        "home": {
+          "shots": 22,
+          "shots_on_target": 10,
+          "corners": 12,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 0,
+          "possession": 70.2
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 0,
+          "corners": 5,
+          "fouls": 6,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 8,
+          "possession": 29.8
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 10,
+          "corners": 17,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 13,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 22,
+            "away": 5,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 10,
+            "away": 0,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 12,
+            "away": 5,
+            "total": 17
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 6,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 8,
+            "away": 5,
+            "total": 13
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 8,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 70.2,
+            "away": 29.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882921-2026-08-27-Barcelona-Athletic-Club-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-28 00:16",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882921-2026-08-27-Barcelona-Athletic-Club-double_chance_win.mp4"
     },
     {
       "id": "401908127-2026-08-27-Chelsea-Luton-Town-double_chance",
@@ -10306,7 +10513,7 @@
       "away_team_id": "301",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
-      "when_label": "Aujourd'hui · 18:30 (heure Lomé)",
+      "when_label": "Jeudi 27/08 · 18:30 (heure Lomé)",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (Chelsea ou nul)",
@@ -10324,16 +10531,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 0,
+      "score_label": "Chelsea 2-0 Luton Town",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908127-2026-08-27-Chelsea-Luton-Town-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908127-2026-08-27-Chelsea-Luton-Town-double_chance_win.png",
       "telegram_posted_at": "2026-08-27 03:29",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-27 03:29"
+      "facebook_posted_at": "2026-08-28 00:17",
+      "created_at": "2026-08-27 03:29",
+      "validated_at": "2026-08-28 00:17",
+      "match_stats": {
+        "home": {
+          "shots": 26,
+          "shots_on_target": 7,
+          "corners": 9,
+          "fouls": 11,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 65.7
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 6,
+          "possession": 34.3
+        },
+        "totals": {
+          "shots": 33,
+          "shots_on_target": 8,
+          "corners": 12,
+          "fouls": 17,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 26,
+            "away": 7,
+            "total": 33
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 3,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 6,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 65.7,
+            "away": 34.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401908127-2026-08-27-Chelsea-Luton-Town-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-28 00:17",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401908127-2026-08-27-Chelsea-Luton-Town-double_chance_win.mp4"
     },
     {
       "id": "401907948-2026-08-27-Fulham-AFC-Wimbledon-double_chance",
@@ -10348,7 +10659,7 @@
       "away_team_id": "3802",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png",
-      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "when_label": "Jeudi 27/08 · 19:00 (heure Lomé)",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (Fulham ou nul)",
@@ -10366,16 +10677,330 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Fulham 3-0 AFC Wimbledon",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907948-2026-08-27-Fulham-AFC-Wimbledon-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907948-2026-08-27-Fulham-AFC-Wimbledon-double_chance_win.png",
+      "telegram_posted_at": "2026-08-27 03:29",
+      "facebook_posted_at": "2026-08-28 00:17",
+      "created_at": "2026-08-27 03:29",
+      "validated_at": "2026-08-28 00:17",
+      "match_stats": {
+        "home": {
+          "shots": 29,
+          "shots_on_target": 8,
+          "corners": 10,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 79.3
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": 20.7
+        },
+        "totals": {
+          "shots": 34,
+          "shots_on_target": 10,
+          "corners": 14,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 29,
+            "away": 5,
+            "total": 34
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 2,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 4,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 9,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 79.3,
+            "away": 20.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907948-2026-08-27-Fulham-AFC-Wimbledon-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-28 00:17",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401907948-2026-08-27-Fulham-AFC-Wimbledon-double_chance_win.mp4"
+    },
+    {
+      "id": "401879294-2026-08-28-Crystal-Palace-Manchester-City-btts",
+      "event_id": "401879294",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "date": "2026-08-28",
+      "time": "19:00",
+      "home": "Crystal Palace",
+      "away": "Manchester City",
+      "home_team_id": "384",
+      "away_team_id": "382",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "btts",
+      "selection": "btts_yes",
+      "selection_label": "Les deux équipes marquent",
+      "confidence": "prudente",
+      "odds": {
+        "home": 4.8,
+        "draw": 4.1,
+        "away": 1.67,
+        "source": "ESPN (DraftKings)"
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
       "status": "posted_tg",
       "result": null,
       "score_home": null,
       "score_away": null,
       "score_label": null,
-      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401907948-2026-08-27-Fulham-AFC-Wimbledon-double_chance_tip.png",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879294-2026-08-28-Crystal-Palace-Manchester-City-btts_tip.png",
       "affiche_win_path": null,
-      "telegram_posted_at": "2026-08-27 03:29",
+      "telegram_posted_at": "2026-08-28 00:16",
       "facebook_posted_at": null,
-      "created_at": "2026-08-27 03:29"
+      "created_at": "2026-08-28 00:16"
+    },
+    {
+      "id": "401882900-2026-08-28-Racing-Santander-Elche-double_chance",
+      "event_id": "401882900",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "date": "2026-08-28",
+      "time": "17:00",
+      "home": "Racing Santander",
+      "away": "Elche",
+      "home_team_id": "87",
+      "away_team_id": "3751",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+      "when_label": "Aujourd'hui · 17:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Racing Santander ou nul)",
+      "confidence": "prudente",
+      "odds": {
+        "home": 2.1,
+        "draw": 3.5,
+        "away": 3.55,
+        "source": "ESPN (DraftKings)"
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882900-2026-08-28-Racing-Santander-Elche-double_chance_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-08-28 00:16",
+      "facebook_posted_at": null,
+      "created_at": "2026-08-28 00:16"
+    },
+    {
+      "id": "401882906-2026-08-28-Alav-s-Villarreal-btts",
+      "event_id": "401882906",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "date": "2026-08-28",
+      "time": "19:30",
+      "home": "Alavés",
+      "away": "Villarreal",
+      "home_team_id": "96",
+      "away_team_id": "102",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "when_label": "Aujourd'hui · 19:30 (heure Lomé)",
+      "market": "btts",
+      "selection": "btts_yes",
+      "selection_label": "Les deux équipes marquent",
+      "confidence": "prudente",
+      "odds": {
+        "home": 3.1,
+        "draw": 3.55,
+        "away": 2.25,
+        "source": "ESPN (DraftKings)"
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882906-2026-08-28-Alav-s-Villarreal-btts_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-08-28 00:16",
+      "facebook_posted_at": null,
+      "created_at": "2026-08-28 00:16"
+    },
+    {
+      "id": "401874758-2026-08-28-AC-Milan-Venezia-double_chance",
+      "event_id": "401874758",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "date": "2026-08-28",
+      "time": "18:45",
+      "home": "AC Milan",
+      "away": "Venezia",
+      "home_team_id": "103",
+      "away_team_id": "17530",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (AC Milan ou nul)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.38,
+        "draw": 4.5,
+        "away": 7.5,
+        "source": "ESPN (DraftKings)"
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874758-2026-08-28-AC-Milan-Venezia-double_chance_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-08-28 00:16",
+      "facebook_posted_at": null,
+      "created_at": "2026-08-28 00:16"
+    },
+    {
+      "id": "401884817-2026-08-28-Bayern-Munich-VfB-Stuttgart-double_chance",
+      "event_id": "401884817",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "date": "2026-08-28",
+      "time": "18:30",
+      "home": "Bayern Munich",
+      "away": "VfB Stuttgart",
+      "home_team_id": "132",
+      "away_team_id": "134",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "when_label": "Aujourd'hui · 18:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Bayern Munich ou nul)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.34,
+        "draw": 6.45,
+        "away": 8.7,
+        "source": "1xBet"
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884817-2026-08-28-Bayern-Munich-VfB-Stuttgart-double_chance_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-08-28 00:16",
+      "facebook_posted_at": null,
+      "created_at": "2026-08-28 00:16"
     }
   ]
 }
