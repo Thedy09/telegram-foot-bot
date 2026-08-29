@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-29T15:31:52Z",
+  "updated_at": "2026-08-29T18:49:31Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -11698,16 +11698,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "AFC Bournemouth 1-1 Everton",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879296-2026-08-29-AFC-Bournemouth-Everton-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879296-2026-08-29-AFC-Bournemouth-Everton-double_chance_win.png",
       "telegram_posted_at": "2026-08-29 03:32",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-29 03:32"
+      "facebook_posted_at": "2026-08-29 18:48",
+      "created_at": "2026-08-29 03:32",
+      "validated_at": "2026-08-29 18:48",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 5,
+          "corners": 10,
+          "fouls": 11,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 58.5
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 41.5
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 12,
+          "corners": 17,
+          "fouls": 25,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 13,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 7,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 7,
+            "total": 17
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 14,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 58.5,
+            "away": 41.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879296-2026-08-29-AFC-Bournemouth-Everton-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-29 18:48",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879296-2026-08-29-AFC-Bournemouth-Everton-double_chance_win.mp4"
     },
     {
       "id": "401879316-2026-08-29-Coventry-City-Hull-City-double_chance",
@@ -11740,16 +11844,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Coventry City 0-1 Hull City",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879316-2026-08-29-Coventry-City-Hull-City-double_chance_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-29 03:32",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-29 03:32"
+      "facebook_posted_at": "2026-08-29 18:48",
+      "created_at": "2026-08-29 03:32",
+      "validated_at": "2026-08-29 18:48",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 3,
+          "corners": 6,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 68.7
+        },
+        "away": {
+          "shots": 6,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 8,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 31.3
+        },
+        "totals": {
+          "shots": 17,
+          "shots_on_target": 5,
+          "corners": 8,
+          "fouls": 19,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 6,
+            "total": 17
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 2,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 8,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 68.7,
+            "away": 31.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879316-2026-08-29-Coventry-City-Hull-City-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-29 18:48"
     },
     {
       "id": "401879312-2026-08-29-Tottenham-Hotspur-Newcastle-United-double_chance",
@@ -11782,16 +11989,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 2,
+      "score_label": "Tottenham Hotspur 0-2 Newcastle United",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879312-2026-08-29-Tottenham-Hotspur-Newcastle-United-double_chance_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-08-29 03:32",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-29 03:32"
+      "facebook_posted_at": "2026-08-29 18:49",
+      "created_at": "2026-08-29 03:32",
+      "validated_at": "2026-08-29 18:48",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 6,
+          "corners": 9,
+          "fouls": 15,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 57.5
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 7,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 42.5
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 8,
+          "corners": 16,
+          "fouls": 24,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 11,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 2,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 7,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 9,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 57.5,
+            "away": 42.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879312-2026-08-29-Tottenham-Hotspur-Newcastle-United-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-29 18:48"
     },
     {
       "id": "401882902-2026-08-29-Levante-Real-Betis-btts",
@@ -11824,16 +12134,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 5,
+      "score_away": 2,
+      "score_label": "Levante 5-2 Real Betis",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882902-2026-08-29-Levante-Real-Betis-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882902-2026-08-29-Levante-Real-Betis-btts_win.png",
       "telegram_posted_at": "2026-08-29 03:32",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-29 03:32"
+      "facebook_posted_at": "2026-08-29 18:49",
+      "created_at": "2026-08-29 03:32",
+      "validated_at": "2026-08-29 18:49",
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 10,
+          "corners": 6,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 39.8
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 60.2
+        },
+        "totals": {
+          "shots": 39,
+          "shots_on_target": 16,
+          "corners": 14,
+          "fouls": 16,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 20,
+            "total": 39
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 10,
+            "away": 6,
+            "total": 16
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 8,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 7,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.8,
+            "away": 60.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882902-2026-08-29-Levante-Real-Betis-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-29 18:49",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882902-2026-08-29-Levante-Real-Betis-btts_win.mp4"
     }
   ]
 }
