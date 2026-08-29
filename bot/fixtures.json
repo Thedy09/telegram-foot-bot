@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-29T21:31:31Z",
+  "last_updated": "2026-08-29T23:55:07Z",
   "last_daily_scan": "2026-08-29",
   "current_phase": "Taça de Portugal — Oliveirense vs Penalva Castelo",
   "matches_confirmed": 525,
@@ -2128,7 +2128,7 @@
       "status": {
         "state": "post",
         "completed": true,
-        "detail": "Full Time"
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -2432,11 +2432,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
