@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-29T03:32:39Z",
+  "last_updated": "2026-08-29T10:51:54Z",
   "last_daily_scan": "2026-08-29",
   "current_phase": "Taça de Portugal — Oliveirense vs Penalva Castelo",
   "matches_confirmed": 507,
@@ -781,28 +781,6 @@
       "venue": "Oliveira de Azemeis / Estádio Carlos Osório",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401914209",
-      "date": "2026-08-29",
-      "time": "10:00",
-      "home": "FUS Rabat",
-      "away": "Chabab Atlas Khenifra",
-      "home_team_id": "18815",
-      "away_team_id": "133129",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18815.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133129.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -1802,6 +1780,28 @@
       }
     },
     {
+      "id": "401914209",
+      "date": "2026-08-29",
+      "time": "16:00",
+      "home": "FUS Rabat",
+      "away": "Chabab Atlas Khenifra",
+      "home_team_id": "18815",
+      "away_team_id": "133129",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18815.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133129.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401914232",
       "date": "2026-08-29",
       "time": "16:00",
@@ -2134,7 +2134,7 @@
     {
       "id": "401914294",
       "date": "2026-08-29",
-      "time": "17:30",
+      "time": "18:00",
       "home": "Reus FC Reddis",
       "away": "Castellón B",
       "home_team_id": "131470",
