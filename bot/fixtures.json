@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-30T03:56:19Z",
+  "last_updated": "2026-08-30T09:48:05Z",
   "last_daily_scan": "2026-08-30",
   "current_phase": "Taça de Portugal — Machico vs Camacha",
   "matches_confirmed": 578,
@@ -4873,6 +4873,28 @@
       "venue": "Wien / Generali-Arena",
       "tbd": false,
       "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401915728",
+      "date": "2026-09-02",
+      "time": "17:30",
+      "home": "TBD Home",
+      "away": "Alavés III",
+      "home_team_id": "131556",
+      "away_team_id": "133035",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133035.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
