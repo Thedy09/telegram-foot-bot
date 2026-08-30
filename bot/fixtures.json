@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-30T18:26:14Z",
+  "last_updated": "2026-08-30T20:09:04Z",
   "last_daily_scan": "2026-08-30",
   "current_phase": "Taça de Portugal — Machico vs Camacha",
   "matches_confirmed": 578,
@@ -2828,11 +2828,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2871,12 +2871,12 @@
       "venue": "José Sousa Gomes campo 2",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2915,12 +2915,12 @@
       "venue": "Campo Municipal Agostinho P Carreira",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2937,12 +2937,12 @@
       "venue": "Estádio Santo António",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -2959,12 +2959,12 @@
       "venue": "Estádio Trigueiros do Aragão",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2981,12 +2981,12 @@
       "venue": "Campo do SC Barreiro",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3004,11 +3004,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3025,12 +3025,12 @@
       "venue": "Cinfaes / Estádio Municipal Prof. Cerveira Pinto",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3047,12 +3047,12 @@
       "venue": "Estádio Municipal de Celorico de Basto",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3091,12 +3091,12 @@
       "venue": "Estádio dos Sonhos",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3113,12 +3113,12 @@
       "venue": "Caldas da Rainha / Campo da Mata",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3138,9 +3138,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -3201,12 +3201,12 @@
       "venue": "Évora / Campo Estrela",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3223,12 +3223,12 @@
       "venue": "Estádio João Soares Vieira",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3268,11 +3268,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3289,12 +3289,12 @@
       "venue": "Tábua / Estádio Municipal de Tábua",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3312,11 +3312,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3333,12 +3333,12 @@
       "venue": "Rebordosa / Estádio Monte de Azevido",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -3377,12 +3377,12 @@
       "venue": "Complexo Desportivo Elias Pereira Campo 1",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3399,12 +3399,12 @@
       "venue": "Estádio do Bolhão",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3421,12 +3421,12 @@
       "venue": "Sao Joao de Madeira / Estadio Conde Dias Garcia",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3443,12 +3443,12 @@
       "venue": "Póvoa de Lanhoso / Estádio dos Moinhos Novos",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3466,11 +3466,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3490,9 +3490,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -3578,9 +3578,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3600,9 +3600,9 @@
       "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3620,11 +3620,11 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3644,9 +3644,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3666,9 +3666,9 @@
       "score_home": 4,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3688,9 +3688,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -3710,9 +3710,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3730,11 +3730,11 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 2,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3752,11 +3752,11 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3773,12 +3773,12 @@
       "venue": "La Coruña / Riazor",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3795,12 +3795,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3817,12 +3817,12 @@
       "venue": "Leeuwarden / Kooi Stadium",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3840,11 +3840,11 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3861,12 +3861,12 @@
       "venue": "Athens / Apostolos Nikolaidis",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3905,12 +3905,12 @@
       "venue": "Istanbul / Basaksehir Fatih Terim Stadium",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3928,11 +3928,11 @@
       "tbd": false,
       "source": "tur.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3950,11 +3950,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3971,12 +3971,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3993,12 +3993,12 @@
       "venue": "Monaco / Stade Louis II",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -4016,11 +4016,11 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -4040,9 +4040,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
