@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-30T14:42:54Z",
+  "last_updated": "2026-08-30T15:33:48Z",
   "last_daily_scan": "2026-08-30",
   "current_phase": "Taça de Portugal — Machico vs Camacha",
   "matches_confirmed": 578,
@@ -2388,11 +2388,11 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 4,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2412,9 +2412,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2434,9 +2434,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2453,12 +2453,12 @@
       "venue": "Paris / Stade Jean Bouin",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2497,12 +2497,12 @@
       "venue": "Freiburg im Breisgau / Europa-Park Stadion",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 3,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2519,12 +2519,12 @@
       "venue": "Antwerp / Bosuilstadion",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2542,11 +2542,11 @@
       "tbd": false,
       "source": "sco.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2563,12 +2563,12 @@
       "venue": "Paisley / The SMISA Stadium",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2586,11 +2586,11 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2608,11 +2608,11 @@
       "tbd": false,
       "source": "ned.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2629,12 +2629,12 @@
       "venue": "Madrid / Santiago Bernabéu",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2651,12 +2651,12 @@
       "venue": "Wien / Allianz Stadion",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2673,12 +2673,12 @@
       "venue": "Hartberg / Profertil Arena",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -2739,12 +2739,12 @@
       "venue": "Rennes / Roazhon Park",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -2764,9 +2764,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2786,9 +2786,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -4430,7 +4430,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8486.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19318.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Utrecht / Sportpark Elinkwijk",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -4496,7 +4496,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17985.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17992.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Sportpark De Treffer",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
