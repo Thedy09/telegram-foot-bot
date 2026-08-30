@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-30T03:56:32Z",
+  "updated_at": "2026-08-30T18:28:54Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -12280,16 +12280,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 3,
+      "score_label": "Chelsea 4-3 Brighton & Hove Albion",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879317-2026-08-30-Chelsea-Brighton-Hove-Albion-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879317-2026-08-30-Chelsea-Brighton-Hove-Albion-double_chance_win.png",
       "telegram_posted_at": "2026-08-30 03:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-30 03:56"
+      "facebook_posted_at": "2026-08-30 18:26",
+      "created_at": "2026-08-30 03:56",
+      "validated_at": "2026-08-30 18:26",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 25.6
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 74.4
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 12,
+          "corners": 11,
+          "fouls": 18,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 15,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 6,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 7,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 12,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 25.6,
+            "away": 74.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879317-2026-08-30-Chelsea-Brighton-Hove-Albion-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-30 18:26",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879317-2026-08-30-Chelsea-Brighton-Hove-Albion-double_chance_win.mp4"
     },
     {
       "id": "401879315-2026-08-30-Leeds-United-Brentford-btts",
@@ -12322,16 +12426,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Leeds United 1-1 Brentford",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879315-2026-08-30-Leeds-United-Brentford-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879315-2026-08-30-Leeds-United-Brentford-btts_win.png",
       "telegram_posted_at": "2026-08-30 03:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-30 03:56"
+      "facebook_posted_at": "2026-08-30 18:27",
+      "created_at": "2026-08-30 03:56",
+      "validated_at": "2026-08-30 18:26",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 5,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 46.6
+        },
+        "away": {
+          "shots": 22,
+          "shots_on_target": 5,
+          "corners": 6,
+          "fouls": 13,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 53.4
+        },
+        "totals": {
+          "shots": 34,
+          "shots_on_target": 7,
+          "corners": 11,
+          "fouls": 18,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 22,
+            "total": 34
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 13,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 46.6,
+            "away": 53.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879315-2026-08-30-Leeds-United-Brentford-btts_stats.png",
+      "telegram_stats_posted_at": "2026-08-30 18:26",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879315-2026-08-30-Leeds-United-Brentford-btts_win.mp4"
     },
     {
       "id": "401879313-2026-08-30-Sunderland-Fulham-double_chance",
@@ -12364,16 +12572,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Sunderland 1-0 Fulham",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879313-2026-08-30-Sunderland-Fulham-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879313-2026-08-30-Sunderland-Fulham-double_chance_win.png",
       "telegram_posted_at": "2026-08-30 03:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-30 03:56"
+      "facebook_posted_at": "2026-08-30 18:27",
+      "created_at": "2026-08-30 03:56",
+      "validated_at": "2026-08-30 18:27",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 10,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 41.6
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 0,
+          "corners": 4,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 58.4
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 4,
+          "corners": 7,
+          "fouls": 25,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 11,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 15,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.6,
+            "away": 58.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879313-2026-08-30-Sunderland-Fulham-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-30 18:27",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879313-2026-08-30-Sunderland-Fulham-double_chance_win.mp4"
     },
     {
       "id": "401879293-2026-08-30-Manchester-United-Ipswich-Town-double_chance",
@@ -12406,16 +12718,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 5,
+      "score_away": 2,
+      "score_label": "Manchester United 5-2 Ipswich Town",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879293-2026-08-30-Manchester-United-Ipswich-Town-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879293-2026-08-30-Manchester-United-Ipswich-Town-double_chance_win.png",
       "telegram_posted_at": "2026-08-30 03:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-30 03:56"
+      "facebook_posted_at": "2026-08-30 18:28",
+      "created_at": "2026-08-30 03:56",
+      "validated_at": "2026-08-30 18:27",
+      "match_stats": {
+        "home": {
+          "shots": 33,
+          "shots_on_target": 11,
+          "corners": 8,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 60.4
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": 39.6
+        },
+        "totals": {
+          "shots": 42,
+          "shots_on_target": 16,
+          "corners": 12,
+          "fouls": 19,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 33,
+            "away": 9,
+            "total": 42
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 11,
+            "away": 5,
+            "total": 16
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 4,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 12,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 60.4,
+            "away": 39.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879293-2026-08-30-Manchester-United-Ipswich-Town-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-30 18:27",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879293-2026-08-30-Manchester-United-Ipswich-Town-double_chance_win.mp4"
     },
     {
       "id": "401882899-2026-08-30-Real-Madrid-M-laga-double_chance",
@@ -12448,16 +12864,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 0,
+      "score_label": "Real Madrid 4-0 Málaga",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882899-2026-08-30-Real-Madrid-M-laga-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882899-2026-08-30-Real-Madrid-M-laga-double_chance_win.png",
       "telegram_posted_at": "2026-08-30 03:56",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-30 03:56"
+      "facebook_posted_at": "2026-08-30 18:28",
+      "created_at": "2026-08-30 03:56",
+      "validated_at": "2026-08-30 18:28",
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 6,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 56.7
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 1,
+          "corners": 6,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 43.3
+        },
+        "totals": {
+          "shots": 33,
+          "shots_on_target": 9,
+          "corners": 15,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 14,
+            "total": 33
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 6,
+            "total": 15
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 9,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 56.7,
+            "away": 43.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882899-2026-08-30-Real-Madrid-M-laga-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-30 18:28",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882899-2026-08-30-Real-Madrid-M-laga-double_chance_win.mp4"
     }
   ]
 }
