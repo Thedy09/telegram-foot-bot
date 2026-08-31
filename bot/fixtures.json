@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-31T17:55:57Z",
+  "last_updated": "2026-08-31T18:23:54Z",
   "last_daily_scan": "2026-08-31",
   "current_phase": "Serie A — Lecce vs AS Roma",
   "matches_confirmed": 541,
@@ -3202,7 +3202,7 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 3,
+      "score_away": 4,
       "status": {
         "state": "in",
         "completed": false,
@@ -3224,7 +3224,7 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
@@ -3245,7 +3245,7 @@
       "venue": "Pamplona / El Sadar",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
@@ -8720,7 +8720,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133213.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132914.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Estádio Nacional da Tundavala",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -8908,6 +8908,28 @@
       }
     },
     {
+      "id": "401906231",
+      "date": "2026-09-11",
+      "time": "16:00",
+      "home": "APR FC",
+      "away": "FC Les Aigles Du Congo",
+      "home_team_id": "132916",
+      "away_team_id": "132910",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132916.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132910.png",
+      "stage": "CAF Champions League",
+      "venue": "Kigali / Stade Amahoro",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401881790",
       "date": "2026-09-11",
       "time": "17:30",
@@ -8974,28 +8996,6 @@
       }
     },
     {
-      "id": "401906231",
-      "date": "2026-09-11",
-      "time": "18:00",
-      "home": "APR FC",
-      "away": "FC Les Aigles Du Congo",
-      "home_team_id": "132916",
-      "away_team_id": "132910",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132916.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132910.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906227",
       "date": "2026-09-11",
       "time": "18:00",
@@ -9018,28 +9018,6 @@
       }
     },
     {
-      "id": "401906240",
-      "date": "2026-09-11",
-      "time": "18:00",
-      "home": "FC Nouadhibou",
-      "away": "Vipers SC",
-      "home_team_id": "20219",
-      "away_team_id": "18628",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20219.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18628.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401911599",
       "date": "2026-09-11",
       "time": "18:00",
@@ -9049,28 +9027,6 @@
       "away_team_id": "132932",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132930.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132932.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401911621",
-      "date": "2026-09-11",
-      "time": "18:00",
-      "home": "Heegan",
-      "away": "El Merriekh Bentiu",
-      "home_team_id": "132934",
-      "away_team_id": "133215",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132934.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133215.png",
       "stage": "CAF Champions League",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -9436,6 +9392,28 @@
       }
     },
     {
+      "id": "401911621",
+      "date": "2026-09-12",
+      "time": "13:00",
+      "home": "Heegan",
+      "away": "El Merriekh Bentiu",
+      "home_team_id": "132934",
+      "away_team_id": "133215",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132934.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133215.png",
+      "stage": "CAF Champions League",
+      "venue": "Juba National Stadium / Juba National Stadium",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401906235",
       "date": "2026-09-12",
       "time": "13:00",
@@ -9446,7 +9424,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132915.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22563.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Lobamba / Somhlolo National Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -9534,7 +9512,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19223.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132917.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Azam Complex Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -10920,7 +10898,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19414.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133214.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Uhuru Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -11206,7 +11184,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18822.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19417.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Conakry / Stade du 28 Septembre",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -11284,6 +11262,28 @@
       }
     },
     {
+      "id": "401906240",
+      "date": "2026-09-13",
+      "time": "17:00",
+      "home": "FC Nouadhibou",
+      "away": "Vipers SC",
+      "home_team_id": "20219",
+      "away_team_id": "18628",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20219.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18628.png",
+      "stage": "CAF Champions League",
+      "venue": "Nouakchott / Stade Cheikha Ould Boïdiya",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401906230",
       "date": "2026-09-13",
       "time": "17:00",
@@ -11316,7 +11316,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20854.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132933.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Dakar / Stade Léopold Sédar Senghor",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
