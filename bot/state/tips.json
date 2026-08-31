@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-08-31T03:58:43Z",
+  "updated_at": "2026-08-31T22:35:44Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -13010,16 +13010,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Aston Villa 0-1 Arsenal",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879295-2026-08-31-Aston-Villa-Arsenal-1x2_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879295-2026-08-31-Aston-Villa-Arsenal-1x2_win.png",
       "telegram_posted_at": "2026-08-31 03:58",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-31 03:58"
+      "facebook_posted_at": "2026-08-31 22:33",
+      "created_at": "2026-08-31 03:58",
+      "validated_at": "2026-08-31 22:32",
+      "match_stats": {
+        "home": {
+          "shots": 7,
+          "shots_on_target": 0,
+          "corners": 2,
+          "fouls": 17,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 39.2
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 0,
+          "possession": 60.8
+        },
+        "totals": {
+          "shots": 14,
+          "shots_on_target": 2,
+          "corners": 6,
+          "fouls": 23,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 1,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 7,
+            "away": 7,
+            "total": 14
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 6,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 8,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.2,
+            "away": 60.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879295-2026-08-31-Aston-Villa-Arsenal-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-08-31 22:33",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879295-2026-08-31-Aston-Villa-Arsenal-1x2_win.mp4"
     },
     {
       "id": "401882901-2026-08-31-Osasuna-Getafe-double_chance",
@@ -13052,16 +13156,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Osasuna 1-0 Getafe",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882901-2026-08-31-Osasuna-Getafe-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882901-2026-08-31-Osasuna-Getafe-double_chance_win.png",
       "telegram_posted_at": "2026-08-31 03:58",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-31 03:58"
+      "facebook_posted_at": "2026-08-31 22:33",
+      "created_at": "2026-08-31 03:58",
+      "validated_at": "2026-08-31 22:33",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 1,
+          "fouls": 17,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 45
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 14,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 55
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 3,
+          "corners": 4,
+          "fouls": 31,
+          "yellow_cards": 9,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 11,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 14,
+            "total": 31
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45,
+            "away": 55,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882901-2026-08-31-Osasuna-Getafe-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-31 22:33",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882901-2026-08-31-Osasuna-Getafe-double_chance_win.mp4"
     },
     {
       "id": "401882903-2026-08-31-Barcelona-Rayo-Vallecano-double_chance",
@@ -13094,16 +13302,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 5,
+      "score_away": 2,
+      "score_label": "Barcelona 5-2 Rayo Vallecano",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882903-2026-08-31-Barcelona-Rayo-Vallecano-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882903-2026-08-31-Barcelona-Rayo-Vallecano-double_chance_win.png",
       "telegram_posted_at": "2026-08-31 03:58",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-31 03:58"
+      "facebook_posted_at": "2026-08-31 22:34",
+      "created_at": "2026-08-31 03:58",
+      "validated_at": "2026-08-31 22:34",
+      "match_stats": {
+        "home": {
+          "shots": 26,
+          "shots_on_target": 9,
+          "corners": 9,
+          "fouls": 4,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 68.6
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 5,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": 31.4
+        },
+        "totals": {
+          "shots": 37,
+          "shots_on_target": 14,
+          "corners": 14,
+          "fouls": 15,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 26,
+            "away": 11,
+            "total": 37
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 5,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 5,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 4,
+            "away": 11,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 68.6,
+            "away": 31.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882903-2026-08-31-Barcelona-Rayo-Vallecano-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-31 22:34",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882903-2026-08-31-Barcelona-Rayo-Vallecano-double_chance_win.mp4"
     },
     {
       "id": "401874945-2026-08-31-Lecce-AS-Roma-1x2",
@@ -13136,16 +13448,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 4,
+      "score_label": "Lecce 0-4 AS Roma",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874945-2026-08-31-Lecce-AS-Roma-1x2_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874945-2026-08-31-Lecce-AS-Roma-1x2_win.png",
       "telegram_posted_at": "2026-08-31 03:58",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-31 03:58"
+      "facebook_posted_at": "2026-08-31 22:34",
+      "created_at": "2026-08-31 03:58",
+      "validated_at": "2026-08-31 22:34",
+      "match_stats": {
+        "home": {
+          "shots": 7,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 35.8
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 8,
+          "corners": 1,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 9,
+          "saves": 2,
+          "possession": 64.2
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 11,
+          "corners": 3,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 9,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 7,
+            "away": 15,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 8,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 8,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 9,
+            "total": 9
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 35.8,
+            "away": 64.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874945-2026-08-31-Lecce-AS-Roma-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-08-31 22:34",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874945-2026-08-31-Lecce-AS-Roma-1x2_win.mp4"
     },
     {
       "id": "401874970-2026-08-31-Atalanta-Bologna-double_chance",
@@ -13178,16 +13594,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Atalanta 1-0 Bologna",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874970-2026-08-31-Atalanta-Bologna-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874970-2026-08-31-Atalanta-Bologna-double_chance_win.png",
       "telegram_posted_at": "2026-08-31 03:58",
-      "facebook_posted_at": null,
-      "created_at": "2026-08-31 03:58"
+      "facebook_posted_at": "2026-08-31 22:35",
+      "created_at": "2026-08-31 03:58",
+      "validated_at": "2026-08-31 22:35",
+      "match_stats": {
+        "home": {
+          "shots": 6,
+          "shots_on_target": 2,
+          "corners": 1,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 41.5
+        },
+        "away": {
+          "shots": 16,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 13,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 1,
+          "possession": 58.5
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 23,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 6,
+            "away": 16,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 13,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.5,
+            "away": 58.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874970-2026-08-31-Atalanta-Bologna-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-08-31 22:35",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874970-2026-08-31-Atalanta-Bologna-double_chance_win.mp4"
     }
   ]
 }
