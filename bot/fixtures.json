@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-08-31T11:56:28Z",
+  "last_updated": "2026-08-31T17:55:57Z",
   "last_daily_scan": "2026-08-31",
   "current_phase": "Serie A — Lecce vs AS Roma",
-  "matches_confirmed": 542,
+  "matches_confirmed": 541,
   "matches_today": 11,
   "window_start": "2026-08-29",
   "window_end": "2026-09-14",
@@ -3202,11 +3202,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3224,11 +3224,11 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3248,9 +3248,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -4078,7 +4078,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133105.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15682.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Sportpark Slangenbeek",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -4122,7 +4122,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20121.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8507.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Juliana Sportpark",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -4298,7 +4298,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132999.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133103.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Sportpark De Beemd",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -4408,7 +4408,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17982.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7065.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Sportpark Voordorp Veld 2",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -4430,7 +4430,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20177.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8503.png",
       "stage": "KNVB Beker",
-      "venue": "Lieu à confirmer",
+      "venue": "Sportpark Het Schenge",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
@@ -4750,6 +4750,28 @@
       }
     },
     {
+      "id": "401915916",
+      "date": "2026-09-03",
+      "time": "10:00",
+      "home": "AS FAR",
+      "away": "TBD Away",
+      "home_team_id": "21801",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21801.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401911809",
       "date": "2026-09-03",
       "time": "16:00",
@@ -4904,6 +4926,28 @@
       }
     },
     {
+      "id": "401915915",
+      "date": "2026-09-03",
+      "time": "20:00",
+      "home": "TBD Home",
+      "away": "TBD Away",
+      "home_team_id": "131556",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401876472",
       "date": "2026-09-04",
       "time": "17:00",
@@ -5023,28 +5067,6 @@
       "away_team_id": "132930",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132932.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132930.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401906215",
-      "date": "2026-09-04",
-      "time": "18:00",
-      "home": "FC Les Aigles Du Congo",
-      "away": "APR FC",
-      "home_team_id": "132910",
-      "away_team_id": "132916",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132910.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132916.png",
       "stage": "CAF Champions League",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -5970,7 +5992,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132931.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133224.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "N'Djamena / Stade Olympique Maréchal Idriss Déby Itno",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -6124,7 +6146,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132935.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133216.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Southern Arena",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -6212,7 +6234,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
       "stage": "La Liga",
-      "venue": "Madrid / Estadio de Vallecas",
+      "venue": "Leganés, Madrid / Estadio Municipal de Butarque",
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
@@ -6366,7 +6388,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132917.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19223.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Gaborone / Botswana National Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -6928,6 +6950,28 @@
       }
     },
     {
+      "id": "401906215",
+      "date": "2026-09-06",
+      "time": "13:00",
+      "home": "FC Les Aigles Du Congo",
+      "away": "APR FC",
+      "home_team_id": "132910",
+      "away_team_id": "132916",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132910.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132916.png",
+      "stage": "CAF Champions League",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401911609",
       "date": "2026-09-06",
       "time": "13:00",
@@ -6960,7 +7004,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22563.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132915.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Harare / Harare National Sports Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -7246,7 +7290,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17797.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133220.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Abeokuta / MKO Abiola Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -7268,7 +7312,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132914.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133213.png",
       "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
+      "venue": "Estádio Nacional da Tundavala",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -8481,28 +8525,6 @@
       "venue": "Norwich / Carrow Road",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401914282",
-      "date": "2026-09-09",
-      "time": "18:45",
-      "home": "Everton",
-      "away": "Wolverhampton Wanderers",
-      "home_team_id": "368",
-      "away_team_id": "380",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-      "stage": "EFL Cup",
-      "venue": "Liverpool / Hill Dickinson Stadium",
-      "tbd": false,
-      "source": "eng.league_cup",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -10074,6 +10096,28 @@
       }
     },
     {
+      "id": "401874941",
+      "date": "2026-09-12",
+      "time": "16:00",
+      "home": "Lazio",
+      "away": "AC Milan",
+      "home_team_id": "112",
+      "away_team_id": "103",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "stage": "Serie A",
+      "venue": "Roma / Olimpico",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401896762",
       "date": "2026-09-12",
       "time": "16:00",
@@ -10285,28 +10329,6 @@
       "venue": "Wolfsberg / Lavanttal-Arena",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401874750",
-      "date": "2026-09-12",
-      "time": "18:00",
-      "home": "Sassuolo",
-      "away": "Juventus",
-      "home_team_id": "3997",
-      "away_team_id": "111",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-      "stage": "Serie A",
-      "venue": "Reggio Emilia / Mapei Stadium",
-      "tbd": false,
-      "source": "ita.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -11328,72 +11350,6 @@
       }
     },
     {
-      "id": "401874933",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Como",
-      "away": "Parma",
-      "home_team_id": "2572",
-      "away_team_id": "115",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
-      "stage": "Serie A",
-      "venue": "Como / Giuseppe Sinigaglia",
-      "tbd": false,
-      "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401874941",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Lazio",
-      "away": "AC Milan",
-      "home_team_id": "112",
-      "away_team_id": "103",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-      "stage": "Serie A",
-      "venue": "Roma / Olimpico",
-      "tbd": false,
-      "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401874950",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Torino",
-      "away": "AS Roma",
-      "home_team_id": "239",
-      "away_team_id": "104",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-      "stage": "Serie A",
-      "venue": "Torino / Stadio Olimpico Grande Torino",
-      "tbd": false,
-      "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401885447",
       "date": "2026-09-13",
       "time": "18:00",
@@ -11856,6 +11812,28 @@
       }
     },
     {
+      "id": "401874750",
+      "date": "2026-09-13",
+      "time": "18:45",
+      "home": "Sassuolo",
+      "away": "Juventus",
+      "home_team_id": "3997",
+      "away_team_id": "111",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "stage": "Serie A",
+      "venue": "Reggio Emilia / Mapei Stadium",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401876465",
       "date": "2026-09-13",
       "time": "18:45",
@@ -11891,6 +11869,50 @@
       "venue": "San Sebastian / Reale Arena",
       "tbd": false,
       "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401874933",
+      "date": "2026-09-14",
+      "time": "16:30",
+      "home": "Como",
+      "away": "Parma",
+      "home_team_id": "2572",
+      "away_team_id": "115",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+      "stage": "Serie A",
+      "venue": "Como / Giuseppe Sinigaglia",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401874950",
+      "date": "2026-09-14",
+      "time": "16:30",
+      "home": "Torino",
+      "away": "AS Roma",
+      "home_team_id": "239",
+      "away_team_id": "104",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+      "stage": "Serie A",
+      "venue": "Torino / Stadio Olimpico Grande Torino",
+      "tbd": false,
+      "source": "ita.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
