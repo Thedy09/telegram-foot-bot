@@ -1,0 +1,50 @@
+# Watford vs Preston North End — Analyse Pré-Match (Championship)
+
+> BetandWin — semaine 2026-W36 · marchés : CI, SN, CM, BJ, TG
+
+## Contexte
+**Watford** – **Preston North End**, Ligue des Champions, à Watford / Vicarage Road. Coup d’envoi 08/09 à 18:45 (heure de Lomé). Intensité européenne : un marché simple, mise courte.
+Calendrier réel (eng.2) — 08/09 à 18:45 (heure de Lomé).
+
+## Pronostic
+- **Sélection :** Victoire Watford
+- **Confiance :** bonne
+- **Mise :** 1 % de la bankroll
+- **Angle :** analyse pré-match
+
+## Conseils de mise
+1. Affiche : Watford vs Preston North End (Championship).
+2. Pas de score exact, pas de combiné à 4 matchs.
+3. Mise conseillée : 1 % de la bankroll.
+
+## Où placer le ticket
+**1xBet** — Inscription en 2 minutes, devise XOF, Mobile Money selon le pays.
+
+BetWinner reste disponible en parallèle (code **THD09**). Les deux comptes servent à comparer les cotes sur le même marché.
+
+👉 [Lien d’inscription](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w36-watford-vs-preston-north-end-analyse-pré-match)
+
+Code promo BetWinner : **THD09**
+
+| Bookmaker | Lien |
+|-----------|------|
+| 1xBet | [S’inscrire](https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w36-watford-vs-preston-north-end-analyse-pré-match) |
+| BetWinner | [S’inscrire](https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w36-watford-vs-preston-north-end-analyse-pré-match) · code THD09 |
+
+## Message Telegram (prêt à poster)
+Watford vs Preston North End
+Championship · Watford / Vicarage Road
+08/09 à 18:45 (heure de Lomé)
+
+Sélection : Victoire Watford
+Confiance : bonne
+
+Mise : 1 % de la bankroll
+
+1xBet : https://betandwin.onrender.com/r/1xbet?src=content&c=2026-w36-watford-vs-preston-north-end-analyse-pré-match
+BetWinner : https://betandwin.onrender.com/r/betwinner?src=content&c=2026-w36-watford-vs-preston-north-end-analyse-pré-match · code THD09
+
+18+ · Jouer responsable. Ne mise que ce que tu peux perdre.
+
+---
+*BetandWin · contenu éducatif / divertissement. 18+.*
