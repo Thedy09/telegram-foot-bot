@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-01T17:10:31Z",
+  "last_updated": "2026-09-01T20:03:15Z",
   "last_daily_scan": "2026-09-01",
   "current_phase": "Coppa Italia — Parma vs Cremonese",
   "matches_confirmed": 494,
@@ -1994,9 +1994,9 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2013,12 +2013,12 @@
       "venue": "Wolfsberg / Lavanttal-Arena",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2038,9 +2038,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2082,9 +2082,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2302,9 +2302,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2322,11 +2322,11 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2343,12 +2343,12 @@
       "venue": "Preston / Deepdale",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2365,12 +2365,12 @@
       "venue": "Sheffield / Bramall Lane",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2387,12 +2387,12 @@
       "venue": "Swansea / Swansea.com Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2409,12 +2409,12 @@
       "venue": "London / London Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2432,11 +2432,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 5,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2454,11 +2454,11 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -2475,12 +2475,12 @@
       "venue": "Stoke-on-Trent / bet365 Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -2498,11 +2498,11 @@
       "tbd": false,
       "source": "ita.coppa_italia",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -9414,28 +9414,6 @@
       }
     },
     {
-      "id": "401875605",
-      "date": "2026-09-13",
-      "time": "12:30",
-      "home": "PSV Eindhoven",
-      "away": "Sparta Rotterdam",
-      "home_team_id": "148",
-      "away_team_id": "151",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
-      "stage": "Eredivisie",
-      "venue": "Eindhoven / Philips Stadion",
-      "tbd": false,
-      "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401881788",
       "date": "2026-09-13",
       "time": "12:30",
@@ -10285,6 +10263,28 @@
       "venue": "Vila do Conde / Estádio do Rio Ave",
       "tbd": false,
       "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875605",
+      "date": "2026-09-13",
+      "time": "18:00",
+      "home": "PSV Eindhoven",
+      "away": "Sparta Rotterdam",
+      "home_team_id": "148",
+      "away_team_id": "151",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
+      "stage": "Eredivisie",
+      "venue": "Eindhoven / Philips Stadion",
+      "tbd": false,
+      "source": "ned.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
