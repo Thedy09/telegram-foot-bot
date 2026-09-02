@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-02T09:16:13Z",
+  "last_updated": "2026-09-02T10:01:51Z",
   "last_daily_scan": "2026-09-02",
   "current_phase": "Coppa Italia — Sassuolo vs Frosinone",
   "matches_confirmed": 433,
@@ -6862,28 +6862,6 @@
       }
     },
     {
-      "id": "401906234",
-      "date": "2026-09-12",
-      "time": "15:00",
-      "home": "Petro de Luanda",
-      "away": "UD Songo",
-      "home_team_id": "19436",
-      "away_team_id": "19222",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19222.png",
-      "stage": "CAF Champions League",
-      "venue": "Estádio 11 de Novembro / Estádio 11 de Novembro",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401906228",
       "date": "2026-09-12",
       "time": "15:00",
@@ -6895,6 +6873,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132912.png",
       "stage": "CAF Champions League",
       "venue": "Ouagadougou / Stade de 4 Aout",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401906234",
+      "date": "2026-09-12",
+      "time": "15:00",
+      "home": "Petro de Luanda",
+      "away": "UD Songo",
+      "home_team_id": "19436",
+      "away_team_id": "19222",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19222.png",
+      "stage": "CAF Champions League",
+      "venue": "Estádio 11 de Novembro / Estádio 11 de Novembro",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
