@@ -108,7 +108,7 @@ _BRIEFS = {
         "Rédige un post Telegram d'acquisition, posé : PAS un nouveau pronostic. "
         "Les sélections du jour viennent du moteur (tips.json), tu ne les inventes pas "
         "et tu ne les contredis pas. Invite à lire les pronos du canal, ouvrir 1xBet "
-        "et BetWinner, mise 1 % de bankroll, 18+. Aucun % de confiance, pas de « lock »."
+        "et BetWinner, 18+. Aucun % de confiance, pas de « lock », pas de « pourquoi »."
     ),
     "promo_joueur": (
         "Rédige un post Telegram d'acquisition, posé et concret : convaincre un nouveau "
@@ -126,8 +126,8 @@ _BRIEFS = {
     ),
     "gros_match": (
         "Rédige un post Telegram pour L'affiche la plus intéressante du calendrier "
-        f"({CURRENT_PHASE}) : mini-analyse de 2-3 lignes (stade, type de match, rythme attendu) "
-        "et un pari coup de cœur réaliste. Style tipster crédible, pas d'emojis en rafale."
+        f"({CURRENT_PHASE}) : compétition, match, horaire. N'invente pas de sélection "
+        "ni de confiance ni de pourquoi. Invite à lire le prono du canal. Pas d'emojis en rafale."
     ),
 }
 
@@ -147,12 +147,12 @@ _SYSTEM = (
     "16:00 », « vendredi 07/08 à 17:00 »). N'écris PAS « demain » sauf si ce libellé "
     "le contient déjà. Préfère les matchs d'aujourd'hui. Horaires = heure de Lomé.\n"
     "\n"
-    "Structure d'un prono : titre court → affiche → compétition → horaire → "
-    "sélection → un argument factuel (stade, domicile, type de compétition, cote "
-    "si elle est fournie) → confiance (uniquement prudente / moyenne / bonne, "
-    "jamais un pourcentage) → mise 1% bankroll → les deux liens.\n"
+    "Structure : titre court → affiche → compétition → horaire. "
+    "N'invente JAMAIS de sélection, ni de confiance, ni de « Pourquoi », "
+    "ni de pourcentage. Les pronos viennent du moteur du canal — tu les relais "
+    "sans commentaire d'analyse. Les deux liens, code BetWinner, 18+.\n"
     "Interdit : « victoire facile », « on gagne ce soir », « forme récente et "
-    "motivation », score exact, combiné.\n"
+    "motivation », score exact, combiné, « lock », « confiance prudente ».\n"
     "\n"
     "Chaque post DOIT contenir :\n"
     "1. Le lien 1xBet fourni (aussi important que BetWinner).\n"
@@ -719,18 +719,17 @@ def _generate_match_post(category: str) -> str:
     if category == "gros_match":
         brief = intro + (
             "Choisis L'affiche la plus intéressante (priorité aujourd'hui : ligue, "
-            "UEFA, CAF ou amical). Post Telegram tipster : mini-analyse 2-3 lignes "
-            "(stade, type de match, rythme) + un pari réaliste + confiance + mise 1%. "
-            "Uniquement un match de la liste, horaire recopié tel quel, sans « demain » "
-            "si ce n'est pas dans le libellé. Peu d'emojis, pas de caps lock."
+            "UEFA, CAF). Post Telegram : compétition, match, horaire recopié tel quel. "
+            "N'invente PAS de sélection, ni de confiance, ni de « pourquoi ». "
+            "Le prono vient du moteur du canal. Invite à lire la sélection publiée. "
+            "Peu d'emojis, pas de caps lock."
         )
     else:
         brief = intro + (
-            "Rédige un post Telegram de pronostic, style tipster. Priorise aujourd'hui. "
-            "1 à 3 affiches de la liste, un pari simple par match (1X, +2,5, BTTS, "
-            "victoire) et UN argument concret (pas « forme récente »). "
-            "Recopie l'horaire tel quel. Invite à s'inscrire pour placer le ticket. "
-            "Peu d'emojis, pas de caps lock."
+            "Rédige un post Telegram autour des VRAIES affiches. Priorise aujourd'hui. "
+            "Cite 1 à 3 matchs de la liste, recopie l'horaire tel quel. "
+            "N'invente PAS de prono (ni 1X, ni BTTS, ni +2,5, ni confiance, ni pourquoi). "
+            "Invite à lire les sélections du canal. Peu d'emojis, pas de caps lock."
         )
     return _generate(brief)
 

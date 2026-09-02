@@ -6,6 +6,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -86,7 +87,7 @@ class MergeTests(unittest.TestCase):
                     "id": "401",
                     "home": "Racing Santander",
                     "away": "Villarreal",
-                    "date": "2026-08-16",
+                    "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     "source": "esp.1",
                     "odds_snapshot": od.snapshot_from_espn_competition({"odds": [ESPN_ODDS]}),
                 }

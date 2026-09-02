@@ -2,7 +2,7 @@
   "prono_du_jour": [
     {
       "title": "Prono du jour",
-      "body": "{match_line}\n\nSélection : un marché simple, lisible avant le coup d’envoi.\nArgument : on joue le rythme du match, pas un score exact.\nMise : 1 % de la bankroll.\n\n{cta_line_1}\n{cta_line_2}"
+      "body": "{match_line}\n\nSélection du moteur sur le canal — un marché par match.\n\n{cta_line_1}\n{cta_line_2}"
     },
     {
       "title": "Ticket du jour",
@@ -10,7 +10,7 @@
     },
     {
       "title": "Lecture pré-match",
-      "body": "{match_line}\n\nOn reste sur un marché court (1X, BTTS ou +2,5) selon l’affiche.\nSi tu débutes : un ticket, une mise, puis on attend le sifflet.\n\n{cta_line_1}\n{cta_line_2}"
+      "body": "{match_line}\n\nLe prono est dans le canal. Compare les cotes 1xBet et BetWinner.\n\n{cta_line_1}\n{cta_line_2}"
     }
   ],
   "promo_joueur": [
@@ -34,11 +34,11 @@
   "gros_match": [
     {
       "title": "Affiche à suivre",
-      "body": "{match_line}\n\nSélection coup de cœur dans le prochain message du canal — un marché, une mise.\nPrépare le compte maintenant pour coller la cote à temps.\n\n{cta_line_1}\n{cta_line_2}"
+      "body": "{match_line}\n\nLa sélection du moteur est dans le canal — un marché par match.\nPrépare le compte maintenant pour coller la cote à temps.\n\n{cta_line_1}\n{cta_line_2}"
     },
     {
       "title": "Le match de la soirée",
-      "body": "{match_hook}\n{when_line}{venue_line}\n\nOn évite le score exact. 1X, BTTS ou +2,5 selon le rythme attendu.\n\n{cta_line_1}\n{cta_line_2}"
+      "body": "{match_hook}\n{when_line}{venue_line}\n\nLa sélection du match est publiée sur le canal.\n\n{cta_line_1}\n{cta_line_2}"
     }
   ]
 }

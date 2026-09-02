@@ -566,7 +566,6 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
     away = tip.get("away", "Away")
     when = tip.get("when_label", "")
     selection = tip.get("selection_label", tip.get("selection", ""))
-    confidence = tip.get("confidence", "")
     promo_code = str(tip.get("promo_code") or "").strip()
     footer = tip.get("footer_short", "18+ · Jouer responsable")
 
@@ -578,7 +577,6 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
     f_vs = _font(72, weight="bold")
     f_sel_label = _font(22, weight="bold")
     f_pick = _font(40, weight="bold")
-    f_conf = _font(24, weight="medium")
     f_promo_label = _font(20, weight="bold")
     f_promo_code = _font(48, weight="bold")
     f_promo_hint = _font(20, weight="regular")
@@ -724,20 +722,6 @@ def render_tip_affiche(tip: dict[str, Any], *, won: bool = False) -> Path:
             draw.text((pick_x + w0, pick_y), rest, font=f_pick, fill=GOLD, anchor="lm")
     else:
         draw.text((pick_x, pick_y), pick, font=f_pick, fill=CREAM, anchor="lm")
-
-    if confidence:
-        conf_y = sel_bot - 28
-        conf_txt = f"Confiance : {str(confidence).capitalize()}"
-        cw = draw.textlength(conf_txt, font=f_conf)
-        sx = int(W // 2 - cw / 2 - 22)
-        # Étoile à 4 branches (sans glyphe Unicode)
-        draw.polygon(
-            [(sx + 8, conf_y - 10), (sx + 10, conf_y - 2), (sx + 18, conf_y),
-             (sx + 10, conf_y + 2), (sx + 8, conf_y + 10), (sx + 6, conf_y + 2),
-             (sx - 2, conf_y), (sx + 6, conf_y - 2)],
-            fill=GOLD,
-        )
-        draw.text((W // 2 + 8, conf_y), conf_txt, font=f_conf, fill=GOLD_SOFT, anchor="mm")
 
     # —— Zone partenaires 1xBet + BetWinner
     promo_top, promo_bot = 720, 930

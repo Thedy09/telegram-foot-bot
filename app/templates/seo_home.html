@@ -35,7 +35,7 @@
       </article>
       <article>
         <h3>Tes pronos</h3>
-        <p>Rejoins Telegram pour les analyses du jour et les wins validés.</p>
+        <p>Rejoins Telegram pour les pronos du jour et les wins validés.</p>
       </article>
     </div>
   </section>
@@ -77,13 +77,13 @@
   <section class="home-section">
     <header class="home-section__head">
       <h2>Pronos du jour</h2>
-      <p>Un marché par match, confiance prudente / moyenne / bonne — pas de « lock ».</p>
+      <p>Un marché par match — pas de « lock ».</p>
     </header>
     <div class="home-guides">
       {% for t in featured_tips %}
       <a href="/resultats/{{ t.id }}">
         <strong>{{ t.home }} vs {{ t.away }}</strong>
-        <span>{{ t.selection_label }} · {{ t.confidence or 'prudente' }} · {{ t.competition }}</span>
+        <span>{{ t.selection_label }} · {{ t.competition }}</span>
       </a>
       {% endfor %}
     </div>

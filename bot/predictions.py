@@ -113,7 +113,7 @@ def _already_tipped(tips: list[dict], match: dict) -> bool:
 _B_SIDE_RE = re.compile(
     r"(?i)(?:^|\s|\()(u-?1[89]|u-?2[0-3]|ii|équipe\s*b)(?:\s|\)|$)|(?:\sB)$"
 )
-_CONFIDENCES = ("prudente", "moyenne", "bonne")
+_PUBLISHABLE_CONF = ("moyenne", "bonne")
 
 
 def is_reserve_or_youth(match: dict) -> bool:
@@ -131,18 +131,23 @@ def _float_odd(value: Any) -> float | None:
     return n if n > 1.0 else None
 
 
-def _odds_1x2(match: dict) -> tuple[float | None, float | None, float | None, str]:
-    """Cotes réelles du cache, jamais inventées. source = label book ou ''."""
+def _books_for_match(match: dict) -> list[dict]:
+    """Livres du cache odds.json — lecture seule, jamais de scrape 1xBet/BetWinner."""
     eid = str(match.get("id") or match.get("event_id") or "").strip()
-    books: list[dict] = []
+    if not eid:
+        return []
     try:
         import odds as odds_mod
 
-        if eid:
-            books = odds_mod.get_books_for_event(eid)
+        books = odds_mod.get_books_for_event(eid)
     except Exception:
-        books = []
-    ordered = sorted(books, key=lambda b: (0 if b.get("partner") else 1))
+        return []
+    return [b for b in books if isinstance(b, dict)]
+
+
+def _odds_1x2(match: dict) -> tuple[float | None, float | None, float | None, str]:
+    """Cotes réelles du cache, jamais inventées. source = label book ou ''."""
+    ordered = sorted(_books_for_match(match), key=lambda b: (0 if b.get("partner") else 1))
     for book in ordered:
         home = _float_odd(book.get("home"))
         draw = _float_odd(book.get("draw"))
@@ -153,13 +158,43 @@ def _odds_1x2(match: dict) -> tuple[float | None, float | None, float | None, st
     return None, None, None, ""
 
 
+def _odds_totals(
+    match: dict,
+) -> tuple[float | None, float | None, float | None]:
+    """Ligne O/U + cotes over/under du cache ESPN. Jamais inventées.
+
+    Retourne ``(totals_line, over, under)``. ``over_25`` n'est renseigné
+    dans le cache que si la ligne vaut 2.5 ; on lit aussi ``over`` / ``under``.
+    """
+    books = _books_for_match(match)
+    ordered = sorted(
+        books,
+        key=lambda b: (
+            0 if b.get("totals_line") is not None else 1,
+            0 if b.get("over") or b.get("over_25") else 1,
+            0 if b.get("partner") else 1,
+        ),
+    )
+    for book in ordered:
+        raw_line = book.get("totals_line")
+        try:
+            line = float(raw_line) if raw_line is not None else None
+        except (TypeError, ValueError):
+            line = None
+        over = _float_odd(book.get("over")) or _float_odd(book.get("over_25"))
+        under = _float_odd(book.get("under")) or _float_odd(book.get("under_25"))
+        if line is not None or over or under:
+            return line, over, under
+    return None, None, None
+
+
 def _market(
     market: str,
     selection: str,
     label: str,
     confidence: str,
 ) -> dict:
-    conf = confidence if confidence in _CONFIDENCES else "prudente"
+    conf = confidence if confidence in _PUBLISHABLE_CONF else "moyenne"
     return {
         "market": market,
         "selection": selection,
@@ -168,65 +203,142 @@ def _market(
     }
 
 
+def _goals_conf(*, line: float | None, price: float | None, high_goals: bool) -> str:
+    """Bonne seulement si la ligne (ou la cote) est clairement penchée."""
+    if high_goals:
+        if (line is not None and line >= 3.0) or (price is not None and price <= 1.60):
+            return "bonne"
+        return "moyenne"
+    if (line is not None and line <= 2.0) or (price is not None and price <= 1.60):
+        return "bonne"
+    return "moyenne"
+
+
+def _pick_goals_market(
+    *,
+    line: float | None,
+    over: float | None,
+    under: float | None,
+    allow_btts: bool,
+) -> dict | None:
+    """Over/under 2.5 ou BTTS selon la ligne ESPN. Pas de cote inventée.
+
+    Ligne basse (< 2.5, ou 2.5 avec under plus court) → under 2.5.
+    Ligne haute (> 2.5, ou 2.5 avec over plus court) → over 2.5.
+    Ligne 2.5 équilibrée + match ouvert → BTTS si autorisé.
+    Sans ligne ni cote O/U → None (skip).
+    """
+    if line is None and over is None and under is None:
+        return None
+    under_short = bool(under and over and under + 0.05 < over)
+    over_short = bool(over and under and over + 0.05 < under)
+    low_line = line is not None and line < 2.5
+    high_line = line is not None and line > 2.5
+    line_25 = line is not None and abs(line - 2.5) < 1e-6
+
+    if low_line or (line_25 and under_short) or (under and not over and (line is None or line <= 2.5)):
+        return _market(
+            "under_25",
+            "under_25",
+            "Moins de 2.5 buts",
+            _goals_conf(line=line, price=under, high_goals=False),
+        )
+    if high_line or (line_25 and over_short) or (over and not under and (line is None or line >= 2.5)):
+        return _market(
+            "over_25",
+            "over_25",
+            "Plus de 2.5 buts",
+            _goals_conf(line=line, price=over, high_goals=True),
+        )
+    if line_25 or (line is None and over and under):
+        if allow_btts:
+            return _market("btts", "btts_yes", "Les deux équipes marquent", "moyenne")
+        return None
+    if line is not None and line <= 2.5:
+        return _market(
+            "under_25",
+            "under_25",
+            "Moins de 2.5 buts",
+            _goals_conf(line=line, price=under, high_goals=False),
+        )
+    if line is not None and line > 2.5:
+        return _market(
+            "over_25",
+            "over_25",
+            "Plus de 2.5 buts",
+            _goals_conf(line=line, price=over, high_goals=True),
+        )
+    return None
+
+
 def _pick_market(match: dict) -> dict | None:
-    """Un marché simple, ou None = SKIP. Confiance barème, jamais un %."""
-    pc = _pred_cfg()
+    """Un marché simple, ou None = SKIP. Confiance interne moyenne/bonne, jamais un %.
+
+    Situation                          → marché
+    -----------------------------------+--------------------------------
+    Réserves / jeunes / amical / hors  → SKIP
+    Sans cotes 1X2, ligne O/U ESPN     → O/U 2.5 (moyenne/bonne) ; sinon SKIP
+    Sans cotes 1X2, pas de ligne       → SKIP (plus de 1X automatique)
+    Domicile ≤ ~1.40 + écart net       → victoire 1 (bonne si ≤ 1.30)
+    Domicile ~1.40–1.85                → double chance 1X
+    Extérieur ≤ ~1.50                  → victoire 2
+    Extérieur favori, a ≤ 1.90         → double chance X2 (pas BTTS)
+    Match ouvert + ligne ≤ 2.5         → under 2.5
+    Match ouvert + ligne ≥ 2.5         → over 2.5 ou BTTS (selon la ligne)
+    Nul le plus court / 1-2 serrés     → SKIP (ticket trop mou)
+    Léger favori sans lock             → SKIP
+    """
     home = match.get("home") or "Domicile"
     away = match.get("away") or "Extérieur"
     if is_reserve_or_youth(match):
         return None
     if is_friendly_source(match.get("source")) or "amical" in (match.get("stage") or "").lower():
-        if not pc.get("allow_friendlies", False):
-            return None
-        return _market("over_25", "over_25", "Plus de 2.5 buts", "prudente")
+        return None
     if not is_stats_source(match.get("source")):
         return None
 
-    h, d, a, _src = _odds_1x2(match)
-    if h is None and a is None:
-        return _market(
-            "double_chance",
-            "home_or_draw",
-            f"Double chance 1X ({home} ou nul)",
-            "prudente",
+    h_raw, d_raw, a_raw, _src = _odds_1x2(match)
+    line, over, under = _odds_totals(match)
+
+    if h_raw is None and a_raw is None:
+        return _pick_goals_market(
+            line=line, over=over, under=under, allow_btts=False
         )
 
-    h = h or 99.0
-    a = a or 99.0
-    d = d or 99.0
+    h = h_raw or 99.0
+    a = a_raw or 99.0
+    d = d_raw or 99.0
     spread = abs(h - a)
-    open_game = spread < 0.35 and min(h, a) >= 2.35
+    open_game = spread < 0.40 and min(h, a) >= 2.25
 
-    if h <= 1.50 and h <= a and h <= d:
-        return _market(
-            "double_chance",
-            "home_or_draw",
-            f"Double chance 1X ({home} ou nul)",
-            "bonne",
-        )
+    if h <= 1.40 and h <= a and h <= d and (a - h) >= 0.80:
+        conf = "bonne" if h <= 1.30 else "moyenne"
+        return _market("1x2", "home", f"Victoire {home}", conf)
+    if a <= 1.50 and a < h and a <= d:
+        conf = "bonne" if a <= 1.35 else "moyenne"
+        return _market("1x2", "away", f"Victoire {away}", conf)
     if h <= 1.85 and h <= a:
+        conf = "bonne" if h <= 1.50 else "moyenne"
         return _market(
             "double_chance",
             "home_or_draw",
             f"Double chance 1X ({home} ou nul)",
-            "moyenne",
+            conf,
         )
-    if a <= 1.55 and a < h:
-        return _market("1x2", "away", f"Victoire {away}", "moyenne")
-    if a <= 1.90 and a < h:
-        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente")
-    if d <= 3.05 and d <= h and d <= a:
-        return _market("1x2", "draw", "Match nul", "prudente")
+    if a < h and a <= 1.90:
+        conf = "bonne" if a <= 1.60 else "moyenne"
+        return _market(
+            "double_chance",
+            "away_or_draw",
+            f"Double chance X2 (nul ou {away})",
+            conf,
+        )
+
     if open_game:
-        return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente")
-    if h < a:
-        return _market(
-            "double_chance",
-            "home_or_draw",
-            f"Double chance 1X ({home} ou nul)",
-            "prudente",
+        return _pick_goals_market(
+            line=line, over=over, under=under, allow_btts=True
         )
-    return _market("btts", "btts_yes", "Les deux équipes marquent", "prudente")
+    return None
 
 
 _JOURS_FR = (
@@ -303,7 +415,6 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
         when,
         "",
         f"Sélection : {tip.get('selection_label', '')}",
-        f"Confiance : {tip.get('confidence', '')}",
         "",
     ]
     if tip.get("score_label"):
@@ -379,8 +490,7 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
     lines = [
         "Pronos du jour",
         "",
-        "Sélections du moteur — un marché par match, mise 1 % de la bankroll.",
-        "Horaires en heure de Lomé. Confiance : prudente / moyenne / bonne.",
+        "Horaires en heure de Lomé. Un marché par match.",
         "",
     ]
     for tip in tips[:max_tips]:
@@ -388,7 +498,6 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
             f"{tip.get('home')} vs {tip.get('away')}",
             f"{tip.get('competition')} · {_when_label(tip)}",
             f"Sélection : {tip.get('selection_label')}",
-            f"Confiance : {tip.get('confidence')}",
             "",
         ]
     lines += _cta_block("digest")
@@ -518,11 +627,62 @@ def candidates_for_tips(matches: list[dict], tips: list[dict]) -> list[dict]:
     return out
 
 
+def _market_family(tip: dict) -> str:
+    sel = str(tip.get("selection") or "").strip()
+    if sel:
+        return sel
+    return str(tip.get("market") or "other")
+
+
+def diversify_tips(
+    candidates: list[dict],
+    *,
+    budget: int,
+    already: list[dict] | None = None,
+    max_share: float = 0.5,
+) -> list[dict]:
+    """Cap ~40–50 % du jour sur la même sélection. Ne change pas le marché honnête."""
+    if budget <= 0:
+        return []
+    counts: dict[str, int] = {}
+    posted = list(already or [])
+    for t in posted:
+        fam = _market_family(t)
+        counts[fam] = counts.get(fam, 0) + 1
+    day_n = max(budget + len(posted), 1)
+    if day_n <= 2:
+        max_same = day_n
+    else:
+        max_same = max(2, int(day_n * max_share))
+    chosen: list[dict] = []
+    for tip in candidates:
+        if len(chosen) >= budget:
+            break
+        fam = _market_family(tip)
+        if counts.get(fam, 0) >= max_same:
+            continue
+        chosen.append(tip)
+        counts[fam] = counts.get(fam, 0) + 1
+    return chosen
+
+
 def create_tip(match: dict) -> dict | None:
     market = _pick_market(match)
     if market is None:
         return None
+    if market.get("confidence") not in _PUBLISHABLE_CONF:
+        return None
     h, d, a, odds_src = _odds_1x2(match)
+    line, over, under = _odds_totals(match)
+    odds_payload: dict[str, Any] | None = None
+    if h or d or a or line is not None:
+        odds_payload = {"home": h, "draw": d, "away": a, "source": odds_src}
+        if line is not None:
+            odds_payload["totals_line"] = line
+        if over:
+            odds_payload["over"] = over
+        if under:
+            odds_payload["under"] = under
     partners = _cfg().get("partners") or {}
     tip = {
         "id": _tip_id(match, market["market"]),
@@ -542,11 +702,7 @@ def create_tip(match: dict) -> dict | None:
         "selection": market["selection"],
         "selection_label": market["selection_label"],
         "confidence": market["confidence"],
-        "odds": (
-            {"home": h, "draw": d, "away": a, "source": odds_src}
-            if (h or d or a)
-            else None
-        ),
+        "odds": odds_payload,
         "brand": _cfg().get("brand_name") or "BetandWin",
         "partners": ["1xBet", "BetWinner"],
         "promo_code": (
@@ -584,25 +740,31 @@ def render_affiche(tip: dict, *, won: bool = False) -> Path | None:
 
 
 def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
-    """Retourne won | lost | void."""
+    """Retourne won | lost | void. Sélection d'abord (X2 ≠ 1X)."""
     total = score_home + score_away
     sel = tip.get("selection")
     market = tip.get("market")
-    if market == "1x2" or sel in {"home", "draw", "away"}:
-        if sel == "home":
-            return "won" if score_home > score_away else "lost"
-        if sel == "away":
-            return "won" if score_away > score_home else "lost"
-        if sel == "draw":
-            return "won" if score_home == score_away else "lost"
-    if market == "double_chance" or sel == "home_or_draw":
+    if sel == "home":
+        return "won" if score_home > score_away else "lost"
+    if sel == "away":
+        return "won" if score_away > score_home else "lost"
+    if sel == "draw":
+        return "won" if score_home == score_away else "lost"
+    if sel == "home_or_draw":
         return "won" if score_home >= score_away else "lost"
-    if market == "over_25" or sel == "over_25":
+    if sel == "away_or_draw":
+        return "won" if score_away >= score_home else "lost"
+    if sel == "over_25" or market == "over_25":
         return "won" if total > 2.5 else "lost"
-    if market == "under_25" or sel == "under_25":
+    if sel == "under_25" or market == "under_25":
         return "won" if total < 2.5 else "lost"
-    if market == "btts" or sel == "btts_yes":
+    if sel == "btts_no":
+        return "won" if score_home == 0 or score_away == 0 else "lost"
+    if sel == "btts_yes" or market == "btts":
         return "won" if score_home > 0 and score_away > 0 else "lost"
+    if market == "double_chance":
+        # Tips historiques 1X (sélection parfois absente).
+        return "won" if score_home >= score_away else "lost"
     return "void"
 
 
@@ -650,7 +812,10 @@ def publish_new_tips(
     else:
         target = min(max_day, max(min_day, n_cands))
     today = _now().strftime("%Y-%m-%d")
-    already_today = sum(1 for t in tips if (t.get("telegram_posted_at") or "").startswith(today))
+    posted_today = [
+        t for t in tips if (t.get("telegram_posted_at") or "").startswith(today)
+    ]
+    already_today = len(posted_today)
     budget = max(0, target - already_today)
     if budget <= 0:
         log.info("Quota quotidien de pronos atteint (cible %s / max %s).", target, max_day)
@@ -660,10 +825,8 @@ def publish_new_tips(
         n_cands, target, already_today, budget,
     )
 
-    published = []
+    honest: list[dict] = []
     for match in cands:
-        if len(published) >= budget:
-            break
         tip = create_tip(match)
         if tip is None:
             log.info(
@@ -672,6 +835,11 @@ def publish_new_tips(
                 match.get("away"),
             )
             continue
+        honest.append(tip)
+    selected = diversify_tips(honest, budget=budget, already=posted_today)
+
+    published = []
+    for tip in selected:
         tip["when_label"] = _when_label(tip)
         path = render_affiche(tip, won=False)
         caption = _build_caption(tip, for_facebook=False)

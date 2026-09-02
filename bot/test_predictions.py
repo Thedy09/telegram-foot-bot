@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Objectivité des pronos : skip amicaux, barème, pas de 2e avis."""
+"""Objectivité des pronos : marchés diversifiés, skip si trop mou, copy = sélection."""
 
 from __future__ import annotations
 
@@ -12,6 +12,37 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import predictions as pred
+
+_EMPTY_1X2 = (None, None, None, "")
+_EMPTY_OU = (None, None, None)
+
+
+def _league(
+    *,
+    home: str = "Arsenal",
+    away: str = "Wolves",
+    source: str = "eng.1",
+    stage: str = "Premier League",
+    event_id: str = "1",
+) -> dict:
+    return {
+        "home": home,
+        "away": away,
+        "source": source,
+        "stage": stage,
+        "id": event_id,
+    }
+
+
+def _pick(
+    match: dict,
+    odds: tuple,
+    totals: tuple = _EMPTY_OU,
+) -> dict | None:
+    with patch.object(pred, "_odds_1x2", return_value=odds), patch.object(
+        pred, "_odds_totals", return_value=totals
+    ):
+        return pred._pick_market(match)
 
 
 class PickMarketTests(unittest.TestCase):
@@ -26,38 +57,148 @@ class PickMarketTests(unittest.TestCase):
         with patch.object(pred, "_pred_cfg", return_value={"allow_friendlies": False}):
             self.assertIsNone(pred._pick_market(match))
 
-    def test_league_without_odds_is_1x_prudente(self) -> None:
+    def test_skip_friendly_even_if_allowed(self) -> None:
         match = {
-            "home": "Arsenal",
-            "away": "Chelsea",
-            "source": "eng.1",
-            "stage": "Premier League",
+            "home": "CD Minera",
+            "away": "Ho Chi Minh",
+            "source": "club.friendly",
+            "stage": "Match amical clubs",
             "id": "1",
         }
-        with patch.object(pred, "_odds_1x2", return_value=(None, None, None, "")):
-            market = pred._pick_market(match)
+        with patch.object(pred, "_pred_cfg", return_value={"allow_friendlies": True}):
+            self.assertIsNone(pred._pick_market(match))
+
+    def test_league_without_odds_is_skipped(self) -> None:
+        market = _pick(_league(), _EMPTY_1X2, _EMPTY_OU)
+        self.assertIsNone(market)
+
+    def test_without_1x2_but_high_ou_is_over_not_btts(self) -> None:
+        market = _pick(_league(), _EMPTY_1X2, (3.5, 1.90, 1.90))
         self.assertIsNotNone(market)
         assert market is not None
-        self.assertEqual(market["market"], "double_chance")
-        self.assertEqual(market["confidence"], "prudente")
+        self.assertEqual(market["market"], "over_25")
+        self.assertEqual(market["selection"], "over_25")
+        self.assertIn(market["confidence"], pred._PUBLISHABLE_CONF)
+        self.assertNotEqual(market["market"], "btts")
+
+    def test_without_1x2_balanced_25_is_skipped(self) -> None:
+        market = _pick(_league(), _EMPTY_1X2, (2.5, 1.91, 1.91))
+        self.assertIsNone(market)
+
+    def test_short_home_favorite_is_1x2_home(self) -> None:
+        market = _pick(_league(), (1.40, 4.50, 8.00, "ESPN"))
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "1x2")
+        self.assertEqual(market["selection"], "home")
+        self.assertEqual(market["confidence"], "moyenne")
+        self.assertNotEqual(market["market"], "double_chance")
         self.assertNotIn("%", market["confidence"])
 
-    def test_short_home_favorite_is_bonne(self) -> None:
-        match = {
-            "home": "Arsenal",
-            "away": "Wolves",
-            "source": "eng.1",
-            "stage": "Premier League",
-            "id": "1",
-        }
-        with patch.object(pred, "_odds_1x2", return_value=(1.40, 4.50, 8.00, "ESPN")):
-            market = pred._pick_market(match)
+    def test_very_short_home_favorite_is_bonne(self) -> None:
+        market = _pick(_league(), (1.25, 5.50, 11.00, "ESPN"))
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "1x2")
+        self.assertEqual(market["selection"], "home")
+        self.assertEqual(market["confidence"], "bonne")
+
+    def test_moderate_home_favorite_is_1x(self) -> None:
+        market = _pick(_league(), (1.65, 3.80, 5.50, "ESPN"))
         self.assertIsNotNone(market)
         assert market is not None
         self.assertEqual(market["market"], "double_chance")
-        self.assertEqual(market["confidence"], "bonne")
+        self.assertEqual(market["selection"], "home_or_draw")
+        self.assertEqual(market["confidence"], "moyenne")
 
-    def test_extra_european_leagues_accepted(self) -> None:
+    def test_short_away_favorite_is_1x2_away(self) -> None:
+        market = _pick(
+            _league(home="Wolves", away="Arsenal"),
+            (6.50, 4.20, 1.40, "ESPN"),
+        )
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "1x2")
+        self.assertEqual(market["selection"], "away")
+        self.assertNotEqual(market["market"], "btts")
+
+    def test_moderate_away_favorite_is_x2_not_btts(self) -> None:
+        market = _pick(
+            _league(home="Wolves", away="Arsenal"),
+            (4.80, 3.60, 1.70, "ESPN"),
+        )
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "double_chance")
+        self.assertEqual(market["selection"], "away_or_draw")
+        self.assertIn("X2", market["selection_label"])
+        self.assertNotEqual(market["market"], "btts")
+        self.assertNotEqual(market["selection"], "btts_yes")
+
+    def test_open_game_is_btts_or_over_not_1x(self) -> None:
+        market = _pick(
+            _league(home="Sevilla", away="Villarreal"),
+            (2.40, 3.20, 2.55, "ESPN"),
+            (2.5, 1.91, 1.91),
+        )
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertIn(market["market"], {"btts", "over_25"})
+        self.assertNotEqual(market["market"], "double_chance")
+        self.assertNotEqual(market["selection"], "home_or_draw")
+
+    def test_open_game_high_line_is_over_25(self) -> None:
+        market = _pick(
+            _league(home="Bayern", away="Dortmund"),
+            (2.35, 3.40, 2.50, "ESPN"),
+            (3.5, 1.87, 1.95),
+        )
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "over_25")
+        self.assertEqual(market["selection"], "over_25")
+
+    def test_open_game_low_line_is_under_25(self) -> None:
+        market = _pick(
+            _league(home="Getafe", away="Celta"),
+            (2.45, 3.00, 2.55, "ESPN"),
+            (1.5, 1.80, 2.00),
+        )
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "under_25")
+        self.assertEqual(market["selection"], "under_25")
+
+    def test_open_game_under_shorter_on_25_is_under(self) -> None:
+        market = _pick(
+            _league(home="Espanyol", away="Levante"),
+            (2.35, 3.00, 2.50, "ESPN"),
+            (2.5, 2.20, 1.69),
+        )
+        self.assertIsNotNone(market)
+        assert market is not None
+        self.assertEqual(market["market"], "under_25")
+
+    def test_open_game_without_line_is_skipped(self) -> None:
+        market = _pick(
+            _league(home="Sevilla", away="Villarreal"),
+            (2.40, 3.20, 2.55, "ESPN"),
+            _EMPTY_OU,
+        )
+        self.assertIsNone(market)
+
+    def test_draw_shortest_without_line_is_skipped(self) -> None:
+        market = _pick(
+            _league(home="Atalanta", away="Roma"),
+            (2.90, 2.80, 2.95, "ESPN"),
+        )
+        self.assertIsNone(market)
+
+    def test_weak_home_favorite_is_skipped(self) -> None:
+        market = _pick(_league(), (2.05, 3.40, 3.60, "ESPN"))
+        self.assertIsNone(market)
+
+    def test_extra_european_leagues_accepted_with_odds(self) -> None:
         for src, stage in (
             ("tur.1", "Super Lig"),
             ("sco.1", "Scottish Premiership"),
@@ -66,26 +207,18 @@ class PickMarketTests(unittest.TestCase):
             ("sui.1", "Super League Suisse"),
             ("aut.1", "Bundesliga Autriche"),
         ):
-            match = {
-                "home": "Home",
-                "away": "Away",
-                "source": src,
-                "stage": stage,
-                "id": src,
-            }
-            with patch.object(pred, "_odds_1x2", return_value=(None, None, None, "")):
-                self.assertIsNotNone(pred._pick_market(match), src)
+            match = _league(home="Home", away="Away", source=src, stage=stage, event_id=src)
+            self.assertIsNotNone(_pick(match, (1.55, 4.00, 6.00, "ESPN")), src)
+
+    def test_extra_european_without_odds_is_skipped(self) -> None:
+        match = _league(home="Home", away="Away", source="tur.1", stage="Super Lig")
+        self.assertIsNone(_pick(match, _EMPTY_1X2))
 
     def test_portugal_league_accepted(self) -> None:
-        match = {
-            "home": "Benfica",
-            "away": "Porto",
-            "source": "por.1",
-            "stage": "Primeira Liga",
-            "id": "9",
-        }
-        with patch.object(pred, "_odds_1x2", return_value=(None, None, None, "")):
-            self.assertIsNotNone(pred._pick_market(match))
+        match = _league(
+            home="Benfica", away="Porto", source="por.1", stage="Primeira Liga", event_id="9"
+        )
+        self.assertIsNotNone(_pick(match, (1.55, 4.00, 6.00, "ESPN")))
 
     def test_youth_side_skipped(self) -> None:
         match = {
@@ -97,53 +230,116 @@ class PickMarketTests(unittest.TestCase):
         }
         self.assertIsNone(pred._pick_market(match))
 
+    def test_no_percent_in_confidence(self) -> None:
+        scenarios = [
+            ((1.25, 5.0, 10.0, "ESPN"), _EMPTY_OU),
+            ((1.40, 4.5, 8.0, "ESPN"), _EMPTY_OU),
+            ((1.65, 3.8, 5.5, "ESPN"), _EMPTY_OU),
+            ((4.8, 3.6, 1.70, "ESPN"), _EMPTY_OU),
+            ((2.40, 3.2, 2.55, "ESPN"), (2.5, 1.91, 1.91)),
+        ]
+        for odds, totals in scenarios:
+            market = _pick(_league(), odds, totals)
+            self.assertIsNotNone(market, odds)
+            assert market is not None
+            self.assertIn(market["confidence"], pred._PUBLISHABLE_CONF)
+            self.assertNotIn("%", market["confidence"])
+            self.assertNotEqual(market["confidence"], "prudente")
 
-class DigestTests(unittest.TestCase):
-    def test_empty_digest_when_no_tips(self) -> None:
-        with patch.object(pred, "public_tips_today", return_value=[]):
-            self.assertEqual(pred.build_daily_digest(), "")
 
-    def test_digest_relays_engine_selection(self) -> None:
+class SettleTests(unittest.TestCase):
+    def test_x2_won_on_away_or_draw(self) -> None:
+        tip = {"market": "double_chance", "selection": "away_or_draw"}
+        self.assertEqual(pred.evaluate_tip(tip, 0, 1), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 1, 1), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 2, 0), "lost")
+
+    def test_x2_not_settled_as_1x(self) -> None:
+        tip = {"market": "double_chance", "selection": "away_or_draw"}
+        self.assertEqual(pred.evaluate_tip(tip, 1, 0), "lost")
+
+    def test_under_25(self) -> None:
+        tip = {"market": "under_25", "selection": "under_25"}
+        self.assertEqual(pred.evaluate_tip(tip, 1, 0), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 1, 1), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 2, 1), "lost")
+
+    def test_home_1x2(self) -> None:
+        tip = {"market": "1x2", "selection": "home"}
+        self.assertEqual(pred.evaluate_tip(tip, 2, 1), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 1, 1), "lost")
+        self.assertEqual(pred.evaluate_tip(tip, 0, 1), "lost")
+
+    def test_legacy_1x_still_home_or_draw(self) -> None:
+        tip = {"market": "double_chance", "selection": "home_or_draw"}
+        self.assertEqual(pred.evaluate_tip(tip, 1, 0), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 1, 1), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 0, 1), "lost")
+
+    def test_over_25_and_btts(self) -> None:
+        over = {"market": "over_25", "selection": "over_25"}
+        btts = {"market": "btts", "selection": "btts_yes"}
+        self.assertEqual(pred.evaluate_tip(over, 2, 1), "won")
+        self.assertEqual(pred.evaluate_tip(over, 1, 0), "lost")
+        self.assertEqual(pred.evaluate_tip(btts, 1, 1), "won")
+        self.assertEqual(pred.evaluate_tip(btts, 2, 0), "lost")
+
+    def test_btts_no(self) -> None:
+        tip = {"market": "btts", "selection": "btts_no"}
+        self.assertEqual(pred.evaluate_tip(tip, 2, 0), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 0, 0), "won")
+        self.assertEqual(pred.evaluate_tip(tip, 1, 1), "lost")
+
+
+class CopySurfacesTests(unittest.TestCase):
+    def test_caption_is_selection_only(self) -> None:
+        tip = {
+            "home": "Arsenal",
+            "away": "Wolves",
+            "competition": "Premier League",
+            "date": "2026-09-02",
+            "time": "20:00",
+            "selection_label": "Victoire Arsenal",
+            "confidence": "bonne",
+            "why": "Pourquoi : on joue le 1X, pas le score exact.",
+            "promo_code": "THD09",
+        }
+        text = pred._build_caption(tip)
+        self.assertIn("Sélection : Victoire Arsenal", text)
+        self.assertIn("Arsenal vs Wolves", text)
+        self.assertIn("Premier League", text)
+        self.assertNotIn("Confiance", text)
+        self.assertNotIn("Pourquoi", text)
+        self.assertNotIn("prudente", text)
+        self.assertNotIn("Mise 1", text)
+        self.assertNotIn("85%", text)
+        self.assertIn("THD09", text)
+
+    def test_digest_is_selection_only(self) -> None:
         tip = {
             "home": "Racing Santander",
             "away": "Villarreal",
             "competition": "La Liga",
             "date": "2026-08-16",
             "time": "18:00",
-            "selection_label": "Match nul",
-            "confidence": "prudente",
+            "selection_label": "Double chance 1X (Racing Santander ou nul)",
+            "confidence": "moyenne",
+            "why": "Pourquoi : les cotes 1 et 2 sont proches. Nul, confiance prudente.",
         }
         with patch.object(pred, "public_tips_today", return_value=[tip]):
             text = pred.build_daily_digest()
-        self.assertIn("Match nul", text)
         self.assertIn("Racing Santander", text)
+        self.assertIn("Double chance 1X", text)
         self.assertNotIn("Victoire Villarreal", text)
-        self.assertNotIn("85%", text)
+        self.assertNotIn("Confiance", text)
         self.assertNotIn("Pourquoi", text)
+        self.assertNotIn("prudente", text)
+        self.assertNotIn("85%", text)
+        self.assertNotIn("Mise 1", text)
 
-
-class CaptionTests(unittest.TestCase):
-    """Les posts publient la sélection sans justification du choix."""
-
-    def _tip(self) -> dict:
-        return {
-            "id": "test-tip",
-            "home": "Arsenal",
-            "away": "Chelsea",
-            "competition": "Premier League",
-            "date": "2026-08-16",
-            "time": "18:00",
-            "selection_label": "Double chance 1X (Arsenal ou nul)",
-            "confidence": "moyenne",
-            "odds": {"home": 1.80, "draw": 3.60, "away": 4.20, "source": "1xBet"},
-        }
-
-    def test_caption_has_no_reason_line(self) -> None:
-        for for_facebook in (False, True):
-            text = pred._build_caption(self._tip(), for_facebook=for_facebook)
-            self.assertIn("Sélection :", text)
-            self.assertIn("Confiance :", text)
-            self.assertNotIn("Pourquoi", text)
+    def test_empty_digest_when_no_tips(self) -> None:
+        with patch.object(pred, "public_tips_today", return_value=[]):
+            self.assertEqual(pred.build_daily_digest(), "")
 
 
 _NOW = datetime(2026, 8, 20, 8, 0)
@@ -217,6 +413,28 @@ class DailyMatchesPostTests(unittest.TestCase):
             patch.object(pred, "_load_fixtures", return_value=[]),
         ):
             self.assertEqual(pred.build_daily_matches_post(), "")
+
+
+class DiversifyTests(unittest.TestCase):
+    def test_caps_same_selection_at_half_the_day(self) -> None:
+        tips = [
+            {"selection": "home_or_draw", "market": "double_chance"},
+            {"selection": "home_or_draw", "market": "double_chance"},
+            {"selection": "home_or_draw", "market": "double_chance"},
+            {"selection": "btts_yes", "market": "btts"},
+            {"selection": "over_25", "market": "over_25"},
+        ]
+        chosen = pred.diversify_tips(tips, budget=5, already=[])
+        families = [pred._market_family(t) for t in chosen]
+        self.assertLessEqual(families.count("home_or_draw"), 2)
+        self.assertIn("btts_yes", families)
+        self.assertIn("over_25", families)
+
+    def test_does_not_invent_a_market_to_vary(self) -> None:
+        tips = [{"selection": "home_or_draw", "market": "double_chance"}] * 5
+        chosen = pred.diversify_tips(tips, budget=5, already=[])
+        self.assertEqual(len(chosen), 2)
+        self.assertTrue(all(t["selection"] == "home_or_draw" for t in chosen))
 
 
 if __name__ == "__main__":
