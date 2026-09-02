@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-02T15:26:36Z",
+  "last_updated": "2026-09-02T17:59:44Z",
   "last_daily_scan": "2026-09-02",
   "current_phase": "Coppa Italia — Sassuolo vs Frosinone",
   "matches_confirmed": 433,
@@ -825,12 +825,12 @@
       "venue": "Udine / Stadio Friuli",
       "tbd": false,
       "source": "ita.coppa_italia",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -848,11 +848,11 @@
       "tbd": false,
       "source": "aut.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
