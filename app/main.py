@@ -132,7 +132,6 @@ def on_startup() -> None:
 
 @app.on_event("shutdown")
 def on_shutdown() -> None:
-    global scheduler
     if scheduler:
         scheduler.shutdown(wait=False)
 
