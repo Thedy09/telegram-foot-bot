@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-02T23:05:42Z",
+  "updated_at": "2026-09-03T01:17:58Z",
   "sources": [
     "espn",
     "odds_api"
@@ -10,39 +10,6 @@
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
   "matches": {
-    "401884817": {
-      "event_id": "401884817",
-      "home": "Bayern Munich",
-      "away": "VfB Stuttgart",
-      "books": [
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.34,
-          "draw": 6.45,
-          "away": 8.7,
-          "updated_at": "2026-08-17T18:18:47Z"
-        },
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.2,
-          "draw": 6.5,
-          "away": 10.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 4.5,
-          "over": 2.0,
-          "under": 1.8,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "ger.1"
-    },
     "401884809": {
       "event_id": "401884809",
       "home": "SV ELVERSBERG",
@@ -316,83 +283,11 @@
           "totals_line": 3.5,
           "over": 2.1,
           "under": 1.69,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-08",
       "source": "ned.1"
-    },
-    "401879294": {
-      "event_id": "401879294",
-      "home": "Crystal Palace",
-      "away": "Manchester City",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.25,
-          "draw": 4.2,
-          "away": 1.62,
-          "over_25": 1.67,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.2,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "eng.1"
-    },
-    "401880305": {
-      "event_id": "401880305",
-      "home": "Wrexham",
-      "away": "Birmingham City",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.25,
-          "draw": 3.3,
-          "away": 3.35,
-          "over_25": 2.2,
-          "under_25": 1.67,
-          "totals_line": 2.5,
-          "over": 2.2,
-          "under": 1.67,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "eng.2"
-    },
-    "401885458": {
-      "event_id": "401885458",
-      "home": "Rio Ave",
-      "away": "Sporting CP",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 8.0,
-          "draw": 5.0,
-          "away": 1.36,
-          "over_25": 1.69,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.1,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "por.1"
     },
     "401879314": {
       "event_id": "401879314",
@@ -1066,54 +961,6 @@
       "date": "2026-08-30",
       "source": "eng.1"
     },
-    "401881797": {
-      "event_id": "401881797",
-      "home": "Austria Lustenau",
-      "away": "WSG Swarovski Tirol",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.2,
-          "draw": 3.6,
-          "away": 3.05,
-          "over_25": 1.62,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.62,
-          "under": 2.2,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "aut.1"
-    },
-    "401874758": {
-      "event_id": "401874758",
-      "home": "AC Milan",
-      "away": "Venezia",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.43,
-          "draw": 4.4,
-          "away": 6.5,
-          "over_25": 1.69,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.15,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "ita.1"
-    },
     "401876477": {
       "event_id": "401876477",
       "home": "Strasbourg",
@@ -1617,102 +1464,6 @@
       ],
       "date": "2026-08-30",
       "source": "fra.1"
-    },
-    "401882900": {
-      "event_id": "401882900",
-      "home": "Racing Santander",
-      "away": "Elche",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.95,
-          "draw": 3.65,
-          "away": 3.85,
-          "over_25": 1.74,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.1,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "esp.1"
-    },
-    "401875630": {
-      "event_id": "401875630",
-      "home": "FC Groningen",
-      "away": "Fortuna Sittard",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.5,
-          "draw": 4.5,
-          "away": 6.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.61,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "ned.1"
-    },
-    "401876476": {
-      "event_id": "401876476",
-      "home": "Lille",
-      "away": "Paris Saint-Germain",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.0,
-          "draw": 3.95,
-          "away": 1.69,
-          "over_25": 1.67,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.2,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "fra.1"
-    },
-    "401882906": {
-      "event_id": "401882906",
-      "home": "Alavés",
-      "away": "Villarreal",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.2,
-          "draw": 3.5,
-          "away": 2.25,
-          "over_25": 1.8,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.8,
-          "under": 2.0,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "esp.1"
     },
     "401885464": {
       "event_id": "401885464",
@@ -2458,30 +2209,6 @@
       "date": "2026-08-31",
       "source": "esp.1"
     },
-    "401888309": {
-      "event_id": "401888309",
-      "home": "Genclerbirligi",
-      "away": "Erzurum BB",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.1,
-          "draw": 3.1,
-          "away": 3.9,
-          "over_25": 2.4,
-          "under_25": 1.53,
-          "totals_line": 2.5,
-          "over": 2.4,
-          "under": 1.53,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "tur.1"
-    },
     "401888308": {
       "event_id": "401888308",
       "home": "Konyaspor",
@@ -2690,9 +2417,9 @@
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.2,
+          "over": 2.15,
           "under": 1.69,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2725,7 +2452,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.4,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2758,7 +2485,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2791,7 +2518,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2824,7 +2551,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2857,7 +2584,7 @@
           "totals_line": 3.5,
           "over": 1.91,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2890,7 +2617,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2923,7 +2650,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2956,7 +2683,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -2989,7 +2716,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3051,30 +2778,6 @@
       ],
       "date": "2026-08-30",
       "source": "esp.1"
-    },
-    "401879015": {
-      "event_id": "401879015",
-      "home": "Racing Genk",
-      "away": "Waasland-Beveren",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.61,
-          "draw": 4.3,
-          "away": 4.9,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.25,
-          "under": 1.61,
-          "updated_at": "2026-08-28T17:47:30Z"
-        }
-      ],
-      "date": "2026-08-28",
-      "source": "bel.1"
     },
     "401879013": {
       "event_id": "401879013",
@@ -3166,7 +2869,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-09",
@@ -3190,7 +2893,7 @@
           "totals_line": 2.5,
           "over": 2.25,
           "under": 1.62,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3223,7 +2926,7 @@
           "totals_line": 2.5,
           "over": 2.1,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3256,7 +2959,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -3275,12 +2978,12 @@
           "home": 1.69,
           "draw": 3.7,
           "away": 4.6,
-          "over_25": 1.91,
-          "under_25": 1.87,
+          "over_25": 1.87,
+          "under_25": 1.91,
           "totals_line": 2.5,
-          "over": 1.91,
-          "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "over": 1.87,
+          "under": 1.91,
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3313,7 +3016,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3346,7 +3049,7 @@
           "totals_line": 2.5,
           "over": 2.3,
           "under": 1.59,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3379,7 +3082,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.77,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3412,7 +3115,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3445,7 +3148,7 @@
           "totals_line": 2.5,
           "over": 2.3,
           "under": 1.57,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3478,7 +3181,7 @@
           "totals_line": 2.5,
           "over": 2.25,
           "under": 1.61,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3559,7 +3262,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-08",
@@ -3583,7 +3286,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3616,7 +3319,7 @@
           "totals_line": 3.5,
           "over": 2.35,
           "under": 1.57,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3649,7 +3352,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3682,7 +3385,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3715,7 +3418,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.59,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-08",
@@ -3739,7 +3442,7 @@
           "totals_line": 4.5,
           "over": 2.2,
           "under": 1.62,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3772,7 +3475,7 @@
           "totals_line": 3.5,
           "over": 1.69,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3805,7 +3508,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3838,7 +3541,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3871,7 +3574,7 @@
           "totals_line": 3.5,
           "over": 1.59,
           "under": 2.3,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3904,7 +3607,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-09",
@@ -3928,7 +3631,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3961,7 +3664,7 @@
           "totals_line": 3.5,
           "over": 2.25,
           "under": 1.61,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -3994,7 +3697,7 @@
           "totals_line": 4.5,
           "over": 1.95,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-10",
@@ -4018,7 +3721,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4051,7 +3754,7 @@
           "totals_line": 3.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4084,7 +3787,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-10",
@@ -4596,11 +4299,11 @@
           "draw": 3.6,
           "away": 4.0,
           "over_25": 1.87,
-          "under_25": 1.91,
+          "under_25": 1.95,
           "totals_line": 2.5,
           "over": 1.87,
-          "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "under": 1.95,
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4633,7 +4336,7 @@
           "totals_line": 3.5,
           "over": 1.95,
           "under": 1.83,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4666,7 +4369,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -4690,7 +4393,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4723,7 +4426,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4756,7 +4459,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4789,7 +4492,7 @@
           "totals_line": 2.5,
           "over": 2.5,
           "under": 1.51,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4822,7 +4525,7 @@
           "totals_line": 2.5,
           "over": 2.35,
           "under": 1.57,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4855,7 +4558,7 @@
           "totals_line": 1.5,
           "over": 1.61,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4888,7 +4591,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4921,7 +4624,7 @@
           "totals_line": 3.5,
           "over": 1.95,
           "under": 1.83,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-04",
@@ -4945,7 +4648,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.77,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -4978,7 +4681,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.35,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5011,7 +4714,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5044,7 +4747,7 @@
           "totals_line": 3.5,
           "over": 2.1,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5077,7 +4780,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.67,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5110,7 +4813,7 @@
           "totals_line": 3.5,
           "over": 1.62,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5381,15 +5084,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 3.5,
-          "draw": 3.4,
-          "away": 2.15,
+          "home": 3.7,
+          "draw": 3.45,
+          "away": 2.05,
           "over_25": 2.0,
           "under_25": 1.8,
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5422,7 +5125,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-03",
@@ -5446,7 +5149,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.2,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5479,7 +5182,7 @@
           "totals_line": 3.5,
           "over": 2.1,
           "under": 1.67,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5512,7 +5215,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5545,7 +5248,7 @@
           "totals_line": 3.5,
           "over": 1.77,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5578,7 +5281,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5611,7 +5314,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -5635,7 +5338,7 @@
           "totals_line": 3.5,
           "over": 2.25,
           "under": 1.57,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5668,7 +5371,7 @@
           "totals_line": 3.5,
           "over": 1.8,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -5692,7 +5395,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -5716,7 +5419,7 @@
           "totals_line": 2.5,
           "over": 2.1,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5749,7 +5452,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5782,7 +5485,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5815,7 +5518,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.57,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5848,7 +5551,7 @@
           "totals_line": 3.5,
           "over": 2.0,
           "under": 1.67,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5881,7 +5584,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.67,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5914,7 +5617,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5947,7 +5650,7 @@
           "totals_line": 3.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -5980,7 +5683,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -5998,13 +5701,13 @@
           "partner": false,
           "home": 1.87,
           "draw": 3.85,
-          "away": 3.35,
+          "away": 3.3,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
           "over": 2.05,
-          "under": 1.69,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "under": 1.71,
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6037,7 +5740,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.2,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6070,7 +5773,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6103,7 +5806,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6136,7 +5839,7 @@
           "totals_line": 3.5,
           "over": 2.0,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6169,7 +5872,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6202,7 +5905,7 @@
           "totals_line": 3.5,
           "over": 2.1,
           "under": 1.67,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6235,7 +5938,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.83,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6268,7 +5971,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6301,7 +6004,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6334,7 +6037,7 @@
           "totals_line": 3.5,
           "over": 2.15,
           "under": 1.62,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6367,7 +6070,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6520,7 +6223,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-03",
@@ -6544,7 +6247,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-03",
@@ -6568,7 +6271,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.83,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6601,7 +6304,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.54,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6634,7 +6337,7 @@
           "totals_line": 3.5,
           "over": 1.83,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6667,7 +6370,7 @@
           "totals_line": 3.5,
           "over": 1.95,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6700,7 +6403,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.54,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6733,7 +6436,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6766,7 +6469,7 @@
           "totals_line": 3.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6799,7 +6502,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-12",
@@ -6823,7 +6526,7 @@
           "totals_line": 3.5,
           "over": 1.59,
           "under": 2.2,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6856,7 +6559,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-03",
@@ -6880,7 +6583,7 @@
           "totals_line": 3.5,
           "over": 1.74,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6913,7 +6616,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6946,7 +6649,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -6979,7 +6682,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.83,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7012,7 +6715,7 @@
           "totals_line": 2.5,
           "over": 2.2,
           "under": 1.61,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7045,7 +6748,7 @@
           "totals_line": 2.5,
           "over": 2.2,
           "under": 1.59,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7078,7 +6781,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7111,7 +6814,7 @@
           "totals_line": 2.5,
           "over": 2.2,
           "under": 1.61,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7144,7 +6847,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7177,7 +6880,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-14",
@@ -7201,7 +6904,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7234,7 +6937,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7267,7 +6970,7 @@
           "totals_line": 3.5,
           "over": 1.83,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7300,7 +7003,7 @@
           "totals_line": 1.5,
           "over": 1.65,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7333,7 +7036,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -7717,7 +7420,7 @@
           "totals_line": 3.5,
           "over": 2.35,
           "under": 1.54,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-03",
@@ -7750,7 +7453,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -7783,7 +7486,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -7834,7 +7537,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.59,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-04",
@@ -7867,7 +7570,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -7900,7 +7603,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -7933,7 +7636,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.0,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -7984,7 +7687,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.77,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-07",
@@ -8035,7 +7738,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8068,7 +7771,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8101,7 +7804,7 @@
           "totals_line": 2.5,
           "over": 1.56,
           "under": 2.3,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8126,15 +7829,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 5.5,
-          "draw": 4.4,
-          "away": 1.5,
-          "over_25": 1.57,
-          "under_25": 2.25,
-          "totals_line": 2.5,
-          "over": 1.57,
-          "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "home": 5.75,
+          "draw": 4.6,
+          "away": 1.48,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.61,
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8185,7 +7888,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8218,7 +7921,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8251,7 +7954,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8284,7 +7987,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.77,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8335,7 +8038,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8368,7 +8071,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8401,7 +8104,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8434,7 +8137,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.05,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8467,7 +8170,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8500,7 +8203,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.83,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8533,7 +8236,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -8566,7 +8269,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -8599,7 +8302,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.67,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -8632,7 +8335,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -8692,7 +8395,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-04",
@@ -8716,7 +8419,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8740,7 +8443,7 @@
           "totals_line": 2.5,
           "over": 1.56,
           "under": 2.3,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8764,7 +8467,7 @@
           "totals_line": 2.5,
           "over": 2.1,
           "under": 1.65,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -8872,7 +8575,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -8905,7 +8608,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.95,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-16",
@@ -8929,7 +8632,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -8962,7 +8665,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.2,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -8995,7 +8698,7 @@
           "totals_line": 3.5,
           "over": 1.69,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -9028,7 +8731,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -9061,7 +8764,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-16",
@@ -9085,7 +8788,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-16",
@@ -9109,7 +8812,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.1,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         },
         {
           "book": "onexbet",
@@ -9166,7 +8869,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.77,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -9190,7 +8893,7 @@
           "totals_line": 3.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-05",
@@ -9214,7 +8917,7 @@
           "totals_line": 2.5,
           "over": 2.15,
           "under": 1.61,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -9238,7 +8941,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.71,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -9262,7 +8965,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -9286,7 +8989,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.74,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-06",
@@ -9310,7 +9013,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.87,
-          "updated_at": "2026-09-02T23:05:42Z"
+          "updated_at": "2026-09-03T01:17:58Z"
         }
       ],
       "date": "2026-09-07",
@@ -9369,6 +9072,222 @@
       ],
       "date": "2026-09-13",
       "source": "gre.1"
+    },
+    "401915584": {
+      "event_id": "401915584",
+      "home": "Levski Sofia",
+      "away": "RB Salzburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.8,
+          "draw": 3.55,
+          "away": 2.35,
+          "over_25": 1.59,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.25,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915585": {
+      "event_id": "401915585",
+      "home": "OFI Crete",
+      "away": "TSG Hoffenheim",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.5,
+          "draw": 4.6,
+          "away": 1.44,
+          "over_25": 1.61,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.25,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915591": {
+      "event_id": "401915591",
+      "home": "Besiktas",
+      "away": "Marseille",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.7,
+          "away": 2.95,
+          "over_25": 1.61,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.25,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915581": {
+      "event_id": "401915581",
+      "home": "Celtic",
+      "away": "Ferencvaros",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.69,
+          "draw": 4.0,
+          "away": 4.3,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.57,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915569": {
+      "event_id": "401915569",
+      "home": "Crystal Palace",
+      "away": "Lech Poznan",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.4,
+          "draw": 4.8,
+          "away": 7.0,
+          "over_25": 1.65,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.15,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915582": {
+      "event_id": "401915582",
+      "home": "Juventus",
+      "away": "NEC Nijmegen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.28,
+          "draw": 5.5,
+          "away": 9.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.56,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915570": {
+      "event_id": "401915570",
+      "home": "Lillestrom",
+      "away": "Torreense",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.5,
+          "draw": 4.4,
+          "away": 5.75,
+          "over_25": 1.62,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915583": {
+      "event_id": "401915583",
+      "home": "Real Sociedad",
+      "away": "AFC Bournemouth",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.4,
+          "away": 2.45,
+          "over_25": 1.77,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 1.95,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
+    },
+    "401915580": {
+      "event_id": "401915580",
+      "home": "Viktoria Plzen",
+      "away": "Union St.-Gilloise",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.45,
+          "draw": 3.35,
+          "away": 2.75,
+          "over_25": 1.8,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-09-03T01:17:58Z"
+        }
+      ],
+      "date": "2026-09-17",
+      "source": "uefa.europa"
     }
   }
 }
