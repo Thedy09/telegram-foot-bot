@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-04T19:19:00Z",
+  "last_updated": "2026-09-04T19:58:38Z",
   "last_daily_scan": "2026-09-04",
   "current_phase": "Ligue 1 — Lyon vs AJ Auxerre",
   "matches_confirmed": 423,
@@ -1133,12 +1133,12 @@
       "venue": "Rotterdam / Sparta-Stadion Het Kasteel",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1177,12 +1177,12 @@
       "venue": "Stuttgart / MHPArena",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1200,11 +1200,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 1,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1222,11 +1222,11 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1248,7 +1248,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -1270,7 +1270,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -1287,12 +1287,12 @@
       "venue": "Paris / Parc des Princes",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -1309,8 +1309,8 @@
       "venue": "Porto / Estádio do Dragão",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
@@ -7180,7 +7180,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19414.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133214.png",
       "stage": "CAF Champions League",
-      "venue": "Benjamin Mkapa National Stadium / Uhuru Stadium",
+      "venue": "Uhuru Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
