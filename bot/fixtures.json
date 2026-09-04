@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-04T03:10:39Z",
+  "last_updated": "2026-09-04T08:09:34Z",
   "last_daily_scan": "2026-09-04",
   "current_phase": "CAF Champions League — 15 de Agosto vs Fomboni",
   "matches_confirmed": 421,
@@ -1034,7 +1034,7 @@
     {
       "id": "401913096",
       "date": "2026-09-04",
-      "time": "09:00",
+      "time": "08:30",
       "home": "Brisbane Olympic",
       "away": "Brisbane Roar",
       "home_team_id": "133316",
@@ -1042,7 +1042,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133316.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5326.png",
       "stage": "Match amical clubs",
-      "venue": "Goodwin Park",
+      "venue": "Brisbane / Goodwin Park",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -5140,9 +5140,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Postponed"
       }
     },
     {
