@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-04T10:02:21Z",
+  "last_updated": "2026-09-04T12:52:29Z",
   "last_daily_scan": "2026-09-04",
   "current_phase": "CAF Champions League — 15 de Agosto vs Fomboni",
-  "matches_confirmed": 421,
+  "matches_confirmed": 423,
   "matches_today": 15,
   "window_start": "2026-09-02",
   "window_end": "2026-09-18",
@@ -3276,6 +3276,28 @@
       }
     },
     {
+      "id": "401916427",
+      "date": "2026-09-06",
+      "time": "14:00",
+      "home": "Stade Marocain",
+      "away": "RAC Casablanca",
+      "home_team_id": "133314",
+      "away_team_id": "133321",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133314.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133321.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401882888",
       "date": "2026-09-06",
       "time": "14:15",
@@ -3597,6 +3619,28 @@
       "venue": "Estádio António Almeida Correia",
       "tbd": false,
       "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401916426",
+      "date": "2026-09-06",
+      "time": "16:00",
+      "home": "AS FAR",
+      "away": "WYDAD SPORTIVE DE TÉMARA",
+      "home_team_id": "21801",
+      "away_team_id": "132820",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21801.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132820.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -6092,6 +6136,28 @@
       }
     },
     {
+      "id": "401885441",
+      "date": "2026-09-12",
+      "time": "14:30",
+      "home": "C.D. Nacional",
+      "away": "Alverca",
+      "home_team_id": "3472",
+      "away_team_id": "21613",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "stage": "Primeira Liga",
+      "venue": "Funchal / Estádio da Madeira",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401875610",
       "date": "2026-09-12",
       "time": "14:30",
@@ -6435,6 +6501,28 @@
       "venue": "Kilmarnock / The BBSP Stadium",
       "tbd": false,
       "source": "sco.cis",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885444",
+      "date": "2026-09-12",
+      "time": "17:00",
+      "home": "Casa Pia",
+      "away": "FC Porto",
+      "home_team_id": "21581",
+      "away_team_id": "437",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "stage": "Primeira Liga",
+      "venue": "Rio Maior / Estádio Municipal de Rio Maior",
+      "tbd": false,
+      "source": "por.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -6809,6 +6897,28 @@
       "venue": "Douera / Ali La Pointe Stadium",
       "tbd": false,
       "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885447",
+      "date": "2026-09-12",
+      "time": "19:30",
+      "home": "Académico de Viseu",
+      "away": "Vitória de Guimaraes",
+      "home_team_id": "21607",
+      "away_team_id": "5309",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "stage": "Primeira Liga",
+      "venue": "Viseu / Estádio do Fontelo",
+      "tbd": false,
+      "source": "por.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -7500,6 +7610,50 @@
       }
     },
     {
+      "id": "401885446",
+      "date": "2026-09-13",
+      "time": "17:00",
+      "home": "Arouca",
+      "away": "Santa Clara",
+      "home_team_id": "15784",
+      "away_team_id": "12215",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "stage": "Primeira Liga",
+      "venue": "Arouca / Estádio Municipal de Arouca",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885439",
+      "date": "2026-09-13",
+      "time": "17:00",
+      "home": "Benfica",
+      "away": "Gil Vicente",
+      "home_team_id": "1929",
+      "away_team_id": "3699",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+      "stage": "Primeira Liga",
+      "venue": "Lisbon / Estádio da Luz",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401888384",
       "date": "2026-09-13",
       "time": "17:00",
@@ -7623,204 +7777,6 @@
       "venue": "La Louvière / Easi Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885447",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Académico de Viseu",
-      "away": "Vitória de Guimaraes",
-      "home_team_id": "21607",
-      "away_team_id": "5309",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
-      "stage": "Primeira Liga",
-      "venue": "Viseu / Estádio do Fontelo",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885446",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Arouca",
-      "away": "Santa Clara",
-      "home_team_id": "15784",
-      "away_team_id": "12215",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
-      "stage": "Primeira Liga",
-      "venue": "Arouca / Estádio Municipal de Arouca",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885439",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Benfica",
-      "away": "Gil Vicente",
-      "home_team_id": "1929",
-      "away_team_id": "3699",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
-      "stage": "Primeira Liga",
-      "venue": "Lisbon / Estádio da Luz",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885445",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Braga",
-      "away": "Estoril",
-      "home_team_id": "2994",
-      "away_team_id": "12216",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
-      "stage": "Primeira Liga",
-      "venue": "Braga / Estádio Municipal de Braga",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885441",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "C.D. Nacional",
-      "away": "Alverca",
-      "home_team_id": "3472",
-      "away_team_id": "21613",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
-      "stage": "Primeira Liga",
-      "venue": "Funchal / Estádio da Madeira",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885444",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Casa Pia",
-      "away": "FC Porto",
-      "home_team_id": "21581",
-      "away_team_id": "437",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
-      "stage": "Primeira Liga",
-      "venue": "Rio Maior / Estádio Municipal de Rio Maior",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885443",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "FC Famalicao",
-      "away": "Sporting CP",
-      "home_team_id": "12698",
-      "away_team_id": "2250",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-      "stage": "Primeira Liga",
-      "venue": "Vila Nova de Famalicão / Estádio Municipal 22 de Junho",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885442",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Moreirense",
-      "away": "Maritimo",
-      "home_team_id": "3696",
-      "away_team_id": "552",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
-      "stage": "Primeira Liga",
-      "venue": "Moreira de Conegos / Estádio Comendador Joaquim de Almeida Freitas",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401885440",
-      "date": "2026-09-13",
-      "time": "18:00",
-      "home": "Rio Ave",
-      "away": "Estrela",
-      "home_team_id": "3822",
-      "away_team_id": "21610",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
-      "stage": "Primeira Liga",
-      "venue": "Vila do Conde / Estádio do Rio Ave",
-      "tbd": false,
-      "source": "por.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -7984,6 +7940,28 @@
       }
     },
     {
+      "id": "401885443",
+      "date": "2026-09-13",
+      "time": "19:30",
+      "home": "FC Famalicao",
+      "away": "Sporting CP",
+      "home_team_id": "12698",
+      "away_team_id": "2250",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+      "stage": "Primeira Liga",
+      "venue": "Vila Nova de Famalicão / Estádio Municipal 22 de Junho",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401874933",
       "date": "2026-09-14",
       "time": "16:30",
@@ -8050,6 +8028,28 @@
       }
     },
     {
+      "id": "401885440",
+      "date": "2026-09-14",
+      "time": "17:45",
+      "home": "Rio Ave",
+      "away": "Estrela",
+      "home_team_id": "3822",
+      "away_team_id": "21610",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
+      "stage": "Primeira Liga",
+      "venue": "Vila do Conde / Estádio do Rio Ave",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401874966",
       "date": "2026-09-14",
       "time": "18:45",
@@ -8107,6 +8107,50 @@
       "venue": "Villarreal / Estadio de la Cerámica",
       "tbd": false,
       "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885442",
+      "date": "2026-09-14",
+      "time": "19:15",
+      "home": "Moreirense",
+      "away": "Maritimo",
+      "home_team_id": "3696",
+      "away_team_id": "552",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
+      "stage": "Primeira Liga",
+      "venue": "Moreira de Conegos / Estádio Comendador Joaquim de Almeida Freitas",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885445",
+      "date": "2026-09-14",
+      "time": "19:45",
+      "home": "Braga",
+      "away": "Estoril",
+      "home_team_id": "2994",
+      "away_team_id": "12216",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "stage": "Primeira Liga",
+      "venue": "Braga / Estádio Municipal de Braga",
+      "tbd": false,
+      "source": "por.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
