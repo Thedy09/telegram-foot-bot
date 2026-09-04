@@ -155,11 +155,34 @@ def _bucket(league: str, source: str = "") -> str:
         return "friendly"
     if "caf" in blob:
         return "caf"
-    if "champions" in blob and "europa" not in blob:
+    # "Championship" contains the substring "champions" — exclude EFL before UCL.
+    is_efl_championship = "championship" in blob or "eng.2" in blob
+    if not is_efl_championship and "europa" not in blob and (
+        "uefa.champions" in blob
+        or "champions league" in blob
+        or "ligue des champions" in blob
+        or re.search(r"(?<![a-z])champions?(?![a-z])", blob)
+    ):
         return "ucl"
     if "europa" in blob:
         return "europa"
-    if any(k in blob for k in ("premier", "liga", "serie", "bundes", "ligue 1", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1")):
+    if is_efl_championship or any(
+        k in blob
+        for k in (
+            "premier",
+            "liga",
+            "serie",
+            "bundes",
+            "ligue 1",
+            "championship",
+            "eng.1",
+            "eng.2",
+            "esp.1",
+            "ita.1",
+            "ger.1",
+            "fra.1",
+        )
+    ):
         return "league"
     return "other"
 

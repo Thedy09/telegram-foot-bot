@@ -3,7 +3,7 @@
 > BetandWin — semaine 2026-W36 · marchés : CI, SN, CM, BJ, TG
 
 ## Contexte
-**Watford** – **Preston North End**, Ligue des Champions, à Watford / Vicarage Road. Coup d’envoi 08/09 à 18:45 (heure de Lomé). Intensité européenne : un marché simple, mise courte.
+**Watford** – **Preston North End**, Championship, à Watford / Vicarage Road. Coup d’envoi 08/09 à 18:45 (heure de Lomé). Match de championnat : on s’appuie sur le rythme habituel des deux blocs, pas sur une rumeur.
 Calendrier réel (eng.2) — 08/09 à 18:45 (heure de Lomé).
 
 ## Pronostic
