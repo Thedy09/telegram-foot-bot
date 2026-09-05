@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-05T03:12:46Z",
+  "updated_at": "2026-09-05T17:11:51Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -16689,16 +16689,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Brentford 1-1 Sunderland",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879311-2026-09-05-Brentford-Sunderland-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879311-2026-09-05-Brentford-Sunderland-double_chance_win.png",
       "telegram_posted_at": "2026-09-05 03:12",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-05 03:12"
+      "facebook_posted_at": "2026-09-05 17:10",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 17:10",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 49
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 51
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 28,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 14,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 9,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 49,
+            "away": 51,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879311-2026-09-05-Brentford-Sunderland-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 17:10",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879311-2026-09-05-Brentford-Sunderland-double_chance_win.mp4"
     },
     {
       "id": "401879287-2026-09-05-Manchester-City-Coventry-City-1x2",
@@ -16734,16 +16838,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Manchester City 1-0 Coventry City",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879287-2026-09-05-Manchester-City-Coventry-City-1x2_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879287-2026-09-05-Manchester-City-Coventry-City-1x2_win.png",
       "telegram_posted_at": "2026-09-05 03:12",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-05 03:12"
+      "facebook_posted_at": "2026-09-05 17:11",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 17:11",
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 3,
+          "possession": 77.6
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 22.4
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 7,
+          "corners": 9,
+          "fouls": 24,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 12,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 17,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 77.6,
+            "away": 22.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879287-2026-09-05-Manchester-City-Coventry-City-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 17:11",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879287-2026-09-05-Manchester-City-Coventry-City-1x2_win.mp4"
     },
     {
       "id": "401882887-2026-09-05-Villarreal-Deportivo-double_chance",
@@ -16824,16 +17032,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Werder Bremen 3-1 RB Leipzig",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884802-2026-09-05-Werder-Bremen-RB-Leipzig-double_chance_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-09-05 03:12",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-05 03:12"
+      "facebook_posted_at": "2026-09-05 17:11",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 17:11",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 7,
+          "corners": 2,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 29.2
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 70.8
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 12,
+          "corners": 9,
+          "fouls": 21,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 19,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 8,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 29.2,
+            "away": 70.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884802-2026-09-05-Werder-Bremen-RB-Leipzig-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 17:11"
     },
     {
       "id": "401884801-2026-09-05-Schalke-04-Bayern-Munich-1x2",
