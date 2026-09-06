@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-06T15:39:28Z",
+  "updated_at": "2026-09-06T18:04:22Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -17431,16 +17431,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Arsenal 2-1 Chelsea",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879292-2026-09-06-Arsenal-Chelsea-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879292-2026-09-06-Arsenal-Chelsea-double_chance_win.png",
       "telegram_posted_at": "2026-09-06 03:11",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-06 03:11"
+      "facebook_posted_at": "2026-09-06 18:03",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 18:03",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 9,
+          "corners": 5,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": 54.6
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 16,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 8,
+          "possession": 45.4
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 14,
+          "corners": 8,
+          "fouls": 29,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 12,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 13,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 5,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 16,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 8,
+            "total": 12
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 54.6,
+            "away": 45.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879292-2026-09-06-Arsenal-Chelsea-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 18:03",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879292-2026-09-06-Arsenal-Chelsea-double_chance_win.mp4"
     },
     {
       "id": "401882888-2026-09-06-Valencia-Barcelona-1x2",
@@ -17476,16 +17580,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 5,
+      "score_label": "Valencia 0-5 Barcelona",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882888-2026-09-06-Valencia-Barcelona-1x2_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882888-2026-09-06-Valencia-Barcelona-1x2_win.png",
       "telegram_posted_at": "2026-09-06 03:11",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-06 03:11"
+      "facebook_posted_at": "2026-09-06 18:04",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 18:03",
+      "match_stats": {
+        "home": {
+          "shots": 3,
+          "shots_on_target": 2,
+          "corners": 1,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 26.5
+        },
+        "away": {
+          "shots": 25,
+          "shots_on_target": 10,
+          "corners": 4,
+          "fouls": 6,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 2,
+          "possession": 73.5
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 12,
+          "corners": 5,
+          "fouls": 13,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 3,
+            "away": 25,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 10,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 26.5,
+            "away": 73.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882888-2026-09-06-Valencia-Barcelona-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 18:03",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882888-2026-09-06-Valencia-Barcelona-1x2_win.mp4"
     },
     {
       "id": "401874768-2026-09-06-Frosinone-Venezia-over_25",
