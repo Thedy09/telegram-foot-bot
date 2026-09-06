@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-06T19:40:37Z",
+  "last_updated": "2026-09-06T22:43:30Z",
   "last_daily_scan": "2026-09-06",
   "current_phase": "Taça de Portugal — O Elvas vs Sao Roque",
   "matches_confirmed": 523,
@@ -2827,12 +2827,12 @@
       "venue": "Athens / Athens Olympic Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 2,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2849,12 +2849,12 @@
       "venue": "Torino / Allianz Stadium",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2871,12 +2871,12 @@
       "venue": "Marseille / Stade Vélodrome",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 1,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2893,12 +2893,12 @@
       "venue": "Barcelona / RCDE Stadium",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2915,12 +2915,12 @@
       "venue": "Fès / Complexe Sportif de Fès",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2940,9 +2940,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
