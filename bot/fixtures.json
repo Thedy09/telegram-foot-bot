@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-07T20:43:24Z",
+  "last_updated": "2026-09-07T20:51:27Z",
   "last_daily_scan": "2026-09-07",
   "current_phase": "Super League Grèce — Asteras Tripoli vs Iraklis",
   "matches_confirmed": 509,
@@ -2742,9 +2742,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
