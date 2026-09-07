@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-07T01:27:25Z",
+  "last_updated": "2026-09-07T05:43:43Z",
   "last_daily_scan": "2026-09-07",
   "current_phase": "Super League Grèce — Asteras Tripoli vs Iraklis",
-  "matches_confirmed": 508,
+  "matches_confirmed": 509,
   "matches_today": 8,
   "window_start": "2026-09-05",
   "window_end": "2026-09-21",
@@ -10074,6 +10074,28 @@
       }
     },
     {
+      "id": "401915762",
+      "date": "2026-09-20",
+      "time": "14:00",
+      "home": "Alcochetense",
+      "away": "CF Benfica",
+      "home_team_id": "133194",
+      "away_team_id": "133251",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133194.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133251.png",
+      "stage": "Taça de Portugal",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401915755",
       "date": "2026-09-20",
       "time": "14:00",
@@ -10680,28 +10702,6 @@
       "stage": "Taça de Portugal",
       "venue": "Sintra / Estádio do Sport União Sintrense",
       "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401915762",
-      "date": "2026-09-20",
-      "time": "14:00",
-      "home": "TBD Home",
-      "away": "CF Benfica",
-      "home_team_id": "131556",
-      "away_team_id": "133251",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133251.png",
-      "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
-      "tbd": true,
       "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
