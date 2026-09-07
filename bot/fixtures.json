@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-07T10:50:54Z",
+  "last_updated": "2026-09-07T16:44:04Z",
   "last_daily_scan": "2026-09-07",
   "current_phase": "Super League Grèce — Asteras Tripoli vs Iraklis",
   "matches_confirmed": 509,
@@ -1488,9 +1488,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2630,11 +2630,11 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2654,9 +2654,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3674,7 +3674,7 @@
     {
       "id": "401896777",
       "date": "2026-09-10",
-      "time": "18:00",
+      "time": "18:15",
       "home": "Panathinaikos",
       "away": "Kifisia",
       "home_team_id": "443",
@@ -10062,7 +10062,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132832.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132869.png",
       "stage": "Taça de Portugal",
-      "venue": "Santarem / Estadio Dr Jose Sousa Gomes",
+      "venue": "José Sousa Gomes campo 2",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
