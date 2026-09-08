@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-08T20:23:26Z",
+  "last_updated": "2026-09-08T22:00:20Z",
   "last_daily_scan": "2026-09-08",
   "current_phase": "Eredivisie — FC Utrecht vs Go Ahead Eagles",
   "matches_confirmed": 458,
@@ -1466,9 +1466,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1488,9 +1488,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1510,9 +1510,9 @@
       "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1532,9 +1532,9 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1554,9 +1554,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1573,12 +1573,12 @@
       "venue": "Bournemouth / Vitality Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 2,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1598,9 +1598,9 @@
       "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1618,11 +1618,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 1,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1642,9 +1642,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1662,11 +1662,11 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 2,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1683,12 +1683,12 @@
       "venue": "Aue / Signal Iduna Park",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1706,11 +1706,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1730,9 +1730,9 @@
       "score_home": 2,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1750,11 +1750,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1772,11 +1772,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
