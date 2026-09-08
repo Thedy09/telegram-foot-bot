@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-08T09:20:58Z",
+  "last_updated": "2026-09-08T10:09:41Z",
   "last_daily_scan": "2026-09-08",
   "current_phase": "Eredivisie — FC Utrecht vs Go Ahead Eagles",
   "matches_confirmed": 458,
@@ -7478,6 +7478,28 @@
       }
     },
     {
+      "id": "401915862",
+      "date": "2026-09-19",
+      "time": "16:00",
+      "home": "ACDR LAMELAS",
+      "away": "Santo Antonio",
+      "home_team_id": "132831",
+      "away_team_id": "132838",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132831.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132838.png",
+      "stage": "Taça de Portugal",
+      "venue": "Castro Daire / Estádio Padre José Tavares",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401878985",
       "date": "2026-09-19",
       "time": "16:15",
@@ -8600,28 +8622,6 @@
       }
     },
     {
-      "id": "401915862",
-      "date": "2026-09-20",
-      "time": "14:00",
-      "home": "ACDR LAMELAS",
-      "away": "Santo Antonio",
-      "home_team_id": "132831",
-      "away_team_id": "132838",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132831.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132838.png",
-      "stage": "Taça de Portugal",
-      "venue": "Castro Daire / Estádio Padre José Tavares",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401915864",
       "date": "2026-09-20",
       "time": "14:00",
@@ -8874,7 +8874,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132856.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20995.png",
       "stage": "Taça de Portugal",
-      "venue": "Estádio Municipal do Bombarral",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -9072,7 +9072,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132863.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22055.png",
       "stage": "Taça de Portugal",
-      "venue": "Estádio Municipal da Madalena",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
