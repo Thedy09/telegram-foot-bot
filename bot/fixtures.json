@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-08T11:36:07Z",
+  "last_updated": "2026-09-08T15:27:43Z",
   "last_daily_scan": "2026-09-08",
   "current_phase": "Eredivisie — FC Utrecht vs Go Ahead Eagles",
   "matches_confirmed": 458,
@@ -1375,12 +1375,12 @@
       "venue": "Utrecht / Stadion Galgenwaard",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 3,
       "status": {
         "state": "post",
-        "completed": false,
-        "detail": "Suspended"
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
