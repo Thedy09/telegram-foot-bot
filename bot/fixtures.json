@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-09T15:23:55Z",
+  "last_updated": "2026-09-09T17:55:08Z",
   "last_daily_scan": "2026-09-09",
   "current_phase": "Eredivisie — FC Twente vs Telstar",
   "matches_confirmed": 416,
@@ -718,9 +718,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -737,12 +737,12 @@
       "venue": "Barcelona / Spotify Camp Nou",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -759,12 +759,12 @@
       "venue": "Stuttgart / MHPArena",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -5134,7 +5134,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
       "stage": "La Liga",
-      "venue": "Sevilla / Estadio La Cartuja",
+      "venue": "Sevilla / Estadio Benito Villamarín",
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
