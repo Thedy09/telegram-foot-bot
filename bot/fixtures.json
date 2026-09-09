@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-09T10:12:20Z",
+  "last_updated": "2026-09-09T14:12:43Z",
   "last_daily_scan": "2026-09-09",
   "current_phase": "Eredivisie — FC Twente vs Telstar",
   "matches_confirmed": 416,
@@ -649,12 +649,12 @@
       "venue": "Port Vila / VFF Freshwater Stadium",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1780,28 +1780,6 @@
       }
     },
     {
-      "id": "401906232",
-      "date": "2026-09-12",
-      "time": "13:00",
-      "home": "Young Africans",
-      "away": "Gaborone United",
-      "home_team_id": "19223",
-      "away_team_id": "132917",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19223.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132917.png",
-      "stage": "CAF Champions League",
-      "venue": "Benjamin Mkapa National Stadium / Azam Complex Stadium",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401884799",
       "date": "2026-09-12",
       "time": "13:30",
@@ -2528,6 +2506,28 @@
       }
     },
     {
+      "id": "401906232",
+      "date": "2026-09-12",
+      "time": "16:00",
+      "home": "Young Africans",
+      "away": "Gaborone United",
+      "home_team_id": "19223",
+      "away_team_id": "132917",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19223.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132917.png",
+      "stage": "CAF Champions League",
+      "venue": "Benjamin Mkapa National Stadium / Azam Complex Stadium",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401878994",
       "date": "2026-09-12",
       "time": "16:15",
@@ -2824,7 +2824,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
       "stage": "Super League Grèce",
-      "venue": "Thessaloniki / Kaftanzoglio Ethniko Stadio",
+      "venue": "Volos / Panthessaliko Stadium",
       "tbd": false,
       "source": "gre.1",
       "score_home": 0,
@@ -7796,7 +7796,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21601.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132854.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Camacha / Complexo Desportivo da Camacha",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
