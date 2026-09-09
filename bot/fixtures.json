@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-09T20:07:42Z",
+  "last_updated": "2026-09-09T22:44:39Z",
   "last_daily_scan": "2026-09-09",
   "current_phase": "Eredivisie — FC Twente vs Telstar",
   "matches_confirmed": 416,
@@ -781,12 +781,12 @@
       "venue": "Glasgow / Ibrox Stadium",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -806,9 +806,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -828,9 +828,9 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -848,11 +848,11 @@
       "tbd": false,
       "source": "sco.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -872,9 +872,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -891,12 +891,12 @@
       "venue": "Liverpool / Anfield",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -914,11 +914,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -935,12 +935,12 @@
       "venue": "Paris / Parc des Princes",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 3,
-      "score_away": 0,
+      "score_home": 6,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -957,12 +957,12 @@
       "venue": "Lisbon / Estádio José Alvalade",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -979,12 +979,12 @@
       "venue": "London / Stamford Bridge",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 6,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1002,11 +1002,11 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4442,6 +4442,28 @@
       }
     },
     {
+      "id": "401914284",
+      "date": "2026-09-15",
+      "time": "18:30",
+      "home": "Peterborough United",
+      "away": "Barnsley",
+      "home_team_id": "342",
+      "away_team_id": "397",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
+      "stage": "EFL Cup",
+      "venue": "Peterborough / London Road Stadium",
+      "tbd": false,
+      "source": "eng.league_cup",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401878403",
       "date": "2026-09-15",
       "time": "18:45",
@@ -4543,28 +4565,6 @@
       "venue": "Middlesbrough / Riverside Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401914284",
-      "date": "2026-09-15",
-      "time": "18:45",
-      "home": "Peterborough United",
-      "away": "Barnsley",
-      "home_team_id": "342",
-      "away_team_id": "397",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png",
-      "stage": "EFL Cup",
-      "venue": "Peterborough / London Road Stadium",
-      "tbd": false,
-      "source": "eng.league_cup",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -9072,7 +9072,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133103.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7059.png",
       "stage": "KNVB Beker",
-      "venue": "Heerenveen / Sportpark Noord",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
