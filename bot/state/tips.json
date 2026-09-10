@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-02T00:50:38Z",
+  "updated_at": "2026-09-10T00:53:04Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -14469,16 +14469,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 3,
+      "score_label": "Sint-Truidense 0-3 Union St.-Gilloise",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879006-2026-09-02-Sint-Truidense-Union-St--Gilloise-btts_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-09-02 00:50",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-02 00:50"
+      "facebook_posted_at": "2026-09-02 20:56",
+      "created_at": "2026-09-02 00:50",
+      "validated_at": "2026-09-02 20:56",
+      "match_stats": {
+        "home": {
+          "shots": 6,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 50
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 6,
+          "corners": 1,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 50
+        },
+        "totals": {
+          "shots": 18,
+          "shots_on_target": 8,
+          "corners": 4,
+          "fouls": 24,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 6,
+            "away": 12,
+            "total": 18
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 10,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 50,
+            "away": 50,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879006-2026-09-02-Sint-Truidense-Union-St--Gilloise-btts_stats.png",
+      "telegram_stats_posted_at": "2026-09-02 20:56"
     },
     {
       "id": "401878392-2026-09-02-Celtic-Aberdeen-double_chance",
@@ -14511,16 +14614,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Celtic 3-0 Aberdeen",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878392-2026-09-02-Celtic-Aberdeen-double_chance_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878392-2026-09-02-Celtic-Aberdeen-double_chance_win.png",
       "telegram_posted_at": "2026-09-02 00:50",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-02 00:50"
+      "facebook_posted_at": "2026-09-02 20:56",
+      "created_at": "2026-09-02 00:50",
+      "validated_at": "2026-09-02 20:56",
+      "match_stats": {
+        "home": {
+          "shots": 27,
+          "shots_on_target": 12,
+          "corners": 15,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 66.2
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 9,
+          "possession": 33.8
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 14,
+          "corners": 20,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 11,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 27,
+            "away": 9,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 12,
+            "away": 2,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 15,
+            "away": 5,
+            "total": 20
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 7,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 9,
+            "total": 11
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 66.2,
+            "away": 33.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878392-2026-09-02-Celtic-Aberdeen-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-02 20:56",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878392-2026-09-02-Celtic-Aberdeen-double_chance_win.mp4"
     },
     {
       "id": "401878391-2026-09-02-Dundee-St-Johnstone-btts",
@@ -14553,16 +14760,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Dundee 1-1 St Johnstone",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878391-2026-09-02-Dundee-St-Johnstone-btts_tip.png",
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878391-2026-09-02-Dundee-St-Johnstone-btts_win.png",
       "telegram_posted_at": "2026-09-02 00:50",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-02 00:50"
+      "facebook_posted_at": "2026-09-02 20:57",
+      "created_at": "2026-09-02 00:50",
+      "validated_at": "2026-09-02 20:57",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 16,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 40.6
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 59.4
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 30,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 15,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 14,
+            "total": 30
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 40.6,
+            "away": 59.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878391-2026-09-02-Dundee-St-Johnstone-btts_stats.png",
+      "telegram_stats_posted_at": "2026-09-02 20:57",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878391-2026-09-02-Dundee-St-Johnstone-btts_win.mp4"
     },
     {
       "id": "401878388-2026-09-02-Kilmarnock-St-Mirren-btts",
@@ -14595,16 +14906,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Kilmarnock 0-1 St Mirren",
       "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878388-2026-09-02-Kilmarnock-St-Mirren-btts_tip.png",
       "affiche_win_path": null,
       "telegram_posted_at": "2026-09-02 00:50",
-      "facebook_posted_at": null,
-      "created_at": "2026-09-02 00:50"
+      "facebook_posted_at": "2026-09-02 20:57",
+      "created_at": "2026-09-02 00:50",
+      "validated_at": "2026-09-02 20:57",
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 2,
+          "corners": 7,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 46.9
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 53.1
+        },
+        "totals": {
+          "shots": 19,
+          "shots_on_target": 3,
+          "corners": 10,
+          "fouls": 25,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 10,
+            "total": 19
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 13,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 46.9,
+            "away": 53.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878388-2026-09-02-Kilmarnock-St-Mirren-btts_stats.png",
+      "telegram_stats_posted_at": "2026-09-02 20:57"
     },
     {
       "id": "401878387-2026-09-02-Motherwell-Dundee-United-double_chance",
@@ -14637,16 +15051,5553 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Motherwell 3-0 Dundee United",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878387-2026-09-02-Motherwell-Dundee-United-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878387-2026-09-02-Motherwell-Dundee-United-double_chance_win.png",
+      "telegram_posted_at": "2026-09-02 00:50",
+      "facebook_posted_at": "2026-09-02 20:58",
+      "created_at": "2026-09-02 00:50",
+      "validated_at": "2026-09-02 20:57",
+      "match_stats": {
+        "home": {
+          "shots": 25,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 71.4
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 6,
+          "yellow_cards": 0,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 28.6
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 9,
+          "corners": 12,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 25,
+            "away": 5,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 3,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 6,
+            "total": 14
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 5,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 71.4,
+            "away": 28.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878387-2026-09-02-Motherwell-Dundee-United-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-02 20:58",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878387-2026-09-02-Motherwell-Dundee-United-double_chance_win.mp4"
+    },
+    {
+      "id": "401879018-2026-09-03-Anderlecht-KV-Kortrijk-double_chance",
+      "event_id": "401879018",
+      "source": "bel.1",
+      "competition": "Pro League Belgique",
+      "date": "2026-09-03",
+      "time": "18:30",
+      "home": "Anderlecht",
+      "away": "KV Kortrijk",
+      "home_team_id": "441",
+      "away_team_id": "5786",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
+      "when_label": "Aujourd'hui · 18:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Anderlecht ou nul)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.5,
+        "draw": 4.61,
+        "away": 6.19,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.35,
+        "under": 1.54
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Anderlecht 1-0 KV Kortrijk",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879018-2026-09-03-Anderlecht-KV-Kortrijk-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879018-2026-09-03-Anderlecht-KV-Kortrijk-double_chance_win.png",
+      "telegram_posted_at": "2026-09-03 01:18",
+      "facebook_posted_at": "2026-09-03 21:50",
+      "created_at": "2026-09-03 01:17",
+      "validated_at": "2026-09-03 21:49",
+      "match_stats": {
+        "home": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "away": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "totals": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 0,
+            "away": 0,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879018-2026-09-03-Anderlecht-KV-Kortrijk-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-03 21:50",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879018-2026-09-03-Anderlecht-KV-Kortrijk-double_chance_win.mp4"
+    },
+    {
+      "id": "401879020-2026-09-03-KAA-Gent-OH-Leuven-double_chance",
+      "event_id": "401879020",
+      "source": "bel.1",
+      "competition": "Pro League Belgique",
+      "date": "2026-09-03",
+      "time": "18:30",
+      "home": "KAA Gent",
+      "away": "OH Leuven",
+      "home_team_id": "3611",
+      "away_team_id": "5579",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
+      "when_label": "Aujourd'hui · 18:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (KAA Gent ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.62,
+        "draw": 4.0,
+        "away": 5.0,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.71,
+        "under": 2.05
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "KAA Gent 1-0 OH Leuven",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879020-2026-09-03-KAA-Gent-OH-Leuven-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879020-2026-09-03-KAA-Gent-OH-Leuven-double_chance_win.png",
+      "telegram_posted_at": "2026-09-03 01:18",
+      "facebook_posted_at": "2026-09-03 21:50",
+      "created_at": "2026-09-03 01:17",
+      "validated_at": "2026-09-03 21:50",
+      "match_stats": {
+        "home": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "away": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "totals": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 0,
+            "away": 0,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879020-2026-09-03-KAA-Gent-OH-Leuven-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-03 21:50",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879020-2026-09-03-KAA-Gent-OH-Leuven-double_chance_win.mp4"
+    },
+    {
+      "id": "401878389-2026-09-03-Hibernian-Heart-of-Midlothian-over_25",
+      "event_id": "401878389",
+      "source": "sco.1",
+      "competition": "Scottish Premiership",
+      "date": "2026-09-03",
+      "time": "18:45",
+      "home": "Hibernian",
+      "away": "Heart of Midlothian",
+      "home_team_id": "258",
+      "away_team_id": "262",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "over_25",
+      "selection": "over_25",
+      "selection_label": "Plus de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.5,
+        "draw": 3.35,
+        "away": 2.75,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.8,
+        "under": 1.95
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 3,
+      "score_label": "Hibernian 1-3 Heart of Midlothian",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878389-2026-09-03-Hibernian-Heart-of-Midlothian-over_25_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878389-2026-09-03-Hibernian-Heart-of-Midlothian-over_25_win.png",
+      "telegram_posted_at": "2026-09-03 01:18",
+      "facebook_posted_at": "2026-09-03 21:51",
+      "created_at": "2026-09-03 01:17",
+      "validated_at": "2026-09-03 21:51",
+      "match_stats": {
+        "home": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "away": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "totals": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 0,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 0,
+            "away": 0,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878389-2026-09-03-Hibernian-Heart-of-Midlothian-over_25_stats.png",
+      "telegram_stats_posted_at": "2026-09-03 21:51",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878389-2026-09-03-Hibernian-Heart-of-Midlothian-over_25_win.mp4"
+    },
+    {
+      "id": "401888304-2026-09-04-Istanbul-Basaksehir-Galatasaray-double_chance",
+      "event_id": "401888304",
+      "source": "tur.1",
+      "competition": "Super Lig",
+      "date": "2026-09-04",
+      "time": "17:00",
+      "home": "Istanbul Basaksehir",
+      "away": "Galatasaray",
+      "home_team_id": "7914",
+      "away_team_id": "432",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7914.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "when_label": "Aujourd'hui · 17:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou Galatasaray)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 4.79,
+        "draw": 4.37,
+        "away": 1.69,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.2,
+        "under": 1.62
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 3,
+      "score_label": "Istanbul Basaksehir 2-3 Galatasaray",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888304-2026-09-04-Istanbul-Basaksehir-Galatasaray-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888304-2026-09-04-Istanbul-Basaksehir-Galatasaray-double_chance_win.png",
+      "telegram_posted_at": "2026-09-03 21:49",
+      "facebook_posted_at": "2026-09-04 19:19",
+      "created_at": "2026-09-03 21:49",
+      "validated_at": "2026-09-04 19:19",
+      "match_stats": {
+        "home": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "away": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "totals": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 5,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 0,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 0,
+            "away": 0,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888304-2026-09-04-Istanbul-Basaksehir-Galatasaray-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 19:19",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401888304-2026-09-04-Istanbul-Basaksehir-Galatasaray-double_chance_win.mp4"
+    },
+    {
+      "id": "401879288-2026-09-04-Ipswich-Town-Liverpool-double_chance",
+      "event_id": "401879288",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "date": "2026-09-04",
+      "time": "19:00",
+      "home": "Ipswich Town",
+      "away": "Liverpool",
+      "home_team_id": "373",
+      "away_team_id": "364",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou Liverpool)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 5.84,
+        "draw": 5.08,
+        "away": 1.54,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.05,
+        "under": 1.74
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 2,
+      "score_label": "Ipswich Town 0-2 Liverpool",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879288-2026-09-04-Ipswich-Town-Liverpool-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879288-2026-09-04-Ipswich-Town-Liverpool-double_chance_win.png",
+      "telegram_posted_at": "2026-09-03 23:48",
+      "facebook_posted_at": "2026-09-04 21:41",
+      "created_at": "2026-09-03 23:48",
+      "validated_at": "2026-09-04 21:41",
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 5,
+          "possession": 45.1
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 7,
+          "corners": 3,
+          "fouls": 13,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": 54.9
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 12,
+          "corners": 7,
+          "fouls": 19,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 9,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 10,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 7,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 13,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45.1,
+            "away": 54.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879288-2026-09-04-Ipswich-Town-Liverpool-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 21:41",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879288-2026-09-04-Ipswich-Town-Liverpool-double_chance_win.mp4"
+    },
+    {
+      "id": "401882894-2026-09-04-Real-Betis-Real-Madrid-1x2",
+      "event_id": "401882894",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "date": "2026-09-04",
+      "time": "19:00",
+      "home": "Real Betis",
+      "away": "Real Madrid",
+      "home_team_id": "244",
+      "away_team_id": "86",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Real Madrid",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 6.55,
+        "draw": 5.43,
+        "away": 1.47,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 1.95,
+        "under": 1.83
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Real Betis 1-0 Real Madrid",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882894-2026-09-04-Real-Betis-Real-Madrid-1x2_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-04 03:10",
+      "facebook_posted_at": "2026-09-04 21:41",
+      "created_at": "2026-09-04 03:10",
+      "validated_at": "2026-09-04 21:41",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 5,
+          "corners": 6,
+          "fouls": 11,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": 41.5
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 8,
+          "corners": 10,
+          "fouls": 13,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 58.5
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 13,
+          "corners": 16,
+          "fouls": 24,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 20,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 8,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 13,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.5,
+            "away": 58.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882894-2026-09-04-Real-Betis-Real-Madrid-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 21:41"
+    },
+    {
+      "id": "401874744-2026-09-04-Genoa-Como-double_chance",
+      "event_id": "401874744",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "date": "2026-09-04",
+      "time": "18:45",
+      "home": "Genoa",
+      "away": "Como",
+      "home_team_id": "3263",
+      "away_team_id": "2572",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou Como)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 5.33,
+        "draw": 3.38,
+        "away": 1.88,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 2.3,
+        "under": 1.62
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 4,
+      "score_label": "Genoa 1-4 Como",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874744-2026-09-04-Genoa-Como-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874744-2026-09-04-Genoa-Como-double_chance_win.png",
+      "telegram_posted_at": "2026-09-04 03:10",
+      "facebook_posted_at": "2026-09-04 21:42",
+      "created_at": "2026-09-04 03:10",
+      "validated_at": "2026-09-04 21:41",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 8,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 5,
+          "possession": 37.6
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 9,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 62.4
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 11,
+          "corners": 9,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 20,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 9,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 7,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 6,
+            "away": 2,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 37.6,
+            "away": 62.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874744-2026-09-04-Genoa-Como-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 21:41",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874744-2026-09-04-Genoa-Como-double_chance_win.mp4"
+    },
+    {
+      "id": "401884808-2026-09-04-VfB-Stuttgart-FC-Cologne-double_chance",
+      "event_id": "401884808",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "date": "2026-09-04",
+      "time": "18:30",
+      "home": "VfB Stuttgart",
+      "away": "FC Cologne",
+      "home_team_id": "134",
+      "away_team_id": "122",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
+      "when_label": "Aujourd'hui · 18:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (VfB Stuttgart ou nul)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.5,
+        "draw": 4.7,
+        "away": 5.25,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 3.5,
+        "over": 1.91,
+        "under": 1.87
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 1,
+      "score_label": "VfB Stuttgart 4-1 FC Cologne",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884808-2026-09-04-VfB-Stuttgart-FC-Cologne-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884808-2026-09-04-VfB-Stuttgart-FC-Cologne-double_chance_win.png",
+      "telegram_posted_at": "2026-09-04 03:10",
+      "facebook_posted_at": "2026-09-04 21:42",
+      "created_at": "2026-09-04 03:10",
+      "validated_at": "2026-09-04 21:42",
+      "match_stats": {
+        "home": {
+          "shots": 22,
+          "shots_on_target": 8,
+          "corners": 10,
+          "fouls": 5,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 58
+        },
+        "away": {
+          "shots": 18,
+          "shots_on_target": 5,
+          "corners": 8,
+          "fouls": 6,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 42
+        },
+        "totals": {
+          "shots": 40,
+          "shots_on_target": 13,
+          "corners": 18,
+          "fouls": 11,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 22,
+            "away": 18,
+            "total": 40
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 5,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 8,
+            "total": 18
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 58,
+            "away": 42,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884808-2026-09-04-VfB-Stuttgart-FC-Cologne-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 21:42",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401884808-2026-09-04-VfB-Stuttgart-FC-Cologne-double_chance_win.mp4"
+    },
+    {
+      "id": "401876472-2026-09-04-Lyon-AJ-Auxerre-double_chance",
+      "event_id": "401876472",
+      "source": "fra.1",
+      "competition": "Ligue 1",
+      "date": "2026-09-04",
+      "time": "17:00",
+      "home": "Lyon",
+      "away": "AJ Auxerre",
+      "home_team_id": "167",
+      "away_team_id": "172",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "when_label": "Aujourd'hui · 17:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Lyon ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.53,
+        "draw": 4.67,
+        "away": 6.66,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.65,
+        "under": 2.2
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Lyon 3-1 AJ Auxerre",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401876472-2026-09-04-Lyon-AJ-Auxerre-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401876472-2026-09-04-Lyon-AJ-Auxerre-double_chance_win.png",
+      "telegram_posted_at": "2026-09-04 03:10",
+      "facebook_posted_at": "2026-09-04 19:19",
+      "created_at": "2026-09-04 03:10",
+      "validated_at": "2026-09-04 19:19",
+      "match_stats": {
+        "home": {
+          "shots": 21,
+          "shots_on_target": 7,
+          "corners": 9,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 63.5
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 8,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 36.5
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 10,
+          "corners": 14,
+          "fouls": 19,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 21,
+            "away": 8,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 5,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 8,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 63.5,
+            "away": 36.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401876472-2026-09-04-Lyon-AJ-Auxerre-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 19:19",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401876472-2026-09-04-Lyon-AJ-Auxerre-double_chance_win.mp4"
+    },
+    {
+      "id": "401885451-2026-09-04-FC-Porto-Moreirense-1x2",
+      "event_id": "401885451",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "date": "2026-09-04",
+      "time": "19:15",
+      "home": "FC Porto",
+      "away": "Moreirense",
+      "home_team_id": "437",
+      "away_team_id": "3696",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+      "when_label": "Aujourd'hui · 19:15 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire FC Porto",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.19,
+        "draw": 6.5,
+        "away": 14.0,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.61,
+        "under": 2.25
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "FC Porto 2-1 Moreirense",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885451-2026-09-04-FC-Porto-Moreirense-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885451-2026-09-04-FC-Porto-Moreirense-1x2_win.png",
+      "telegram_posted_at": "2026-09-04 03:10",
+      "facebook_posted_at": "2026-09-04 21:42",
+      "created_at": "2026-09-04 03:10",
+      "validated_at": "2026-09-04 21:42",
+      "match_stats": {
+        "home": {
+          "shots": 23,
+          "shots_on_target": 9,
+          "corners": 9,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 1,
+          "possession": 69.6
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 2,
+          "corners": 1,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 7,
+          "possession": 30.4
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 11,
+          "corners": 10,
+          "fouls": 23,
+          "yellow_cards": 3,
+          "red_cards": 1,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 23,
+            "away": 7,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 2,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 1,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 12,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 69.6,
+            "away": 30.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885451-2026-09-04-FC-Porto-Moreirense-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-04 21:42",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401885451-2026-09-04-FC-Porto-Moreirense-1x2_win.mp4"
+    },
+    {
+      "id": "401879311-2026-09-05-Brentford-Sunderland-double_chance",
+      "event_id": "401879311",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "date": "2026-09-05",
+      "time": "14:00",
+      "home": "Brentford",
+      "away": "Sunderland",
+      "home_team_id": "337",
+      "away_team_id": "366",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "when_label": "Aujourd'hui · 14:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Brentford ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.69,
+        "draw": 4.16,
+        "away": 5.43,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.8,
+        "under": 2.0
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Brentford 1-1 Sunderland",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879311-2026-09-05-Brentford-Sunderland-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879311-2026-09-05-Brentford-Sunderland-double_chance_win.png",
+      "telegram_posted_at": "2026-09-05 03:12",
+      "facebook_posted_at": "2026-09-05 17:10",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 17:10",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 49
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 51
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 28,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 14,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 9,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 49,
+            "away": 51,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879311-2026-09-05-Brentford-Sunderland-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 17:10",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879311-2026-09-05-Brentford-Sunderland-double_chance_win.mp4"
+    },
+    {
+      "id": "401879287-2026-09-05-Manchester-City-Coventry-City-1x2",
+      "event_id": "401879287",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "date": "2026-09-05",
+      "time": "14:00",
+      "home": "Manchester City",
+      "away": "Coventry City",
+      "home_team_id": "382",
+      "away_team_id": "388",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "when_label": "Aujourd'hui · 14:00 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Manchester City",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.17,
+        "draw": 9.4,
+        "away": 17.5,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 1.83,
+        "under": 2.0
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Manchester City 1-0 Coventry City",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879287-2026-09-05-Manchester-City-Coventry-City-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879287-2026-09-05-Manchester-City-Coventry-City-1x2_win.png",
+      "telegram_posted_at": "2026-09-05 03:12",
+      "facebook_posted_at": "2026-09-05 17:11",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 17:11",
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 3,
+          "possession": 77.6
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 22.4
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 7,
+          "corners": 9,
+          "fouls": 24,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 12,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 17,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 77.6,
+            "away": 22.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879287-2026-09-05-Manchester-City-Coventry-City-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 17:11",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879287-2026-09-05-Manchester-City-Coventry-City-1x2_win.mp4"
+    },
+    {
+      "id": "401882887-2026-09-05-Villarreal-Deportivo-double_chance",
+      "event_id": "401882887",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "date": "2026-09-05",
+      "time": "19:00",
+      "home": "Villarreal",
+      "away": "Deportivo",
+      "home_team_id": "102",
+      "away_team_id": "90",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Villarreal ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.56,
+        "draw": 4.55,
+        "away": 6.39,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.71,
+        "under": 2.15
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 2,
+      "score_away": 3,
+      "score_label": "Villarreal 2-3 Deportivo",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882887-2026-09-05-Villarreal-Deportivo-double_chance_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-05 03:12",
+      "facebook_posted_at": "2026-09-05 21:31",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 21:31",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 62.4
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 1,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 37.6
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 8,
+          "corners": 8,
+          "fouls": 28,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 8,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 14,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 62.4,
+            "away": 37.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882887-2026-09-05-Villarreal-Deportivo-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 21:31"
+    },
+    {
+      "id": "401884802-2026-09-05-Werder-Bremen-RB-Leipzig-double_chance",
+      "event_id": "401884802",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "date": "2026-09-05",
+      "time": "13:30",
+      "home": "Werder Bremen",
+      "away": "RB Leipzig",
+      "home_team_id": "137",
+      "away_team_id": "11420",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+      "when_label": "Aujourd'hui · 13:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou RB Leipzig)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 4.4,
+        "draw": 4.32,
+        "away": 1.8,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.15,
+        "under": 1.67
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Werder Bremen 3-1 RB Leipzig",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884802-2026-09-05-Werder-Bremen-RB-Leipzig-double_chance_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-05 03:12",
+      "facebook_posted_at": "2026-09-05 17:11",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 17:11",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 7,
+          "corners": 2,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 29.2
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 70.8
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 12,
+          "corners": 9,
+          "fouls": 21,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 19,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 8,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 29.2,
+            "away": 70.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884802-2026-09-05-Werder-Bremen-RB-Leipzig-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 17:11"
+    },
+    {
+      "id": "401884801-2026-09-05-Schalke-04-Bayern-Munich-1x2",
+      "event_id": "401884801",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "date": "2026-09-05",
+      "time": "16:30",
+      "home": "Schalke 04",
+      "away": "Bayern Munich",
+      "home_team_id": "133",
+      "away_team_id": "132",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "when_label": "Aujourd'hui · 16:30 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Bayern Munich",
+      "confidence": "bonne",
+      "odds": {
+        "home": 13.2,
+        "draw": 9.3,
+        "away": 1.2,
+        "source": "1xBet",
+        "totals_line": 4.5,
+        "over": 2.3,
+        "under": 1.62
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Schalke 04 0-0 Bayern Munich",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884801-2026-09-05-Schalke-04-Bayern-Munich-1x2_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-05 03:12",
+      "facebook_posted_at": "2026-09-05 19:17",
+      "created_at": "2026-09-05 03:12",
+      "validated_at": "2026-09-05 19:17",
+      "match_stats": {
+        "home": {
+          "shots": 4,
+          "shots_on_target": 1,
+          "corners": 0,
+          "fouls": 5,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 17.1
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 5,
+          "corners": 11,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 82.9
+        },
+        "totals": {
+          "shots": 19,
+          "shots_on_target": 6,
+          "corners": 11,
+          "fouls": 17,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 4,
+            "away": 15,
+            "total": 19
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 5,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 11,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 12,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 17.1,
+            "away": 82.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884801-2026-09-05-Schalke-04-Bayern-Munich-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-05 19:17"
+    },
+    {
+      "id": "401879292-2026-09-06-Arsenal-Chelsea-double_chance",
+      "event_id": "401879292",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "date": "2026-09-06",
+      "time": "15:30",
+      "home": "Arsenal",
+      "away": "Chelsea",
+      "home_team_id": "359",
+      "away_team_id": "363",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "when_label": "Aujourd'hui · 15:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Arsenal ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.74,
+        "draw": 4.12,
+        "away": 5.08,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.67,
+        "under": 2.2
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Arsenal 2-1 Chelsea",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879292-2026-09-06-Arsenal-Chelsea-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879292-2026-09-06-Arsenal-Chelsea-double_chance_win.png",
+      "telegram_posted_at": "2026-09-06 03:11",
+      "facebook_posted_at": "2026-09-06 18:03",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 18:03",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 9,
+          "corners": 5,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": 54.6
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 16,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 8,
+          "possession": 45.4
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 14,
+          "corners": 8,
+          "fouls": 29,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 12,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 13,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 5,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 16,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 8,
+            "total": 12
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 54.6,
+            "away": 45.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879292-2026-09-06-Arsenal-Chelsea-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 18:03",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879292-2026-09-06-Arsenal-Chelsea-double_chance_win.mp4"
+    },
+    {
+      "id": "401882888-2026-09-06-Valencia-Barcelona-1x2",
+      "event_id": "401882888",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "date": "2026-09-06",
+      "time": "14:15",
+      "home": "Valencia",
+      "away": "Barcelona",
+      "home_team_id": "94",
+      "away_team_id": "83",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "when_label": "Aujourd'hui · 14:15 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Barcelona",
+      "confidence": "bonne",
+      "odds": {
+        "home": 10.0,
+        "draw": 6.3,
+        "away": 1.32,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 1.95,
+        "under": 1.83
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 5,
+      "score_label": "Valencia 0-5 Barcelona",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882888-2026-09-06-Valencia-Barcelona-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882888-2026-09-06-Valencia-Barcelona-1x2_win.png",
+      "telegram_posted_at": "2026-09-06 03:11",
+      "facebook_posted_at": "2026-09-06 18:04",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 18:03",
+      "match_stats": {
+        "home": {
+          "shots": 3,
+          "shots_on_target": 2,
+          "corners": 1,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 26.5
+        },
+        "away": {
+          "shots": 25,
+          "shots_on_target": 10,
+          "corners": 4,
+          "fouls": 6,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 2,
+          "possession": 73.5
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 12,
+          "corners": 5,
+          "fouls": 13,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 3,
+            "away": 25,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 10,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 26.5,
+            "away": 73.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882888-2026-09-06-Valencia-Barcelona-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 18:03",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882888-2026-09-06-Valencia-Barcelona-1x2_win.mp4"
+    },
+    {
+      "id": "401874768-2026-09-06-Frosinone-Venezia-over_25",
+      "event_id": "401874768",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "date": "2026-09-06",
+      "time": "13:00",
+      "home": "Frosinone",
+      "away": "Venezia",
+      "home_team_id": "4057",
+      "away_team_id": "17530",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+      "when_label": "Aujourd'hui · 13:00 (heure Lomé)",
+      "market": "over_25",
+      "selection": "over_25",
+      "selection_label": "Plus de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.82,
+        "draw": 3.54,
+        "away": 2.64,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.74,
+        "under": 2.05
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 2,
+      "score_label": "Frosinone 3-2 Venezia",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874768-2026-09-06-Frosinone-Venezia-over_25_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874768-2026-09-06-Frosinone-Venezia-over_25_win.png",
+      "telegram_posted_at": "2026-09-06 03:11",
+      "facebook_posted_at": "2026-09-06 15:38",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 15:38",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 8,
+          "corners": 5,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 2,
+          "possession": 39.2
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 2,
+          "fouls": 14,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 60.8
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 12,
+          "corners": 7,
+          "fouls": 32,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 15,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 4,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 18,
+            "away": 14,
+            "total": 32
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 6,
+            "away": 1,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.2,
+            "away": 60.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874768-2026-09-06-Frosinone-Venezia-over_25_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 15:38",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874768-2026-09-06-Frosinone-Venezia-over_25_win.mp4"
+    },
+    {
+      "id": "401885448-2026-09-06-Vit-ria-de-Guimaraes-Casa-Pia-double_chance",
+      "event_id": "401885448",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "date": "2026-09-06",
+      "time": "17:00",
+      "home": "Vitória de Guimaraes",
+      "away": "Casa Pia",
+      "home_team_id": "5309",
+      "away_team_id": "21581",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+      "when_label": "Aujourd'hui · 17:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Vitória de Guimaraes ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.53,
+        "draw": 4.1,
+        "away": 6.5,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.95,
+        "under": 1.77
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Vitória de Guimaraes 0-0 Casa Pia",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885448-2026-09-06-Vit-ria-de-Guimaraes-Casa-Pia-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885448-2026-09-06-Vit-ria-de-Guimaraes-Casa-Pia-double_chance_win.png",
+      "telegram_posted_at": "2026-09-06 03:11",
+      "facebook_posted_at": "2026-09-06 20:39",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 20:39",
+      "match_stats": {
+        "home": {
+          "shots": 29,
+          "shots_on_target": 8,
+          "corners": 17,
+          "fouls": 16,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 74.4
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 3,
+          "corners": 4,
+          "fouls": 6,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 7,
+          "possession": 25.6
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 11,
+          "corners": 21,
+          "fouls": 22,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 29,
+            "away": 7,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 3,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 17,
+            "away": 4,
+            "total": 21
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 6,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 7,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 74.4,
+            "away": 25.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885448-2026-09-06-Vit-ria-de-Guimaraes-Casa-Pia-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 20:39",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401885448-2026-09-06-Vit-ria-de-Guimaraes-Casa-Pia-double_chance_win.mp4"
+    },
+    {
+      "id": "401875615-2026-09-06-Heerenveen-AZ-Alkmaar-double_chance",
+      "event_id": "401875615",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "date": "2026-09-06",
+      "time": "12:30",
+      "home": "Heerenveen",
+      "away": "AZ Alkmaar",
+      "home_team_id": "146",
+      "away_team_id": "140",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "when_label": "Aujourd'hui · 12:30 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou AZ Alkmaar)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 4.0,
+        "draw": 4.17,
+        "away": 1.81,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.0,
+        "under": 1.74
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 3,
+      "score_label": "Heerenveen 2-3 AZ Alkmaar",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875615-2026-09-06-Heerenveen-AZ-Alkmaar-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875615-2026-09-06-Heerenveen-AZ-Alkmaar-double_chance_win.png",
+      "telegram_posted_at": "2026-09-06 03:11",
+      "facebook_posted_at": "2026-09-06 15:39",
+      "created_at": "2026-09-06 03:11",
+      "validated_at": "2026-09-06 15:38",
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 45.3
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 8,
+          "corners": 3,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 54.7
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 13,
+          "corners": 7,
+          "fouls": 21,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 15,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 8,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 12,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45.3,
+            "away": 54.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875615-2026-09-06-Heerenveen-AZ-Alkmaar-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-06 15:38",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401875615-2026-09-06-Heerenveen-AZ-Alkmaar-double_chance_win.mp4"
+    },
+    {
+      "id": "401874962-2026-09-07-Udinese-Lazio-under_25",
+      "event_id": "401874962",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "date": "2026-09-07",
+      "time": "18:45",
+      "home": "Udinese",
+      "away": "Lazio",
+      "home_team_id": "118",
+      "away_team_id": "112",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "under_25",
+      "selection": "under_25",
+      "selection_label": "Moins de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 3.02,
+        "draw": 3.21,
+        "away": 2.68,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 2.3,
+        "under": 1.61
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Udinese 1-2 Lazio",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874962-2026-09-07-Udinese-Lazio-under_25_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-07 00:43",
+      "facebook_posted_at": "2026-09-07 20:43",
+      "created_at": "2026-09-07 00:43",
+      "validated_at": "2026-09-07 20:43",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 6,
+          "corners": 2,
+          "fouls": 13,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 40
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 7,
+          "corners": 8,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 60
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 13,
+          "corners": 10,
+          "fouls": 22,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 19,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 7,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 9,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 40,
+            "away": 60,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874962-2026-09-07-Udinese-Lazio-under_25_stats.png",
+      "telegram_stats_posted_at": "2026-09-07 20:43"
+    },
+    {
+      "id": "401885454-2026-09-07-Estoril-Arouca-over_25",
+      "event_id": "401885454",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "date": "2026-09-07",
+      "time": "19:15",
+      "home": "Estoril",
+      "away": "Arouca",
+      "home_team_id": "12216",
+      "away_team_id": "15784",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
+      "when_label": "Aujourd'hui · 19:15 (heure Lomé)",
+      "market": "over_25",
+      "selection": "over_25",
+      "selection_label": "Plus de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.45,
+        "draw": 3.35,
+        "away": 2.85,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.83,
+        "under": 1.91
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Estoril 0-0 Arouca",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885454-2026-09-07-Estoril-Arouca-over_25_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-07 11:42",
+      "facebook_posted_at": "2026-09-07 23:19",
+      "created_at": "2026-09-07 11:42",
+      "validated_at": "2026-09-07 23:18",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 8,
+          "corners": 8,
+          "fouls": 12,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 47.4
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 8,
+          "possession": 52.6
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 10,
+          "corners": 10,
+          "fouls": 21,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 12,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 2,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 2,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.4,
+            "away": 52.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885454-2026-09-07-Estoril-Arouca-over_25_stats.png",
+      "telegram_stats_posted_at": "2026-09-07 23:18"
+    },
+    {
+      "id": "401875636-2026-09-08-NEC-Nijmegen-Excelsior-double_chance",
+      "event_id": "401875636",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "date": "2026-09-08",
+      "time": "16:45",
+      "home": "NEC Nijmegen",
+      "away": "Excelsior",
+      "home_team_id": "147",
+      "away_team_id": "2566",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
+      "when_label": "Aujourd'hui · 16:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (NEC Nijmegen ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.52,
+        "draw": 4.63,
+        "away": 5.91,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 1.91,
+        "under": 1.83
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 2,
+      "score_label": "NEC Nijmegen 2-2 Excelsior",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875636-2026-09-08-NEC-Nijmegen-Excelsior-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875636-2026-09-08-NEC-Nijmegen-Excelsior-double_chance_win.png",
+      "telegram_posted_at": "2026-09-07 23:18",
+      "facebook_posted_at": "2026-09-08 19:30",
+      "created_at": "2026-09-07 23:18",
+      "validated_at": "2026-09-08 19:30",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 5,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 69
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 31
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 8,
+          "corners": 6,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 14,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 16,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 69,
+            "away": 31,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875636-2026-09-08-NEC-Nijmegen-Excelsior-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 19:30",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401875636-2026-09-08-NEC-Nijmegen-Excelsior-double_chance_win.mp4"
+    },
+    {
+      "id": "401880279-2026-09-08-Southampton-Swansea-City-double_chance",
+      "event_id": "401880279",
+      "source": "eng.2",
+      "competition": "Championship",
+      "date": "2026-09-08",
+      "time": "18:45",
+      "home": "Southampton",
+      "away": "Swansea City",
+      "home_team_id": "376",
+      "away_team_id": "318",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Southampton ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.83,
+        "draw": 3.74,
+        "away": 3.94,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.74,
+        "under": 2.05
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Southampton 3-1 Swansea City",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880279-2026-09-08-Southampton-Swansea-City-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880279-2026-09-08-Southampton-Swansea-City-double_chance_win.png",
+      "telegram_posted_at": "2026-09-07 23:18",
+      "facebook_posted_at": "2026-09-08 22:00",
+      "created_at": "2026-09-07 23:18",
+      "validated_at": "2026-09-08 22:00",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 4,
+          "corners": 9,
+          "fouls": 10,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 1,
+          "possession": 47.4
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 52.6
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 6,
+          "corners": 12,
+          "fouls": 20,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 10,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 3,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 10,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.4,
+            "away": 52.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880279-2026-09-08-Southampton-Swansea-City-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 22:00",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401880279-2026-09-08-Southampton-Swansea-City-double_chance_win.mp4"
+    },
+    {
+      "id": "401880275-2026-09-08-Bolton-Wanderers-West-Ham-United-double_chance",
+      "event_id": "401880275",
+      "source": "eng.2",
+      "competition": "Championship",
+      "date": "2026-09-08",
+      "time": "19:00",
+      "home": "Bolton Wanderers",
+      "away": "West Ham United",
+      "home_team_id": "358",
+      "away_team_id": "371",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou West Ham United)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 5.2,
+        "draw": 4.2,
+        "away": 1.57,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.59,
+        "under": 2.35
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 3,
+      "score_label": "Bolton Wanderers 2-3 West Ham United",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880275-2026-09-08-Bolton-Wanderers-West-Ham-United-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880275-2026-09-08-Bolton-Wanderers-West-Ham-United-double_chance_win.png",
+      "telegram_posted_at": "2026-09-07 23:18",
+      "facebook_posted_at": "2026-09-08 22:01",
+      "created_at": "2026-09-07 23:18",
+      "validated_at": "2026-09-08 22:00",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 51
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 7,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": 49
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 13,
+          "corners": 8,
+          "fouls": 19,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 11,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 7,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 12,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 51,
+            "away": 49,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880275-2026-09-08-Bolton-Wanderers-West-Ham-United-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 22:01",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401880275-2026-09-08-Bolton-Wanderers-West-Ham-United-double_chance_win.mp4"
+    },
+    {
+      "id": "401915452-2026-09-08-AEK-Athens-LASK-Linz-double_chance",
+      "event_id": "401915452",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-08",
+      "time": "16:45",
+      "home": "AEK Athens",
+      "away": "LASK Linz",
+      "home_team_id": "887",
+      "away_team_id": "4411",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
+      "when_label": "Aujourd'hui · 16:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (AEK Athens ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.77,
+        "draw": 4.0,
+        "away": 4.3,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.62,
+        "under": 2.3
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "AEK Athens 1-0 LASK Linz",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915452-2026-09-08-AEK-Athens-LASK-Linz-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915452-2026-09-08-AEK-Athens-LASK-Linz-double_chance_win.png",
+      "telegram_posted_at": "2026-09-08 01:19",
+      "facebook_posted_at": "2026-09-08 19:31",
+      "created_at": "2026-09-08 01:19",
+      "validated_at": "2026-09-08 19:30",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 4,
+          "corners": 7,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 49.1
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 3,
+          "corners": 3,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 50.9
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 7,
+          "corners": 10,
+          "fouls": 22,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 11,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 15,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 49.1,
+            "away": 50.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915452-2026-09-08-AEK-Athens-LASK-Linz-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 19:31",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915452-2026-09-08-AEK-Athens-LASK-Linz-double_chance_win.mp4"
+    },
+    {
+      "id": "401915426-2026-09-08-Club-Brugge-Aston-Villa-over_25",
+      "event_id": "401915426",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-08",
+      "time": "16:45",
+      "home": "Club Brugge",
+      "away": "Aston Villa",
+      "home_team_id": "570",
+      "away_team_id": "362",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "when_label": "Aujourd'hui · 16:45 (heure Lomé)",
+      "market": "over_25",
+      "selection": "over_25",
+      "selection_label": "Plus de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.7,
+        "draw": 3.86,
+        "away": 2.52,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.71,
+        "under": 2.1
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 3,
+      "score_label": "Club Brugge 2-3 Aston Villa",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915426-2026-09-08-Club-Brugge-Aston-Villa-over_25_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915426-2026-09-08-Club-Brugge-Aston-Villa-over_25_win.png",
+      "telegram_posted_at": "2026-09-08 01:19",
+      "facebook_posted_at": "2026-09-08 19:31",
+      "created_at": "2026-09-08 01:19",
+      "validated_at": "2026-09-08 19:31",
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 7,
+          "corners": 4,
+          "fouls": 17,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 64.1
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 9,
+          "corners": 5,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 35.9
+        },
+        "totals": {
+          "shots": 35,
+          "shots_on_target": 16,
+          "corners": 9,
+          "fouls": 31,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 21,
+            "total": 35
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 9,
+            "total": 16
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 14,
+            "total": 31
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 64.1,
+            "away": 35.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915426-2026-09-08-Club-Brugge-Aston-Villa-over_25_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 19:31",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915426-2026-09-08-Club-Brugge-Aston-Villa-over_25_win.mp4"
+    },
+    {
+      "id": "401915449-2026-09-08-Borussia-Dortmund-Villarreal-double_chance",
+      "event_id": "401915449",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-08",
+      "time": "19:00",
+      "home": "Borussia Dortmund",
+      "away": "Villarreal",
+      "home_team_id": "124",
+      "away_team_id": "102",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (Borussia Dortmund ou nul)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.81,
+        "draw": 4.17,
+        "away": 4.28,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.15,
+        "under": 1.69
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 2,
+      "score_label": "Borussia Dortmund 3-2 Villarreal",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915449-2026-09-08-Borussia-Dortmund-Villarreal-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915449-2026-09-08-Borussia-Dortmund-Villarreal-double_chance_win.png",
+      "telegram_posted_at": "2026-09-08 01:19",
+      "facebook_posted_at": "2026-09-08 22:01",
+      "created_at": "2026-09-08 01:19",
+      "validated_at": "2026-09-08 22:01",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 6,
+          "corners": 9,
+          "fouls": 15,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 52
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 10,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": 48
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 12,
+          "corners": 16,
+          "fouls": 25,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 13,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 6,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 7,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 10,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 52,
+            "away": 48,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915449-2026-09-08-Borussia-Dortmund-Villarreal-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 22:01",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915449-2026-09-08-Borussia-Dortmund-Villarreal-double_chance_win.mp4"
+    },
+    {
+      "id": "401915425-2026-09-08-FC-Porto-Manchester-City-double_chance",
+      "event_id": "401915425",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-08",
+      "time": "19:00",
+      "home": "FC Porto",
+      "away": "Manchester City",
+      "home_team_id": "437",
+      "away_team_id": "382",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou Manchester City)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 4.63,
+        "draw": 4.08,
+        "away": 1.77,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.69,
+        "under": 2.2
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 2,
+      "score_label": "FC Porto 0-2 Manchester City",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915425-2026-09-08-FC-Porto-Manchester-City-double_chance_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915425-2026-09-08-FC-Porto-Manchester-City-double_chance_win.png",
+      "telegram_posted_at": "2026-09-08 01:19",
+      "facebook_posted_at": "2026-09-08 22:02",
+      "created_at": "2026-09-08 01:19",
+      "validated_at": "2026-09-08 22:02",
+      "match_stats": {
+        "home": {
+          "shots": 5,
+          "shots_on_target": 0,
+          "corners": 2,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 8,
+          "possession": 35.6
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 10,
+          "corners": 5,
+          "fouls": 17,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 64.4
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 10,
+          "corners": 7,
+          "fouls": 27,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 5,
+            "away": 20,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 10,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 17,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 8,
+            "away": 0,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 35.6,
+            "away": 64.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915425-2026-09-08-FC-Porto-Manchester-City-double_chance_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 22:02",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915425-2026-09-08-FC-Porto-Manchester-City-double_chance_win.mp4"
+    },
+    {
+      "id": "401914267-2026-09-08-AFC-Bournemouth-Lincoln-City-1x2",
+      "event_id": "401914267",
+      "source": "eng.league_cup",
+      "competition": "EFL Cup",
+      "date": "2026-09-08",
+      "time": "18:45",
+      "home": "AFC Bournemouth",
+      "away": "Lincoln City",
+      "home_team_id": "349",
+      "away_team_id": "314",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire AFC Bournemouth",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.3,
+        "draw": 5.5,
+        "away": 7.5,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 3.5,
+        "over": 2.1,
+        "under": 1.71
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 0,
+      "score_label": "AFC Bournemouth 4-0 Lincoln City",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401914267-2026-09-08-AFC-Bournemouth-Lincoln-City-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401914267-2026-09-08-AFC-Bournemouth-Lincoln-City-1x2_win.png",
+      "telegram_posted_at": "2026-09-08 01:19",
+      "facebook_posted_at": "2026-09-08 22:02",
+      "created_at": "2026-09-08 01:19",
+      "validated_at": "2026-09-08 22:02",
+      "match_stats": {
+        "home": {
+          "shots": 36,
+          "shots_on_target": 8,
+          "corners": 10,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 67.9
+        },
+        "away": {
+          "shots": 2,
+          "shots_on_target": 1,
+          "corners": 0,
+          "fouls": 8,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 32.1
+        },
+        "totals": {
+          "shots": 38,
+          "shots_on_target": 9,
+          "corners": 10,
+          "fouls": 19,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 36,
+            "away": 2,
+            "total": 38
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 0,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 8,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 67.9,
+            "away": 32.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401914267-2026-09-08-AFC-Bournemouth-Lincoln-City-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-08 22:02",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401914267-2026-09-08-AFC-Bournemouth-Lincoln-City-1x2_win.mp4"
+    },
+    {
+      "id": "401885470-2026-09-09-Moreirense-Benfica-1x2",
+      "event_id": "401885470",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "date": "2026-09-09",
+      "time": "19:45",
+      "home": "Moreirense",
+      "away": "Benfica",
+      "home_team_id": "3696",
+      "away_team_id": "1929",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "when_label": "Aujourd'hui · 19:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Benfica",
+      "confidence": "bonne",
+      "odds": {
+        "home": 13.0,
+        "draw": 7.5,
+        "away": 1.18,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 3.5,
+        "over": 2.15,
+        "under": 1.67
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 4,
+      "score_label": "Moreirense 0-4 Benfica",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885470-2026-09-09-Moreirense-Benfica-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885470-2026-09-09-Moreirense-Benfica-1x2_win.png",
+      "telegram_posted_at": "2026-09-09 00:01",
+      "facebook_posted_at": "2026-09-09 22:44",
+      "created_at": "2026-09-09 00:01",
+      "validated_at": "2026-09-09 22:44",
+      "match_stats": {
+        "home": {
+          "shots": 8,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 17,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 26.2
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 9,
+          "corners": 7,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 73.8
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 10,
+          "corners": 10,
+          "fouls": 27,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 8,
+            "away": 21,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 9,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 7,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 10,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 26.2,
+            "away": 73.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885470-2026-09-09-Moreirense-Benfica-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-09 22:44",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401885470-2026-09-09-Moreirense-Benfica-1x2_win.mp4"
+    },
+    {
+      "id": "401875612-2026-09-09-FC-Twente-Telstar-1x2",
+      "event_id": "401875612",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "date": "2026-09-09",
+      "time": "16:45",
+      "home": "FC Twente",
+      "away": "Telstar",
+      "home_team_id": "152",
+      "away_team_id": "3735",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
+      "when_label": "Aujourd'hui · 16:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire FC Twente",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.32,
+        "draw": 5.75,
+        "away": 9.1,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 1.74,
+        "under": 2.0
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "FC Twente 1-0 Telstar",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875612-2026-09-09-FC-Twente-Telstar-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875612-2026-09-09-FC-Twente-Telstar-1x2_win.png",
+      "telegram_posted_at": "2026-09-09 00:01",
+      "facebook_posted_at": "2026-09-09 20:30",
+      "created_at": "2026-09-09 00:01",
+      "validated_at": "2026-09-09 20:30",
+      "match_stats": {
+        "home": {
+          "shots": 22,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 62.9
+        },
+        "away": {
+          "shots": 3,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 11,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 7,
+          "possession": 37.1
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 10,
+          "corners": 11,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 22,
+            "away": 3,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 2,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 2,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 11,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 62.9,
+            "away": 37.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875612-2026-09-09-FC-Twente-Telstar-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-09 20:30",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401875612-2026-09-09-FC-Twente-Telstar-1x2_win.mp4"
+    },
+    {
+      "id": "401878400-2026-09-09-Rangers-St-Mirren-1x2",
+      "event_id": "401878400",
+      "source": "sco.1",
+      "competition": "Scottish Premiership",
+      "date": "2026-09-09",
+      "time": "18:45",
+      "home": "Rangers",
+      "away": "St Mirren",
+      "home_team_id": "257",
+      "away_team_id": "250",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Rangers",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 1.31,
+        "draw": 5.4,
+        "away": 8.4,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.05,
+        "under": 1.71
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Rangers 1-0 St Mirren",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878400-2026-09-09-Rangers-St-Mirren-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878400-2026-09-09-Rangers-St-Mirren-1x2_win.png",
+      "telegram_posted_at": "2026-09-09 00:01",
+      "facebook_posted_at": "2026-09-09 22:45",
+      "created_at": "2026-09-09 00:01",
+      "validated_at": "2026-09-09 22:45",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 7,
+          "corners": 12,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 53.9
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 0,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": 46.1
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 9,
+          "corners": 12,
+          "fouls": 26,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 10,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 2,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 12,
+            "away": 0,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 13,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 53.9,
+            "away": 46.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878400-2026-09-09-Rangers-St-Mirren-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-09 22:45",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878400-2026-09-09-Rangers-St-Mirren-1x2_win.mp4"
+    },
+    {
+      "id": "401878399-2026-09-09-St-Johnstone-Celtic-1x2",
+      "event_id": "401878399",
+      "source": "sco.1",
+      "competition": "Scottish Premiership",
+      "date": "2026-09-09",
+      "time": "19:00",
+      "home": "St Johnstone",
+      "away": "Celtic",
+      "home_team_id": "267",
+      "away_team_id": "256",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Celtic",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 7.75,
+        "draw": 4.8,
+        "away": 1.37,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.2,
+        "under": 1.62
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "St Johnstone 0-1 Celtic",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878399-2026-09-09-St-Johnstone-Celtic-1x2_tip.png",
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878399-2026-09-09-St-Johnstone-Celtic-1x2_win.png",
+      "telegram_posted_at": "2026-09-09 00:01",
+      "facebook_posted_at": "2026-09-09 22:46",
+      "created_at": "2026-09-09 00:01",
+      "validated_at": "2026-09-09 22:45",
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 8,
+          "possession": 39.7
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 9,
+          "corners": 11,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 60.3
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 12,
+          "corners": 13,
+          "fouls": 22,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 11,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 9,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 11,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 9,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 8,
+            "away": 3,
+            "total": 11
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.7,
+            "away": 60.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878399-2026-09-09-St-Johnstone-Celtic-1x2_stats.png",
+      "telegram_stats_posted_at": "2026-09-09 22:45",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878399-2026-09-09-St-Johnstone-Celtic-1x2_win.mp4"
+    },
+    {
+      "id": "401880271-2026-09-09-Derby-County-West-Bromwich-Albion-btts",
+      "event_id": "401880271",
+      "source": "eng.2",
+      "competition": "Championship",
+      "date": "2026-09-09",
+      "time": "18:45",
+      "home": "Derby County",
+      "away": "West Bromwich Albion",
+      "home_team_id": "374",
+      "away_team_id": "383",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "btts",
+      "selection": "btts_yes",
+      "selection_label": "Les deux équipes marquent",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.78,
+        "draw": 3.4,
+        "away": 2.39,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 1.91,
+        "under": 1.87
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Derby County 0-1 West Bromwich Albion",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880271-2026-09-09-Derby-County-West-Bromwich-Albion-btts_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-09 00:01",
+      "facebook_posted_at": "2026-09-09 22:46",
+      "created_at": "2026-09-09 00:01",
+      "validated_at": "2026-09-09 22:46",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 3,
+          "corners": 11,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 0,
+          "possession": 67.1
+        },
+        "away": {
+          "shots": 4,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 32.9
+        },
+        "totals": {
+          "shots": 17,
+          "shots_on_target": 4,
+          "corners": 14,
+          "fouls": 21,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 8,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 4,
+            "total": 17
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 11,
+            "away": 3,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 67.1,
+            "away": 32.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880271-2026-09-09-Derby-County-West-Bromwich-Albion-btts_stats.png",
+      "telegram_stats_posted_at": "2026-09-09 22:46"
+    },
+    {
+      "id": "401885474-2026-09-10-Estrela-Braga-double_chance",
+      "event_id": "401885474",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "date": "2026-09-10",
+      "time": "19:15",
+      "home": "Estrela",
+      "away": "Braga",
+      "home_team_id": "21610",
+      "away_team_id": "2994",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+      "when_label": "Aujourd'hui · 19:15 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou Braga)",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 4.8,
+        "draw": 3.8,
+        "away": 1.71,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.91,
+        "under": 1.83
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
       "status": "posted_tg",
       "result": null,
       "score_home": null,
       "score_away": null,
       "score_label": null,
-      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878387-2026-09-02-Motherwell-Dundee-United-double_chance_tip.png",
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885474-2026-09-10-Estrela-Braga-double_chance_tip.png",
       "affiche_win_path": null,
-      "telegram_posted_at": "2026-09-02 00:50",
+      "telegram_posted_at": "2026-09-10 00:52",
       "facebook_posted_at": null,
-      "created_at": "2026-09-02 00:50"
+      "created_at": "2026-09-10 00:52"
+    },
+    {
+      "id": "401896777-2026-09-10-Panathinaikos-Kifisia-1x2",
+      "event_id": "401896777",
+      "source": "gre.1",
+      "competition": "Super League Grèce",
+      "date": "2026-09-10",
+      "time": "18:15",
+      "home": "Panathinaikos",
+      "away": "Kifisia",
+      "home_team_id": "443",
+      "away_team_id": "21969",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21969.png",
+      "when_label": "Aujourd'hui · 18:15 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Panathinaikos",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.29,
+        "draw": 5.5,
+        "away": 10.0,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.74,
+        "under": 2.05
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401896777-2026-09-10-Panathinaikos-Kifisia-1x2_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-10 00:52",
+      "facebook_posted_at": null,
+      "created_at": "2026-09-10 00:52"
+    },
+    {
+      "id": "401915422-2026-09-10-PSV-Eindhoven-Shakhtar-Donetsk-double_chance",
+      "event_id": "401915422",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-10",
+      "time": "16:45",
+      "home": "PSV Eindhoven",
+      "away": "Shakhtar Donetsk",
+      "home_team_id": "148",
+      "away_team_id": "493",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
+      "when_label": "Aujourd'hui · 16:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (PSV Eindhoven ou nul)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.45,
+        "draw": 5.07,
+        "away": 7.14,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.05,
+        "under": 1.77
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915422-2026-09-10-PSV-Eindhoven-Shakhtar-Donetsk-double_chance_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-10 00:53",
+      "facebook_posted_at": null,
+      "created_at": "2026-09-10 00:52"
+    },
+    {
+      "id": "401915443-2026-09-10-Bayern-Munich-Bodo-Glimt-1x2",
+      "event_id": "401915443",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-10",
+      "time": "19:00",
+      "home": "Bayern Munich",
+      "away": "Bodo/Glimt",
+      "home_team_id": "132",
+      "away_team_id": "2980",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Bayern Munich",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.09,
+        "draw": 13.0,
+        "away": 19.0,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 4.5,
+        "over": 1.77,
+        "under": 2.05
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915443-2026-09-10-Bayern-Munich-Bodo-Glimt-1x2_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-10 00:53",
+      "facebook_posted_at": null,
+      "created_at": "2026-09-10 00:52"
+    },
+    {
+      "id": "401915440-2026-09-10-Slavia-Prague-Lens-over_25",
+      "event_id": "401915440",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "date": "2026-09-10",
+      "time": "19:00",
+      "home": "Slavia Prague",
+      "away": "Lens",
+      "home_team_id": "494",
+      "away_team_id": "175",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "over_25",
+      "selection": "over_25",
+      "selection_label": "Plus de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.6,
+        "draw": 3.5,
+        "away": 2.65,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.74,
+        "under": 2.1
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "posted_tg",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915440-2026-09-10-Slavia-Prague-Lens-over_25_tip.png",
+      "affiche_win_path": null,
+      "telegram_posted_at": "2026-09-10 00:53",
+      "facebook_posted_at": null,
+      "created_at": "2026-09-10 00:52"
     }
   ]
 }
