@@ -52,8 +52,8 @@
     "max_hours_before_kickoff": 20,
     "allow_friendlies": false,
     "facebook_only_wins": true,
-    "post_affiche_on_telegram": true,
-    "share_stats_telegram": true,
+    "post_affiche_on_telegram": false,
+    "share_stats_telegram": false,
     "share_stats_facebook": true,
     "tiktok_on_win": true
   },
@@ -69,7 +69,7 @@
 
   "match_stats": {
     "enabled": true,
-    "share_telegram": true,
+    "share_telegram": false,
     "share_facebook": true,
     "post_friendlies": false,
     "max_posts_per_tick": 8,
@@ -311,11 +311,11 @@
   },
 
   "schedule": [
-    { "time": "08:00", "category": "matchs_du_jour" },
-    { "time": "09:00", "category": "prono_du_jour" },
-    { "time": "12:00", "category": "poster" },
-    { "time": "16:00", "category": "promo_joueur" },
-    { "time": "20:00", "category": "poster" }
+    { "time": "08:00", "category": "matchs_du_jour", "telegram": true, "facebook": true },
+    { "time": "09:00", "category": "prono_du_jour", "telegram": true, "facebook": true },
+    { "time": "12:00", "category": "poster", "telegram": false, "facebook": true },
+    { "time": "16:00", "category": "promo_joueur", "telegram": true, "facebook": true },
+    { "time": "20:00", "category": "poster", "telegram": false, "facebook": true }
   ],
 
   "ai": {

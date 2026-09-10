@@ -2,9 +2,9 @@
 """
 Moteur de pronostics :
   1) Veille matchs (fixtures.json multi-compétitions)
-  2) Crée un prono + affiche chic → Telegram
+  2) Crée un prono (affiche optionnelle Telegram ; digest 09:00 sur le canal)
   3) Vérifie le résultat ESPN + stats boxscore (tirs, corners, fautes…)
-  4) Partage stats clubs + totaux sur Telegram ET Facebook (chaque match)
+  4) Partage stats clubs + totaux sur Facebook (chaque match) ; Telegram optionnel
 """
 
 from __future__ import annotations
@@ -792,7 +792,7 @@ def publish_new_tips(
     post_photo: Callable[[Path, str], bool],
     post_text: Callable[[str], bool] | None = None,
 ) -> list[dict]:
-    """Crée et publie sur Telegram les nouveaux pronos (avec affiche)."""
+    """Crée les nouveaux pronos. Affiche Telegram seulement si post_affiche_on_telegram."""
     pc = _pred_cfg()
     if not pc.get("enabled", True):
         return []
@@ -813,7 +813,9 @@ def publish_new_tips(
         target = min(max_day, max(min_day, n_cands))
     today = _now().strftime("%Y-%m-%d")
     posted_today = [
-        t for t in tips if (t.get("telegram_posted_at") or "").startswith(today)
+        t
+        for t in tips
+        if (t.get("created_at") or t.get("telegram_posted_at") or "").startswith(today)
     ]
     already_today = len(posted_today)
     budget = max(0, target - already_today)
@@ -838,29 +840,37 @@ def publish_new_tips(
         honest.append(tip)
     selected = diversify_tips(honest, budget=budget, already=posted_today)
 
+    post_tg = bool(pc.get("post_affiche_on_telegram", True))
     published = []
     for tip in selected:
         tip["when_label"] = _when_label(tip)
-        path = render_affiche(tip, won=False)
-        caption = _build_caption(tip, for_facebook=False)
-        caption_tg = _tg_caption(caption.replace("*", ""))
-        ok = False
-        if path is not None:
-            tip["affiche_path"] = str(path)
-            ok = post_photo(path, caption_tg)
-        elif post_text is not None:
-            ok = post_text(caption)
-        if not ok:
-            log.error("Échec publication Telegram pour %s", tip["id"])
-            continue
-        tip["status"] = "posted_tg"
-        tip["telegram_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
+        if post_tg:
+            path = render_affiche(tip, won=False)
+            caption = _build_caption(tip, for_facebook=False)
+            caption_tg = _tg_caption(caption.replace("*", ""))
+            ok = False
+            if path is not None:
+                tip["affiche_path"] = str(path)
+                ok = post_photo(path, caption_tg)
+            elif post_text is not None:
+                ok = post_text(caption)
+            if not ok:
+                log.error("Échec publication Telegram pour %s", tip["id"])
+                continue
+            tip["status"] = "posted_tg"
+            tip["telegram_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
+            log.info(
+                "Prono TG publié : %s vs %s → %s",
+                tip["home"], tip["away"], tip["selection_label"],
+            )
+        else:
+            tip["status"] = "pending"
+            log.info(
+                "Prono enregistré (pas d'affiche TG) : %s vs %s → %s",
+                tip["home"], tip["away"], tip["selection_label"],
+            )
         tips.append(tip)
         published.append(tip)
-        log.info(
-            "Prono TG publié : %s vs %s → %s",
-            tip["home"], tip["away"], tip["selection_label"],
-        )
 
     if published:
         _save_tips(tips)

@@ -399,25 +399,53 @@ def publish_facebook(fb_text: str, image_path: Path = None) -> None:
 # ---------------------------------------------------------------------------
 # Envoi récurrent (planning quotidien classique)
 # ---------------------------------------------------------------------------
-def send(category: str) -> None:
+def _publish_channels(
+    text: str,
+    *,
+    image_path: Path | None = None,
+    telegram: bool = True,
+    facebook: bool = True,
+    markdown: bool = True,
+    log_label: str = "",
+) -> None:
+    """Publie sur Telegram et/ou Facebook. Facebook part même si Telegram est off."""
+    tg_ok = True
+    if telegram:
+        if image_path is not None:
+            tg_ok = _post_photo(image_path, text)
+        else:
+            tg_ok = _post_text(text, markdown=markdown)
+        if tg_ok:
+            log.info("Publié [%s] sur %s", log_label, CONFIG["channel_id"])
+    if facebook and tg_ok:
+        publish_facebook(_facebook_from_telegram(text), image_path=image_path)
+    elif facebook and not tg_ok:
+        log.warning("Facebook ignoré [%s] : échec Telegram.", log_label)
+
+
+def send(category: str, telegram: bool = True, facebook: bool = True) -> None:
     """Route vers l'envoi d'un poster (image + légende) ou d'un post texte."""
     if category == "poster":
-        send_poster()
+        send_poster(telegram=telegram, facebook=facebook)
         return
     if category in ("promo_joueur", "bonus"):
-        send_promo(category)
+        send_promo(category, telegram=telegram, facebook=facebook)
         return
-    send_text(category)
+    send_text(category, telegram=telegram, facebook=facebook)
 
 
-def send_text(category: str) -> None:
+def send_text(category: str, *, telegram: bool = True, facebook: bool = True) -> None:
     text = build_message(category)
     if not text:
         log.warning("Aucun post pour la catégorie '%s'", category)
         return
-    if _post_text(text, markdown=True):
-        log.info("Publié [%s] sur %s", category, CONFIG["channel_id"])
-        publish_facebook(_facebook_from_telegram(text))
+    _publish_channels(
+        text,
+        telegram=telegram,
+        facebook=facebook,
+        markdown=True,
+        log_label=category,
+    )
 
 
 def _promo_affiche_payload(category: str) -> dict:
@@ -441,7 +469,9 @@ def _promo_affiche_payload(category: str) -> dict:
     }
 
 
-def send_promo(category: str = "promo_joueur") -> None:
+def send_promo(
+    category: str = "promo_joueur", *, telegram: bool = True, facebook: bool = True
+) -> None:
     """Publie une affiche promo premium (code visible) + légende texte."""
     text = build_message(category)
     if not text:
@@ -455,15 +485,14 @@ def send_promo(category: str = "promo_joueur") -> None:
         except Exception as e:
             log.warning("Affiche promo indisponible (%s) — envoi texte seul.", e)
 
-    if image_path is not None:
-        if _post_photo(image_path, text):
-            log.info("Publié [%s] affiche+texte sur %s", category, CONFIG["channel_id"])
-            publish_facebook(_facebook_from_telegram(text), image_path=image_path)
-        return
-
-    if _post_text(text, markdown=True):
-        log.info("Publié [%s] texte sur %s", category, CONFIG["channel_id"])
-        publish_facebook(_facebook_from_telegram(text))
+    _publish_channels(
+        text,
+        image_path=image_path,
+        telegram=telegram,
+        facebook=facebook,
+        markdown=True,
+        log_label=category,
+    )
 
 
 def _poster_caption(raw: str, campaign: str = "poster") -> str:
@@ -475,14 +504,14 @@ def _poster_caption(raw: str, campaign: str = "poster") -> str:
         return raw
 
 
-def send_poster() -> None:
+def send_poster(*, telegram: bool = True, facebook: bool = True) -> None:
     """Envoie un poster (image + légende) en rotation depuis posters.json.
 
     Si le fichier image manque → affiche promo générée (même créneau acquis).
     """
     if not POSTERS:
         log.warning("Aucun poster défini dans posters.json — repli affiche promo.")
-        send_promo("promo_joueur")
+        send_promo("promo_joueur", telegram=telegram, facebook=facebook)
         return
     rot = _load_rotation()
     idx = (rot.get("poster", -1) + 1) % len(POSTERS)
@@ -501,17 +530,34 @@ def send_poster() -> None:
                 )
             except Exception as e:
                 log.warning("Affiche promo KO (%s) — envoi texte.", e)
-                if caption and _post_text(caption, markdown=True):
-                    publish_facebook(_facebook_from_telegram(caption))
+                if caption:
+                    _publish_channels(
+                        caption,
+                        telegram=telegram,
+                        facebook=facebook,
+                        markdown=True,
+                        log_label="poster",
+                    )
                 return
         else:
-            if caption and _post_text(caption, markdown=True):
-                publish_facebook(_facebook_from_telegram(caption))
+            if caption:
+                _publish_channels(
+                    caption,
+                    telegram=telegram,
+                    facebook=facebook,
+                    markdown=True,
+                    log_label="poster",
+                )
             return
 
-    if _post_photo(image_path, caption):
-        log.info("Publié [poster] %s sur %s", image_path.name, CONFIG["channel_id"])
-        publish_facebook(_facebook_from_telegram(caption), image_path=image_path)
+    _publish_channels(
+        caption,
+        image_path=image_path,
+        telegram=telegram,
+        facebook=facebook,
+        markdown=True,
+        log_label=f"poster:{image_path.name}",
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -629,13 +675,19 @@ def run_recurring_tick(rec_state: dict) -> None:
         slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
         if now < slot_dt:
             continue  # pas encore l'heure
+        use_tg = bool(slot.get("telegram", True))
+        use_fb = bool(slot.get("facebook", True))
+        if not use_tg and not use_fb:
+            rec_state[key] = today
+            _save_recurring_state(rec_state)
+            continue
         # Trop en retard (cron sauté/serveur éteint) : on marque sans publier.
         if (now - slot_dt).total_seconds() > GRACE_HOURS * 3600:
             log.info("Récurrent %s ignoré (périmé de plus de %sh)", key, GRACE_HOURS)
             rec_state[key] = today
             _save_recurring_state(rec_state)
             continue
-        send(slot["category"])
+        send(slot["category"], telegram=use_tg, facebook=use_fb)
         rec_state[key] = today
         _save_recurring_state(rec_state)
 
@@ -1135,8 +1187,19 @@ def _campaign_end() -> "datetime | None":
 
 def setup_schedule() -> None:
     for slot in CONFIG["schedule"]:
-        schedule.every().day.at(slot["time"]).do(send, category=slot["category"])
-        log.info("Planning récurrent : %s -> %s", slot["time"], slot["category"])
+        schedule.every().day.at(slot["time"]).do(
+            send,
+            category=slot["category"],
+            telegram=bool(slot.get("telegram", True)),
+            facebook=bool(slot.get("facebook", True)),
+        )
+        log.info(
+            "Planning récurrent : %s -> %s (tg=%s fb=%s)",
+            slot["time"],
+            slot["category"],
+            slot.get("telegram", True),
+            slot.get("facebook", True),
+        )
 
 
 def main() -> None:

@@ -303,6 +303,7 @@ class PublishDryRunTests(unittest.TestCase):
         fixture_match: dict,
         fetch_fn,
         now: datetime,
+        cfg: dict | None = None,
     ) -> tuple[dict, dict | None, list[str]]:
         tmp = Path(tempfile.mkdtemp())
         old_state = ms.STATE_PATH
@@ -327,7 +328,7 @@ class PublishDryRunTests(unittest.TestCase):
                 post_facebook=lambda c, p: calls.append("fb"),
                 dry_run=False,
                 fetch_summary=fetch_fn,
-                cfg=_PUBLISH_CFG,
+                cfg=cfg or _PUBLISH_CFG,
                 now=now,
             )
             state = None
@@ -394,6 +395,23 @@ class PublishDryRunTests(unittest.TestCase):
         self.assertEqual(len(state["posts"]), 1)
         self.assertTrue(state["posts"][0].get("telegram_posted_at"))
         self.assertTrue(state["posts"][0].get("match_stats"))
+
+    def test_facebook_only_skips_telegram(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        now = datetime(2026, 8, 14, 23, 0)
+        cfg = {**_PUBLISH_CFG, "share_telegram": False, "share_facebook": True}
+        result, state, calls = self._run_isolated(
+            fixture_match=_match(date="2026-08-14", time="20:00"),
+            fetch_fn=lambda _m: {"score_home": 2, "score_away": 1, "stats": parsed},
+            now=now,
+            cfg=cfg,
+        )
+        self.assertEqual(result["posted_telegram"], 0)
+        self.assertEqual(result["posted_facebook"], 1)
+        self.assertEqual(calls, ["fb"])
+        assert state is not None
+        self.assertTrue(state["posts"][0].get("facebook_posted_at"))
+        self.assertFalse(state["posts"][0].get("telegram_posted_at"))
 
     def test_skip_without_boxscore_can_retry_same_day(self) -> None:
         parsed = ms.parse_match_stats(ESPN_SUMMARY)
@@ -480,6 +498,7 @@ class PublishDryRunTests(unittest.TestCase):
                 post_facebook=lambda c, p: calls.append("fb"),
                 dry_run=False,
                 fetch_summary=fake_fetch,
+                cfg=_PUBLISH_CFG,
             )
             self.assertEqual(result["posted_telegram"], 1)
             self.assertTrue(ms.STATE_PATH.exists())
@@ -496,6 +515,7 @@ class PublishDryRunTests(unittest.TestCase):
                 post_facebook=lambda c, p: calls.append("fb"),
                 dry_run=False,
                 fetch_summary=fake_fetch,
+                cfg=_PUBLISH_CFG,
             )
             self.assertEqual(result2["posted_telegram"], 0)
             self.assertEqual(result2["posted_facebook"], 0)
