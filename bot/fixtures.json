@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-10T20:09:17Z",
+  "last_updated": "2026-09-10T23:19:58Z",
   "last_daily_scan": "2026-09-10",
   "current_phase": "CAF Champions League — Foresters vs Wiliete SC",
   "matches_confirmed": 407,
@@ -935,12 +935,12 @@
       "venue": "Athens / Athens Olympic Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -957,12 +957,12 @@
       "venue": "München / Allianz Arena",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -979,12 +979,12 @@
       "venue": "Como / Giuseppe Sinigaglia",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 2,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1001,12 +1001,12 @@
       "venue": "Manchester / Old Trafford",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1023,12 +1023,12 @@
       "venue": "Prague / Fortuna Arena",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1045,12 +1045,12 @@
       "venue": "Alverca do Ribatejo / Complexo Desportivo FC Alverca",
       "tbd": false,
       "source": "por.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
