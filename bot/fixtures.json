@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-11T20:07:57Z",
+  "last_updated": "2026-09-11T21:51:11Z",
   "last_daily_scan": "2026-09-11",
   "current_phase": "CAF Champions League — 15 de Agosto vs Fomboni",
   "matches_confirmed": 386,
@@ -715,12 +715,12 @@
       "venue": "Berlin / Stadion An der Alten Försterei",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -737,12 +737,12 @@
       "venue": "Venezia / Stadio Pier Luigi Penzo",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -762,9 +762,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -784,9 +784,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -804,11 +804,11 @@
       "tbd": false,
       "source": "sco.cis",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -825,12 +825,12 @@
       "venue": "Sevilla / Ramón Sánchez Pizjuán Stadium",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -847,12 +847,12 @@
       "venue": "London / London Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 3,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
