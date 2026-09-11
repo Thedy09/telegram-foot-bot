@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-11T11:42:40Z",
+  "last_updated": "2026-09-11T15:20:18Z",
   "last_daily_scan": "2026-09-11",
   "current_phase": "CAF Champions League — 15 de Agosto vs Fomboni",
-  "matches_confirmed": 385,
+  "matches_confirmed": 386,
   "matches_today": 13,
   "window_start": "2026-09-09",
   "window_end": "2026-09-25",
@@ -3091,6 +3091,28 @@
       "venue": "Bamako / Stade du 26 Mars",
       "tbd": false,
       "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401919421",
+      "date": "2026-09-13",
+      "time": "16:00",
+      "home": "IR Tanger",
+      "away": "US Yacoub El Mansour",
+      "home_team_id": "133737",
+      "away_team_id": "133807",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133737.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133807.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
