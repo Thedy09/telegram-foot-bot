@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-12T19:44:34Z",
+  "last_updated": "2026-09-12T20:48:15Z",
   "last_daily_scan": "2026-09-12",
   "current_phase": "Championship — Bolton Wanderers vs Cardiff City",
   "matches_confirmed": 381,
@@ -1816,11 +1816,11 @@
       "tbd": false,
       "source": "ned.1",
       "score_home": 1,
-      "score_away": 4,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1840,9 +1840,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1860,11 +1860,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1881,12 +1881,12 @@
       "venue": "Auxerre / Stade de l'Abbé-Deschamps",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1906,9 +1906,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1926,11 +1926,11 @@
       "tbd": false,
       "source": "fra.1",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1950,9 +1950,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1970,11 +1970,11 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1991,12 +1991,12 @@
       "venue": "Saint-Gilles, Brussels / Stade Joseph Marien",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 2,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2014,11 +2014,11 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2036,11 +2036,11 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 3,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2057,12 +2057,12 @@
       "venue": "Leeuwarden / Kooi Stadium",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2101,12 +2101,12 @@
       "venue": "Viseu / Estádio do Fontelo",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
