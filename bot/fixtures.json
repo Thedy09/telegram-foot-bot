@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-12T20:48:15Z",
+  "last_updated": "2026-09-12T22:51:47Z",
   "last_daily_scan": "2026-09-12",
   "current_phase": "Championship — Bolton Wanderers vs Cardiff City",
   "matches_confirmed": 381,
@@ -2014,11 +2014,11 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2035,12 +2035,12 @@
       "venue": "Madrid / Santiago Bernabéu",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2057,12 +2057,12 @@
       "venue": "Leeuwarden / Kooi Stadium",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2079,12 +2079,12 @@
       "venue": "Douera / Ali La Pointe Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2101,12 +2101,12 @@
       "venue": "Viseu / Estádio do Fontelo",
       "tbd": false,
       "source": "por.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
