@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-13T21:03:22Z",
+  "last_updated": "2026-09-13T23:19:47Z",
   "last_daily_scan": "2026-09-13",
   "current_phase": "Eredivisie — Excelsior vs FC Utrecht",
   "matches_confirmed": 373,
@@ -2981,12 +2981,12 @@
       "venue": "Vila Nova de Famalicão / Estádio Municipal 22 de Junho",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
