@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-13T15:00:15Z",
+  "last_updated": "2026-09-13T15:09:57Z",
   "last_daily_scan": "2026-09-13",
   "current_phase": "Eredivisie — Excelsior vs FC Utrecht",
   "matches_confirmed": 373,
@@ -2148,9 +2148,9 @@
       "score_home": 3,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2211,7 +2211,7 @@
       "venue": "Leipzig / Red Bull Arena",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 2,
+      "score_home": 5,
       "score_away": 0,
       "status": {
         "state": "in",
@@ -2238,7 +2238,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "Second Half"
       }
     },
     {
@@ -2260,7 +2260,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "In Progress"
       }
     },
     {
@@ -2300,7 +2300,7 @@
       "tbd": false,
       "source": "ned.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
@@ -2324,9 +2324,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2346,9 +2346,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
