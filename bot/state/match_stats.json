@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-13T23:20:08Z",
+  "updated_at": "2026-09-14T19:04:52Z",
   "posts": [
     {
       "id": "stats-401885482",
@@ -55310,6 +55310,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
       "time": "18:30",
       "facebook_posted_at": "2026-09-13 23:19"
+    },
+    {
+      "id": "stats-401888298",
+      "event_id": "401888298",
+      "date": "2026-09-14",
+      "home": "Gaziantep FK",
+      "away": "Fenerbahce",
+      "source": "tur.1",
+      "competition": "Super Lig",
+      "score_label": "Gaziantep FK 0-0 Fenerbahce",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 0,
+          "corners": 6,
+          "fouls": 16,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 31.9
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 6,
+          "fouls": 8,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 68.1
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 4,
+          "corners": 12,
+          "fouls": 24,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 15,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 6,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 8,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 31.9,
+            "away": 68.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20070.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      "time": "17:00",
+      "facebook_posted_at": "2026-09-14 19:04"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-14T01:23:31Z",
+  "updated_at": "2026-09-14T19:04:40Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -23365,16 +23365,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Como 2-1 Parma",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874933-2026-09-14-Como-Parma-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-14 01:23"
+      "facebook_posted_at": "2026-09-14 19:03",
+      "created_at": "2026-09-14 01:23",
+      "validated_at": "2026-09-14 19:03",
+      "match_stats": {
+        "home": {
+          "shots": 28,
+          "shots_on_target": 7,
+          "corners": 11,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 64.3
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 4,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 35.7
+        },
+        "totals": {
+          "shots": 40,
+          "shots_on_target": 11,
+          "corners": 15,
+          "fouls": 12,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 28,
+            "away": 12,
+            "total": 40
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 11,
+            "away": 4,
+            "total": 15
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 4,
+            "total": 12
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 64.3,
+            "away": 35.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874933-2026-09-14-Como-Parma-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874933-2026-09-14-Como-Parma-1x2_win.mp4"
     },
     {
       "id": "401874950-2026-09-14-Torino-AS-Roma-double_chance",
@@ -23410,16 +23513,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 2,
+      "score_label": "Torino 0-2 AS Roma",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874950-2026-09-14-Torino-AS-Roma-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-14 01:23"
+      "facebook_posted_at": "2026-09-14 19:04",
+      "created_at": "2026-09-14 01:23",
+      "validated_at": "2026-09-14 19:04",
+      "match_stats": {
+        "home": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 1,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 52.5
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 8,
+          "fouls": 20,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 47.5
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 27,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 8,
+            "away": 14,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 8,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 20,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 52.5,
+            "away": 47.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874950-2026-09-14-Torino-AS-Roma-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874950-2026-09-14-Torino-AS-Roma-double_chance_win.mp4"
     },
     {
       "id": "401874966-2026-09-14-Internazionale-Udinese-1x2",
