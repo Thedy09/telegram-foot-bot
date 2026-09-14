@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-14T13:41:20Z",
+  "last_updated": "2026-09-14T17:07:14Z",
   "last_daily_scan": "2026-09-14",
   "current_phase": "Serie A — Como vs Parma",
   "matches_confirmed": 361,
@@ -2695,12 +2695,12 @@
       "venue": "Como / Giuseppe Sinigaglia",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2720,9 +2720,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2742,9 +2742,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -6256,7 +6256,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133194.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133251.png",
       "stage": "Taça de Portugal",
-      "venue": "Estádio António Almeida Correia",
+      "venue": "Alcochete / Estádio António Almeida Correia",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
