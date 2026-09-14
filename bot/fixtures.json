@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-14T06:45:42Z",
+  "last_updated": "2026-09-14T10:18:17Z",
   "last_daily_scan": "2026-09-14",
   "current_phase": "Serie A — Como vs Parma",
-  "matches_confirmed": 359,
+  "matches_confirmed": 361,
   "matches_today": 9,
   "window_start": "2026-09-12",
   "window_end": "2026-09-28",
@@ -3232,6 +3232,28 @@
       }
     },
     {
+      "id": "401920459",
+      "date": "2026-09-16",
+      "time": "10:00",
+      "home": "Wydad Sportive de Témara",
+      "away": "Stade Marocain",
+      "home_team_id": "132820",
+      "away_team_id": "133314",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132820.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133314.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401915594",
       "date": "2026-09-16",
       "time": "16:45",
@@ -3597,6 +3619,28 @@
       "venue": "Manises / Estadi Ciutat de València",
       "tbd": false,
       "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401920508",
+      "date": "2026-09-17",
+      "time": "09:00",
+      "home": "Wydad Sportive de Témara",
+      "away": "US Yacoub El Mansour",
+      "home_team_id": "132820",
+      "away_team_id": "133807",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132820.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133807.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
