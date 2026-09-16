@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-16T15:38:01Z",
+  "last_updated": "2026-09-16T17:30:17Z",
   "last_daily_scan": "2026-09-16",
   "current_phase": "Ligue Europa — Ararat-Armenia vs Sparta Prague",
   "matches_confirmed": 243,
@@ -628,11 +628,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -652,9 +652,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -671,12 +671,12 @@
       "venue": "Madrid / Riyadh Air Metropolitano",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -696,9 +696,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
