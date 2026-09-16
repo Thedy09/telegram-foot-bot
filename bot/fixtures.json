@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-16T09:39:26Z",
+  "last_updated": "2026-09-16T10:22:08Z",
   "last_daily_scan": "2026-09-16",
   "current_phase": "Ligue Europa — Ararat-Armenia vs Sparta Prague",
   "matches_confirmed": 242,
@@ -1265,6 +1265,28 @@
       "venue": "Malaga / La Rosaleda",
       "tbd": false,
       "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401921571",
+      "date": "2026-09-18",
+      "time": "16:00",
+      "home": "AS FAR",
+      "away": "TBD Away",
+      "home_team_id": "21801",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21801.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
