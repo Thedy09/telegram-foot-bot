@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-16T01:33:05Z",
+  "updated_at": "2026-09-16T20:25:17Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -24842,16 +24842,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 0,
+      "score_label": "Atlético Madrid 4-0 Osasuna",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882875-2026-09-16-Atl-tico-Madrid-Osasuna-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-16 01:33"
+      "facebook_posted_at": "2026-09-16 20:24",
+      "created_at": "2026-09-16 01:33",
+      "validated_at": "2026-09-16 20:24",
+      "match_stats": {
+        "home": {
+          "shots": 27,
+          "shots_on_target": 11,
+          "corners": 8,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 67.8
+        },
+        "away": {
+          "shots": 3,
+          "shots_on_target": 1,
+          "corners": 0,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 7,
+          "possession": 32.2
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 12,
+          "corners": 8,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 27,
+            "away": 3,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 11,
+            "away": 1,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 0,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 12,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 67.8,
+            "away": 32.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882875-2026-09-16-Atl-tico-Madrid-Osasuna-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882875-2026-09-16-Atl-tico-Madrid-Osasuna-1x2_win.mp4"
     },
     {
       "id": "401882871-2026-09-16-Barcelona-Racing-Santander-1x2",
@@ -24932,16 +25035,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 4,
+      "score_label": "Ararat-Armenia 1-4 Sparta Prague",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915594-2026-09-16-Ararat-Armenia-Sparta-Prague-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-16 01:33"
+      "facebook_posted_at": "2026-09-16 20:25",
+      "created_at": "2026-09-16 01:33",
+      "validated_at": "2026-09-16 20:24",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 41.6
+        },
+        "away": {
+          "shots": 23,
+          "shots_on_target": 8,
+          "corners": 13,
+          "fouls": 19,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 58.4
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 10,
+          "corners": 15,
+          "fouls": 35,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 23,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 13,
+            "total": 15
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 19,
+            "total": 35
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.6,
+            "away": 58.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915594-2026-09-16-Ararat-Armenia-Sparta-Prague-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915594-2026-09-16-Ararat-Armenia-Sparta-Prague-double_chance_win.mp4"
     },
     {
       "id": "401915592-2026-09-16-Sunderland-AZ-Alkmaar-double_chance",
