@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-16T12:44:33Z",
+  "last_updated": "2026-09-16T15:38:01Z",
   "last_daily_scan": "2026-09-16",
   "current_phase": "Ligue Europa — Ararat-Armenia vs Sparta Prague",
-  "matches_confirmed": 242,
+  "matches_confirmed": 243,
   "matches_today": 18,
   "window_start": "2026-09-14",
   "window_end": "2026-09-30",
@@ -1516,6 +1516,28 @@
       }
     },
     {
+      "id": "401921573",
+      "date": "2026-09-18",
+      "time": "19:00",
+      "home": "Maghreb As De Fès",
+      "away": "TBD Away",
+      "home_team_id": "132912",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132912.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401913076",
       "date": "2026-09-18",
       "time": "19:30",
@@ -2475,6 +2497,28 @@
       "venue": "Oliveira de Azemeis / Estádio Carlos Osório",
       "tbd": false,
       "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401921572",
+      "date": "2026-09-19",
+      "time": "16:00",
+      "home": "IR Tanger",
+      "away": "Wydad Sportive de Témara",
+      "home_team_id": "133737",
+      "away_team_id": "132820",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133737.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132820.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
