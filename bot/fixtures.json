@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-16T10:22:08Z",
+  "last_updated": "2026-09-16T12:44:33Z",
   "last_daily_scan": "2026-09-16",
   "current_phase": "Ligue Europa — Ararat-Armenia vs Sparta Prague",
   "matches_confirmed": 242,
@@ -608,9 +608,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
