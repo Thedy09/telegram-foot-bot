@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-17T15:44:34Z",
+  "last_updated": "2026-09-17T17:30:46Z",
   "last_daily_scan": "2026-09-17",
   "current_phase": "Ligue Europa — Levski Sofia vs RB Salzburg",
   "matches_confirmed": 235,
@@ -804,11 +804,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -825,12 +825,12 @@
       "venue": "Crete / Pankritio Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -850,9 +850,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
