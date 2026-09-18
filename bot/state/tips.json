@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-18T01:24:08Z",
+  "updated_at": "2026-09-18T21:29:05Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -26320,16 +26320,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Brentford 3-0 Chelsea",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879275-2026-09-18-Brentford-Chelsea-over_25_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-18 01:24"
+      "facebook_posted_at": "2026-09-18 21:27",
+      "created_at": "2026-09-18 01:24",
+      "validated_at": "2026-09-18 21:26",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 40.6
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 12,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 59.4
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 8,
+          "corners": 16,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 12,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 2,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 12,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 7,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 40.6,
+            "away": 59.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879275-2026-09-18-Brentford-Chelsea-over_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879275-2026-09-18-Brentford-Chelsea-over_25_win.mp4"
     },
     {
       "id": "401882862-2026-09-18-Espanyol-Elche-double_chance",
@@ -26365,16 +26468,118 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 3,
+      "score_label": "Espanyol 1-3 Elche",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-18 01:24"
+      "facebook_posted_at": "2026-09-18 21:27",
+      "created_at": "2026-09-18 01:24",
+      "validated_at": "2026-09-18 21:27",
+      "match_stats": {
+        "home": {
+          "shots": 23,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 9,
+          "saves": 3,
+          "possession": 66
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 34
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 10,
+          "corners": 6,
+          "fouls": 23,
+          "yellow_cards": 4,
+          "red_cards": 1,
+          "offsides": 11,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 23,
+            "away": 9,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 6,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 9,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 9,
+            "away": 2,
+            "total": 11
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 66,
+            "away": 34,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882862-2026-09-18-Espanyol-Elche-double_chance_stats.png"
     },
     {
       "id": "401884790-2026-09-18-Bayern-Munich-1-FC-Union-Berlin-1x2",
@@ -26410,16 +26615,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 7,
+      "score_away": 0,
+      "score_label": "Bayern Munich 7-0 1. FC Union Berlin",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884790-2026-09-18-Bayern-Munich-1-FC-Union-Berlin-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-18 01:24"
+      "facebook_posted_at": "2026-09-18 21:27",
+      "created_at": "2026-09-18 01:24",
+      "validated_at": "2026-09-18 21:27",
+      "match_stats": {
+        "home": {
+          "shots": 23,
+          "shots_on_target": 15,
+          "corners": 9,
+          "fouls": 12,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 67.7
+        },
+        "away": {
+          "shots": 3,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 9,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": 32.3
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 17,
+          "corners": 11,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 23,
+            "away": 3,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 15,
+            "away": 2,
+            "total": 17
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 2,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 67.7,
+            "away": 32.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884790-2026-09-18-Bayern-Munich-1-FC-Union-Berlin-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401884790-2026-09-18-Bayern-Munich-1-FC-Union-Berlin-1x2_win.mp4"
     },
     {
       "id": "401875599-2026-09-18-FC-Groningen-PEC-Zwolle-double_chance",
@@ -26455,16 +26763,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "FC Groningen 3-0 PEC Zwolle",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875599-2026-09-18-FC-Groningen-PEC-Zwolle-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-18 01:24"
+      "facebook_posted_at": "2026-09-18 21:28",
+      "created_at": "2026-09-18 01:24",
+      "validated_at": "2026-09-18 21:28",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 7,
+          "corners": 5,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 51.8
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 1,
+          "corners": 6,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 48.2
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 8,
+          "corners": 11,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 9,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 11,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 51.8,
+            "away": 48.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875599-2026-09-18-FC-Groningen-PEC-Zwolle-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401875599-2026-09-18-FC-Groningen-PEC-Zwolle-double_chance_win.mp4"
     },
     {
       "id": "401881784-2026-09-18-Rapid-Vienna-WSG-Swarovski-Tirol-1x2",
@@ -26500,16 +26911,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Rapid Vienna 3-0 WSG Swarovski Tirol",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401881784-2026-09-18-Rapid-Vienna-WSG-Swarovski-Tirol-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-09-18 01:24"
+      "facebook_posted_at": "2026-09-18 21:28",
+      "created_at": "2026-09-18 01:24",
+      "validated_at": "2026-09-18 21:28",
+      "match_stats": {
+        "home": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "away": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "totals": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 0,
+            "away": 0,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401881784-2026-09-18-Rapid-Vienna-WSG-Swarovski-Tirol-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401881784-2026-09-18-Rapid-Vienna-WSG-Swarovski-Tirol-1x2_win.mp4"
     }
   ]
 }
