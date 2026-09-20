@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-20T14:32:19Z",
+  "last_updated": "2026-09-20T14:58:05Z",
   "last_daily_scan": "2026-09-20",
   "current_phase": "Taça de Portugal — Fafe vs Juventude Lajense",
   "matches_confirmed": 234,
@@ -2148,9 +2148,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2170,9 +2170,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2189,7 +2189,7 @@
       "venue": "Manchester / Etihad Stadium",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 4,
+      "score_home": 5,
       "score_away": 3,
       "status": {
         "state": "in",
@@ -2233,8 +2233,8 @@
       "venue": "Parma / Ennio Tardini",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
@@ -2255,12 +2255,12 @@
       "venue": "Auxerre / Stade de l'Abbé-Deschamps",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2299,12 +2299,12 @@
       "venue": "Leverkusen / BayArena",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "Second Half"
       }
     },
     {
@@ -2322,11 +2322,11 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2343,12 +2343,12 @@
       "venue": "Erzurum / Erzurum Kazim Karabekir",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2365,12 +2365,12 @@
       "venue": "Istanbul / Şükrü Saracoğlu Stadium",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 3,
+      "score_home": 5,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2392,7 +2392,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2872,7 +2872,7 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
@@ -2896,9 +2896,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2915,12 +2915,12 @@
       "venue": "Nijmegen / Goffertstadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
