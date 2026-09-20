@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-20T19:54:11Z",
+  "updated_at": "2026-09-20T23:01:16Z",
   "sources": [
     "espn",
     "odds_api"
@@ -4329,6 +4329,30 @@
       ],
       "date": "2026-09-20",
       "source": "por.taca.portugal"
+    },
+    "401922312": {
+      "event_id": "401922312",
+      "home": "Fiji",
+      "away": "Vanuatu",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.87,
+          "draw": 3.75,
+          "away": 3.8,
+          "over_25": 1.65,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.2,
+          "updated_at": "2026-09-20T23:01:16Z"
+        }
+      ],
+      "date": "2026-09-21",
+      "source": "fifa.friendly"
     }
   }
 }
