@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-21T13:40:09Z",
+  "updated_at": "2026-09-21T17:16:02Z",
   "sources": [
     "espn",
     "odds_api"
@@ -3960,6 +3960,126 @@
       ],
       "date": "2026-09-21",
       "source": "fifa.friendly"
+    },
+    "401916910": {
+      "event_id": "401916910",
+      "home": "Eemdijk",
+      "away": "RBC Roosendaal",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 4.1,
+          "away": 2.1,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.69,
+          "updated_at": "2026-09-21T17:16:02Z"
+        }
+      ],
+      "date": "2026-09-22",
+      "source": "ned.cup"
+    },
+    "401916452": {
+      "event_id": "401916452",
+      "home": "HHC Hardenberg",
+      "away": "BVV Barendrecht",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.61,
+          "draw": 3.95,
+          "away": 4.3,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.53,
+          "updated_at": "2026-09-21T17:16:02Z"
+        }
+      ],
+      "date": "2026-09-22",
+      "source": "ned.cup"
+    },
+    "401916915": {
+      "event_id": "401916915",
+      "home": "Koninklijke HFC",
+      "away": "DOVO",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.59,
+          "draw": 3.85,
+          "away": 4.6,
+          "over_25": 1.54,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.54,
+          "under": 2.2,
+          "updated_at": "2026-09-21T17:16:02Z"
+        }
+      ],
+      "date": "2026-09-22",
+      "source": "ned.cup"
+    },
+    "401916460": {
+      "event_id": "401916460",
+      "home": "RKAV Volendam",
+      "away": "Spakenburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.2,
+          "draw": 3.75,
+          "away": 1.91,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.56,
+          "updated_at": "2026-09-21T17:16:02Z"
+        }
+      ],
+      "date": "2026-09-22",
+      "source": "ned.cup"
+    },
+    "401916911": {
+      "event_id": "401916911",
+      "home": "VV Staphorst",
+      "away": "SC Genemuiden",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.05,
+          "draw": 4.1,
+          "away": 1.87,
+          "over_25": 1.54,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.54,
+          "under": 2.2,
+          "updated_at": "2026-09-21T17:16:02Z"
+        }
+      ],
+      "date": "2026-09-22",
+      "source": "ned.cup"
     }
   }
 }
