@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-22T17:10:21Z",
+  "last_updated": "2026-09-22T20:23:15Z",
   "last_daily_scan": "2026-09-22",
   "current_phase": "KNVB Beker — ACV vs Hoogeveen",
   "matches_confirmed": 163,
@@ -1815,12 +1815,12 @@
       "venue": "Sportpark In de Bandert (EVV)",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2378,11 +2378,11 @@
       "date": "2026-09-24",
       "time": "11:35",
       "home": "China",
-      "away": "Maldives",
+      "away": "Palestine",
       "home_team_id": "658",
-      "away_team_id": "4390",
+      "away_team_id": "6167",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mdv.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/pal.png",
       "stage": "Match amical",
       "venue": "Chongqing / Chongqing Longxing Football Stadium",
       "tbd": false,
