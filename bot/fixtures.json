@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-22T20:33:40Z",
+  "last_updated": "2026-09-22T23:09:44Z",
   "last_daily_scan": "2026-09-22",
   "current_phase": "KNVB Beker — ACV vs Hoogeveen",
   "matches_confirmed": 163,
@@ -1812,7 +1812,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7065.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131458.png",
       "stage": "KNVB Beker",
-      "venue": "Sportpark In de Bandert (EVV)",
+      "venue": "Echt / Sportpark In de Bandert (EVV)",
       "tbd": false,
       "source": "ned.cup",
       "score_home": 3,
@@ -1925,12 +1925,12 @@
       "venue": "Kloetinge / Sportpark Wesselopark",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
+      "score_home": 8,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1947,12 +1947,12 @@
       "venue": "Haarlem / Sportpark Spanjaardslaan",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -1991,12 +1991,12 @@
       "venue": "Volendam / KWABO-Stadion",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -2758,7 +2758,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21114.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10603.png",
       "stage": "Scottish Cup",
-      "venue": "Lieu à confirmer",
+      "venue": "Cumnock / Townhead Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -2802,7 +2802,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11177.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2608.png",
       "stage": "Scottish Cup",
-      "venue": "Lieu à confirmer",
+      "venue": "Beith / Bellsdale Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -2978,7 +2978,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/661.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131855.png",
       "stage": "Scottish Cup",
-      "venue": "Lieu à confirmer",
+      "venue": "Banff / Princess Royal Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -3000,7 +3000,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21118.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18016.png",
       "stage": "Scottish Cup",
-      "venue": "Lieu à confirmer",
+      "venue": "Aberdeen / Westfield Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -3286,7 +3286,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8571.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/420.png",
       "stage": "Scottish Cup",
-      "venue": "Lieu à confirmer",
+      "venue": "Glasgow / Newlandsfield Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -3330,7 +3330,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8566.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17865.png",
       "stage": "Scottish Cup",
-      "venue": "Lieu à confirmer",
+      "venue": "Rothes / Mackessack Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
