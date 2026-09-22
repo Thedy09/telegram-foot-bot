@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-22T10:26:37Z",
+  "last_updated": "2026-09-22T12:23:23Z",
   "last_daily_scan": "2026-09-22",
   "current_phase": "KNVB Beker — ACV vs Hoogeveen",
   "matches_confirmed": 163,
@@ -2453,6 +2453,28 @@
       "venue": "Bangalore / Sree Kanteerava Stadium",
       "tbd": false,
       "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401923464",
+      "date": "2026-09-25",
+      "time": "14:00",
+      "home": "TBD Home",
+      "away": "FK Sarajevo",
+      "home_team_id": "131556",
+      "away_team_id": "551",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/551.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
