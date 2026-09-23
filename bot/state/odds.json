@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-22T23:09:44Z",
+  "updated_at": "2026-09-23T01:39:09Z",
   "sources": [
     "espn",
     "odds_api"
@@ -10,285 +10,6 @@
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
   "matches": {
-    "401915584": {
-      "event_id": "401915584",
-      "home": "Levski Sofia",
-      "away": "RB Salzburg",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.35,
-          "draw": 3.65,
-          "away": 2.1,
-          "over_25": 1.65,
-          "under_25": 2.25,
-          "totals_line": 2.5,
-          "over": 1.65,
-          "under": 2.25,
-          "updated_at": "2026-09-17T17:30:46Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.96,
-          "draw": 3.62,
-          "away": 2.39,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915585": {
-      "event_id": "401915585",
-      "home": "OFI Crete",
-      "away": "TSG Hoffenheim",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 9.0,
-          "draw": 6.0,
-          "away": 1.29,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.87,
-          "under": 1.91,
-          "updated_at": "2026-09-17T17:30:46Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 7.95,
-          "draw": 4.83,
-          "away": 1.43,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915591": {
-      "event_id": "401915591",
-      "home": "Besiktas",
-      "away": "Marseille",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.69,
-          "draw": 4.2,
-          "away": 4.5,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.3,
-          "under": 1.62,
-          "updated_at": "2026-09-17T20:38:42Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.23,
-          "draw": 3.78,
-          "away": 3.15,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915581": {
-      "event_id": "401915581",
-      "home": "Celtic",
-      "away": "Ferencvaros",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.69,
-          "draw": 4.0,
-          "away": 4.9,
-          "over_25": 1.65,
-          "under_25": 2.25,
-          "totals_line": 2.5,
-          "over": 1.65,
-          "under": 2.25,
-          "updated_at": "2026-09-17T20:38:42Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.74,
-          "draw": 4.17,
-          "away": 4.62,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915569": {
-      "event_id": "401915569",
-      "home": "Crystal Palace",
-      "away": "Lech Poznan",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.43,
-          "draw": 5.0,
-          "away": 6.5,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.1,
-          "under": 1.71,
-          "updated_at": "2026-09-17T20:38:42Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.42,
-          "draw": 4.93,
-          "away": 8.05,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915582": {
-      "event_id": "401915582",
-      "home": "Juventus",
-      "away": "NEC Nijmegen",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.21,
-          "draw": 7.0,
-          "away": 12.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.91,
-          "under": 1.87,
-          "updated_at": "2026-09-17T20:38:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915570": {
-      "event_id": "401915570",
-      "home": "Lillestrom",
-      "away": "Torreense",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.77,
-          "draw": 3.85,
-          "away": 4.5,
-          "over_25": 1.77,
-          "under_25": 2.05,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.05,
-          "updated_at": "2026-09-17T20:38:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915583": {
-      "event_id": "401915583",
-      "home": "Real Sociedad",
-      "away": "AFC Bournemouth",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.45,
-          "draw": 3.65,
-          "away": 2.05,
-          "over_25": 1.65,
-          "under_25": 2.25,
-          "totals_line": 2.5,
-          "over": 1.65,
-          "under": 2.25,
-          "updated_at": "2026-09-17T20:38:42Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.8,
-          "draw": 3.48,
-          "away": 2.58,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
-    "401915580": {
-      "event_id": "401915580",
-      "home": "Viktoria Plzen",
-      "away": "Union St.-Gilloise",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.6,
-          "draw": 3.65,
-          "away": 2.55,
-          "over_25": 1.59,
-          "under_25": 2.4,
-          "totals_line": 2.5,
-          "over": 1.59,
-          "under": 2.4,
-          "updated_at": "2026-09-17T20:38:42Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.51,
-          "draw": 3.5,
-          "away": 2.88,
-          "updated_at": "2026-09-06T09:07:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "uefa.europa"
-    },
     "401879275": {
       "event_id": "401879275",
       "home": "Brentford",
@@ -486,30 +207,6 @@
       ],
       "date": "2026-09-19",
       "source": "eng.1"
-    },
-    "401914260": {
-      "event_id": "401914260",
-      "home": "Manchester City",
-      "away": "Norwich City",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.12,
-          "draw": 8.0,
-          "away": 17.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.91,
-          "under": 1.87,
-          "updated_at": "2026-09-17T17:30:46Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "eng.league_cup"
     },
     "401879276": {
       "event_id": "401879276",
@@ -834,54 +531,6 @@
       ],
       "date": "2026-09-20",
       "source": "ger.1"
-    },
-    "401882874": {
-      "event_id": "401882874",
-      "home": "Real Betis",
-      "away": "Getafe",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.51,
-          "draw": 4.1,
-          "away": 7.0,
-          "over_25": 2.0,
-          "under_25": 1.8,
-          "totals_line": 2.5,
-          "over": 2.0,
-          "under": 1.8,
-          "updated_at": "2026-09-17T17:30:46Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "esp.1"
-    },
-    "401882869": {
-      "event_id": "401882869",
-      "home": "Málaga",
-      "away": "Villarreal",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.45,
-          "draw": 3.6,
-          "away": 2.1,
-          "over_25": 1.69,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.15,
-          "updated_at": "2026-09-17T20:38:42Z"
-        }
-      ],
-      "date": "2026-09-17",
-      "source": "esp.1"
     },
     "401874756": {
       "event_id": "401874756",
@@ -3637,7 +3286,7 @@
           "totals_line": 2.5,
           "over": 1.56,
           "under": 2.3,
-          "updated_at": "2026-09-22T23:09:44Z"
+          "updated_at": "2026-09-23T01:39:09Z"
         }
       ],
       "date": "2026-09-25",
@@ -3685,7 +3334,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.8,
-          "updated_at": "2026-09-22T23:09:44Z"
+          "updated_at": "2026-09-23T01:39:09Z"
         }
       ],
       "date": "2026-09-23",
@@ -3709,7 +3358,7 @@
           "totals_line": 2.5,
           "over": 2.25,
           "under": 1.59,
-          "updated_at": "2026-09-22T23:09:44Z"
+          "updated_at": "2026-09-23T01:39:09Z"
         }
       ],
       "date": "2026-09-24",
@@ -3729,11 +3378,11 @@
           "draw": 3.1,
           "away": 3.0,
           "over_25": 2.2,
-          "under_25": 1.59,
+          "under_25": 1.61,
           "totals_line": 2.5,
           "over": 2.2,
-          "under": 1.59,
-          "updated_at": "2026-09-22T23:09:44Z"
+          "under": 1.61,
+          "updated_at": "2026-09-23T01:39:09Z"
         }
       ],
       "date": "2026-09-24",
