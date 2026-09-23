@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-23T17:44:21Z",
+  "last_updated": "2026-09-23T20:44:51Z",
   "last_daily_scan": "2026-09-23",
   "current_phase": "KNVB Beker — Germania vs Kozakken Boys",
-  "matches_confirmed": 105,
+  "matches_confirmed": 106,
   "matches_today": 9,
   "window_start": "2026-09-21",
   "window_end": "2026-10-07",
@@ -366,9 +366,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -388,9 +388,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -408,11 +408,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -429,12 +429,12 @@
       "venue": "Sportpark Noord Veld 2",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -452,11 +452,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -495,12 +495,12 @@
       "venue": "Nijkerk / De Ebbenhorst",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -517,12 +517,12 @@
       "venue": "Berkel en Rodenrijs / Sportpark Het Hoge Land",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -540,11 +540,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -955,6 +955,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6418.png",
       "stage": "Match amical clubs",
       "venue": "Weinstadt / Stadion Weinstadt",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924303",
+      "date": "2026-09-26",
+      "time": "08:00",
+      "home": "Sepsi Sfantu Gheorghe",
+      "away": "CS GLORIA BISTRITA",
+      "home_team_id": "18773",
+      "away_team_id": "132691",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18773.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132691.png",
+      "stage": "Match amical clubs",
+      "venue": "Sfantu Gheorghe / Arena Sepsi OSK",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1966,7 +1988,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8564.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131396.png",
       "stage": "Scottish Cup",
-      "venue": "Blairmount Park",
+      "venue": "Newton Stewart / Blairmount Park",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
