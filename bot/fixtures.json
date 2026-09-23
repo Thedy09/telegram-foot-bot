@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-23T15:39:31Z",
+  "last_updated": "2026-09-23T17:44:21Z",
   "last_daily_scan": "2026-09-23",
   "current_phase": "KNVB Beker — Germania vs Kozakken Boys",
-  "matches_confirmed": 103,
+  "matches_confirmed": 105,
   "matches_today": 9,
   "window_start": "2026-09-21",
   "window_end": "2026-10-07",
@@ -363,12 +363,12 @@
       "venue": "Baku / Neftçi Arena",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -388,9 +388,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -603,6 +603,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131869.png",
       "stage": "Match amical clubs",
       "venue": "Lustenau / SUN MINIMEAL Arena",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924028",
+      "date": "2026-09-24",
+      "time": "09:00",
+      "home": "FC Stade Lausanne-Ouchy",
+      "away": "FC Sion",
+      "home_team_id": "21926",
+      "away_team_id": "3076",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21926.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3076.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -847,6 +869,28 @@
       "venue": "Townsville / Queensland Country Bank Stadium",
       "tbd": false,
       "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924007",
+      "date": "2026-09-25",
+      "time": "10:30",
+      "home": "FC Zürich",
+      "away": "Neuchatel Xamax",
+      "home_team_id": "3019",
+      "away_team_id": "7698",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3019.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7698.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
