@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-24T08:40:29Z",
+  "last_updated": "2026-09-24T09:41:46Z",
   "last_daily_scan": "2026-09-24",
   "current_phase": "Copa del Rey — Anaitasuna vs CD Tedeón",
   "matches_confirmed": 118,
@@ -672,11 +672,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
