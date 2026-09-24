@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-23T23:53:20Z",
+  "updated_at": "2026-09-24T01:48:43Z",
   "sources": [
     "espn",
     "odds_api"
@@ -10,39 +10,6 @@
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
   "matches": {
-    "401879275": {
-      "event_id": "401879275",
-      "home": "Brentford",
-      "away": "Chelsea",
-      "books": [
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.76,
-          "draw": 3.69,
-          "away": 2.61,
-          "updated_at": "2026-09-06T09:08:42Z"
-        },
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.55,
-          "draw": 3.65,
-          "away": 2.6,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.3,
-          "under": 1.62,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "eng.1"
-    },
     "401879269": {
       "event_id": "401879269",
       "home": "Tottenham Hotspur",
@@ -484,30 +451,6 @@
       "date": "2026-09-20",
       "source": "ger.1"
     },
-    "401884790": {
-      "event_id": "401884790",
-      "home": "Bayern Munich",
-      "away": "1. FC Union Berlin",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.03,
-          "draw": 14.0,
-          "away": 29.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 4.5,
-          "over": 1.59,
-          "under": 2.3,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "ger.1"
-    },
     "401884783": {
       "event_id": "401884783",
       "home": "Schalke 04",
@@ -531,54 +474,6 @@
       ],
       "date": "2026-09-20",
       "source": "ger.1"
-    },
-    "401874756": {
-      "event_id": "401874756",
-      "home": "Monza",
-      "away": "Sassuolo",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.8,
-          "draw": 3.2,
-          "away": 2.45,
-          "over_25": 1.69,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.15,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "ita.1"
-    },
-    "401876453": {
-      "event_id": "401876453",
-      "home": "AS Monaco",
-      "away": "Lens",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.83,
-          "draw": 3.85,
-          "away": 4.1,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.25,
-          "under": 1.62,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "fra.1"
     },
     "401874767": {
       "event_id": "401874767",
@@ -1180,30 +1075,6 @@
       "date": "2026-09-19",
       "source": "ned.1"
     },
-    "401878987": {
-      "event_id": "401878987",
-      "home": "KAA Gent",
-      "away": "Standard Liege",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.91,
-          "draw": 3.4,
-          "away": 4.2,
-          "over_25": 1.95,
-          "under_25": 1.8,
-          "totals_line": 2.5,
-          "over": 1.95,
-          "under": 1.8,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "bel.1"
-    },
     "401878982": {
       "event_id": "401878982",
       "home": "Antwerp",
@@ -1251,54 +1122,6 @@
       ],
       "date": "2026-09-20",
       "source": "bel.1"
-    },
-    "401881784": {
-      "event_id": "401881784",
-      "home": "Rapid Vienna",
-      "away": "WSG Swarovski Tirol",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.39,
-          "draw": 5.0,
-          "away": 7.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.0,
-          "under": 1.77,
-          "updated_at": "2026-09-18T18:55:09Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "aut.1"
-    },
-    "401882862": {
-      "event_id": "401882862",
-      "home": "Espanyol",
-      "away": "Elche",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.8,
-          "draw": 3.7,
-          "away": 4.6,
-          "over_25": 1.74,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.1,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "esp.1"
     },
     "401880247": {
       "event_id": "401880247",
@@ -1683,54 +1506,6 @@
       ],
       "date": "2026-09-20",
       "source": "bel.1"
-    },
-    "401888290": {
-      "event_id": "401888290",
-      "home": "Kasimpasa",
-      "away": "Konyaspor",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.45,
-          "draw": 3.1,
-          "away": 3.05,
-          "over_25": 2.15,
-          "under_25": 1.65,
-          "totals_line": 2.5,
-          "over": 2.15,
-          "under": 1.65,
-          "updated_at": "2026-09-18T15:16:53Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "tur.1"
-    },
-    "401875599": {
-      "event_id": "401875599",
-      "home": "FC Groningen",
-      "away": "PEC Zwolle",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.57,
-          "draw": 4.3,
-          "away": 5.25,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.91,
-          "under": 1.8,
-          "updated_at": "2026-09-18T18:55:09Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "ned.1"
     },
     "401882860": {
       "event_id": "401882860",
@@ -2596,30 +2371,6 @@
       "date": "2026-09-19",
       "source": "ned.1"
     },
-    "401880255": {
-      "event_id": "401880255",
-      "home": "Bristol City",
-      "away": "Watford",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.74,
-          "draw": 4.0,
-          "away": 4.5,
-          "over_25": 1.71,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.71,
-          "under": 2.1,
-          "updated_at": "2026-09-18T20:03:59Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "eng.2"
-    },
     "401880251": {
       "event_id": "401880251",
       "home": "Millwall",
@@ -2787,30 +2538,6 @@
       ],
       "date": "2026-09-19",
       "source": "sco.1"
-    },
-    "401913076": {
-      "event_id": "401913076",
-      "home": "Real Sport Clube",
-      "away": "Académica de Coimbra",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 7.0,
-          "draw": 4.7,
-          "away": 1.38,
-          "over_25": 1.65,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.65,
-          "under": 2.1,
-          "updated_at": "2026-09-18T18:55:09Z"
-        }
-      ],
-      "date": "2026-09-18",
-      "source": "por.taca.portugal"
     },
     "401913663": {
       "event_id": "401913663",
@@ -3286,7 +3013,7 @@
           "totals_line": 2.5,
           "over": 1.56,
           "under": 2.3,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-25",
@@ -3350,15 +3077,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.8,
-          "draw": 3.7,
+          "home": 1.83,
+          "draw": 3.65,
           "away": 4.2,
-          "over_25": 2.05,
-          "under_25": 1.71,
+          "over_25": 2.1,
+          "under_25": 1.69,
           "totals_line": 2.5,
-          "over": 2.05,
-          "under": 1.71,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-24",
@@ -3374,15 +3101,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.3,
-          "draw": 3.25,
-          "away": 3.1,
+          "home": 2.4,
+          "draw": 3.2,
+          "away": 3.05,
           "over_25": 2.15,
-          "under_25": 1.67,
+          "under_25": 1.65,
           "totals_line": 2.5,
           "over": 2.15,
-          "under": 1.67,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "under": 1.65,
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-24",
@@ -3398,15 +3125,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.01,
-          "draw": 20.0,
-          "away": 76.0,
+          "home": 1.04,
+          "draw": 17.0,
+          "away": 26.0,
           "over_25": null,
           "under_25": null,
           "totals_line": 4.5,
           "over": 1.91,
           "under": 1.83,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-24",
@@ -3430,7 +3157,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 1.95,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-26",
@@ -3454,7 +3181,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-26",
@@ -3470,15 +3197,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.45,
-          "draw": 3.2,
+          "home": 2.5,
+          "draw": 3.25,
           "away": 2.75,
-          "over_25": 1.95,
+          "over_25": 2.0,
           "under_25": 1.71,
           "totals_line": 2.5,
-          "over": 1.95,
+          "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-27",
@@ -3494,15 +3221,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.25,
-          "draw": 3.45,
-          "away": 3.1,
-          "over_25": 1.8,
-          "under_25": 1.95,
+          "home": 2.2,
+          "draw": 3.65,
+          "away": 3.05,
+          "over_25": 1.67,
+          "under_25": 2.15,
           "totals_line": 2.5,
-          "over": 1.8,
-          "under": 1.95,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-24",
@@ -3526,7 +3253,7 @@
           "totals_line": 2.5,
           "over": 2.4,
           "under": 1.54,
-          "updated_at": "2026-09-23T23:53:20Z"
+          "updated_at": "2026-09-24T01:48:43Z"
         }
       ],
       "date": "2026-09-24",
