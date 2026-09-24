@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-24T18:33:45Z",
+  "last_updated": "2026-09-24T20:51:51Z",
   "last_daily_scan": "2026-09-24",
   "current_phase": "Copa del Rey — Anaitasuna vs CD Tedeón",
   "matches_confirmed": 130,
@@ -869,19 +869,19 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
       "id": "401924592",
       "date": "2026-09-25",
       "time": "09:00",
-      "home": "OAKLEIGH CANNONS FC",
+      "home": "Oakleigh Cannons FC",
       "away": "Melbourne City FC",
       "home_team_id": "133961",
       "away_team_id": "11143",
@@ -1145,7 +1145,7 @@
       "id": "401923591",
       "date": "2026-09-26",
       "time": "12:30",
-      "home": "Dalin My&#347;lenice",
+      "home": "Dalin Myslenice",
       "away": "Wisla Krakow",
       "home_team_id": "133899",
       "away_team_id": "488",
@@ -1233,7 +1233,7 @@
       "id": "401924628",
       "date": "2026-09-26",
       "time": "14:00",
-      "home": "KF KAMJANI",
+      "home": "KF Kamjani",
       "away": "KF Shkëndija",
       "home_team_id": "133958",
       "away_team_id": "8151",
