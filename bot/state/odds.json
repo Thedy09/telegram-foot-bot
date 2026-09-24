@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-09-24T03:24:56Z",
+  "updated_at": "2026-09-24T08:40:29Z",
   "sources": [
     "espn",
     "odds_api"
@@ -3007,13 +3007,13 @@
           "partner": false,
           "home": 8.0,
           "draw": 4.9,
-          "away": 1.34,
+          "away": 1.36,
           "over_25": 1.56,
           "under_25": 2.3,
           "totals_line": 2.5,
           "over": 1.56,
           "under": 2.3,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-25",
@@ -3077,15 +3077,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.91,
-          "draw": 3.7,
-          "away": 3.75,
-          "over_25": 2.05,
-          "under_25": 1.71,
+          "home": 1.74,
+          "draw": 3.85,
+          "away": 4.5,
+          "over_25": 1.87,
+          "under_25": 1.87,
           "totals_line": 2.5,
-          "over": 2.05,
-          "under": 1.71,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "over": 1.87,
+          "under": 1.87,
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-24",
@@ -3101,15 +3101,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.4,
-          "draw": 3.2,
-          "away": 3.05,
-          "over_25": 2.1,
-          "under_25": 1.69,
+          "home": 2.2,
+          "draw": 3.35,
+          "away": 3.25,
+          "over_25": 2.05,
+          "under_25": 1.71,
           "totals_line": 2.5,
-          "over": 2.1,
-          "under": 1.69,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "over": 2.05,
+          "under": 1.71,
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-24",
@@ -3125,15 +3125,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.04,
-          "draw": 17.0,
-          "away": 26.0,
+          "home": null,
+          "draw": 23.0,
+          "away": 81.0,
           "over_25": null,
           "under_25": null,
           "totals_line": 4.5,
-          "over": 1.91,
-          "under": 1.83,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-24",
@@ -3157,7 +3157,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 1.95,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-26",
@@ -3181,7 +3181,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-26",
@@ -3205,7 +3205,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-27",
@@ -3246,18 +3246,42 @@
           "provider": "DraftKings",
           "partner": false,
           "home": 3.0,
-          "draw": 3.15,
-          "away": 2.45,
-          "over_25": 2.4,
-          "under_25": 1.54,
+          "draw": 2.85,
+          "away": 2.65,
+          "over_25": 2.45,
+          "under_25": 1.51,
           "totals_line": 2.5,
-          "over": 2.4,
-          "under": 1.54,
-          "updated_at": "2026-09-24T03:24:56Z"
+          "over": 2.45,
+          "under": 1.51,
+          "updated_at": "2026-09-24T08:40:29Z"
         }
       ],
       "date": "2026-09-24",
       "source": "fifa.friendly"
+    },
+    "401923767": {
+      "event_id": "401923767",
+      "home": "RW Oberhausen",
+      "away": "Schalke 04",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 7.0,
+          "draw": 6.0,
+          "away": 1.27,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.67,
+          "under": 2.0,
+          "updated_at": "2026-09-24T08:40:29Z"
+        }
+      ],
+      "date": "2026-09-24",
+      "source": "club.friendly"
     }
   }
 }
