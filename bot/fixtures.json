@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-24T09:41:46Z",
+  "last_updated": "2026-09-24T10:35:51Z",
   "last_daily_scan": "2026-09-24",
   "current_phase": "Copa del Rey — Anaitasuna vs CD Tedeón",
-  "matches_confirmed": 118,
-  "matches_today": 14,
+  "matches_confirmed": 119,
+  "matches_today": 15,
   "window_start": "2026-09-22",
   "window_end": "2026-10-08",
   "sources": [
@@ -671,12 +671,12 @@
       "venue": "Chongqing / Tongliang Long Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "In Progress"
+        "detail": "Halftime"
       }
     },
     {
@@ -693,12 +693,12 @@
       "venue": "Rifu / Miyagi Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -715,6 +715,28 @@
       "venue": "Suwon / Suwon World Cup Stadium",
       "tbd": false,
       "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924604",
+      "date": "2026-09-24",
+      "time": "11:00",
+      "home": "SV Waldhof Mannheim",
+      "away": "SV Elversberg",
+      "home_team_id": "6610",
+      "away_team_id": "10388",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6610.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
