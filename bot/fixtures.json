@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-25T10:39:11Z",
+  "last_updated": "2026-09-25T15:27:13Z",
   "last_daily_scan": "2026-09-25",
   "current_phase": "Copa del Rey — Anaitasuna vs CD Tedeón",
-  "matches_confirmed": 131,
+  "matches_confirmed": 133,
   "matches_today": 6,
   "window_start": "2026-09-23",
   "window_end": "2026-10-09",
@@ -518,11 +518,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -539,12 +539,12 @@
       "venue": "Townsville / Queensland Country Bank Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -561,12 +561,12 @@
       "venue": "Zürich / Sportanlage Heerenschürli",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -583,12 +583,12 @@
       "venue": "Bangalore / Sree Kanteerava Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -691,6 +691,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132691.png",
       "stage": "Match amical clubs",
       "venue": "Sfantu Gheorghe / Arena Sepsi OSK",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401925206",
+      "date": "2026-09-26",
+      "time": "09:00",
+      "home": "FC Farul Constanta",
+      "away": "SC POPEȘTI-LEORDENI",
+      "home_team_id": "6731",
+      "away_team_id": "132545",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6731.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132545.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1483,6 +1505,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3345.png",
       "stage": "Match amical clubs",
       "venue": "Stadio Mirko Fersini",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401925173",
+      "date": "2026-09-27",
+      "time": "13:00",
+      "home": "Ludogorets Razgrad",
+      "away": "SCM RÂMNICU VÂLCEA",
+      "home_team_id": "13018",
+      "away_team_id": "132546",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13018.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132546.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
