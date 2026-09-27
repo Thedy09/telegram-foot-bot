@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-27T12:18:38Z",
+  "last_updated": "2026-09-27T15:53:16Z",
   "last_daily_scan": "2026-09-27",
   "current_phase": "Copa del Rey — Auriense Cented Academy vs CD San José",
   "matches_confirmed": 231,
@@ -803,12 +803,12 @@
       "venue": "Bagno a Ripoli / Stadio Curva Fiesole - Viola Park",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 9,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -825,12 +825,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -847,12 +847,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -870,11 +870,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -892,11 +892,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -913,12 +913,12 @@
       "venue": "Moscow / Stadion Oktyabr",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -938,9 +938,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -957,12 +957,12 @@
       "venue": "Formello / Stadio Mirko Fersini",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -979,12 +979,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1001,12 +1001,12 @@
       "venue": "Belgrade / Sportski Centar Partizan-Teleoptik",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1024,11 +1024,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1036,7 +1036,7 @@
       "date": "2026-09-27",
       "time": "13:00",
       "home": "Zimbru Chisinau",
-      "away": "FK BUKOVYNA CHERNIVTSI",
+      "away": "FK Bukovyna Chernivtsi",
       "home_team_id": "540",
       "away_team_id": "132796",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/540.png",
@@ -2648,7 +2648,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133833.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133831.png",
       "stage": "Copa del Rey",
-      "venue": "Lieu à confirmer",
+      "venue": "Santa Cruz de Tenerife / Estadio de Tasagaya",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
