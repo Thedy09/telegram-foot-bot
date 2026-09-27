@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-27T02:03:01Z",
+  "last_updated": "2026-09-27T06:17:50Z",
   "last_daily_scan": "2026-09-27",
   "current_phase": "Copa del Rey — Auriense Cented Academy vs CD San José",
-  "matches_confirmed": 228,
-  "matches_today": 26,
+  "matches_confirmed": 229,
+  "matches_today": 27,
   "window_start": "2026-09-25",
   "window_end": "2026-10-11",
   "sources": [
@@ -671,12 +671,12 @@
       "venue": "Baltimore, Maryland / M&T Bank Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -999,6 +999,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21927.png",
       "stage": "Match amical clubs",
       "venue": "Belgrade / Sportski Centar Partizan-Teleoptik",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401925540",
+      "date": "2026-09-27",
+      "time": "13:00",
+      "home": "Zimbru Chisinau",
+      "away": "FK BUKOVYNA CHERNIVTSI",
+      "home_team_id": "540",
+      "away_team_id": "132796",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/540.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132796.png",
+      "stage": "Match amical clubs",
+      "venue": "Chisinau / Baza Zimbru 2",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
