@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-27T17:09:56Z",
+  "last_updated": "2026-09-27T20:19:28Z",
   "last_daily_scan": "2026-09-27",
   "current_phase": "Copa del Rey — Auriense Cented Academy vs CD San José",
   "matches_confirmed": 231,
@@ -1111,12 +1111,12 @@
       "venue": "Larnaca / Athlitiko Kentro Akadimion AEK Larnakas",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1133,12 +1133,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1155,12 +1155,12 @@
       "venue": "Maracena / Ciudad Deportiva de Maracena",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1177,12 +1177,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1199,12 +1199,12 @@
       "venue": "Attard / Ta' Qali National Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1221,12 +1221,12 @@
       "venue": "Amman / King Abdullah II Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1243,12 +1243,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2670,7 +2670,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18334.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133840.png",
       "stage": "Copa del Rey",
-      "venue": "Municipal Sagnier",
+      "venue": "El Prat De Llobregat / Municipal Sagnier",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -2736,7 +2736,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133843.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133841.png",
       "stage": "Copa del Rey",
-      "venue": "Manuel Delgado Meco",
+      "venue": "Ciudad Real / Manuel Delgado Meco",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
