@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-29T17:05:56Z",
+  "last_updated": "2026-09-29T20:08:07Z",
   "last_daily_scan": "2026-09-29",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
   "matches_confirmed": 274,
-  "matches_today": 5,
+  "matches_today": 4,
   "window_start": "2026-09-27",
   "window_end": "2026-10-13",
   "sources": [
@@ -410,9 +410,9 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -429,34 +429,12 @@
       "venue": "Berlin / Ernst-Reuter-Sportfeld",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401905964",
-      "date": "2026-09-29",
-      "time": "17:30",
-      "home": "San Antonio FC",
-      "away": "SV Darmstadt 98",
-      "home_team_id": "18265",
-      "away_team_id": "3812",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18265.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png",
-      "stage": "Match amical clubs",
-      "venue": "San Antonio, Texas / Toyota Field",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -473,6 +451,28 @@
       "venue": "St. Louis, Missouri / Energizer Park",
       "tbd": false,
       "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401905964",
+      "date": "2026-09-30",
+      "time": "00:30",
+      "home": "San Antonio FC",
+      "away": "SV Darmstadt 98",
+      "home_team_id": "18265",
+      "away_team_id": "3812",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18265.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3812.png",
+      "stage": "Match amical clubs",
+      "venue": "San Antonio, Texas / Toyota Field",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
