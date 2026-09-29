@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-29T15:23:58Z",
+  "last_updated": "2026-09-29T17:05:56Z",
   "last_daily_scan": "2026-09-29",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
   "matches_confirmed": 274,
@@ -407,12 +407,12 @@
       "venue": "Kazan / Kazan Arena",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -4314,7 +4314,7 @@
       "date": "2026-10-10",
       "time": "16:30",
       "home": "AEK Athens",
-      "away": "OFI CRETE",
+      "away": "OFI Crete",
       "home_team_id": "887",
       "away_team_id": "1010",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
