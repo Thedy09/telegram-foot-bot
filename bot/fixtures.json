@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-29T11:40:05Z",
+  "last_updated": "2026-09-29T15:23:58Z",
   "last_daily_scan": "2026-09-29",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
-  "matches_confirmed": 271,
+  "matches_confirmed": 274,
   "matches_today": 5,
   "window_start": "2026-09-27",
   "window_end": "2026-10-13",
@@ -364,11 +364,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 2,
-      "score_away": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -385,12 +385,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1340,6 +1340,28 @@
       }
     },
     {
+      "id": "401926848",
+      "date": "2026-10-02",
+      "time": "10:00",
+      "home": "Wieczysta Kraków",
+      "away": "MKS PUSZCZA NIEPOŁOMICE",
+      "home_team_id": "131863",
+      "away_team_id": "132501",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131863.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132501.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401923531",
       "date": "2026-10-02",
       "time": "10:00",
@@ -1353,6 +1375,28 @@
       "venue": "Plock / Orlen Stadion",
       "tbd": false,
       "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401918509",
+      "date": "2026-10-02",
+      "time": "11:00",
+      "home": "RD Congo",
+      "away": "Uganda",
+      "home_team_id": "2850",
+      "away_team_id": "4211",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rdc.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png",
+      "stage": "Match amical",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "fifa.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -1648,6 +1692,28 @@
       }
     },
     {
+      "id": "401926845",
+      "date": "2026-10-02",
+      "time": "13:00",
+      "home": "FK Rabotnicki",
+      "away": "Tikvesh",
+      "home_team_id": "5238",
+      "away_team_id": "22289",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5238.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22289.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401924547",
       "date": "2026-10-02",
       "time": "13:00",
@@ -1890,6 +1956,28 @@
       }
     },
     {
+      "id": "401926844",
+      "date": "2026-10-02",
+      "time": "15:00",
+      "home": "Zrinjski Mostar",
+      "away": "NK JADRAN LUKA PLOČE",
+      "home_team_id": "5239",
+      "away_team_id": "133168",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5239.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133168.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401923756",
       "date": "2026-10-02",
       "time": "15:30",
@@ -2057,28 +2145,6 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401918509",
-      "date": "2026-10-02",
-      "time": "18:00",
-      "home": "RD Congo",
-      "away": "Uganda",
-      "home_team_id": "2850",
-      "away_team_id": "4211",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rdc.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png",
-      "stage": "Match amical",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "fifa.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
