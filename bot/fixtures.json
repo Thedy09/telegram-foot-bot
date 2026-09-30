@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-09-30T17:05:19Z",
+  "last_updated": "2026-09-30T21:13:37Z",
   "last_daily_scan": "2026-09-30",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
   "matches_confirmed": 359,
@@ -297,12 +297,12 @@
       "venue": "Vicenza / Romeo Menti di Vicenza",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -341,12 +341,12 @@
       "venue": "Kaunas / S. Darius and S. Gireno Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -363,12 +363,12 @@
       "venue": "Graz / Sportzentrum Kalsdorf",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -385,12 +385,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -429,12 +429,12 @@
       "venue": "Seuzach / Sportanlage Rolli",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -904,7 +904,7 @@
       "date": "2026-10-02",
       "time": "09:00",
       "home": "Aluminij",
-      "away": "NK VARAZDIN",
+      "away": "NK Varazdin",
       "home_team_id": "131800",
       "away_team_id": "133685",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131800.png",
@@ -948,7 +948,7 @@
       "date": "2026-10-02",
       "time": "09:00",
       "home": "FC Zlín",
-      "away": "SK PROSTĚJOV",
+      "away": "SK Prostejov",
       "home_team_id": "18835",
       "away_team_id": "132473",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18835.png",
@@ -1013,7 +1013,7 @@
       "id": "401926877",
       "date": "2026-10-02",
       "time": "09:00",
-      "home": "KFC KAMARNO",
+      "home": "KFC Kamarno",
       "away": "Ajka",
       "home_team_id": "132364",
       "away_team_id": "133775",
@@ -1344,7 +1344,7 @@
       "date": "2026-10-02",
       "time": "10:00",
       "home": "Wieczysta Kraków",
-      "away": "MKS PUSZCZA NIEPOŁOMICE",
+      "away": "MKS Puszcza Niepoaomice",
       "home_team_id": "131863",
       "away_team_id": "132501",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131863.png",
@@ -1586,11 +1586,11 @@
       "date": "2026-10-02",
       "time": "11:35",
       "home": "China",
-      "away": "Turkmenistan",
+      "away": "Palestine",
       "home_team_id": "658",
-      "away_team_id": "7507",
+      "away_team_id": "6167",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/tkm.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/pal.png",
       "stage": "Match amical",
       "venue": "Chongqing / Chongqing Longxing Football Stadium",
       "tbd": false,
@@ -1762,7 +1762,7 @@
       "date": "2026-10-02",
       "time": "13:00",
       "home": "Botev Plovdiv",
-      "away": "PFK SEPTEMVRI SOFIA",
+      "away": "PFK Septemvri Sofia",
       "home_team_id": "7293",
       "away_team_id": "133267",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7293.png",
@@ -1828,7 +1828,7 @@
       "date": "2026-10-02",
       "time": "13:00",
       "home": "Partizani Tirana",
-      "away": "KF DRENICA",
+      "away": "KF Drenica",
       "home_team_id": "2551",
       "away_team_id": "132141",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2551.png",
@@ -2070,7 +2070,7 @@
       "date": "2026-10-02",
       "time": "14:30",
       "home": "Zrinjski Mostar",
-      "away": "NK JADRAN LUKA PLOČE",
+      "away": "NK Jadran Luka Polc\fe",
       "home_team_id": "5239",
       "away_team_id": "133168",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5239.png",
@@ -2598,7 +2598,7 @@
       "date": "2026-10-03",
       "time": "09:00",
       "home": "Zaglebie Lubin",
-      "away": "MIEDZ LEGNICA",
+      "away": "Miedz Legnica",
       "home_team_id": "4100",
       "away_team_id": "132329",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4100.png",
@@ -2641,7 +2641,7 @@
       "id": "401926849",
       "date": "2026-10-03",
       "time": "10:00",
-      "home": "CHROBRY GLOGOW",
+      "home": "Chrobry Glogow",
       "away": "Warta Poznan",
       "home_team_id": "132328",
       "away_team_id": "133829",
@@ -4445,7 +4445,7 @@
       "id": "401924626",
       "date": "2026-10-03",
       "time": "18:00",
-      "home": "PFK LUDOGORETS 1945 RAZGRAD II",
+      "home": "PFK Ludogorets 1945 Razgrad II",
       "away": "Dunav Ruse",
       "home_team_id": "132550",
       "away_team_id": "18753",
