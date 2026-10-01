@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-01T06:54:32Z",
+  "last_updated": "2026-10-01T11:20:25Z",
   "last_daily_scan": "2026-10-01",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
-  "matches_confirmed": 404,
-  "matches_today": 16,
+  "matches_confirmed": 421,
+  "matches_today": 17,
   "window_start": "2026-09-29",
   "window_end": "2026-10-15",
   "sources": [
@@ -372,6 +372,28 @@
       }
     },
     {
+      "id": "401927913",
+      "date": "2026-10-01",
+      "time": "09:00",
+      "home": "Universitatea Cluj",
+      "away": "CS Gloria Bistrita",
+      "home_team_id": "8091",
+      "away_team_id": "132691",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8091.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132691.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401927446",
       "date": "2026-10-01",
       "time": "10:00",
@@ -406,6 +428,50 @@
       "stage": "Match amical clubs",
       "venue": "Eupen / Kehrwegstadion",
       "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401920509",
+      "date": "2026-10-01",
+      "time": "11:30",
+      "home": "VfB Stuttgart",
+      "away": "Würzburger Kickers",
+      "home_team_id": "134",
+      "away_team_id": "17491",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17491.png",
+      "stage": "Match amical clubs",
+      "venue": "Stuttgart / VfB-Clubzentrum Rasenplatz 1",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927899",
+      "date": "2026-10-01",
+      "time": "12:00",
+      "home": "CFR Cluj-Napoca",
+      "away": "TBD Away",
+      "home_team_id": "5260",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5260.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
       "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
@@ -558,29 +624,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/138.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7890.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401920509",
-      "date": "2026-10-01",
-      "time": "15:30",
-      "home": "VfB Stuttgart",
-      "away": "SpVgg Greuther Fürth",
-      "home_team_id": "134",
-      "away_team_id": "3070",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3070.png",
-      "stage": "Match amical clubs",
-      "venue": "Aspach / WIRmachenDRUCK Arena",
+      "venue": "Wolfsburg / Trainingsgelände am VfL-Center",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1516,6 +1560,28 @@
       }
     },
     {
+      "id": "401927911",
+      "date": "2026-10-02",
+      "time": "12:00",
+      "home": "Anderlecht",
+      "away": "Stade de Reims",
+      "home_team_id": "441",
+      "away_team_id": "3243",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401927427",
       "date": "2026-10-02",
       "time": "12:00",
@@ -1582,6 +1648,28 @@
       }
     },
     {
+      "id": "401927908",
+      "date": "2026-10-02",
+      "time": "12:00",
+      "home": "Shakhtar Donetsk",
+      "away": "Kryvbas KR",
+      "home_team_id": "493",
+      "away_team_id": "22332",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22332.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401925205",
       "date": "2026-10-02",
       "time": "12:00",
@@ -1593,6 +1681,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2491.png",
       "stage": "Match amical clubs",
       "venue": "Olomouc / Andruv Stadion",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927897",
+      "date": "2026-10-02",
+      "time": "12:00",
+      "home": "Sochaux",
+      "away": "Neuchatel Xamax",
+      "home_team_id": "272",
+      "away_team_id": "7698",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7698.png",
+      "stage": "Match amical clubs",
+      "venue": "Montbéliard / Stade Bonal",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -2022,28 +2132,6 @@
       }
     },
     {
-      "id": "401924623",
-      "date": "2026-10-02",
-      "time": "15:00",
-      "home": "Ermis Aradippou",
-      "away": "Nea Salamis Famagusta",
-      "home_team_id": "133957",
-      "away_team_id": "132990",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133957.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132990.png",
-      "stage": "Match amical clubs",
-      "venue": "Aradippou / Dimotiko Stadio Aradippou",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401923756",
       "date": "2026-10-02",
       "time": "15:30",
@@ -2055,6 +2143,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21950.png",
       "stage": "Match amical clubs",
       "venue": "Steiermark / Kulmlandstadion SV Pischelsdorf",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927898",
+      "date": "2026-10-02",
+      "time": "16:00",
+      "home": "Dijon FCO",
+      "away": "Troyes",
+      "home_team_id": "3170",
+      "away_team_id": "170",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3170.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
+      "stage": "Match amical clubs",
+      "venue": "Dijon / Stade Gaston-Gérard",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -2264,6 +2374,28 @@
       }
     },
     {
+      "id": "401927900",
+      "date": "2026-10-02",
+      "time": "18:00",
+      "home": "FC Koper",
+      "away": "HNK ORIJENT",
+      "home_team_id": "3364",
+      "away_team_id": "132732",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132732.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401922019",
       "date": "2026-10-02",
       "time": "18:00",
@@ -2310,7 +2442,7 @@
     {
       "id": "401927429",
       "date": "2026-10-02",
-      "time": "19:30",
+      "time": "18:30",
       "home": "Sevilla",
       "away": "Aston Villa",
       "home_team_id": "243",
@@ -2462,6 +2594,28 @@
       }
     },
     {
+      "id": "401927912",
+      "date": "2026-10-03",
+      "time": "08:30",
+      "home": "Otelul Galati",
+      "away": "Bacau",
+      "home_team_id": "2942",
+      "away_team_id": "133734",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2942.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133734.png",
+      "stage": "Match amical clubs",
+      "venue": "Galati / Stadionul Otelul",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401926288",
       "date": "2026-10-03",
       "time": "08:30",
@@ -2581,6 +2735,50 @@
       "away_team_id": "133829",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132328.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133829.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927910",
+      "date": "2026-10-03",
+      "time": "10:00",
+      "home": "FK Bukovyna Chernivtsi",
+      "away": "EPITSENTR KAMIANETS-PODILSKYI",
+      "home_team_id": "132796",
+      "away_team_id": "132717",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132796.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132717.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927917",
+      "date": "2026-10-03",
+      "time": "10:00",
+      "home": "MKS Korona Kielce",
+      "away": "Legia Warsaw",
+      "home_team_id": "133505",
+      "away_team_id": "555",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133505.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/555.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -3308,7 +3506,29 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133824.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/557.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "St. Gallen / Paul-Grüninger-Stadion",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927907",
+      "date": "2026-10-03",
+      "time": "13:00",
+      "home": "Torpedo Zhodino",
+      "away": "FK Torpedo Moscow",
+      "home_team_id": "8142",
+      "away_team_id": "608",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8142.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/608.png",
+      "stage": "Match amical clubs",
+      "venue": "Zhodino / Stadyen Tarpeda",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -4112,6 +4332,28 @@
       }
     },
     {
+      "id": "401924623",
+      "date": "2026-10-03",
+      "time": "15:00",
+      "home": "Ermis Aradippou",
+      "away": "Nea Salamis Famagusta",
+      "home_team_id": "133957",
+      "away_team_id": "132990",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133957.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132990.png",
+      "stage": "Match amical clubs",
+      "venue": "Aradippou / Dimotiko Stadio Aradippou",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401922350",
       "date": "2026-10-03",
       "time": "15:00",
@@ -4222,6 +4464,28 @@
       }
     },
     {
+      "id": "401927895",
+      "date": "2026-10-03",
+      "time": "16:00",
+      "home": "AEK Larnaca",
+      "away": "Apollon Limassol",
+      "home_team_id": "4039",
+      "away_team_id": "525",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4039.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/525.png",
+      "stage": "Match amical clubs",
+      "venue": "Larnaca / AEK Arena",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401924647",
       "date": "2026-10-03",
       "time": "16:00",
@@ -4255,6 +4519,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
       "stage": "Match amical clubs",
       "venue": "Baku / Tofiq Bahramov Republican Stadium",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927902",
+      "date": "2026-10-03",
+      "time": "17:00",
+      "home": "Arka Gdynia",
+      "away": "IFK Göteborg",
+      "home_team_id": "5890",
+      "away_team_id": "2556",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5890.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2556.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -4319,6 +4605,28 @@
       "away_team_id": "22473",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18003.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22473.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927914",
+      "date": "2026-10-03",
+      "time": "18:00",
+      "home": "FC Koper",
+      "away": "Vicenza",
+      "home_team_id": "3364",
+      "away_team_id": "120",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3364.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/120.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -4530,6 +4838,28 @@
       }
     },
     {
+      "id": "401927901",
+      "date": "2026-10-04",
+      "time": "08:00",
+      "home": "CSU Craiova",
+      "away": "CSM Slatina",
+      "home_team_id": "8089",
+      "away_team_id": "132692",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132692.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401918759",
       "date": "2026-10-04",
       "time": "10:00",
@@ -4543,6 +4873,28 @@
       "venue": "Melilla / La Espiguera",
       "tbd": false,
       "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927909",
+      "date": "2026-10-04",
+      "time": "10:00",
+      "home": "FC Kolos Kovalivka",
+      "away": "FC Zorya Luhansk",
+      "home_team_id": "20742",
+      "away_team_id": "17520",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20742.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17520.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -4750,6 +5102,28 @@
       }
     },
     {
+      "id": "401927916",
+      "date": "2026-10-04",
+      "time": "14:00",
+      "home": "Enosis Neon Paralimni",
+      "away": "Anorthosis",
+      "home_team_id": "131461",
+      "away_team_id": "2550",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131461.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2550.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401925172",
       "date": "2026-10-04",
       "time": "14:00",
@@ -4838,19 +5212,19 @@
       }
     },
     {
-      "id": "401922273",
+      "id": "401927915",
       "date": "2026-10-04",
       "time": "16:00",
-      "home": "Maroc",
-      "away": "Mali",
-      "home_team_id": "2869",
-      "away_team_id": "2849",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mar.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mli.png",
-      "stage": "Match amical",
-      "venue": "Tanger / Ibn Batouta Stadium",
+      "home": "Zenit St Petersburg",
+      "away": "BATE Borisov",
+      "home_team_id": "2533",
+      "away_team_id": "497",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2533.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/497.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
-      "source": "fifa.friendly",
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -4871,6 +5245,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rsa.png",
       "stage": "Match amical",
       "venue": "Cairo / Cairo International Stadium",
+      "tbd": false,
+      "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401922273",
+      "date": "2026-10-04",
+      "time": "18:00",
+      "home": "Maroc",
+      "away": "Ghana",
+      "home_team_id": "2869",
+      "away_team_id": "4469",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mar.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/gha.png",
+      "stage": "Match amical",
+      "venue": "Tanger / Ibn Batouta Stadium",
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
