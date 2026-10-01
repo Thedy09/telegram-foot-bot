@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-01T14:15:30Z",
+  "last_updated": "2026-10-01T17:34:19Z",
   "last_daily_scan": "2026-10-01",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
-  "matches_confirmed": 422,
-  "matches_today": 18,
+  "matches_confirmed": 425,
+  "matches_today": 20,
   "window_start": "2026-09-29",
   "window_end": "2026-10-15",
   "sources": [
@@ -416,6 +416,28 @@
       }
     },
     {
+      "id": "401927919",
+      "date": "2026-10-01",
+      "time": "11:00",
+      "home": "Ararat Yerevan",
+      "away": "FC Andranik",
+      "home_team_id": "534",
+      "away_team_id": "132702",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/534.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132702.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 2,
+      "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
       "id": "401924584",
       "date": "2026-10-01",
       "time": "11:30",
@@ -441,22 +463,22 @@
       "id": "401920509",
       "date": "2026-10-01",
       "time": "11:30",
-      "home": "VfB Stuttgart",
+      "home": "VfB Stuttgart II",
       "away": "Würzburger Kickers",
-      "home_team_id": "134",
+      "home_team_id": "134001",
       "away_team_id": "17491",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134001.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17491.png",
       "stage": "Match amical clubs",
       "venue": "Stuttgart / VfB-Clubzentrum Rasenplatz 1",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -464,7 +486,7 @@
       "date": "2026-10-01",
       "time": "12:00",
       "home": "CFR Cluj-Napoca",
-      "away": "CSM OLIMPIA SATU MARE",
+      "away": "CSM Olimpia Satu Mare",
       "home_team_id": "5260",
       "away_team_id": "134000",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5260.png",
@@ -473,12 +495,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -517,12 +539,12 @@
       "venue": "Altach / Cashpoint-Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -539,12 +561,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -561,12 +583,12 @@
       "venue": "Vicenza / Romeo Menti di Vicenza",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -584,11 +606,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -605,12 +627,12 @@
       "venue": "Tashkent / Pakhtakor Markaziy Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -627,12 +649,34 @@
       "venue": "Wolfsburg / Trainingsgelände am VfL-Center",
       "tbd": false,
       "source": "club.friendly",
+      "score_home": 4,
+      "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401927903",
+      "date": "2026-10-01",
+      "time": "15:30",
+      "home": "VfB Stuttgart",
+      "away": "SpVgg Greuther Fürth",
+      "home_team_id": "134",
+      "away_team_id": "3070",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3070.png",
+      "stage": "Match amical clubs",
+      "venue": "Stuttgart / MHPArena",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -652,9 +696,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2537,6 +2581,28 @@
       "away_team_id": "22473",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18003.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22473.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927918",
+      "date": "2026-10-03",
+      "time": "07:00",
+      "home": "Ararat Yerevan",
+      "away": "ARARAT-ARMENIA",
+      "home_team_id": "534",
+      "away_team_id": "20024",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/534.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -8226,28 +8292,6 @@
       }
     },
     {
-      "id": "401924423",
-      "date": "2026-10-14",
-      "time": "14:00",
-      "home": "União Santarém",
-      "away": "Gil Vicente",
-      "home_team_id": "22399",
-      "away_team_id": "3699",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22399.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
-      "stage": "Taça de Portugal",
-      "venue": "Santarem / Campo Chã das Padeiras",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401915416",
       "date": "2026-10-14",
       "time": "16:45",
@@ -8283,6 +8327,28 @@
       "venue": "Linz / Raiffeisen Arena (Linz)",
       "tbd": false,
       "source": "uefa.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924423",
+      "date": "2026-10-14",
+      "time": "18:00",
+      "home": "União Santarém",
+      "away": "Gil Vicente",
+      "home_team_id": "22399",
+      "away_team_id": "3699",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22399.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+      "stage": "Taça de Portugal",
+      "venue": "Santarem / Campo Chã das Padeiras",
+      "tbd": false,
+      "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
       "status": {
