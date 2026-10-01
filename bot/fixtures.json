@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-01T17:34:19Z",
+  "last_updated": "2026-10-01T19:42:55Z",
   "last_daily_scan": "2026-10-01",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
-  "matches_confirmed": 425,
+  "matches_confirmed": 426,
   "matches_today": 20,
   "window_start": "2026-09-29",
   "window_end": "2026-10-15",
@@ -671,7 +671,7 @@
       "venue": "Stuttgart / MHPArena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
         "state": "post",
@@ -694,11 +694,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -718,9 +718,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -757,6 +757,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
       "stage": "Match amical clubs",
       "venue": "Sevilla / Estadio La Cartuja",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927448",
+      "date": "2026-10-02",
+      "time": "08:00",
+      "home": "Concordia Chiajna",
+      "away": "FCSB",
+      "home_team_id": "9681",
+      "away_team_id": "484",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9681.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/484.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -2069,7 +2091,7 @@
       "id": "401926290",
       "date": "2026-10-02",
       "time": "14:30",
-      "home": "FC HERTHA WELS",
+      "home": "FC Hertha Wels",
       "away": "SV Austria Salzburg",
       "home_team_id": "132612",
       "away_team_id": "22322",
@@ -2603,28 +2625,6 @@
       "away_team_id": "20024",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/534.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401927448",
-      "date": "2026-10-03",
-      "time": "08:00",
-      "home": "Concordia Chiajna",
-      "away": "FCSB",
-      "home_team_id": "9681",
-      "away_team_id": "484",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9681.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/484.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -5199,6 +5199,28 @@
       "away_team_id": "7837",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13018.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7837.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927904",
+      "date": "2026-10-04",
+      "time": "15:00",
+      "home": "Gjilani",
+      "away": "KF Bashkimi 1947",
+      "home_team_id": "20709",
+      "away_team_id": "133968",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20709.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133968.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
