@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-01T02:38:55Z",
+  "last_updated": "2026-10-01T06:54:32Z",
   "last_daily_scan": "2026-10-01",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
   "matches_confirmed": 404,
@@ -297,12 +297,12 @@
       "venue": "Lima / Estadio Alejandro Villanueva",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -366,9 +366,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -427,6 +427,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18794.png",
       "stage": "Match amical clubs",
       "venue": "Regensburg / Sportpark am Kaulbachweg",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401927457",
+      "date": "2026-10-01",
+      "time": "12:30",
+      "home": "SC Rheindorf Altach",
+      "away": "FC Wil 1900",
+      "home_team_id": "4405",
+      "away_team_id": "2992",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4405.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2992.png",
+      "stage": "Match amical clubs",
+      "venue": "Altach / Cashpoint-Arena",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -636,28 +658,6 @@
       }
     },
     {
-      "id": "401927457",
-      "date": "2026-10-01",
-      "time": "18:00",
-      "home": "FC Wil 1900",
-      "away": "SC Rheindorf Altach",
-      "home_team_id": "2992",
-      "away_team_id": "4405",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2992.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4405.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401927453",
       "date": "2026-10-01",
       "time": "18:00",
@@ -669,6 +669,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
       "stage": "Match amical clubs",
       "venue": "Sevilla / Estadio La Cartuja",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924593",
+      "date": "2026-10-02",
+      "time": "08:00",
+      "home": "Lokomotiv Plovdiv",
+      "away": "Arda",
+      "home_team_id": "2952",
+      "away_team_id": "21003",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2952.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21003.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1371,6 +1393,28 @@
       "away_team_id": "129",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/129.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924523",
+      "date": "2026-10-02",
+      "time": "11:00",
+      "home": "HNK Gorica",
+      "away": "NK Bravo",
+      "home_team_id": "132405",
+      "away_team_id": "22288",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132405.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22288.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -2207,50 +2251,6 @@
       "away_team_id": "20032",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18066.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20032.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401924523",
-      "date": "2026-10-02",
-      "time": "18:00",
-      "home": "HNK Gorica",
-      "away": "NK Bravo",
-      "home_team_id": "132405",
-      "away_team_id": "22288",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132405.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22288.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401924593",
-      "date": "2026-10-02",
-      "time": "18:00",
-      "home": "Lokomotiv Plovdiv",
-      "away": "Arda",
-      "home_team_id": "2952",
-      "away_team_id": "21003",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2952.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21003.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
