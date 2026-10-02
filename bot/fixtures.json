@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-02T10:51:55Z",
+  "last_updated": "2026-10-02T11:26:24Z",
   "last_daily_scan": "2026-10-02",
   "current_phase": "Scottish Cup — Cumnock vs Auchinleck Talbot",
-  "matches_confirmed": 445,
-  "matches_today": 85,
+  "matches_confirmed": 453,
+  "matches_today": 90,
   "window_start": "2026-09-30",
   "window_end": "2026-10-16",
   "sources": [
@@ -542,9 +542,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -561,12 +561,12 @@
       "venue": "Maria Enzersdorf / DATENPOL ARENA",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -605,12 +605,12 @@
       "venue": "Spytihněv / Areál Rudolfa Kučery",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -627,12 +627,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -650,11 +650,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -671,12 +671,12 @@
       "venue": "Nitra / Futbalový štadión KFC Kalná nad Hronom",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -693,12 +693,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -715,12 +715,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -737,12 +737,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 5,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -759,12 +759,12 @@
       "venue": "South Tyrol / Campo Maso Ronco",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -784,9 +784,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -953,6 +953,28 @@
       "away_team_id": "513",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2530.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/513.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928149",
+      "date": "2026-10-02",
+      "time": "10:00",
+      "home": "HILLEROD FODBOLD",
+      "away": "Aberystwyth Town",
+      "home_team_id": "132160",
+      "away_team_id": "4201",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132160.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4201.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -1138,7 +1160,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -1158,9 +1180,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1219,6 +1241,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6937.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928134",
+      "date": "2026-10-02",
+      "time": "11:00",
+      "home": "Esbjerg FB",
+      "away": "Silkeborg IF",
+      "home_team_id": "12504",
+      "away_team_id": "607",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12504.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/607.png",
+      "stage": "Match amical clubs",
+      "venue": "Esbjerg / Blue Water Arena",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1378,9 +1422,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "post",
+        "state": "pre",
         "completed": false,
-        "detail": "Canceled"
+        "detail": "Scheduled"
       }
     },
     {
@@ -1670,6 +1714,28 @@
       }
     },
     {
+      "id": "401928133",
+      "date": "2026-10-02",
+      "time": "13:00",
+      "home": "FC SILON TÁBORSKO",
+      "away": "FC SELLIER & BELLOT VLAŠIM",
+      "home_team_id": "131849",
+      "away_team_id": "132496",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131849.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132496.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401926845",
       "date": "2026-10-02",
       "time": "13:00",
@@ -1780,6 +1846,28 @@
       }
     },
     {
+      "id": "401928136",
+      "date": "2026-10-02",
+      "time": "13:00",
+      "home": "Randers FC",
+      "away": "AaB",
+      "home_team_id": "3132",
+      "away_team_id": "2986",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3132.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2986.png",
+      "stage": "Match amical clubs",
+      "venue": "Randers / Cepheus Park Randers",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401923776",
       "date": "2026-10-02",
       "time": "13:00",
@@ -1802,28 +1890,6 @@
       }
     },
     {
-      "id": "401922648",
-      "date": "2026-10-02",
-      "time": "13:30",
-      "home": "Eintracht Frankfurt",
-      "away": "TSV Eintracht Braunschweig",
-      "home_team_id": "125",
-      "away_team_id": "3067",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png",
-      "stage": "Match amical clubs",
-      "venue": "Frankfurt / Deutsche Bank Park",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401923778",
       "date": "2026-10-02",
       "time": "13:30",
@@ -1835,6 +1901,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131868.png",
       "stage": "Match amical clubs",
       "venue": "Lavanttal / Gmoan-Stadion",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401922648",
+      "date": "2026-10-02",
+      "time": "14:00",
+      "home": "Eintracht Frankfurt",
+      "away": "TSV Eintracht Braunschweig",
+      "home_team_id": "125",
+      "away_team_id": "3067",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3067.png",
+      "stage": "Match amical clubs",
+      "venue": "Frankfurt / Deutsche Bank Park",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -2013,6 +2101,28 @@
       "venue": "Saint Pierre / Cote d'Or National Sports Complex",
       "tbd": false,
       "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928148",
+      "date": "2026-10-02",
+      "time": "15:30",
+      "home": "Brøndby IF",
+      "away": "IK Sirius",
+      "home_team_id": "575",
+      "away_team_id": "8547",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/575.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8547.png",
+      "stage": "Match amical clubs",
+      "venue": "Brøndby / Brondby Stadion",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -2528,6 +2638,28 @@
       }
     },
     {
+      "id": "401928132",
+      "date": "2026-10-03",
+      "time": "09:00",
+      "home": "Lokomotiv Sofia",
+      "away": "Radnicki 1923",
+      "home_team_id": "6175",
+      "away_team_id": "22295",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6175.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22295.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401927860",
       "date": "2026-10-03",
       "time": "09:00",
@@ -2638,6 +2770,28 @@
       }
     },
     {
+      "id": "401928135",
+      "date": "2026-10-03",
+      "time": "10:00",
+      "home": "Lyngby Boldklub",
+      "away": "Hvidovre IF",
+      "home_team_id": "7860",
+      "away_team_id": "21933",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7860.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21933.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401927917",
       "date": "2026-10-03",
       "time": "10:00",
@@ -2647,6 +2801,28 @@
       "away_team_id": "555",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133505.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/555.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928125",
+      "date": "2026-10-03",
+      "time": "10:00",
+      "home": "Orebro SK",
+      "away": "NORDIC UNITED FC",
+      "home_team_id": "7944",
+      "away_team_id": "132814",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7944.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132814.png",
       "stage": "Match amical clubs",
       "venue": "Lieu à confirmer",
       "tbd": false,
