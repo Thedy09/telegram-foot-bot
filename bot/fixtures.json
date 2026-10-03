@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-03T15:17:35Z",
+  "last_updated": "2026-10-03T18:48:12Z",
   "last_daily_scan": "2026-10-03",
   "current_phase": "CAF Champions League — Fomboni vs 15 de Agosto",
-  "matches_confirmed": 510,
-  "matches_today": 119,
+  "matches_confirmed": 512,
+  "matches_today": 121,
   "window_start": "2026-10-01",
   "window_end": "2026-10-17",
   "sources": [
@@ -2148,9 +2148,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2352,6 +2352,28 @@
       }
     },
     {
+      "id": "401928212",
+      "date": "2026-10-03",
+      "time": "09:00",
+      "home": "AS Monaco",
+      "away": "Pisa",
+      "home_team_id": "174",
+      "away_team_id": "3956",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3956.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 2,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
       "id": "401927454",
       "date": "2026-10-03",
       "time": "09:00",
@@ -2389,6 +2411,28 @@
       "source": "club.friendly",
       "score_home": 2,
       "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401928211",
+      "date": "2026-10-03",
+      "time": "09:00",
+      "home": "Paris FC",
+      "away": "Red Star FC 93",
+      "home_team_id": "6851",
+      "away_team_id": "11884",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11884.png",
+      "stage": "Match amical clubs",
+      "venue": "Paris / Centre d’entrainement Paris FC",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 1,
+      "score_away": 2,
       "status": {
         "state": "post",
         "completed": true,
@@ -2708,7 +2752,7 @@
       "date": "2026-10-03",
       "time": "11:00",
       "home": "Dynamo Makhachkala",
-      "away": "FC LENINGRADETS LENINGRAD OBLAST",
+      "away": "FC Leningradets Leningrad Oblast",
       "home_team_id": "22300",
       "away_team_id": "132528",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22300.png",
@@ -3201,12 +3245,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3223,12 +3267,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3289,12 +3333,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3311,12 +3355,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3355,12 +3399,12 @@
       "venue": "Formello / Centro Sportivo Lazio",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3399,12 +3443,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3443,12 +3487,12 @@
       "venue": "Trondheim / Lerkendal Stadion",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3490,9 +3534,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -3509,12 +3553,12 @@
       "venue": "St. Gallen / Paul-Grüninger-Stadion",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3531,12 +3575,12 @@
       "venue": "Rize / Estadio Caykur Didi",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3554,11 +3598,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3575,12 +3619,12 @@
       "venue": "Hamburg Norderstedt / Millerntor-Stadion",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3597,12 +3641,12 @@
       "venue": "Zhodino / Stadyen Tarpeda",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3620,11 +3664,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3642,11 +3686,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3663,12 +3707,12 @@
       "venue": "Bo'ness / Newtown Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -3685,12 +3729,12 @@
       "venue": "Kilmarnock / Chilton Flooring Arena",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3707,12 +3751,12 @@
       "venue": "Brechin / The Carnegie Fuels Stadium at Glebe Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -3729,12 +3773,12 @@
       "venue": "Motherwell / Alliance Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3752,11 +3796,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3773,12 +3817,12 @@
       "venue": "Inverness / Grant Street Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3795,12 +3839,12 @@
       "venue": "Cowdenbeath / Central Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3817,12 +3861,12 @@
       "venue": "Banff / Princess Royal Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3839,12 +3883,12 @@
       "venue": "Aberdeen / Westfield Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 5,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3862,11 +3906,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3884,11 +3928,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3906,11 +3950,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3927,12 +3971,12 @@
       "venue": "Hill of Beath / Keirs Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3949,12 +3993,12 @@
       "venue": "Keith / Kynoch Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3971,12 +4015,12 @@
       "venue": "Kirkintilloch / Kirkintilloch Community Sports Complex",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -3994,11 +4038,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4015,12 +4059,12 @@
       "venue": "Dundee / Thomson Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4037,12 +4081,12 @@
       "venue": "Musselburgh / Olivebank Arena",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4060,11 +4104,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4081,12 +4125,12 @@
       "venue": "Newton Stewart / Blairmount Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -4103,12 +4147,12 @@
       "venue": "Penicuik / Montgomery Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4125,12 +4169,12 @@
       "venue": "Glasgow / Newlandsfield Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4147,12 +4191,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4170,11 +4214,11 @@
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 9,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4191,12 +4235,12 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4213,12 +4257,12 @@
       "venue": "Tayport / The Canniepairt",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4235,12 +4279,12 @@
       "venue": "Tranent / Foresters Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -4258,11 +4302,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4280,11 +4324,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4301,12 +4345,12 @@
       "venue": "Winterthur / Schützenwiese",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 7,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4323,34 +4367,12 @@
       "venue": "Samara / Cosmos Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401917862",
-      "date": "2026-10-03",
-      "time": "15:00",
-      "home": "Russie",
-      "away": "Namibie",
-      "home_team_id": "454",
-      "away_team_id": "6725",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/nam.png",
-      "stage": "Match amical",
-      "venue": "Ekaterinburg / Ekaterinburg Arena",
-      "tbd": false,
-      "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4368,11 +4390,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4389,12 +4411,12 @@
       "venue": "Katowice / Arena Katowice",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4411,12 +4433,12 @@
       "venue": "Mechelen / AFAS Stadion",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4433,12 +4455,12 @@
       "venue": "Martigues / Stade Francis-Turcan",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4455,12 +4477,34 @@
       "venue": "Elizondo / Paraje Gilxaurdi",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
+      "score_home": 1,
+      "score_away": 2,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401917862",
+      "date": "2026-10-03",
+      "time": "15:40",
+      "home": "Russie",
+      "away": "Namibie",
+      "home_team_id": "454",
+      "away_team_id": "6725",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rus.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/nam.png",
+      "stage": "Match amical",
+      "venue": "Ekaterinburg / Ekaterinburg Arena",
+      "tbd": false,
+      "source": "fifa.friendly",
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4474,15 +4518,15 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133838.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20776.png",
       "stage": "Copa del Rey",
-      "venue": "Lieu à confirmer",
+      "venue": "San José Pinula / Estadio San Miguel",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4499,12 +4543,12 @@
       "venue": "Ceuta / Estadio José Martínez",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4521,12 +4565,12 @@
       "venue": "Larnaca / AEK Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4543,12 +4587,12 @@
       "venue": "Brest / Stade Francis-Le Blé",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4566,11 +4610,11 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4634,9 +4678,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -4678,9 +4722,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
