@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-03T02:34:28Z",
+  "last_updated": "2026-10-03T05:36:41Z",
   "last_daily_scan": "2026-10-03",
   "current_phase": "CAF Champions League — Fomboni vs 15 de Agosto",
   "matches_confirmed": 504,
@@ -2134,7 +2134,7 @@
     {
       "id": "401917293",
       "date": "2026-10-03",
-      "time": "04:00",
+      "time": "06:00",
       "home": "Perth Glory",
       "away": "Adelaide United",
       "home_team_id": "5322",
@@ -5410,6 +5410,28 @@
       }
     },
     {
+      "id": "401905332",
+      "date": "2026-10-06",
+      "time": "23:45",
+      "home": "Colombie",
+      "away": "Peru",
+      "home_team_id": "208",
+      "away_team_id": "211",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
+      "stage": "Match amical",
+      "venue": "Miami Gardens, Florida / Hard Rock Stadium",
+      "tbd": false,
+      "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401905188",
       "date": "2026-10-07",
       "time": "00:00",
@@ -5443,28 +5465,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chi.png",
       "stage": "Match amical",
       "venue": "Los Angeles, California / Los Angeles Memorial Coliseum",
-      "tbd": false,
-      "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401905332",
-      "date": "2026-10-07",
-      "time": "03:00",
-      "home": "Colombie",
-      "away": "Peru",
-      "home_team_id": "208",
-      "away_team_id": "211",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/col.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
-      "stage": "Match amical",
-      "venue": "Miami, Florida / Nu Stadium",
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
