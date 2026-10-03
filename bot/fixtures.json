@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-03T15:13:06Z",
+  "last_updated": "2026-10-03T15:17:35Z",
   "last_daily_scan": "2026-10-03",
   "current_phase": "CAF Champions League — Fomboni vs 15 de Agosto",
   "matches_confirmed": 510,
@@ -3246,7 +3246,7 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "post",
         "completed": true,
@@ -3267,12 +3267,12 @@
       "venue": "Dunfermline / KDM Group East End Park",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3333,7 +3333,7 @@
       "venue": "Hannover / HDI Arena",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "post",
@@ -3421,12 +3421,12 @@
       "venue": "Rodez / Stade Paul-Lignon",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
