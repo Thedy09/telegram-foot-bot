@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-03T00:12:13Z",
+  "last_updated": "2026-10-03T02:34:28Z",
   "last_daily_scan": "2026-10-03",
   "current_phase": "CAF Champions League — Fomboni vs 15 de Agosto",
   "matches_confirmed": 504,
@@ -2080,11 +2080,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2107,6 +2107,28 @@
         "state": "pre",
         "completed": false,
         "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401912238",
+      "date": "2026-10-03",
+      "time": "04:00",
+      "home": "Sri Lanka",
+      "away": "Djibouti",
+      "home_team_id": "5782",
+      "away_team_id": "5775",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sri.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/dji.png",
+      "stage": "Match amical",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "fifa.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": false,
+        "detail": "Canceled"
       }
     },
     {
@@ -4497,28 +4519,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
       "stage": "Match amical",
       "venue": "Montreal / Stade Saputo",
-      "tbd": false,
-      "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401912238",
-      "date": "2026-10-03",
-      "time": "18:00",
-      "home": "Sri Lanka",
-      "away": "Djibouti",
-      "home_team_id": "5782",
-      "away_team_id": "5775",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sri.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/dji.png",
-      "stage": "Match amical",
-      "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
