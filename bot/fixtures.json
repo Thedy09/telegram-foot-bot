@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-04T00:29:55Z",
+  "last_updated": "2026-10-04T02:59:52Z",
   "last_daily_scan": "2026-10-04",
   "current_phase": "Copa del Rey — Atlético Unión Güímar vs Sporting Hortaleza",
   "matches_confirmed": 477,
@@ -2717,12 +2717,12 @@
       "venue": "Buenos Aires / Estadio Más Monumental",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 3,
+      "score_home": 7,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2739,12 +2739,12 @@
       "venue": "Glendale, Arizona / State Farm Stadium",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
