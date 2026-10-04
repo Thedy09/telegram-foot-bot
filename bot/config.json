@@ -5,7 +5,6 @@
   "primary_partner": "1xbet",
   "equal_partners": true,
   "app_base_url": "",
-
   "partners": {
     "1xbet": {
       "label": "1xBet",
@@ -20,29 +19,24 @@
       "promo_code": "THD09"
     }
   },
-
   "registration_link": "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97",
   "app_download_link": "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97",
   "promo_code": "THD09",
   "telegram_channel_url": "https://t.me/betandwin91",
-
   "facebook": {
     "enabled": true,
     "page_id": "103344299529682",
     "post_images": true,
     "funnel": "telegram"
   },
-
   "photo_intake": {
     "enabled": true,
     "generate_caption": true,
     "read_image": true,
     "admin_user_ids": []
   },
-
   "timezone": "Africa/Lome",
   "seo_markets_note": "Pages SEO /pays/* listent les GEOs affiliés 1xBet+BetWinner",
-
   "predictions": {
     "enabled": true,
     "min_tips_per_day": 2,
@@ -57,7 +51,6 @@
     "share_stats_facebook": true,
     "tiktok_on_win": true
   },
-
   "weekly_recap": {
     "enabled": true,
     "weekday": 6,
@@ -66,7 +59,6 @@
     "generate_tiktok": true,
     "publish_if_empty": false
   },
-
   "match_stats": {
     "enabled": true,
     "share_telegram": false,
@@ -78,11 +70,10 @@
     "lookback_days": 0,
     "require_boxscore": true
   },
-
   "fixtures_scraper": {
     "enabled": true,
     "source": "espn",
-    "competition": "Veille multi-compétitions",
+    "competition": "Veille multi-compétitions (ligues + internationales)",
     "lookback_days": 2,
     "lookahead_days": 14,
     "daily_scan_days": 10,
@@ -298,10 +289,156 @@
         "tier": "friendly",
         "priority": 91,
         "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/club.friendly/scoreboard"
+      },
+      {
+        "slug": "bra.1",
+        "label": "Brasileirão",
+        "tier": "league",
+        "priority": 31,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard"
+      },
+      {
+        "slug": "arg.1",
+        "label": "Liga Profesional Argentina",
+        "tier": "league",
+        "priority": 32,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard"
+      },
+      {
+        "slug": "mex.1",
+        "label": "Liga MX",
+        "tier": "league",
+        "priority": 33,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/mex.1/scoreboard"
+      },
+      {
+        "slug": "usa.1",
+        "label": "MLS",
+        "tier": "league",
+        "priority": 34,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/usa.1/scoreboard"
+      },
+      {
+        "slug": "conmebol.libertadores",
+        "label": "Copa Libertadores",
+        "tier": "league",
+        "priority": 35,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/conmebol.libertadores/scoreboard"
+      },
+      {
+        "slug": "conmebol.sudamericana",
+        "label": "Copa Sudamericana",
+        "tier": "league",
+        "priority": 36,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/conmebol.sudamericana/scoreboard"
+      },
+      {
+        "slug": "fifa.world",
+        "label": "Coupe du Monde FIFA",
+        "tier": "league",
+        "priority": 37,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard"
+      },
+      {
+        "slug": "uefa.euro",
+        "label": "Championnat d'Europe UEFA",
+        "tier": "league",
+        "priority": 38,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.euro/scoreboard"
+      },
+      {
+        "slug": "caf.nations",
+        "label": "Coupe d'Afrique des Nations",
+        "tier": "league",
+        "priority": 39,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.nations/scoreboard"
+      },
+      {
+        "slug": "conmebol.america",
+        "label": "Copa América",
+        "tier": "league",
+        "priority": 40,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/conmebol.america/scoreboard"
+      },
+      {
+        "slug": "concacaf.gold",
+        "label": "Gold Cup",
+        "tier": "league",
+        "priority": 41,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/concacaf.gold/scoreboard"
+      },
+      {
+        "slug": "afc.asian.cup",
+        "label": "Coupe d'Asie",
+        "tier": "league",
+        "priority": 42,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/afc.asian.cup/scoreboard"
+      },
+      {
+        "slug": "uefa.nations",
+        "label": "Ligue des Nations UEFA",
+        "tier": "league",
+        "priority": 43,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.nations/scoreboard"
+      },
+      {
+        "slug": "concacaf.nations.league",
+        "label": "Ligue des Nations CONCACAF",
+        "tier": "league",
+        "priority": 44,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/concacaf.nations.league/scoreboard"
+      },
+      {
+        "slug": "fifa.confederations",
+        "label": "Coupe des Confédérations",
+        "tier": "league",
+        "priority": 45,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.confederations/scoreboard"
+      },
+      {
+        "slug": "fifa.worldq",
+        "label": "Qualifications Coupe du Monde",
+        "tier": "league",
+        "priority": 46,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq/scoreboard"
+      },
+      {
+        "slug": "fifa.worldq.uefa",
+        "label": "Qualifications Coupe du Monde UEFA",
+        "tier": "league",
+        "priority": 47,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.uefa/scoreboard"
+      },
+      {
+        "slug": "fifa.worldq.conmebol",
+        "label": "Qualifications Coupe du Monde CONMEBOL",
+        "tier": "league",
+        "priority": 48,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.conmebol/scoreboard"
+      },
+      {
+        "slug": "fifa.worldq.concacaf",
+        "label": "Qualifications Coupe du Monde CONCACAF",
+        "tier": "league",
+        "priority": 49,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.concacaf/scoreboard"
+      },
+      {
+        "slug": "fifa.worldq.caf",
+        "label": "Qualifications Coupe du Monde CAF",
+        "tier": "league",
+        "priority": 50,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.caf/scoreboard"
+      },
+      {
+        "slug": "fifa.worldq.afc",
+        "label": "Qualifications Coupe du Monde AFC",
+        "tier": "league",
+        "priority": 51,
+        "url": "https://site.web.api.espn.com/apis/site/v2/sports/soccer/fifa.worldq.afc/scoreboard"
       }
     ]
   },
-
   "odds": {
     "enabled": true,
     "cache_minutes": 20,
@@ -309,21 +446,43 @@
     "espn": true,
     "odds_api": true
   },
-
   "schedule": [
-    { "time": "08:00", "category": "matchs_du_jour", "telegram": true, "facebook": true },
-    { "time": "09:00", "category": "prono_du_jour", "telegram": true, "facebook": true },
-    { "time": "12:00", "category": "poster", "telegram": false, "facebook": true },
-    { "time": "16:00", "category": "promo_joueur", "telegram": true, "facebook": true },
-    { "time": "20:00", "category": "poster", "telegram": false, "facebook": true }
+    {
+      "time": "08:00",
+      "category": "matchs_du_jour",
+      "telegram": true,
+      "facebook": true
+    },
+    {
+      "time": "09:00",
+      "category": "prono_du_jour",
+      "telegram": true,
+      "facebook": true
+    },
+    {
+      "time": "12:00",
+      "category": "poster",
+      "telegram": false,
+      "facebook": true
+    },
+    {
+      "time": "16:00",
+      "category": "promo_joueur",
+      "telegram": true,
+      "facebook": true
+    },
+    {
+      "time": "20:00",
+      "category": "poster",
+      "telegram": false,
+      "facebook": true
+    }
   ],
-
   "ai": {
     "provider": "openrouter",
     "model": "google/gemma-4-31b-it:free",
     "vision_model": "google/gemma-4-31b-it:free",
     "use_api": true
   },
-
   "responsible_gambling_footer": "⚠️ 18+ | Les paris comportent des risques. Jouez avec modération. Interdit aux mineurs."
 }
