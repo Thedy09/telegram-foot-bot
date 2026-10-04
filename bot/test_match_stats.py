@@ -232,6 +232,25 @@ class EligibleTests(unittest.TestCase):
         cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
         self.assertEqual(cands, [])
 
+    def test_international_tournament_eligible_for_stats(self) -> None:
+        """Compétitions internationales (Nations League, World Cup, etc.) éligibles."""
+        m = _match(
+            source="uefa.nations",
+            stage="Ligue des Nations UEFA",
+            home="France",
+            away="Allemagne",
+        )
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
+        self.assertEqual(cands[0]["source"], "uefa.nations")
+
+    def test_americas_league_eligible_for_stats(self) -> None:
+        """Ligues Amériques (MLS, Liga MX, Brasileirão) éligibles."""
+        m = _match(source="bra.1", stage="Brasileirão", home="Flamengo", away="Palmeiras")
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
+        self.assertEqual(cands[0]["source"], "bra.1")
+
     def test_already_posted_excluded(self) -> None:
         posts = [
             {

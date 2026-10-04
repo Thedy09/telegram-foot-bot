@@ -220,6 +220,39 @@ class PickMarketTests(unittest.TestCase):
         )
         self.assertIsNotNone(_pick(match, (1.55, 4.00, 6.00, "ESPN")))
 
+    def test_international_tournaments_accepted_with_odds(self) -> None:
+        """Compétitions internationales : Nations League, World Cup, Euro, CAN, etc."""
+        for src, stage in (
+            ("uefa.nations", "Ligue des Nations UEFA"),
+            ("fifa.world", "Coupe du Monde FIFA"),
+            ("fifa.worldq.uefa", "Qualifications Coupe du Monde UEFA"),
+            ("uefa.euro", "Championnat d'Europe UEFA"),
+            ("caf.nations", "Coupe d'Afrique des Nations"),
+            ("conmebol.america", "Copa América"),
+        ):
+            match = _league(home="France", away="Belgique", source=src, stage=stage, event_id=src)
+            self.assertIsNotNone(_pick(match, (1.85, 3.30, 4.50, "ESPN")), src)
+
+    def test_americas_leagues_accepted_with_odds(self) -> None:
+        """Ligues Amériques : MLS, Liga MX, Brasileirão, Argentine."""
+        for src, stage in (
+            ("usa.1", "MLS"),
+            ("mex.1", "Liga MX"),
+            ("bra.1", "Brasileirão"),
+            ("arg.1", "Liga Profesional Argentina"),
+        ):
+            match = _league(home="Home", away="Away", source=src, stage=stage, event_id=src)
+            self.assertIsNotNone(_pick(match, (1.75, 3.50, 4.80, "ESPN")), src)
+
+    def test_conmebol_competitions_accepted_with_odds(self) -> None:
+        """Compétitions CONMEBOL : Libertadores, Sudamericana."""
+        for src, stage in (
+            ("conmebol.libertadores", "Copa Libertadores"),
+            ("conmebol.sudamericana", "Copa Sudamericana"),
+        ):
+            match = _league(home="Boca", away="River", source=src, stage=stage, event_id=src)
+            self.assertIsNotNone(_pick(match, (1.65, 3.80, 5.50, "ESPN")), src)
+
     def test_youth_side_skipped(self) -> None:
         match = {
             "home": "Ajax U21",

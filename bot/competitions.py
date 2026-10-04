@@ -1,10 +1,9 @@
 """Compétitions ESPN suivies — slugs vérifiés (scoreboard HTTP 200).
 
-8 D1 + 6 autres grands championnats européens + coupes nationales stables
-+ UEFA + CAF. Amicaux exclus des posts stats / tips publics.
-
-Coupes sans scoreboard ESPN (400) : on ne les invente pas
-(Belgique, Turquie, Grèce, Suisse, Autriche).
+Couverture complète : ligues européennes + américaines, coupes nationales,
+UEFA, CONMEBOL, CAF, compétitions internationales (Coupe du Monde, Euro,
+CAN, Nations League, qualifications mondiales). Amicaux exclus des posts
+stats / tips publics.
 """
 
 from __future__ import annotations
@@ -34,6 +33,16 @@ EXTRA_LEAGUE_SLUGS: frozenset[str] = frozenset(
     }
 )
 
+# Ligues américaines et autres continents.
+AMERICAS_LEAGUE_SLUGS: frozenset[str] = frozenset(
+    {
+        "usa.1",  # MLS
+        "mex.1",  # Liga MX
+        "bra.1",  # Brasileirão
+        "arg.1",  # Liga Profesional Argentina
+    }
+)
+
 CUP_SLUGS: frozenset[str] = frozenset(
     {
         "eng.fa",
@@ -57,17 +66,61 @@ UEFA_SLUGS: frozenset[str] = frozenset(
     }
 )
 
+# Compétitions continentales clubs (Amériques et Afrique).
+CONMEBOL_SLUGS: frozenset[str] = frozenset(
+    {
+        "conmebol.libertadores",
+        "conmebol.sudamericana",
+    }
+)
+
 CAF_SLUGS: frozenset[str] = frozenset({"caf.champions"})
+
+# Compétitions internationales équipes nationales (tournois finaux).
+INTERNATIONAL_TOURNAMENT_SLUGS: frozenset[str] = frozenset(
+    {
+        "fifa.world",  # Coupe du Monde FIFA
+        "uefa.euro",  # Championnat d'Europe UEFA
+        "caf.nations",  # Coupe d'Afrique des Nations (CAN)
+        "conmebol.america",  # Copa América
+        "concacaf.gold",  # Gold Cup
+        "afc.asian.cup",  # Coupe d'Asie
+        "uefa.nations",  # Ligue des Nations UEFA
+        "concacaf.nations.league",  # Ligue des Nations CONCACAF
+        "fifa.confederations",  # Coupe des Confédérations (obsolète mais slug 200)
+    }
+)
+
+# Qualifications Coupe du Monde (toutes zones).
+WORLD_CUP_QUALIFIER_SLUGS: frozenset[str] = frozenset(
+    {
+        "fifa.worldq",  # Qualifications mondiales (générique)
+        "fifa.worldq.uefa",  # Zone UEFA
+        "fifa.worldq.conmebol",  # Zone CONMEBOL
+        "fifa.worldq.concacaf",  # Zone CONCACAF
+        "fifa.worldq.caf",  # Zone CAF
+        "fifa.worldq.afc",  # Zone AFC
+    }
+)
 
 FRIENDLY_SLUGS: frozenset[str] = frozenset({"fifa.friendly", "club.friendly"})
 
-# Toutes les compétitions dont on publie les stats (et qu’on priorise en tips).
+# Toutes les compétitions dont on publie les stats (et qu'on priorise en tips).
 STATS_SLUGS: frozenset[str] = (
-    BIG8_SLUGS | EXTRA_LEAGUE_SLUGS | CUP_SLUGS | UEFA_SLUGS | CAF_SLUGS
+    BIG8_SLUGS
+    | EXTRA_LEAGUE_SLUGS
+    | AMERICAS_LEAGUE_SLUGS
+    | CUP_SLUGS
+    | UEFA_SLUGS
+    | CONMEBOL_SLUGS
+    | CAF_SLUGS
+    | INTERNATIONAL_TOURNAMENT_SLUGS
+    | WORLD_CUP_QUALIFIER_SLUGS
 )
 
-# Ordre d’affichage / de publication (ligues d’abord, puis UEFA, CAF, coupes).
+# Ordre d'affichage / de publication (ligues d'abord, puis internationales, puis coupes).
 SOURCE_PRIORITY: tuple[str, ...] = (
+    # Ligues européennes Big 8
     "eng.1",
     "esp.1",
     "ita.1",
@@ -76,16 +129,45 @@ SOURCE_PRIORITY: tuple[str, ...] = (
     "por.1",
     "ned.1",
     "bel.1",
+    # Ligues européennes secondaires
     "tur.1",
     "sco.1",
     "eng.2",
     "gre.1",
     "sui.1",
     "aut.1",
+    # Ligues Amériques
+    "bra.1",
+    "arg.1",
+    "mex.1",
+    "usa.1",
+    # UEFA clubs
     "uefa.champions",
     "uefa.europa",
     "uefa.europa.conf",
+    # CONMEBOL clubs
+    "conmebol.libertadores",
+    "conmebol.sudamericana",
+    # CAF clubs
     "caf.champions",
+    # Compétitions internationales équipes nationales
+    "fifa.world",
+    "uefa.euro",
+    "caf.nations",
+    "conmebol.america",
+    "concacaf.gold",
+    "afc.asian.cup",
+    "uefa.nations",
+    "concacaf.nations.league",
+    "fifa.confederations",
+    # Qualifications Coupe du Monde
+    "fifa.worldq",
+    "fifa.worldq.uefa",
+    "fifa.worldq.conmebol",
+    "fifa.worldq.concacaf",
+    "fifa.worldq.caf",
+    "fifa.worldq.afc",
+    # Coupes nationales
     "eng.fa",
     "eng.league_cup",
     "esp.copa_del_rey",
