@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-04T20:22:21Z",
+  "last_updated": "2026-10-04T20:34:13Z",
   "last_daily_scan": "2026-10-04",
   "current_phase": "Ligue des Nations CONCACAF — Belize vs French Guiana",
   "matches_confirmed": 694,
@@ -4146,7 +4146,7 @@
       "venue": "Porto / Estádio do Dragão",
       "tbd": false,
       "source": "uefa.nations",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
@@ -4195,7 +4195,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Second Half"
+        "detail": "In Progress"
       }
     },
     {
@@ -4212,8 +4212,8 @@
       "venue": "Mayagüez / Estadio Centroamericano de Mayagüez",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 6,
-      "score_away": 0,
+      "score_home": 7,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
@@ -4257,7 +4257,7 @@
       "tbd": false,
       "source": "concacaf.nations.league",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
