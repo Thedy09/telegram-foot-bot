@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-04T17:20:47Z",
+  "updated_at": "2026-10-04T23:32:41Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -28724,16 +28724,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Talleres (Córdoba) 0-1 Belgrano (Córdoba)",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401841584-2026-10-04-Talleres-C-rdoba-Belgrano-C-rdoba-under_25_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-04 17:20"
+      "facebook_posted_at": "2026-10-04 23:30",
+      "created_at": "2026-10-04 17:20",
+      "validated_at": "2026-10-04 23:30",
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 50.6
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 6,
+          "possession": 49.4
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 23,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 11,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 2,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 11,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 50.6,
+            "away": 49.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401841584-2026-10-04-Talleres-C-rdoba-Belgrano-C-rdoba-under_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401841584-2026-10-04-Talleres-C-rdoba-Belgrano-C-rdoba-under_25_win.mp4"
     },
     {
       "id": "401861123-2026-10-04-Greece-Allemagne-double_chance",
@@ -28769,16 +28872,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Greece 0-0 Allemagne",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861123-2026-10-04-Greece-Allemagne-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-04 17:20"
+      "facebook_posted_at": "2026-10-04 23:30",
+      "created_at": "2026-10-04 17:20",
+      "validated_at": "2026-10-04 23:30",
+      "match_stats": {
+        "home": {
+          "shots": 5,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 8,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 29.9
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 17,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 70.1
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 6,
+          "corners": 5,
+          "fouls": 25,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 5,
+            "away": 21,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 17,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 29.9,
+            "away": 70.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861123-2026-10-04-Greece-Allemagne-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401861123-2026-10-04-Greece-Allemagne-double_chance_win.mp4"
     },
     {
       "id": "401861122-2026-10-04-Pays-Bas-Serbia-1x2",
@@ -28814,16 +29020,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Pays-Bas 2-1 Serbia",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861122-2026-10-04-Pays-Bas-Serbia-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-04 17:20"
+      "facebook_posted_at": "2026-10-04 23:31",
+      "created_at": "2026-10-04 17:20",
+      "validated_at": "2026-10-04 23:31",
+      "match_stats": {
+        "home": {
+          "shots": 22,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 64.4
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 13,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 35.6
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 11,
+          "corners": 10,
+          "fouls": 27,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 22,
+            "away": 14,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 13,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 64.4,
+            "away": 35.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861122-2026-10-04-Pays-Bas-Serbia-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401861122-2026-10-04-Pays-Bas-Serbia-1x2_win.mp4"
     },
     {
       "id": "401861126-2026-10-04-Portugal-Norv-ge-double_chance",
@@ -28859,16 +29168,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Portugal 2-1 Norvège",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861126-2026-10-04-Portugal-Norv-ge-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-04 17:20"
+      "facebook_posted_at": "2026-10-04 23:31",
+      "created_at": "2026-10-04 17:20",
+      "validated_at": "2026-10-04 23:31",
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 8,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 58.6
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 3,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 41.4
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 10,
+          "corners": 10,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 4,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 9,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 7,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 58.6,
+            "away": 41.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861126-2026-10-04-Portugal-Norv-ge-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401861126-2026-10-04-Portugal-Norv-ge-double_chance_win.mp4"
     },
     {
       "id": "401900584-2026-10-04-Guyana-Dominica-1x2",
@@ -28904,16 +29316,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 8,
+      "score_away": 1,
+      "score_label": "Guyana 8-1 Dominica",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401900584-2026-10-04-Guyana-Dominica-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-04 17:20"
+      "facebook_posted_at": "2026-10-04 23:32",
+      "created_at": "2026-10-04 17:20",
+      "validated_at": "2026-10-04 23:32",
+      "match_stats": {
+        "home": {
+          "shots": 29,
+          "shots_on_target": 12,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 64.8
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 5,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 35.2
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 15,
+          "corners": 6,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 29,
+            "away": 7,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 12,
+            "away": 3,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 64.8,
+            "away": 35.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401900584-2026-10-04-Guyana-Dominica-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401900584-2026-10-04-Guyana-Dominica-1x2_win.mp4"
     }
   ]
 }

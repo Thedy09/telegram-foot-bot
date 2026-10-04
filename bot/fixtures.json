@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-04T20:34:13Z",
+  "last_updated": "2026-10-04T23:30:16Z",
   "last_daily_scan": "2026-10-04",
   "current_phase": "Ligue des Nations CONCACAF — Belize vs French Guiana",
   "matches_confirmed": 694,
@@ -4105,9 +4105,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4127,9 +4127,9 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4149,9 +4149,9 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4171,9 +4171,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4193,9 +4193,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4212,12 +4212,12 @@
       "venue": "Mayagüez / Estadio Centroamericano de Mayagüez",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 7,
+      "score_home": 8,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4235,11 +4235,11 @@
       "tbd": false,
       "source": "arg.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4256,12 +4256,12 @@
       "venue": "Christiansted / Bethlehem Soccer Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4278,12 +4278,12 @@
       "venue": "Providenciales / TCIFA National Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4300,12 +4300,12 @@
       "venue": "Mayagüez / Estadio Centroamericano de Mayagüez",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -4322,12 +4322,12 @@
       "venue": "Port of Spain / Hasely Crawford Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -4344,12 +4344,12 @@
       "venue": "Buenos Aires / Diego Armando Maradona",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -4369,9 +4369,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -4388,12 +4388,12 @@
       "venue": "North Sound / Sir Vivian Richards Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -4495,7 +4495,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/uga.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rdc.png",
       "stage": "Match amical",
-      "venue": "Lieu à confirmer",
+      "venue": "Johannesburg / FNB Training Pitch",
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
