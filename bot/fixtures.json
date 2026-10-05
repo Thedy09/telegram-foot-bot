@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-05T12:48:32Z",
+  "last_updated": "2026-10-05T18:48:47Z",
   "last_daily_scan": "2026-10-05",
   "current_phase": "Ligue des Nations CONCACAF — Costa Rica vs Haïti",
   "matches_confirmed": 591,
@@ -2065,28 +2065,6 @@
       }
     },
     {
-      "id": "401912454",
-      "date": "2026-10-05",
-      "time": "12:00",
-      "home": "Mauritius",
-      "away": "Sri Lanka",
-      "home_team_id": "5534",
-      "away_team_id": "5782",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mri.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sri.png",
-      "stage": "Match amical",
-      "venue": "Saint Pierre / Cote d'Or National Sports Complex",
-      "tbd": false,
-      "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401918508",
       "date": "2026-10-05",
       "time": "13:00",
@@ -2100,12 +2078,34 @@
       "venue": "Johannesburg / FNB Training Pitch",
       "tbd": false,
       "source": "fifa.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401912454",
+      "date": "2026-10-05",
+      "time": "15:00",
+      "home": "Mauritius",
+      "away": "Sri Lanka",
+      "home_team_id": "5534",
+      "away_team_id": "5782",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mri.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sri.png",
+      "stage": "Match amical",
+      "venue": "Saint Pierre / Cote d'Or National Sports Complex",
+      "tbd": false,
+      "source": "fifa.friendly",
+      "score_home": 2,
+      "score_away": 3,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2122,12 +2122,12 @@
       "venue": "Nicosia / GSP Stadium",
       "tbd": false,
       "source": "uefa.nations",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2147,9 +2147,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2169,9 +2169,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2191,9 +2191,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2213,9 +2213,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2235,9 +2235,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2257,9 +2257,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2279,9 +2279,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2301,9 +2301,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2323,9 +2323,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
