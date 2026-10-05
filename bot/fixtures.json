@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-05T02:35:43Z",
+  "last_updated": "2026-10-05T09:29:48Z",
   "last_daily_scan": "2026-10-05",
   "current_phase": "Ligue des Nations CONCACAF — Costa Rica vs Haïti",
   "matches_confirmed": 591,
@@ -2034,12 +2034,12 @@
       "venue": "Oakland, California / Oakland-Alameda County Coliseum",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2056,12 +2056,12 @@
       "venue": "Estadio Nacional de Fútbol / Estadio Nacional de Fútbol",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -9193,28 +9193,6 @@
       }
     },
     {
-      "id": "401914220",
-      "date": "2026-10-16",
-      "time": "18:00",
-      "home": "Scottland Mabvuku",
-      "away": "Petro de Luanda",
-      "home_team_id": "22563",
-      "away_team_id": "19436",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22563.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401914245",
       "date": "2026-10-16",
       "time": "18:00",
@@ -9290,28 +9268,6 @@
       "away_team_id": "18816",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10674.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18816.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401914218",
-      "date": "2026-10-16",
-      "time": "18:00",
-      "home": "Wiliete SC",
-      "away": "Mamelodi Sundowns",
-      "home_team_id": "132914",
-      "away_team_id": "7084",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132914.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png",
       "stage": "CAF Champions League",
       "venue": "Lieu à confirmer",
       "tbd": false,
@@ -11503,6 +11459,28 @@
       }
     },
     {
+      "id": "401914220",
+      "date": "2026-10-18",
+      "time": "13:00",
+      "home": "Scottland Mabvuku",
+      "away": "Petro de Luanda",
+      "home_team_id": "22563",
+      "away_team_id": "19436",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22563.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19436.png",
+      "stage": "CAF Champions League",
+      "venue": "Harare / Harare National Sports Stadium",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401884771",
       "date": "2026-10-18",
       "time": "13:30",
@@ -12110,6 +12088,28 @@
       "venue": "Graz / Merkur Arena",
       "tbd": false,
       "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914218",
+      "date": "2026-10-18",
+      "time": "15:00",
+      "home": "Wiliete SC",
+      "away": "Mamelodi Sundowns",
+      "home_team_id": "132914",
+      "away_team_id": "7084",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132914.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7084.png",
+      "stage": "CAF Champions League",
+      "venue": "Lubango / Estádio Nacional da Tundavala",
+      "tbd": false,
+      "source": "caf.champions",
       "score_home": 0,
       "score_away": 0,
       "status": {
