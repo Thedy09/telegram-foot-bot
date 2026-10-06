@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-05T18:49:09Z",
+  "updated_at": "2026-10-06T00:39:43Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -29443,7 +29443,7 @@
       "away_team_id": "11972",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11972.png",
-      "when_label": "Aujourd'hui · 22:00 (heure Lomé)",
+      "when_label": "Lundi 05/10 · 22:00 (heure Lomé)",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (Estudiantes de La Plata ou nul)",
@@ -29464,16 +29464,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Estudiantes de La Plata 3-0 Gimnasia (Mendoza)",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401841590-2026-10-05-Estudiantes-de-La-Plata-Gimnasia-Mendoza-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-05 02:19"
+      "facebook_posted_at": "2026-10-06 00:37",
+      "created_at": "2026-10-05 02:19",
+      "validated_at": "2026-10-06 00:37",
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 1,
+          "possession": 51.3
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 48.7
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 7,
+          "corners": 9,
+          "fouls": 33,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 10,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 19,
+            "total": 33
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 0,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 51.3,
+            "away": 48.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401841590-2026-10-05-Estudiantes-de-La-Plata-Gimnasia-Mendoza-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401841590-2026-10-05-Estudiantes-de-La-Plata-Gimnasia-Mendoza-double_chance_win.mp4"
     },
     {
       "id": "401861127-2026-10-05-Cyprus-Latvia-double_chance",
@@ -29636,7 +29739,7 @@
       "away_team_id": "465",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
-      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "when_label": "Lundi 05/10 · 18:45 (heure Lomé)",
       "market": "1x2",
       "selection": "home",
       "selection_label": "Victoire Italy",
@@ -29657,16 +29760,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Italy 3-1 Turquie",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861131-2026-10-05-Italy-Turquie-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-05 02:19"
+      "facebook_posted_at": "2026-10-06 00:38",
+      "created_at": "2026-10-05 02:19",
+      "validated_at": "2026-10-06 00:38",
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": 44.7
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 9,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 55.3
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 11,
+          "corners": 12,
+          "fouls": 20,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 14,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 5,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 9,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 9,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 0,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 44.7,
+            "away": 55.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861131-2026-10-05-Italy-Turquie-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401861131-2026-10-05-Italy-Turquie-1x2_win.mp4"
     },
     {
       "id": "401861128-2026-10-05-Romania-Su-de-double_chance",
@@ -29681,7 +29887,7 @@
       "away_team_id": "466",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/rom.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/swe.png",
-      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "when_label": "Lundi 05/10 · 18:45 (heure Lomé)",
       "market": "double_chance",
       "selection": "away_or_draw",
       "selection_label": "Double chance X2 (nul ou Suède)",
@@ -29702,16 +29908,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Romania 0-1 Suède",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861128-2026-10-05-Romania-Su-de-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-05 02:19"
+      "facebook_posted_at": "2026-10-06 00:38",
+      "created_at": "2026-10-05 02:19",
+      "validated_at": "2026-10-06 00:38",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 15,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 52.1
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 47.9
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 6,
+          "corners": 9,
+          "fouls": 26,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 12,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 11,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 52.1,
+            "away": 47.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401861128-2026-10-05-Romania-Su-de-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401861128-2026-10-05-Romania-Su-de-double_chance_win.mp4"
     },
     {
       "id": "401900579-2026-10-05-Guadeloupe-St-Lucia-double_chance",
@@ -29726,7 +30035,7 @@
       "away_team_id": "2661",
       "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/gdl.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/lca.png",
-      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "when_label": "Lundi 05/10 · 19:00 (heure Lomé)",
       "market": "double_chance",
       "selection": "away_or_draw",
       "selection_label": "Double chance X2 (nul ou St. Lucia)",
@@ -29747,6 +30056,154 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Guadeloupe 0-1 St. Lucia",
+      "affiche_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401900579-2026-10-05-Guadeloupe-St-Lucia-double_chance_win.png",
+      "telegram_posted_at": null,
+      "facebook_posted_at": "2026-10-06 00:39",
+      "created_at": "2026-10-05 02:19",
+      "validated_at": "2026-10-06 00:39",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 0,
+          "corners": 6,
+          "fouls": 24,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 58.6
+        },
+        "away": {
+          "shots": 6,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 41.4
+        },
+        "totals": {
+          "shots": 17,
+          "shots_on_target": 4,
+          "corners": 10,
+          "fouls": 39,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 6,
+            "total": 17
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 24,
+            "away": 15,
+            "total": 39
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 58.6,
+            "away": 41.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401900579-2026-10-05-Guadeloupe-St-Lucia-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401900579-2026-10-05-Guadeloupe-St-Lucia-double_chance_win.mp4"
+    },
+    {
+      "id": "401861140-2026-10-06-Albania-San-Marino-1x2",
+      "event_id": "401861140",
+      "source": "uefa.nations",
+      "competition": "Ligue des Nations UEFA",
+      "date": "2026-10-06",
+      "time": "18:45",
+      "home": "Albania",
+      "away": "San Marino",
+      "home_team_id": "585",
+      "away_team_id": "588",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/alb.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/smr.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Albania",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.02,
+        "draw": 16.0,
+        "away": 31.0,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 4.5,
+        "over": 2.05,
+        "under": 1.74
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
       "status": "pending",
       "result": null,
       "score_home": null,
@@ -29756,7 +30213,187 @@
       "affiche_win_path": null,
       "telegram_posted_at": null,
       "facebook_posted_at": null,
-      "created_at": "2026-10-05 02:19"
+      "created_at": "2026-10-06 00:37"
+    },
+    {
+      "id": "401861137-2026-10-06-Croatie-Espagne-1x2",
+      "event_id": "401861137",
+      "source": "uefa.nations",
+      "competition": "Ligue des Nations UEFA",
+      "date": "2026-10-06",
+      "time": "18:45",
+      "home": "Croatie",
+      "away": "Espagne",
+      "home_team_id": "477",
+      "away_team_id": "164",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Espagne",
+      "confidence": "bonne",
+      "odds": {
+        "home": 9.5,
+        "draw": 6.0,
+        "away": 1.24,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 3.5,
+        "over": 2.05,
+        "under": 1.74
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-06 00:37"
+    },
+    {
+      "id": "401861142-2026-10-06-Angleterre-Tch-quie-1x2",
+      "event_id": "401861142",
+      "source": "uefa.nations",
+      "competition": "Ligue des Nations UEFA",
+      "date": "2026-10-06",
+      "time": "18:45",
+      "home": "Angleterre",
+      "away": "Tchéquie",
+      "home_team_id": "448",
+      "away_team_id": "450",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Angleterre",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.1,
+        "draw": 9.0,
+        "away": 17.0,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 3.5,
+        "over": 1.87,
+        "under": 1.91
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-06 00:37"
+    },
+    {
+      "id": "401861136-2026-10-06-Estonia-Islande-double_chance",
+      "event_id": "401861136",
+      "source": "uefa.nations",
+      "competition": "Ligue des Nations UEFA",
+      "date": "2026-10-06",
+      "time": "18:45",
+      "home": "Estonia",
+      "away": "Islande",
+      "home_team_id": "444",
+      "away_team_id": "470",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/est.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/isl.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "away_or_draw",
+      "selection_label": "Double chance X2 (nul ou Islande)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 5.5,
+        "draw": 3.9,
+        "away": 1.57,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.87,
+        "under": 1.87
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-06 00:37"
+    },
+    {
+      "id": "401861144-2026-10-06-Moldova-Slovakia-1x2",
+      "event_id": "401861144",
+      "source": "uefa.nations",
+      "competition": "Ligue des Nations UEFA",
+      "date": "2026-10-06",
+      "time": "18:45",
+      "home": "Moldova",
+      "away": "Slovakia",
+      "home_team_id": "483",
+      "away_team_id": "468",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mda.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/svk.png",
+      "when_label": "Aujourd'hui · 18:45 (heure Lomé)",
+      "market": "1x2",
+      "selection": "away",
+      "selection_label": "Victoire Slovakia",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 7.5,
+        "draw": 4.7,
+        "away": 1.37,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 2.5,
+        "over": 1.77,
+        "under": 2.0
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-06 00:37"
     }
   ]
 }
