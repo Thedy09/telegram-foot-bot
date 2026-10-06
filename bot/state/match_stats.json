@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-06T07:14:58Z",
+  "updated_at": "2026-10-06T19:44:18Z",
   "posts": [
     {
       "id": "stats-401885482",
@@ -71456,6 +71456,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/jam.png",
       "time": "02:00",
       "facebook_posted_at": "2026-10-06 07:14"
+    },
+    {
+      "id": "stats-401861135",
+      "event_id": "401861135",
+      "date": "2026-10-06",
+      "home": "Kazakhstan",
+      "away": "Îles Féroé",
+      "source": "uefa.nations",
+      "competition": "Ligue des Nations UEFA",
+      "score_label": "Kazakhstan 2-2 Îles Féroé",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 24,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 67.3
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 8,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 32.7
+        },
+        "totals": {
+          "shots": 39,
+          "shots_on_target": 8,
+          "corners": 13,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 2,
+          "offsides": 4,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 24,
+            "away": 15,
+            "total": 39
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 8,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 9,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 67.3,
+            "away": 32.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/kaz.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/fro.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-06 19:44"
     }
   ]
 }
