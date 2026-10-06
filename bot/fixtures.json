@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-06T19:44:08Z",
+  "last_updated": "2026-10-06T21:56:23Z",
   "last_daily_scan": "2026-10-06",
   "current_phase": "Ligue des Nations CONCACAF — Bermuda vs Barbados",
   "matches_confirmed": 542,
@@ -1352,12 +1352,12 @@
       "venue": "Tirana / Air Albania Stadium",
       "tbd": false,
       "source": "uefa.nations",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1377,9 +1377,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1397,11 +1397,11 @@
       "tbd": false,
       "source": "uefa.nations",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1418,12 +1418,12 @@
       "venue": "London / Wembley Stadium",
       "tbd": false,
       "source": "uefa.nations",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1443,9 +1443,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1465,9 +1465,9 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1485,11 +1485,11 @@
       "tbd": false,
       "source": "uefa.nations",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1507,11 +1507,11 @@
       "tbd": false,
       "source": "uefa.nations",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1528,12 +1528,12 @@
       "venue": "Luzern / Swissporarena",
       "tbd": false,
       "source": "uefa.nations",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1550,12 +1550,12 @@
       "venue": "Providenciales / TCIFA National Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1572,12 +1572,12 @@
       "venue": "Christiansted / Bethlehem Soccer Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1594,12 +1594,12 @@
       "venue": "FFB Stadium / FFB Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -9039,28 +9039,6 @@
       }
     },
     {
-      "id": "401914217",
-      "date": "2026-10-17",
-      "time": "18:00",
-      "home": "Maghreb As De Fès",
-      "away": "ASEC Mimosas",
-      "home_team_id": "132912",
-      "away_team_id": "19217",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132912.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19217.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "761875",
       "date": "2026-10-17",
       "time": "18:30",
@@ -10523,7 +10501,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5308.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132894.png",
       "stage": "Taça de Portugal",
-      "venue": "Lieu à confirmer",
+      "venue": "Setúbal / Estádio do Bonfim",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -10966,6 +10944,28 @@
       "venue": "Thessaloniki / Toumba Stadium",
       "tbd": false,
       "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914217",
+      "date": "2026-10-18",
+      "time": "18:00",
+      "home": "Maghreb As De Fès",
+      "away": "ASEC Mimosas",
+      "home_team_id": "132912",
+      "away_team_id": "19217",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132912.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19217.png",
+      "stage": "CAF Champions League",
+      "venue": "Meknès / Stade d'honneur de Meknès",
+      "tbd": false,
+      "source": "caf.champions",
       "score_home": 0,
       "score_away": 0,
       "status": {
