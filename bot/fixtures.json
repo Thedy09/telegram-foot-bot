@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-06T12:19:04Z",
+  "last_updated": "2026-10-06T14:24:18Z",
   "last_daily_scan": "2026-10-06",
   "current_phase": "Ligue des Nations CONCACAF — Bermuda vs Barbados",
   "matches_confirmed": 542,
@@ -1179,9 +1179,9 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1201,9 +1201,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1221,11 +1221,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1243,11 +1243,11 @@
       "tbd": false,
       "source": "uefa.nations",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1265,11 +1265,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -8665,6 +8665,50 @@
       }
     },
     {
+      "id": "401924414",
+      "date": "2026-10-17",
+      "time": "14:00",
+      "home": "Florgrade",
+      "away": "Portimonense",
+      "home_team_id": "132854",
+      "away_team_id": "3719",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132854.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3719.png",
+      "stage": "Taça de Portugal",
+      "venue": "Cortegaça / Parque Desportivo do Buçaquinho",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924402",
+      "date": "2026-10-17",
+      "time": "14:00",
+      "home": "Vianense",
+      "away": "Leixoes",
+      "home_team_id": "21700",
+      "away_team_id": "2543",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21700.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2543.png",
+      "stage": "Taça de Portugal",
+      "venue": "Viana do Castelo / Estádio Dr. José de Matos",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401882837",
       "date": "2026-10-17",
       "time": "14:15",
@@ -8722,6 +8766,28 @@
       "venue": "Lustenau / SUN MINIMEAL Arena",
       "tbd": false,
       "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924405",
+      "date": "2026-10-17",
+      "time": "15:00",
+      "home": "Uniao Leiria",
+      "away": "Bragança",
+      "home_team_id": "2724",
+      "away_team_id": "21692",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2724.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21692.png",
+      "stage": "Taça de Portugal",
+      "venue": "Leiria / Estádio Dr. Magalhaes Pessoa",
+      "tbd": false,
+      "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -10293,28 +10359,6 @@
       }
     },
     {
-      "id": "401924414",
-      "date": "2026-10-18",
-      "time": "14:00",
-      "home": "Florgrade",
-      "away": "Portimonense",
-      "home_team_id": "132854",
-      "away_team_id": "3719",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132854.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3719.png",
-      "stage": "Taça de Portugal",
-      "venue": "Cortegaça / Parque Desportivo do Buçaquinho",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401924415",
       "date": "2026-10-18",
       "time": "14:00",
@@ -10458,50 +10502,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
       "stage": "Taça de Portugal",
       "venue": "Tondela / Estádio João Cardoso",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401924405",
-      "date": "2026-10-18",
-      "time": "14:00",
-      "home": "Uniao Leiria",
-      "away": "Bragança",
-      "home_team_id": "2724",
-      "away_team_id": "21692",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2724.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21692.png",
-      "stage": "Taça de Portugal",
-      "venue": "Leiria / Estádio Dr. Magalhaes Pessoa",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401924402",
-      "date": "2026-10-18",
-      "time": "14:00",
-      "home": "Vianense",
-      "away": "Leixoes",
-      "home_team_id": "21700",
-      "away_team_id": "2543",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21700.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2543.png",
-      "stage": "Taça de Portugal",
-      "venue": "Viana do Castelo / Estádio Dr. José de Matos",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
