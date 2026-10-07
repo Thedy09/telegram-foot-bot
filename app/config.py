@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     affiliate_1xbet_url: str = (
         "https://reffpa.com/L?tag=d_4692570m_97c_&site=4692570&ad=97"
     )
-    affiliate_betwinner_url: str = "https://bwredir.com/1HZQ?p=%2Fregistration%2F"
+    affiliate_betwinner_url: str = "https://bwredir.com/1HZQ?p=%2Fregistration%2F&s1=telegram&s2=channel&s3=registration&s4=thd09"
 
     telegram_bot_token: str = ""
     telegram_channel_id: str = ""
