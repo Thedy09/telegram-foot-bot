@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-07T12:10:40Z",
+  "last_updated": "2026-10-07T18:32:09Z",
   "last_daily_scan": "2026-10-07",
   "current_phase": "MLS — Chicago Fire FC vs Vancouver Whitecaps",
   "matches_confirmed": 534,
@@ -9853,28 +9853,6 @@
       }
     },
     {
-      "id": "401924425",
-      "date": "2026-10-18",
-      "time": "14:00",
-      "home": "Paredes",
-      "away": "FC Famalicao",
-      "home_team_id": "21606",
-      "away_team_id": "12698",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21606.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
-      "stage": "Taça de Portugal",
-      "venue": "Paredes / Estádio Municipal das Laranjeiras",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401924413",
       "date": "2026-10-18",
       "time": "14:00",
@@ -10724,6 +10702,28 @@
       "venue": "Buenos Aires / José Amalfitani",
       "tbd": false,
       "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924425",
+      "date": "2026-10-18",
+      "time": "18:30",
+      "home": "Paredes",
+      "away": "FC Famalicao",
+      "home_team_id": "21606",
+      "away_team_id": "12698",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21606.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
+      "stage": "Taça de Portugal",
+      "venue": "Paredes / Estádio Municipal das Laranjeiras",
+      "tbd": false,
+      "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
       "status": {
