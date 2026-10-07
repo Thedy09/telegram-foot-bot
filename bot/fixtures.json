@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-07T04:34:51Z",
+  "last_updated": "2026-10-07T11:31:18Z",
   "last_daily_scan": "2026-10-07",
   "current_phase": "MLS — Chicago Fire FC vs Vancouver Whitecaps",
-  "matches_confirmed": 532,
+  "matches_confirmed": 534,
   "matches_today": 9,
   "window_start": "2026-10-05",
   "window_end": "2026-10-21",
@@ -1069,9 +1069,9 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1594,6 +1594,28 @@
       "venue": "Puebla / Estadio Cuauhtémoc",
       "tbd": false,
       "source": "mex.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929246",
+      "date": "2026-10-10",
+      "time": "01:00",
+      "home": "Central Coast Mariners",
+      "away": "TBD Away",
+      "home_team_id": "5325",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5325.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "New South Wales / Central Coast Stadium",
+      "tbd": true,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -3385,6 +3407,28 @@
       }
     },
     {
+      "id": "401929256",
+      "date": "2026-10-11",
+      "time": "01:30",
+      "home": "Brisbane Roar",
+      "away": "Broadmeadow Magic FC",
+      "home_team_id": "5326",
+      "away_team_id": "134005",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5326.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134005.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401928749",
       "date": "2026-10-11",
       "time": "02:00",
@@ -3948,6 +3992,28 @@
       "venue": "Athens / Apostolos Nikolaidis",
       "tbd": false,
       "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401918752",
+      "date": "2026-10-11",
+      "time": "14:00",
+      "home": "AE Prat",
+      "away": "CF San Rafael",
+      "home_team_id": "18334",
+      "away_team_id": "133840",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133840.png",
+      "stage": "Copa del Rey",
+      "venue": "El Prat De Llobregat / Municipal Sagnier",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
       "score_home": 0,
       "score_away": 0,
       "status": {
