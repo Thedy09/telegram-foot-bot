@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-07T02:52:04Z",
+  "last_updated": "2026-10-07T04:34:51Z",
   "last_daily_scan": "2026-10-07",
   "current_phase": "MLS — Chicago Fire FC vs Vancouver Whitecaps",
   "matches_confirmed": 532,
@@ -1044,12 +1044,12 @@
       "venue": "FFB Stadium / FFB Stadium",
       "tbd": false,
       "source": "concacaf.nations.league",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1067,11 +1067,11 @@
       "tbd": false,
       "source": "fifa.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
