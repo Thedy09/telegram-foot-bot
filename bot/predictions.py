@@ -2,7 +2,7 @@
 """
 Moteur de pronostics :
   1) Veille matchs (fixtures.json multi-compétitions)
-  2) Crée un prono (affiche optionnelle Telegram ; digest 09:00 sur le canal)
+  2) Crée un prono (Telegram seulement avec affiche ; digest 09:00 illustré)
   3) Vérifie le résultat ESPN + stats boxscore (tirs, corners, fautes…)
   4) Partage stats clubs + totaux sur Facebook (chaque match) ; Telegram optionnel
 """
@@ -548,15 +548,20 @@ def _grouped_match_lines(
     return lines
 
 
+def slate_matches() -> list[dict]:
+    """Matchs du programme du jour (même sélection que la légende et l'affiche)."""
+    matches = _fixtures_for_day(_now().strftime("%Y-%m-%d"))
+    leagues = [m for m in matches if is_stats_source(m.get("source"))]
+    return leagues or matches
+
+
 def build_daily_matches_post(*, max_matches: int = 18) -> str:
     """Programme du jour : les matchs du calendrier, ligues suivies d'abord.
 
     Vide si aucun match aujourd'hui (on ne publie pas un post creux).
     """
     now = _now()
-    matches = _fixtures_for_day(now.strftime("%Y-%m-%d"))
-    leagues = [m for m in matches if is_stats_source(m.get("source"))]
-    shown = leagues or matches
+    shown = slate_matches()
     if not shown:
         return ""
     day_label = f"{_JOURS_FR[now.weekday()]} {now.strftime('%d/%m')}"
@@ -792,10 +797,11 @@ def publish_new_tips(
     post_photo: Callable[[Path, str], bool],
     post_text: Callable[[str], bool] | None = None,
 ) -> list[dict]:
-    """Crée les nouveaux pronos. Affiche Telegram seulement si post_affiche_on_telegram."""
+    """Crée les nouveaux pronos. Telegram uniquement avec affiche (jamais de texte seul)."""
     pc = _pred_cfg()
     if not pc.get("enabled", True):
         return []
+    _ = post_text  # texte seul interdit : une publication de prono exige une affiche
 
     tips = _load_tips()
     matches = _load_fixtures()
@@ -848,12 +854,14 @@ def publish_new_tips(
             path = render_affiche(tip, won=False)
             caption = _build_caption(tip, for_facebook=False)
             caption_tg = _tg_caption(caption.replace("*", ""))
-            ok = False
-            if path is not None:
-                tip["affiche_path"] = str(path)
-                ok = post_photo(path, caption_tg)
-            elif post_text is not None:
-                ok = post_text(caption)
+            if path is None:
+                log.error(
+                    "Affiche manquante (logos / rendu) — publication annulée pour %s",
+                    tip["id"],
+                )
+                continue
+            tip["affiche_path"] = str(path)
+            ok = post_photo(path, caption_tg)
             if not ok:
                 log.error("Échec publication Telegram pour %s", tip["id"])
                 continue
@@ -958,21 +966,27 @@ def validate_and_promote(
             except Exception as e:  # noqa: BLE001
                 log.warning("Publication stats TG échouée pour %s : %s", tip["id"], e)
 
-        # Facebook : stats de CHAQUE match (won ou lost) pour informer les followers
+        # Facebook : stats de CHAQUE match (won ou lost), toujours avec image
         if share_stats_fb and not tip.get("facebook_posted_at"):
             fb_image = stats_path or win_path
-            caption = _build_caption(tip, for_facebook=True).replace("*", "")
-            try:
-                post_facebook(caption, fb_image)
-                tip["facebook_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
-                promoted.append(tip)
-                log.info(
-                    "Stats Facebook publiées (%s) : %s",
-                    result,
+            if fb_image is None:
+                log.warning(
+                    "Facebook ignoré pour %s : aucune image (logos / affiche).",
                     tip["id"],
                 )
-            except Exception as e:  # noqa: BLE001
-                log.warning("Facebook échoué pour %s : %s", tip["id"], e)
+            else:
+                caption = _build_caption(tip, for_facebook=True).replace("*", "")
+                try:
+                    post_facebook(caption, fb_image)
+                    tip["facebook_posted_at"] = _now().strftime("%Y-%m-%d %H:%M")
+                    promoted.append(tip)
+                    log.info(
+                        "Stats Facebook publiées (%s) : %s",
+                        result,
+                        tip["id"],
+                    )
+                except Exception as e:  # noqa: BLE001
+                    log.warning("Facebook échoué pour %s : %s", tip["id"], e)
 
         # Clip TikTok local (upload manuel) quand un prono est gagné
         if result == "won" and pc.get("tiktok_on_win", True):

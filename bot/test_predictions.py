@@ -448,6 +448,73 @@ class DailyMatchesPostTests(unittest.TestCase):
             self.assertEqual(pred.build_daily_matches_post(), "")
 
 
+class SlateAfficheTests(unittest.TestCase):
+    """Programme / pronos : une image, et un logo résolu pour chaque club."""
+
+    def test_programme_resolves_both_crests(self) -> None:
+        import affiche
+        from PIL import Image
+
+        crest = Image.new("RGBA", (48, 48), (180, 40, 40, 255))
+        seen: list[tuple[str, str]] = []
+
+        def _crests(item: dict):
+            seen.append((item.get("home") or "", item.get("away") or ""))
+            return crest, crest
+
+        matches = [
+            {
+                "id": "1",
+                "home": "Arsenal",
+                "away": "Chelsea",
+                "home_team_id": "359",
+                "away_team_id": "363",
+                "home_logo": "https://example.test/arsenal.png",
+                "away_logo": "https://example.test/chelsea.png",
+                "time": "20:00",
+                "stage": "Premier League",
+                "source": "eng.1",
+            },
+            {
+                "id": "2",
+                "home": "Rayo Vallecano",
+                "away": "Alavés",
+                "time": "19:00",
+                "stage": "La Liga",
+                "source": "esp.1",
+            },
+        ]
+        with patch.object(affiche, "_resolve_side_logos", side_effect=_crests):
+            path = affiche.render_slate_affiche(
+                matches,
+                kind="programme",
+                title="Programme du jour",
+                subtitle="Heure de Lomé",
+                slate_id="test-programme",
+            )
+        self.assertIsNotNone(path)
+        assert path is not None
+        self.assertTrue(path.is_file())
+        self.assertGreater(path.stat().st_size, 1000)
+        self.assertEqual(seen, [("Arsenal", "Chelsea"), ("Rayo Vallecano", "Alavés")])
+        path.unlink(missing_ok=True)
+
+    def test_near_black_crest_uses_light_variant(self) -> None:
+        import affiche
+        from PIL import Image
+
+        dark = Image.new("RGBA", (80, 80), (6, 6, 6, 255))
+        light = Image.new("RGBA", (80, 80), (245, 245, 245, 255))
+        with patch.object(affiche, "_fetch_logo_image", return_value=light):
+            out = affiche._prefer_readable(dark, "318")
+        self.assertGreater(affiche._mean_luma(out), 200)
+
+    def test_empty_slate_is_not_an_image(self) -> None:
+        import affiche
+
+        self.assertIsNone(affiche.render_slate_affiche([]))
+
+
 class DiversifyTests(unittest.TestCase):
     def test_caps_same_selection_at_half_the_day(self) -> None:
         tips = [

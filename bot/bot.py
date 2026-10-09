@@ -116,7 +116,6 @@ if not BOT_TOKEN:
 
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 TG_FILE_API = f"https://api.telegram.org/file/bot{BOT_TOKEN}"
-TG_SEND_MESSAGE = f"{TG_API}/sendMessage"
 TG_SEND_PHOTO = f"{TG_API}/sendPhoto"
 TG_GET_UPDATES = f"{TG_API}/getUpdates"
 TG_GET_FILE = f"{TG_API}/getFile"
@@ -260,27 +259,8 @@ def _build_from_bank(category: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Primitives d'envoi Telegram
+# Primitives d'envoi Telegram — photo uniquement
 # ---------------------------------------------------------------------------
-def _post_text(text: str, markdown: bool = False) -> bool:
-    payload = {
-        "chat_id": CONFIG["channel_id"],
-        "text": text,
-        "disable_web_page_preview": False,
-    }
-    if markdown:
-        payload["parse_mode"] = "Markdown"
-    try:
-        r = requests.post(TG_SEND_MESSAGE, json=payload, timeout=20)
-        r.raise_for_status()
-        return True
-    except requests.RequestException as e:
-        log.error("Échec d'envoi texte : %s", e)
-        if getattr(e, "response", None) is not None:
-            log.error("Réponse Telegram : %s", e.response.text)
-        return False
-
-
 def _post_photo(image_path: Path, caption: str) -> bool:
     if not image_path.exists():
         log.error("Image introuvable : %s", image_path)
@@ -377,8 +357,18 @@ def _facebook_from_telegram(text: str) -> str:
     return body
 
 
+def _usable_image(image_path: Path | None) -> Path | None:
+    """Fichier image réel, ou None. Une publication sans ce fichier est interdite."""
+    if image_path is None:
+        return None
+    path = Path(image_path)
+    if path.is_file() and path.stat().st_size > 0:
+        return path
+    return None
+
+
 def publish_facebook(fb_text: str, image_path: Path = None) -> None:
-    """Publie sur la page Facebook si activé. N'interrompt jamais Telegram."""
+    """Publie une photo sur la page Facebook. Jamais de post texte seul."""
     fb_cfg = CONFIG.get("facebook", {})
     if not fb_cfg.get("enabled") or facebook is None:
         return
@@ -386,11 +376,12 @@ def publish_facebook(fb_text: str, image_path: Path = None) -> None:
     if not page_id or page_id.startswith("TON_ID"):
         log.warning("Facebook activé mais page_id non configuré — post FB ignoré.")
         return
+    image = _usable_image(image_path)
+    if image is None:
+        log.warning("Facebook ignoré : publication sans image interdite.")
+        return
     try:
-        if image_path is not None and fb_cfg.get("post_images"):
-            facebook.post_photo(page_id, image_path, fb_text)
-        else:
-            facebook.post_text(page_id, fb_text)
+        facebook.post_photo(page_id, image, fb_text)
         log.info("Publié sur Facebook ✅")
     except Exception as e:
         log.warning("Facebook indisponible (%s) — publication FB ignorée.", e)
@@ -407,43 +398,127 @@ def _publish_channels(
     facebook: bool = True,
     markdown: bool = True,
     log_label: str = "",
-) -> None:
-    """Publie sur Telegram et/ou Facebook. Facebook part même si Telegram est off."""
+) -> bool:
+    """Publie photo + légende. Sans fichier image, rien ne part."""
+    del markdown  # les posts photo n'utilisent pas le Markdown Telegram
+    image = _usable_image(image_path)
+    if image is None:
+        log.warning("Publication annulée [%s] : image obligatoire.", log_label)
+        return False
     tg_ok = True
     if telegram:
-        if image_path is not None:
-            tg_ok = _post_photo(image_path, text)
-        else:
-            tg_ok = _post_text(text, markdown=markdown)
+        tg_ok = _post_photo(image, text)
         if tg_ok:
             log.info("Publié [%s] sur %s", log_label, CONFIG["channel_id"])
-    if facebook and tg_ok:
-        publish_facebook(_facebook_from_telegram(text), image_path=image_path)
-    elif facebook and not tg_ok:
-        log.warning("Facebook ignoré [%s] : échec Telegram.", log_label)
+        else:
+            if facebook:
+                log.warning("Facebook ignoré [%s] : échec Telegram.", log_label)
+            return False
+    if facebook:
+        publish_facebook(_facebook_from_telegram(text), image_path=image)
+    return True
 
 
-def send(category: str, telegram: bool = True, facebook: bool = True) -> None:
-    """Route vers l'envoi d'un poster (image + légende) ou d'un post texte."""
+def send(category: str, telegram: bool = True, facebook: bool = True) -> bool:
+    """Toute publication part avec une image. False = échec à retenter."""
     if category == "poster":
-        send_poster(telegram=telegram, facebook=facebook)
-        return
+        return send_poster(telegram=telegram, facebook=facebook)
     if category in ("promo_joueur", "bonus"):
-        send_promo(category, telegram=telegram, facebook=facebook)
-        return
-    send_text(category, telegram=telegram, facebook=facebook)
+        return send_promo(category, telegram=telegram, facebook=facebook)
+    if category == "matchs_du_jour":
+        return send_match_slate(telegram=telegram, facebook=facebook)
+    if category in ("prono_du_jour", "gros_match"):
+        return send_tips_slate(category, telegram=telegram, facebook=facebook)
+    return send_promo(category, telegram=telegram, facebook=facebook)
 
 
-def send_text(category: str, *, telegram: bool = True, facebook: bool = True) -> None:
+def _slate_meta() -> dict:
+    partners = CONFIG.get("partners") or {}
+    bw = partners.get("betwinner") or {}
+    return {
+        "brand": CONFIG.get("brand_name") or "BetandWin",
+        "footer": CONFIG.get("responsible_gambling_footer") or "18+ · Jouer responsable",
+        "promo_code": bw.get("promo_code") or CONFIG.get("promo_code") or "",
+    }
+
+
+def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
+    """Programme du jour : une affiche, logo de chaque club, jamais de texte seul."""
+    text = build_message("matchs_du_jour")
+    if not text:
+        log.info("Aucun match aujourd'hui — programme non publié.")
+        return True
+    if affiche_mod is None or predictions_engine is None:
+        log.warning("Affiche programme indisponible — publication annulée.")
+        return False
+    matches = predictions_engine.slate_matches()
+    if not matches:
+        log.info("Aucun match aujourd'hui — programme non publié.")
+        return True
+    meta = _slate_meta()
+    day = matches[0].get("date") or _now_local().strftime("%Y-%m-%d")
+    try:
+        image_path = affiche_mod.render_slate_affiche(
+            matches[:18],
+            kind="programme",
+            title="Programme du jour",
+            subtitle="Coups d'envoi en heure de Lomé",
+            brand=meta["brand"],
+            footer=meta["footer"],
+            promo_code=meta["promo_code"],
+            slate_id=f"programme-{day}",
+        )
+    except Exception as e:  # noqa: BLE001
+        log.warning("Affiche programme KO (%s) — publication annulée.", e)
+        return False
+    return _publish_channels(
+        text,
+        image_path=image_path,
+        telegram=telegram,
+        facebook=facebook,
+        log_label="matchs_du_jour",
+    )
+
+
+def send_tips_slate(
+    category: str = "prono_du_jour", *, telegram: bool = True, facebook: bool = True
+) -> bool:
+    """Pronos du jour avec logos. Sans tip, affiche promo — toujours une image."""
     text = build_message(category)
     if not text:
         log.warning("Aucun post pour la catégorie '%s'", category)
-        return
-    _publish_channels(
+        return True
+    tips = []
+    if predictions_engine is not None:
+        try:
+            tips = predictions_engine.public_tips_today()[:5]
+        except Exception as e:  # noqa: BLE001
+            log.warning("Tips du jour indisponibles (%s).", e)
+    meta = _slate_meta()
+    day = _now_local().strftime("%Y-%m-%d")
+    image_path = None
+    if tips and affiche_mod is not None:
+        try:
+            image_path = affiche_mod.render_slate_affiche(
+                tips,
+                kind="pronos",
+                title="Pronos du jour",
+                subtitle="Un marché par match · heure de Lomé",
+                brand=meta["brand"],
+                footer=meta["footer"],
+                promo_code=meta["promo_code"],
+                slate_id=f"pronos-{day}",
+            )
+        except Exception as e:  # noqa: BLE001
+            log.warning("Affiche pronos KO (%s).", e)
+            image_path = None
+    if image_path is None:
+        return send_promo(category, telegram=telegram, facebook=facebook, text=text)
+    return _publish_channels(
         text,
+        image_path=image_path,
         telegram=telegram,
         facebook=facebook,
-        markdown=True,
         log_label=category,
     )
 
@@ -470,27 +545,31 @@ def _promo_affiche_payload(category: str) -> dict:
 
 
 def send_promo(
-    category: str = "promo_joueur", *, telegram: bool = True, facebook: bool = True
-) -> None:
-    """Publie une affiche promo premium (code visible) + légende texte."""
-    text = build_message(category)
+    category: str = "promo_joueur",
+    *,
+    telegram: bool = True,
+    facebook: bool = True,
+    text: str | None = None,
+) -> bool:
+    """Publie une affiche promo. Sans image, rien n'est envoyé."""
+    if text is None:
+        text = build_message(category)
     if not text:
         log.warning("Aucun post pour la catégorie '%s'", category)
-        return
-
-    image_path = None
-    if affiche_mod is not None:
-        try:
-            image_path = affiche_mod.render_promo_affiche(_promo_affiche_payload(category))
-        except Exception as e:
-            log.warning("Affiche promo indisponible (%s) — envoi texte seul.", e)
-
-    _publish_channels(
+        return True
+    if affiche_mod is None:
+        log.warning("Affiche promo indisponible — publication annulée.")
+        return False
+    try:
+        image_path = affiche_mod.render_promo_affiche(_promo_affiche_payload(category))
+    except Exception as e:  # noqa: BLE001
+        log.warning("Affiche promo indisponible (%s) — publication annulée.", e)
+        return False
+    return _publish_channels(
         text,
         image_path=image_path,
         telegram=telegram,
         facebook=facebook,
-        markdown=True,
         log_label=category,
     )
 
@@ -504,15 +583,11 @@ def _poster_caption(raw: str, campaign: str = "poster") -> str:
         return raw
 
 
-def send_poster(*, telegram: bool = True, facebook: bool = True) -> None:
-    """Envoie un poster (image + légende) en rotation depuis posters.json.
-
-    Si le fichier image manque → affiche promo générée (même créneau acquis).
-    """
+def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
+    """Envoie un poster (image + légende). Fichier manquant → affiche promo, jamais du texte."""
     if not POSTERS:
         log.warning("Aucun poster défini dans posters.json — repli affiche promo.")
-        send_promo("promo_joueur", telegram=telegram, facebook=facebook)
-        return
+        return send_promo("promo_joueur", telegram=telegram, facebook=facebook)
     rot = _load_rotation()
     idx = (rot.get("poster", -1) + 1) % len(POSTERS)
     rot["poster"] = idx
@@ -523,39 +598,22 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> None:
 
     if not image_path.is_file():
         log.warning("Poster manquant %s — génération affiche promo.", image_path.name)
-        if affiche_mod is not None:
-            try:
-                image_path = affiche_mod.render_promo_affiche(
-                    {**_promo_affiche_payload("poster"), "id": f"poster-fallback-{idx}"}
-                )
-            except Exception as e:
-                log.warning("Affiche promo KO (%s) — envoi texte.", e)
-                if caption:
-                    _publish_channels(
-                        caption,
-                        telegram=telegram,
-                        facebook=facebook,
-                        markdown=True,
-                        log_label="poster",
-                    )
-                return
-        else:
-            if caption:
-                _publish_channels(
-                    caption,
-                    telegram=telegram,
-                    facebook=facebook,
-                    markdown=True,
-                    log_label="poster",
-                )
-            return
+        if affiche_mod is None:
+            log.warning("Affiche promo indisponible — publication poster annulée.")
+            return False
+        try:
+            image_path = affiche_mod.render_promo_affiche(
+                {**_promo_affiche_payload("poster"), "id": f"poster-fallback-{idx}"}
+            )
+        except Exception as e:  # noqa: BLE001
+            log.warning("Affiche promo KO (%s) — publication poster annulée.", e)
+            return False
 
-    _publish_channels(
+    return _publish_channels(
         caption,
         image_path=image_path,
         telegram=telegram,
         facebook=facebook,
-        markdown=True,
         log_label=f"poster:{image_path.name}",
     )
 
@@ -622,6 +680,9 @@ def _send_campaign_item(item: dict) -> bool:
         file_name = item["file"]
         image_path = POSTER_DIR / file_name
         caption = item.get("caption") or _caption_for(file_name)
+        if not image_path.is_file():
+            log.warning("Campagne poster %s sans fichier — publication annulée.", file_name)
+            return False
         ok = _post_photo(image_path, caption)
         if ok:
             log.info("Campagne [poster] %s publié", file_name)
@@ -630,11 +691,23 @@ def _send_campaign_item(item: dict) -> bool:
         return ok
 
     text = item.get("text", "")
-    ok = _post_text(text)
+    if not text:
+        return False
+    if affiche_mod is None:
+        log.warning("Campagne sans image — publication annulée.")
+        return False
+    try:
+        image_path = affiche_mod.render_promo_affiche(
+            {**_promo_affiche_payload("campaign"), "id": f"campaign-{item.get('datetime', 'item')}"}
+        )
+    except Exception as e:  # noqa: BLE001
+        log.warning("Affiche campagne KO (%s) — publication annulée.", e)
+        return False
+    ok = _post_photo(image_path, text)
     if ok:
-        log.info("Campagne [texte] %s publié", item.get("datetime"))
+        log.info("Campagne [image] %s publié", item.get("datetime"))
         fb_text = item.get("facebook") or _facebook_from_telegram(text)
-        publish_facebook(fb_text)
+        publish_facebook(fb_text, image_path=image_path)
     return ok
 
 
@@ -687,9 +760,11 @@ def run_recurring_tick(rec_state: dict) -> None:
             rec_state[key] = today
             _save_recurring_state(rec_state)
             continue
-        send(slot["category"], telegram=use_tg, facebook=use_fb)
-        rec_state[key] = today
-        _save_recurring_state(rec_state)
+        if send(slot["category"], telegram=use_tg, facebook=use_fb):
+            rec_state[key] = today
+            _save_recurring_state(rec_state)
+        else:
+            log.warning("Créneau %s non marqué — nouvel essai au prochain tick.", key)
 
 
 def test_facebook() -> None:
@@ -716,8 +791,14 @@ def test_facebook() -> None:
         f"{c2}\n"
         "18+ · Jouer responsable."
     )
+    if affiche_mod is None:
+        raise SystemExit("Affiche indisponible — pas de publication Facebook sans image.")
     try:
-        res = facebook.post_text(page_id, message)
+        image_path = affiche_mod.render_promo_affiche(_promo_affiche_payload("facebook-test"))
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"Affiche de test indisponible ({e}) — pas de publication sans image.")
+    try:
+        res = facebook.post_photo(page_id, image_path, message)
         log.info("✅ Post Facebook publié ! Réponse API : %s", res)
     except Exception as e:
         resp = getattr(e, "response", None)
@@ -998,7 +1079,7 @@ def _run_predictions_pipeline() -> None:
 
     result = predictions_engine.run_prediction_cycle(
         post_photo=_post_photo,
-        post_text=lambda t: _post_text(t, markdown=False),
+        post_text=None,
         post_facebook=post_fb,
     )
     log.info(
@@ -1021,7 +1102,7 @@ def _run_match_stats_pipeline(*, dry_run: bool = False) -> None:
 
     result = match_stats_engine.publish_finished_match_stats(
         post_photo=_post_photo,
-        post_text=lambda t: _post_text(t, markdown=False),
+        post_text=None,
         post_facebook=None if dry_run else post_fb,
         dry_run=dry_run,
     )

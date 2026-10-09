@@ -3,6 +3,7 @@
 
 - Uniquement le jour J local (timezone config, ex. Africa/Lome) : pas hier, pas demain
 - Boxscore ESPN obligatoire (tirs, corners…) : pas de post « score seul »
+- Image obligatoire (affiche avec logos) : pas de repli texte
 - Un skip sans boxscore ne marque pas le match comme posté (réessai le même jour)
 - Dédup persistée dans state/match_stats.json (et vs tips déjà postés)
 """
@@ -621,6 +622,7 @@ def publish_finished_match_stats(
     if not ms.get("enabled", True):
         return {"posted_telegram": 0, "posted_facebook": 0, "skipped": "disabled"}
 
+    _ = post_text  # texte seul interdit : stats publiées seulement avec affiche
     share_tg = bool(ms.get("share_telegram", True))
     share_fb = bool(ms.get("share_facebook", True))
     now = now or _now()
@@ -640,6 +642,7 @@ def publish_finished_match_stats(
         "skipped_in_play": 0,
         "skipped_no_summary": 0,
         "skipped_no_boxscore": 0,
+        "skipped_no_image": 0,
         "dry_run": [],
         "posted": [],
     }
@@ -699,17 +702,19 @@ def publish_finished_match_stats(
             except Exception as e:  # noqa: BLE001
                 log.warning("Affiche stats non générée : %s", e)
 
+        if stats_path is None:
+            result["skipped_no_image"] += 1
+            log.warning(
+                "Stats non publiées (%s) : image obligatoire (logos des deux clubs).",
+                payload["id"],
+            )
+            continue
+
         posted_at = now.strftime("%Y-%m-%d %H:%M")
         caption_tg = build_stats_caption(payload, for_facebook=False).replace("*", "")
         ok_tg = True
         if need_tg:
-            ok_tg = False
-            if stats_path is not None:
-                ok_tg = post_photo(stats_path, _tg_caption(caption_tg))
-            elif post_text is not None:
-                ok_tg = post_text(caption_tg)
-            else:
-                log.warning("Pas de canal texte pour stats sans affiche (%s)", payload["id"])
+            ok_tg = post_photo(stats_path, _tg_caption(caption_tg))
             if ok_tg:
                 result["posted_telegram"] += 1
                 posts = _upsert_state_post(
@@ -723,7 +728,7 @@ def publish_finished_match_stats(
                 log.error("Échec publication stats TG pour %s", payload["id"])
 
         fb_ok = False
-        if need_fb and post_facebook is not None and (ok_tg or not need_tg):
+        if need_fb and post_facebook is not None and stats_path is not None and (ok_tg or not need_tg):
             caption_fb = build_stats_caption(payload, for_facebook=True).replace("*", "")
             try:
                 post_facebook(caption_fb, stats_path)

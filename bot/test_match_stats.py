@@ -302,6 +302,23 @@ class BoxscoreGateTests(unittest.TestCase):
         self.assertFalse(ms.is_local_today(_match(date=""), datetime(2026, 8, 14, 12, 0)))
 
 
+class _FakeAffiche:
+    """Rendu stats local : un fichier image, sans réseau ni Pillow."""
+
+    def __init__(self, folder: Path) -> None:
+        self.folder = folder
+        self.calls = 0
+
+    def render_stats_affiche(self, payload: dict) -> Path | None:
+        rows = (payload.get("match_stats") or {}).get("rows") or []
+        if not rows:
+            return None
+        self.calls += 1
+        path = self.folder / f"stats-{self.calls}.png"
+        path.write_bytes(b"\x89PNG\r\n\x1a\n")
+        return path
+
+
 _PUBLISH_CFG = {
     "enabled": True,
     "post_friendlies": False,
@@ -331,7 +348,7 @@ class PublishDryRunTests(unittest.TestCase):
         old_affiche = ms.affiche_mod
         calls: list[str] = []
         try:
-            ms.affiche_mod = None
+            ms.affiche_mod = _FakeAffiche(tmp)
             ms.STATE_PATH = tmp / "match_stats.json"
             ms.FIXTURES_PATH = tmp / "fixtures.json"
             ms.TIPS_PATH = tmp / "tips.json"
@@ -409,11 +426,51 @@ class PublishDryRunTests(unittest.TestCase):
             now=now,
         )
         self.assertEqual(result["posted_telegram"], 1)
-        self.assertTrue(calls)
+        self.assertIn("photo", calls)
+        self.assertNotIn("text", calls)
         assert state is not None
         self.assertEqual(len(state["posts"]), 1)
         self.assertTrue(state["posts"][0].get("telegram_posted_at"))
         self.assertTrue(state["posts"][0].get("match_stats"))
+
+    def test_missing_image_never_posts_text(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        now = datetime(2026, 8, 14, 23, 0)
+        tmp = Path(tempfile.mkdtemp())
+        old_state = ms.STATE_PATH
+        old_fix = ms.FIXTURES_PATH
+        old_tips = ms.TIPS_PATH
+        old_affiche = ms.affiche_mod
+        calls: list[str] = []
+        try:
+            ms.affiche_mod = None
+            ms.STATE_PATH = tmp / "match_stats.json"
+            ms.FIXTURES_PATH = tmp / "fixtures.json"
+            ms.TIPS_PATH = tmp / "tips.json"
+            ms.FIXTURES_PATH.write_text(
+                json.dumps({"matches": [_match(date="2026-08-14", time="20:00")]}),
+                encoding="utf-8",
+            )
+            ms.TIPS_PATH.write_text(json.dumps({"tips": []}), encoding="utf-8")
+            result = ms.publish_finished_match_stats(
+                post_photo=lambda *_a, **_k: calls.append("photo") or True,
+                post_text=lambda _t: calls.append("text") or True,
+                post_facebook=lambda _c, _p: calls.append("fb"),
+                dry_run=False,
+                fetch_summary=lambda _m: {"score_home": 2, "score_away": 1, "stats": parsed},
+                cfg=_PUBLISH_CFG,
+                now=now,
+            )
+            self.assertEqual(result["posted_telegram"], 0)
+            self.assertEqual(result["posted_facebook"], 0)
+            self.assertEqual(result["skipped_no_image"], 1)
+            self.assertEqual(calls, [])
+            self.assertFalse(ms.STATE_PATH.exists())
+        finally:
+            ms.STATE_PATH = old_state
+            ms.FIXTURES_PATH = old_fix
+            ms.TIPS_PATH = old_tips
+            ms.affiche_mod = old_affiche
 
     def test_facebook_only_skips_telegram(self) -> None:
         parsed = ms.parse_match_stats(ESPN_SUMMARY)
@@ -442,7 +499,7 @@ class PublishDryRunTests(unittest.TestCase):
         old_tips = ms.TIPS_PATH
         old_affiche = ms.affiche_mod
         try:
-            ms.affiche_mod = None
+            ms.affiche_mod = _FakeAffiche(tmp)
             ms.STATE_PATH = tmp / "match_stats.json"
             ms.FIXTURES_PATH = tmp / "fixtures.json"
             ms.TIPS_PATH = tmp / "tips.json"
@@ -492,7 +549,7 @@ class PublishDryRunTests(unittest.TestCase):
         old_tips = ms.TIPS_PATH
         old_affiche = ms.affiche_mod
         try:
-            ms.affiche_mod = None
+            ms.affiche_mod = _FakeAffiche(tmp)
             ms.STATE_PATH = tmp / "match_stats.json"
             ms.FIXTURES_PATH = tmp / "fixtures.json"
             ms.TIPS_PATH = tmp / "tips.json"
@@ -526,7 +583,8 @@ class PublishDryRunTests(unittest.TestCase):
             self.assertTrue(state["posts"][0].get("telegram_posted_at"))
             self.assertTrue(state["posts"][0].get("match_stats"))
             self.assertTrue(state["posts"][0]["match_stats"].get("rows"))
-            self.assertTrue(calls)
+            self.assertIn("photo", calls)
+            self.assertNotIn("text", calls)
 
             result2 = ms.publish_finished_match_stats(
                 post_photo=fake_photo,

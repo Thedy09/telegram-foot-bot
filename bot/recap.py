@@ -255,17 +255,18 @@ def publish_weekly_recap(
     if affiche is not None:
         tg_ok = post_photo(affiche, caption_tg[:1024])
     else:
-        # fallback texte seul via photo callback impossible — on ignore
-        log.warning("Pas d'affiche récap — publication TG image ignorée.")
+        log.warning("Pas d'affiche récap — publication annulée (image obligatoire).")
 
     fb_ok = False
     cfg = _cfg().get("weekly_recap", {})
-    if cfg.get("post_facebook", True) and (stats["n_wins"] > 0 or force):
+    if affiche is not None and cfg.get("post_facebook", True) and (stats["n_wins"] > 0 or force):
         try:
             post_facebook(caption_fb, affiche)
             fb_ok = True
         except Exception as e:  # noqa: BLE001
             log.warning("Récap Facebook échoué : %s", e)
+    elif cfg.get("post_facebook", True) and affiche is None:
+        log.warning("Récap Facebook ignoré : aucune image.")
 
     video_path = None
     if with_tiktok and cfg.get("generate_tiktok", True):

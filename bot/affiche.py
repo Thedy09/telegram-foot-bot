@@ -142,13 +142,15 @@ def _split_team(name: str) -> tuple[str, str]:
 
 
 def _logo_candidates(team_id: str | None, logo_url: str | None = None) -> list[str]:
-    """URLs logo à essayer (CDN ESPN parfois 404 selon l'id)."""
+    """URLs logo à essayer (CDN ESPN parfois 404 selon l'id, club ou sélection)."""
     seen: set[str] = set()
     out: list[str] = []
+    tid = str(team_id or "").strip()
     for u in (
         (logo_url or "").strip(),
-        ESPN_LOGO.format(team_id=tid) if (tid := str(team_id or "").strip()) else "",
+        ESPN_LOGO.format(team_id=tid) if tid else "",
         f"https://a.espncdn.com/i/teamlogos/soccer/500-dark/{tid}.png" if tid else "",
+        f"https://a.espncdn.com/i/teamlogos/countries/500/{tid}.png" if tid else "",
     ):
         if u and u not in seen:
             seen.add(u)
@@ -156,31 +158,67 @@ def _logo_candidates(team_id: str | None, logo_url: str | None = None) -> list[s
     return out
 
 
+def _mean_luma(img: Image.Image) -> float:
+    """Luminance moyenne des pixels visibles (0 = invisible sur fond noir)."""
+    samples = [c for c in img.convert("RGBA").getdata() if c[3] > 40]
+    if len(samples) < 80:
+        return 0.0
+    return sum(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b, _a in samples) / len(samples)
+
+
+def _fetch_logo_image(url: str) -> Image.Image | None:
+    try:
+        req = urllib.request.Request(url, headers=dict(ESPN_HEADERS))
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw = resp.read()
+        return Image.open(io.BytesIO(raw)).convert("RGBA")
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def _prefer_readable(img: Image.Image, team_id: str) -> Image.Image:
+    """Un crest quasi noir (ex. cygne Swansea) disparaît sur le night-ticket.
+
+    ESPN expose alors une variante claire via ``500-dark``.
+    """
+    if not team_id or team_id == "x" or _mean_luma(img) >= 40:
+        return img
+    alt = _fetch_logo_image(
+        f"https://a.espncdn.com/i/teamlogos/soccer/500-dark/{team_id}.png"
+    )
+    if alt is not None and _mean_luma(alt) > _mean_luma(img) + 30:
+        return alt
+    return img
+
+
 def _load_cached_logo(team_id: str | None, logo_url: str | None = None) -> Image.Image | None:
-    """Télécharge/cache un logo club ESPN (RGBA)."""
+    """Télécharge/cache un logo club ESPN (RGBA), lisible sur fond sombre."""
     candidates = _logo_candidates(team_id, logo_url)
     if not candidates:
         return None
     LOGO_DIR.mkdir(parents=True, exist_ok=True)
-    tid = str(team_id or "").strip() or "x"
-    cache = LOGO_DIR / f"{tid}.png"
+    tid = str(team_id or "").strip()
+    cache = LOGO_DIR / f"{tid or 'x'}.png"
     if cache.exists():
         try:
-            return Image.open(cache).convert("RGBA")
+            cached = Image.open(cache).convert("RGBA")
+            readable = _prefer_readable(cached, tid)
+            if readable is not cached:
+                readable.save(cache, "PNG")
+                return Image.open(cache).convert("RGBA")
+            return cached
         except OSError:
             cache.unlink(missing_ok=True)
 
     last_err: Exception | None = None
     for url in candidates:
-        try:
-            req = urllib.request.Request(url, headers=dict(ESPN_HEADERS))
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                raw = resp.read()
-            Image.open(io.BytesIO(raw)).convert("RGBA").save(cache, "PNG")
-            return Image.open(cache).convert("RGBA")
-        except (urllib.error.URLError, OSError, ValueError) as e:
-            last_err = e
+        img = _fetch_logo_image(url)
+        if img is None:
+            last_err = OSError(url)
             continue
+        img = _prefer_readable(img, tid)
+        img.save(cache, "PNG")
+        return Image.open(cache).convert("RGBA")
     log.warning("Logo indisponible (%s): %s", candidates[0], last_err)
     return None
 
@@ -397,45 +435,46 @@ def _draw_partners_block(
     return img
 
 
-def _stadium_base(*, won: bool = False) -> Image.Image:
+def _stadium_base(*, won: bool = False, height: int | None = None) -> Image.Image:
     """Fond night-ticket : quasi noir, stade très assombri, cadre or fin."""
-    canvas = Image.new("RGB", (W, H), DARK)
+    canvas_h = height or H
+    canvas = Image.new("RGB", (W, canvas_h), DARK)
 
     if STADIUM.exists():
         stadium = Image.open(STADIUM).convert("RGB")
-        stadium = ImageOps.fit(stadium, (W, H), method=Image.Resampling.LANCZOS)
+        stadium = ImageOps.fit(stadium, (W, canvas_h), method=Image.Resampling.LANCZOS)
         stadium = stadium.filter(ImageFilter.GaussianBlur(radius=8))
         # Stade à faible opacité — texture seulement, jamais sous le texte
         canvas = Image.blend(canvas, stadium, alpha=0.18)
 
-    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    overlay = Image.new("RGBA", (W, canvas_h), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
 
     # Voile noir dense (lisibilité absolue)
-    for y in range(H):
-        t = y / (H - 1)
+    for y in range(canvas_h):
+        t = y / max(canvas_h - 1, 1)
         a = int(210 + 35 * t)
         od.line([(0, y), (W, y)], fill=(INK[0], INK[1], INK[2], a))
 
     # Vignette coins
-    od.rectangle([0, 0, W, H], outline=None)
-    od.ellipse([-W * 0.2, -H * 0.15, W * 1.2, H * 0.55], fill=(0, 0, 0, 40))
+    od.rectangle([0, 0, W, canvas_h], outline=None)
+    od.ellipse([-W * 0.2, -canvas_h * 0.15, W * 1.2, canvas_h * 0.55], fill=(0, 0, 0, 40))
 
     # Lueur or très discrète en haut (pas un wash)
     od.ellipse(
-        [W * 0.15, -H * 0.12, W * 0.85, H * 0.18],
+        [W * 0.15, -canvas_h * 0.12, W * 0.85, canvas_h * 0.18],
         fill=(*GOLD_DARK, 28 if won else 16),
     )
 
     # Cadre or intérieur
     inset = 22
     od.rectangle(
-        [inset, inset, W - inset, H - inset],
+        [inset, inset, W - inset, canvas_h - inset],
         outline=(*GOLD, 160),
         width=2,
     )
     od.rectangle(
-        [inset + 6, inset + 6, W - inset - 6, H - inset - 6],
+        [inset + 6, inset + 6, W - inset - 6, canvas_h - inset - 6],
         outline=(*GOLD_DARK, 90),
         width=1,
     )
@@ -1168,5 +1207,188 @@ def render_stats_affiche(tip: dict[str, Any]) -> Path:
     draw.text((pad + 46, age_y + 4), str(footer).upper(), font=f_foot, fill=MUTED, anchor="lm")
 
     out = OUT_DIR / f"{tip_id}_stats.png"
+    img.save(out, "PNG", optimize=True)
+    return out
+
+
+def _slate_stage(item: dict[str, Any]) -> str:
+    return str(item.get("stage") or item.get("competition") or "Football")
+
+
+def _safe_slate_id(slate_id: str) -> str:
+    raw = "".join(ch if ch.isalnum() or ch in "-_" else "-" for ch in slate_id)
+    return raw.strip("-")[:80] or "slate"
+
+
+def render_slate_affiche(
+    items: list[dict[str, Any]],
+    *,
+    kind: str = "programme",
+    title: str = "PROGRAMME DU JOUR",
+    subtitle: str = "",
+    brand: str = "BetandWin",
+    footer: str = "18+ · Jouer responsable",
+    promo_code: str = "",
+    slate_id: str = "slate",
+) -> Path | None:
+    """Affiche liste (programme ou pronos) avec le logo de chaque club.
+
+    Retourne None s'il n'y a aucun match : on ne produit pas une image vide.
+    """
+    rows = [it for it in items if it.get("home") and it.get("away")]
+    if not rows:
+        return None
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    is_prono = kind == "pronos"
+    pad = 48
+    header_h = 200
+    section_h = 46
+    row_h = 128 if is_prono else 100
+    footer_h = 160
+
+    sections = 0
+    prev: str | None = None
+    for item in rows:
+        stage = _slate_stage(item)
+        if stage != prev:
+            sections += 1
+            prev = stage
+
+    # Hauteur collée au contenu : le footer suit la dernière ligne, pas un cadre vide.
+    content_end = header_h + sections * section_h + len(rows) * row_h
+    canvas_h = content_end + footer_h
+    img = _stadium_base(won=False, height=canvas_h)
+    draw = ImageDraw.Draw(img)
+
+    f_brand = _font(40, weight="bold")
+    f_badge = _font(20, weight="bold")
+    f_sub = _font(22, weight="medium")
+    f_section = _font(20, weight="bold")
+    f_time = _font(22, weight="bold")
+    f_team = _font(26, weight="bold")
+    f_pick = _font(20, weight="medium")
+    f_foot = _font(18, weight="regular")
+    f_age = _font(16, weight="bold")
+    f_code = _font(28, weight="bold")
+
+    y = 52
+    _draw_brand(draw, brand, (pad, y), f_brand)
+    badge = "PRONOS" if is_prono else "PROGRAMME"
+    bw = draw.textlength(badge, font=f_badge) + 40
+    bx0, by0 = W - pad - bw, y + 4
+    draw.rounded_rectangle(
+        [bx0, by0, W - pad, by0 + 42],
+        radius=8,
+        outline=GOLD,
+        fill=PANEL_GOLD,
+        width=2,
+    )
+    draw.text(((bx0 + W - pad) / 2, by0 + 21), badge, font=f_badge, fill=GOLD, anchor="mm")
+
+    y = 118
+    draw.text((pad, y), str(title).upper(), font=_font(34, weight="bold"), fill=CREAM)
+    if subtitle:
+        y = 164
+        draw.text(
+            (pad, y),
+            _fit_text(draw, str(subtitle), f_sub, W - 2 * pad),
+            font=f_sub,
+            fill=MUTED,
+        )
+
+    y = header_h
+    prev = None
+    name_w = 250
+    for item in rows:
+        stage = _slate_stage(item)
+        if stage != prev:
+            draw = ImageDraw.Draw(img)
+            draw.text((pad, y + 8), stage.upper(), font=f_section, fill=GOLD)
+            draw.line([(pad, y + 36), (W - pad, y + 36)], fill=RULE, width=1)
+            y += section_h
+            prev = stage
+
+        home = str(item.get("home") or "")
+        away = str(item.get("away") or "")
+        home_main, _home_sub = _split_team(home)
+        away_main, _away_sub = _split_team(away)
+        cy = y + (row_h // 2) - (16 if is_prono else 0)
+        home_im, away_im = _resolve_side_logos(
+            {
+                "home": home,
+                "away": away,
+                "home_team_id": item.get("home_team_id") or "",
+                "away_team_id": item.get("away_team_id") or "",
+                "home_logo": item.get("home_logo") or "",
+                "away_logo": item.get("away_logo") or "",
+                "event_id": item.get("event_id") or item.get("id") or "",
+                "source": item.get("source") or "",
+            }
+        )
+        if home_im is None:
+            log.warning("Logo domicile introuvable : %s", home)
+        if away_im is None:
+            log.warning("Logo extérieur introuvable : %s", away)
+
+        home_cx, away_cx = 214, 620
+        img = _paste_club_logo(
+            img, home_im, cx=home_cx, cy=cy, r=32, ring=GOLD, fallback_text=home_main
+        )
+        img = _paste_club_logo(
+            img,
+            away_im,
+            cx=away_cx,
+            cy=cy,
+            r=32,
+            ring=GOLD_SOFT,
+            fallback_text=away_main,
+        )
+        draw = ImageDraw.Draw(img)
+        when = _fit_text(draw, str(item.get("time") or "—"), f_time, 110)
+        draw.text((pad, cy), when, font=f_time, fill=GOLD, anchor="lm")
+        draw.text(
+            (home_cx + 44, cy),
+            _fit_text(draw, home, f_team, name_w),
+            font=f_team,
+            fill=CREAM,
+            anchor="lm",
+        )
+        draw.text(
+            (away_cx + 44, cy),
+            _fit_text(draw, away, f_team, name_w),
+            font=f_team,
+            fill=CREAM,
+            anchor="lm",
+        )
+        if is_prono:
+            pick = str(item.get("selection_label") or item.get("selection") or "").strip()
+            if pick:
+                draw.text(
+                    (pad, cy + 36),
+                    _fit_text(draw, pick, f_pick, W - 2 * pad),
+                    font=f_pick,
+                    fill=GOLD_SOFT,
+                    anchor="lm",
+                )
+        y += row_h
+
+    foot_y = content_end + 20
+    if promo_code:
+        draw.text(
+            (W // 2, foot_y),
+            f"CODE {str(promo_code).upper()} · 1xBet & BetWinner",
+            font=f_code,
+            fill=GOLD_BRIGHT,
+            anchor="mt",
+        )
+        foot_y += 52
+    draw.line([(pad, foot_y), (W - pad, foot_y)], fill=RULE, width=1)
+    age_y = foot_y + 28
+    draw.ellipse([pad, age_y - 16, pad + 36, age_y + 16], outline=GOLD, width=2)
+    draw.text((pad + 18, age_y), "18+", font=f_age, fill=GOLD, anchor="mm")
+    draw.text((pad + 48, age_y), str(footer).upper(), font=f_foot, fill=MUTED, anchor="lm")
+
+    out = OUT_DIR / f"{_safe_slate_id(slate_id)}_{kind}.png"
     img.save(out, "PNG", optimize=True)
     return out
