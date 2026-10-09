@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-09T17:09:59Z",
+  "last_updated": "2026-10-09T21:50:21Z",
   "last_daily_scan": "2026-10-09",
   "current_phase": "Brasileirão — Fluminense vs Coritiba",
   "matches_confirmed": 550,
@@ -296,12 +296,12 @@
       "venue": "Istanbul / RAMS Park",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -318,12 +318,12 @@
       "venue": "Buenos Aires / José María Minella",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -341,11 +341,11 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -362,12 +362,12 @@
       "venue": "Eindhoven / Philips Stadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -384,12 +384,12 @@
       "venue": "Aue / Signal Iduna Park",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -406,12 +406,12 @@
       "venue": "Lens / Stade Bollaert-Delelis",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -428,12 +428,12 @@
       "venue": "Beveren / Freethielstadion",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -450,12 +450,12 @@
       "venue": "Malaga / La Rosaleda",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -472,12 +472,12 @@
       "venue": "London / London Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -494,12 +494,12 @@
       "venue": "Braga / Estádio Municipal de Braga",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -519,9 +519,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -7581,9 +7581,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Postponed"
       }
     },
     {
