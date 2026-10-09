@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-08T22:58:42Z",
+  "updated_at": "2026-10-09T02:54:43Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -31219,7 +31219,7 @@
       "away_team_id": "819",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2674.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
-      "when_label": "Aujourd'hui · 22:30 (heure Lomé)",
+      "when_label": "Jeudi 08/10 · 22:30 (heure Lomé)",
       "market": "double_chance",
       "selection": "away_or_draw",
       "selection_label": "Double chance X2 (nul ou Flamengo)",
@@ -31240,16 +31240,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "18+ · Jouer responsable",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 2,
+      "score_label": "Santos 2-2 Flamengo",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401841251-2026-10-08-Santos-Flamengo-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-08 02:51"
+      "facebook_posted_at": "2026-10-09 02:54",
+      "created_at": "2026-10-08 02:51",
+      "validated_at": "2026-10-09 02:54",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 16,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 45.1
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 6,
+          "corners": 5,
+          "fouls": 15,
+          "yellow_cards": 4,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 54.9
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 10,
+          "corners": 10,
+          "fouls": 31,
+          "yellow_cards": 10,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 12,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 6,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 15,
+            "total": 31
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45.1,
+            "away": 54.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401841251-2026-10-08-Santos-Flamengo-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401841251-2026-10-08-Santos-Flamengo-double_chance_win.mp4"
     },
     {
       "id": "401884781-2026-10-09-Borussia-Dortmund-Werder-Bremen-double_chance",
@@ -31430,6 +31533,186 @@
       "telegram_posted_at": null,
       "facebook_posted_at": null,
       "created_at": "2026-10-08 22:58"
+    },
+    {
+      "id": "401882851-2026-10-09-M-laga-Espanyol-under_25",
+      "event_id": "401882851",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "date": "2026-10-09",
+      "time": "19:00",
+      "home": "Málaga",
+      "away": "Espanyol",
+      "home_team_id": "99",
+      "away_team_id": "88",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "under_25",
+      "selection": "under_25",
+      "selection_label": "Moins de 2.5 buts",
+      "confidence": "moyenne",
+      "odds": {
+        "home": 2.74,
+        "draw": 3.37,
+        "away": 2.83,
+        "source": "1xBet",
+        "totals_line": 2.5,
+        "over": 2.05,
+        "under": 1.77
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-09 02:54"
+    },
+    {
+      "id": "401888280-2026-10-09-Galatasaray-Kasimpasa-1x2",
+      "event_id": "401888280",
+      "source": "tur.1",
+      "competition": "Super Lig",
+      "date": "2026-10-09",
+      "time": "17:00",
+      "home": "Galatasaray",
+      "away": "Kasimpasa",
+      "home_team_id": "432",
+      "away_team_id": "6870",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6870.png",
+      "when_label": "Aujourd'hui · 17:00 (heure Lomé)",
+      "market": "1x2",
+      "selection": "home",
+      "selection_label": "Victoire Galatasaray",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.26,
+        "draw": 6.55,
+        "away": 11.4,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.1,
+        "under": 1.69
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-09 02:54"
+    },
+    {
+      "id": "401880233-2026-10-09-West-Ham-United-Queens-Park-Rangers-double_chance",
+      "event_id": "401880233",
+      "source": "eng.2",
+      "competition": "Championship",
+      "date": "2026-10-09",
+      "time": "19:00",
+      "home": "West Ham United",
+      "away": "Queens Park Rangers",
+      "home_team_id": "371",
+      "away_team_id": "334",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "when_label": "Aujourd'hui · 19:00 (heure Lomé)",
+      "market": "double_chance",
+      "selection": "home_or_draw",
+      "selection_label": "Double chance 1X (West Ham United ou nul)",
+      "confidence": "bonne",
+      "odds": {
+        "home": 1.49,
+        "draw": 4.45,
+        "away": 5.72,
+        "source": "1xBet",
+        "totals_line": 3.5,
+        "over": 2.3,
+        "under": 1.61
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-09 02:54"
+    },
+    {
+      "id": "401841607-2026-10-09-Instituto-C-rdoba-Boca-Juniors-under_25",
+      "event_id": "401841607",
+      "source": "arg.1",
+      "competition": "Liga Profesional Argentina",
+      "date": "2026-10-09",
+      "time": "22:30",
+      "home": "Instituto (Córdoba)",
+      "away": "Boca Juniors",
+      "home_team_id": "2975",
+      "away_team_id": "5",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2975.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5.png",
+      "when_label": "Aujourd'hui · 22:30 (heure Lomé)",
+      "market": "under_25",
+      "selection": "under_25",
+      "selection_label": "Moins de 2.5 buts",
+      "confidence": "bonne",
+      "odds": {
+        "home": 2.95,
+        "draw": 2.95,
+        "away": 2.6,
+        "source": "ESPN (DraftKings)",
+        "totals_line": 1.5,
+        "over": 1.56,
+        "under": 2.35
+      },
+      "brand": "BetandWin",
+      "partners": [
+        "1xBet",
+        "BetWinner"
+      ],
+      "promo_code": "THD09",
+      "footer_short": "18+ · Jouer responsable",
+      "status": "pending",
+      "result": null,
+      "score_home": null,
+      "score_away": null,
+      "score_label": null,
+      "affiche_path": null,
+      "affiche_win_path": null,
+      "telegram_posted_at": null,
+      "facebook_posted_at": null,
+      "created_at": "2026-10-09 02:54"
     }
   ]
 }
