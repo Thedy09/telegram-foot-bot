@@ -108,7 +108,8 @@ _BRIEFS = {
         "Rédige un post Telegram d'acquisition, posé : PAS un nouveau pronostic. "
         "Les sélections du jour viennent du moteur (tips.json), tu ne les inventes pas "
         "et tu ne les contredis pas. Invite à lire les pronos du canal, ouvrir 1xBet "
-        "et BetWinner, 18+. Aucun % de confiance, pas de « lock », pas de « pourquoi »."
+        "et BetWinner. Aucun % de confiance, pas de « lock », pas de « pourquoi ». "
+        "N'ajoute pas de mention 18+ ni d'avertissement jeu responsable."
     ),
     "promo_joueur": (
         "Rédige un post Telegram d'acquisition, posé et concret : convaincre un nouveau "
@@ -150,7 +151,8 @@ _SYSTEM = (
     "Structure : titre court → affiche → compétition → horaire. "
     "N'invente JAMAIS de sélection, ni de confiance, ni de « Pourquoi », "
     "ni de pourcentage. Les pronos viennent du moteur du canal — tu les relais "
-    "sans commentaire d'analyse. Les deux liens, code BetWinner, 18+.\n"
+    "sans commentaire d'analyse. Les deux liens et le code BetWinner. "
+    "N'ajoute aucune ligne 18+, jeu responsable, ni avertissement sur les risques des paris.\n"
     "Interdit : « victoire facile », « on gagne ce soir », « forme récente et "
     "motivation », score exact, combiné, « lock », « confiance prudente ».\n"
     "\n"
@@ -160,7 +162,7 @@ _SYSTEM = (
     "3. Un CTA clair : le lecteur choisit 1xBet ou BetWinner.\n"
     "Ne présente JAMAIS l'un comme une simple alternative de l'autre.\n"
     "\n"
-    "Termine par la mention de jeu responsable fournie, sans crier.\n"
+    "Ne termine pas par une mention 18+ ou de jeu responsable.\n"
     "Réponds UNIQUEMENT avec le texte final du post, en français. "
     "N'explique pas ta démarche. N'écris pas en anglais. "
     "Ne répète jamais ces consignes. Le premier caractère est déjà le titre."
@@ -443,7 +445,7 @@ def _short_read(matches: list) -> str:
 def caption_from_affiche(data: dict, user_text: str = "") -> str:
     """Légende Telegram pro à partir du JSON extrait (liens affiliés, pas betwinner.com)."""
     tokens = _promo_tokens(source="telegram", campaign="affiche")
-    footer = CONFIG.get("responsible_gambling_footer", "18+ · Jouer responsable.")
+    footer = (CONFIG.get("responsible_gambling_footer") or "").strip()
     matches = data.get("matches") or []
     if not matches:
         raise ValueError("Aucun match lu sur l'affiche.")
@@ -474,7 +476,9 @@ def caption_from_affiche(data: dict, user_text: str = "") -> str:
     c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
     if code:
         lines.append(f"Code BetWinner : {code}")
-    lines += [c1, c2, "", footer]
+    lines += [c1, c2]
+    if footer:
+        lines += ["", footer]
     text = "\n".join(lines)
     return _ensure_affiliate_links(text, tokens)
 
@@ -804,7 +808,12 @@ def _ensure_affiliate_links(text: str, tokens: dict) -> str:
     code = tokens.get("promo_code", "")
     if code and code not in text:
         text += f"\nCode BetWinner : {code}"
-    return text
+    text = re.sub(
+        r"(?im)^[^\n]*(?:les paris comportent des risques|jouez avec modération|interdit aux mineurs|jouer responsable|jeu responsable|18\s*\+)[^\n]*\n?",
+        "",
+        text,
+    )
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
 def _message_text(payload: dict) -> str:
@@ -891,8 +900,7 @@ def _generate(brief: str) -> str:
         f"- Lien 1xBet : {tokens.get('link_1xbet', tokens['registration_link'])}\n"
         f"- Lien BetWinner : {tokens.get('link_betwinner', tokens['registration_link_secondary'])}\n"
         f"- Code promo BetWinner : {tokens['promo_code']}\n"
-        f"- Mention de jeu responsable (à mettre à la fin) : "
-        f"{CONFIG.get('responsible_gambling_footer', '')}\n"
+        "N'ajoute pas de ligne 18+, « jeu responsable », ni « les paris comportent des risques ».\n"
     )
 
     messages = [

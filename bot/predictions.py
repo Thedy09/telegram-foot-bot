@@ -395,7 +395,7 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
             "telegram_channel_url": _cfg().get("telegram_channel_url", ""),
         }
     )
-    footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
+    footer = (_cfg().get("responsible_gambling_footer") or "").strip()
     if tip.get("result") == "won":
         status_line = "Prono gagné — stats du match"
     elif tip.get("result") == "lost":
@@ -432,7 +432,8 @@ def _build_caption(tip: dict, *, for_facebook: bool = False) -> str:
     lines += [c1, c2]
     if code:
         lines += ["", f"Code BetWinner : {code}"]
-    lines += ["", footer]
+    if footer:
+        lines += ["", footer]
     return "\n".join(lines)
 
 
@@ -460,7 +461,7 @@ def public_tips_today() -> list[dict]:
 
 
 def _cta_block(campaign: str) -> list[str]:
-    """Lignes CTA partenaires + code promo + footer 18+ (communes aux posts)."""
+    """Lignes CTA partenaires + code promo (communes aux posts)."""
     tokens = (
         affiliate_links.format_tokens(source="telegram", campaign=campaign)
         if affiliate_links is not None
@@ -473,12 +474,13 @@ def _cta_block(campaign: str) -> list[str]:
             "promo_code": _cfg().get("promo_code", ""),
         }
     )
-    footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
+    footer = (_cfg().get("responsible_gambling_footer") or "").strip()
     lines = [tokens.get("cta_line_1") or "", tokens.get("cta_line_2") or ""]
     code = tokens.get("promo_code") or ""
     if code:
         lines += ["", f"Code BetWinner : {code}"]
-    lines += ["", footer]
+    if footer:
+        lines += ["", footer]
     return lines
 
 
@@ -715,7 +717,7 @@ def create_tip(match: dict) -> dict | None:
             or _cfg().get("promo_code")
             or ""
         ),
-        "footer_short": "18+ · Jouer responsable",
+        "footer_short": "",
         "status": "pending",  # pending | posted_tg | won | lost | void
         "result": None,
         "score_home": None,
@@ -736,11 +738,11 @@ def hashlib_sha(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
 
 
-def render_affiche(tip: dict, *, won: bool = False) -> Path | None:
+def render_affiche(tip: dict, *, won: bool = False, for_facebook: bool = False) -> Path | None:
     if affiche_mod is None:
         log.warning("Module affiche indisponible (Pillow ?).")
         return None
-    path = affiche_mod.render_tip_affiche(tip, won=won)
+    path = affiche_mod.render_tip_affiche(tip, won=won, for_facebook=for_facebook)
     return path
 
 
@@ -786,10 +788,10 @@ def _fetch_espn_result(tip: dict) -> tuple[int, int] | None:
     return int(summary["score_home"]), int(summary["score_away"])
 
 
-def render_stats_affiche(tip: dict) -> Path | None:
+def render_stats_affiche(tip: dict, *, for_facebook: bool = False) -> Path | None:
     if affiche_mod is None or not hasattr(affiche_mod, "render_stats_affiche"):
         return None
-    return affiche_mod.render_stats_affiche(tip)
+    return affiche_mod.render_stats_affiche(tip, for_facebook=for_facebook)
 
 
 def publish_new_tips(
@@ -966,12 +968,20 @@ def validate_and_promote(
             except Exception as e:  # noqa: BLE001
                 log.warning("Publication stats TG échouée pour %s : %s", tip["id"], e)
 
-        # Facebook : stats de CHAQUE match (won ou lost), toujours avec image
+        # Facebook : image club (pas l'affiche bookmaker), stats de chaque match
         if share_stats_fb and not tip.get("facebook_posted_at"):
-            fb_image = stats_path or win_path
+            fb_image = None
+            try:
+                if tip.get("match_stats"):
+                    fb_image = render_stats_affiche(tip, for_facebook=True)
+                elif result == "won":
+                    fb_image = render_affiche(tip, won=True, for_facebook=True)
+            except Exception as e:  # noqa: BLE001
+                log.warning("Affiche Facebook non générée : %s", e)
+                fb_image = None
             if fb_image is None:
                 log.warning(
-                    "Facebook ignoré pour %s : aucune image (logos / affiche).",
+                    "Facebook ignoré pour %s : image club indisponible.",
                     tip["id"],
                 )
             else:

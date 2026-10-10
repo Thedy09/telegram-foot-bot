@@ -103,7 +103,7 @@ def _slide_intro(brand: str, week_label: str, n_wins: int, hit_rate: float) -> I
     )
     draw.text(
         (TW // 2, TH - 160),
-        "18+ · Jouer responsable",
+        "Dis ton score",
         font=_font(28, False),
         fill=muted,
         anchor="mt",
@@ -187,7 +187,7 @@ def _slide_cta(brand: str) -> Image.Image:
     draw.text((TW // 2, 1260), "liens en bio 👇", font=_font(36, False), fill=muted, anchor="mt")
     draw.text(
         (TW // 2, TH - 160),
-        "18+ · Jouer responsable",
+        "Dis ton score",
         font=_font(28, False),
         fill=muted,
         anchor="mt",

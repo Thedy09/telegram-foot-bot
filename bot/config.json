@@ -461,7 +461,7 @@
     },
     {
       "time": "12:00",
-      "category": "poster",
+      "category": "fb_club",
       "telegram": false,
       "facebook": true
     },
@@ -473,7 +473,7 @@
     },
     {
       "time": "20:00",
-      "category": "poster",
+      "category": "fb_club",
       "telegram": false,
       "facebook": true
     }
@@ -484,5 +484,5 @@
     "vision_model": "google/gemma-4-31b-it:free",
     "use_api": true
   },
-  "responsible_gambling_footer": "⚠️ 18+ | Les paris comportent des risques. Jouez avec modération. Interdit aux mineurs."
+  "responsible_gambling_footer": ""
 }

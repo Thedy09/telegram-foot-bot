@@ -116,7 +116,8 @@ class CaptionTests(unittest.TestCase):
         self.assertIn("1xBet", caption)
         self.assertIn("BetWinner", caption)
         self.assertIn("THD09", caption)
-        self.assertIn("18+", caption)
+        self.assertNotIn("Les paris comportent des risques", caption)
+        self.assertNotIn("Interdit aux mineurs", caption)
         self.assertNotIn("Sélection", caption)
         self.assertIn("Arsenal 2-1 Chelsea", caption)
 
@@ -309,7 +310,7 @@ class _FakeAffiche:
         self.folder = folder
         self.calls = 0
 
-    def render_stats_affiche(self, payload: dict) -> Path | None:
+    def render_stats_affiche(self, payload: dict, **_kwargs) -> Path | None:
         rows = (payload.get("match_stats") or {}).get("rows") or []
         if not rows:
             return None

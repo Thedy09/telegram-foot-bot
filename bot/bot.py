@@ -291,70 +291,34 @@ def _caption_for(file_name: str) -> str:
 # ---------------------------------------------------------------------------
 # Publication Facebook (best effort — ramène les gens vers Telegram)
 # ---------------------------------------------------------------------------
-# Lignes CTA partenaires héritées du post Telegram (src=telegram) — à retirer
-# avant de réinjecter les CTAs trackés Facebook, sinon le post FB double les liens.
-_PARTNER_CTA_LINE_RE = re.compile(
-    r"^(?:👉\s*)?(?:1xBet|BetWinner)\s*:.*$",
-    re.MULTILINE | re.IGNORECASE,
+_GAMBLING_FOOTER_RE = re.compile(
+    r"(?im)^[^\n]*(?:les paris comportent des risques|jouez avec modération|"
+    r"interdit aux mineurs|jouer responsable|jeu responsable|18\s*\+)[^\n]*\n?"
 )
-_SRC_TELEGRAM_RE = re.compile(r"https?://\S*src=telegram\S*", re.IGNORECASE)
-_GRATUITS_LINE_RE = re.compile(r"^.*pronos\s+gratuits.*$", re.MULTILINE | re.IGNORECASE)
+
+
+def _strip_gambling_footer(text: str) -> str:
+    """Retire l'avertissement 18+ collé en bas des posts."""
+    cleaned = _GAMBLING_FOOTER_RE.sub("", text or "")
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
 
 
 def _tg_caption(text: str) -> str:
+    text = _strip_gambling_footer(text)
     if generator is not None and hasattr(generator, "truncate_telegram_caption"):
         return generator.truncate_telegram_caption(text)
     return (text or "")[:1024]
 
 
+def facebook_caption(text: str) -> str:
+    from facebook_copy import facebook_caption as _caption
+
+    return _caption(text, CONFIG.get("telegram_channel_url") or "")
+
+
 def _facebook_from_telegram(text: str) -> str:
-    """Version Facebook orientée funnel (pas spam lien brut).
-
-    Ordre de conversion testé pour pages organiques :
-    1) Corps du post (sans les CTAs Telegram déjà présents)
-    2) CTA Telegram (communauté / confiance)
-    3) Liens 1xBet + BetWinner trackés src=facebook (une seule fois)
-    """
-    body = (text or "").strip().replace("*", "")
-    # Retire les CTAs partenaires Telegram pour éviter le double affichage
-    # (src=telegram puis src=facebook) observé sur les posts FB du jour.
-    body = _PARTNER_CTA_LINE_RE.sub("", body)
-    body = _SRC_TELEGRAM_RE.sub("", body)
-    body = _GRATUITS_LINE_RE.sub("", body)
-    body = re.sub(r"\n{3,}", "\n\n", body).strip()
-
-    tokens = (
-        affiliate_links.format_tokens(source="facebook", campaign="organic")
-        if affiliate_links is not None
-        else {
-            "registration_link": CONFIG.get("registration_link", ""),
-            "link_1xbet": CONFIG.get("registration_link", ""),
-            "link_betwinner": CONFIG.get("partners", {}).get("betwinner", {}).get(
-                "registration_link", ""
-            ),
-            "promo_code": CONFIG.get("promo_code", ""),
-            "telegram_channel_url": CONFIG.get("telegram_channel_url", ""),
-            "landing_url": CONFIG.get("telegram_channel_url", ""),
-            "cta_line_1": "",
-            "cta_line_2": "",
-        }
-    )
-    funnel = CONFIG.get("facebook", {}).get("funnel", "telegram")
-    tg = tokens.get("telegram_channel_url") or CONFIG.get("telegram_channel_url", "")
-    landing = tokens.get("landing_url", "")
-
-    if funnel == "landing" and landing and landing not in body:
-        body += f"\n\n🌐 Bonus & inscription : {landing}"
-    if tg and tg not in body:
-        body += f"\n\nPronos du canal Telegram : {tg}"
-    c1 = tokens.get("cta_line_1") or ""
-    c2 = tokens.get("cta_line_2") or ""
-    # Après nettoyage, on ajoute toujours les CTAs Facebook (tracking propre).
-    if c1:
-        body += f"\n{c1}"
-    if c2:
-        body += f"\n{c2}"
-    return body
+    """Version Facebook : discussion de match, pas une pub bookmaker."""
+    return facebook_caption(text)
 
 
 def _usable_image(image_path: Path | None) -> Path | None:
@@ -381,7 +345,7 @@ def publish_facebook(fb_text: str, image_path: Path = None) -> None:
         log.warning("Facebook ignoré : publication sans image interdite.")
         return
     try:
-        facebook.post_photo(page_id, image, fb_text)
+        facebook.post_photo(page_id, image, facebook_caption(fb_text))
         log.info("Publié sur Facebook ✅")
     except Exception as e:
         log.warning("Facebook indisponible (%s) — publication FB ignorée.", e)
@@ -394,19 +358,27 @@ def _publish_channels(
     text: str,
     *,
     image_path: Path | None = None,
+    facebook_image: Path | None = None,
     telegram: bool = True,
     facebook: bool = True,
     markdown: bool = True,
     log_label: str = "",
 ) -> bool:
-    """Publie photo + légende. Sans fichier image, rien ne part."""
+    """Publie photo + légende. Sans fichier image, rien ne part.
+
+    Facebook ne reçoit jamais l'image Telegram si elle porte un bookmaker :
+    passer facebook_image, sinon le post Facebook est ignoré.
+    """
     del markdown  # les posts photo n'utilisent pas le Markdown Telegram
     image = _usable_image(image_path)
-    if image is None:
+    if image is None and telegram:
         log.warning("Publication annulée [%s] : image obligatoire.", log_label)
         return False
     tg_ok = True
     if telegram:
+        if image is None:
+            log.warning("Publication annulée [%s] : image obligatoire.", log_label)
+            return False
         tg_ok = _post_photo(image, text)
         if tg_ok:
             log.info("Publié [%s] sur %s", log_label, CONFIG["channel_id"])
@@ -415,7 +387,14 @@ def _publish_channels(
                 log.warning("Facebook ignoré [%s] : échec Telegram.", log_label)
             return False
     if facebook:
-        publish_facebook(_facebook_from_telegram(text), image_path=image)
+        fb_image = _usable_image(facebook_image)
+        if fb_image is None:
+            log.warning(
+                "Facebook ignoré [%s] : image club (sans bookmaker) manquante.",
+                log_label,
+            )
+        else:
+            publish_facebook(text, image_path=fb_image)
     return True
 
 
@@ -423,6 +402,8 @@ def send(category: str, telegram: bool = True, facebook: bool = True) -> bool:
     """Toute publication part avec une image. False = échec à retenter."""
     if category == "poster":
         return send_poster(telegram=telegram, facebook=facebook)
+    if category == "fb_club":
+        return send_facebook_community()
     if category in ("promo_joueur", "bonus"):
         return send_promo(category, telegram=telegram, facebook=facebook)
     if category == "matchs_du_jour":
@@ -437,9 +418,63 @@ def _slate_meta() -> dict:
     bw = partners.get("betwinner") or {}
     return {
         "brand": CONFIG.get("brand_name") or "BetandWin",
-        "footer": CONFIG.get("responsible_gambling_footer") or "18+ · Jouer responsable",
+        "footer": (CONFIG.get("responsible_gambling_footer") or "").strip(),
         "promo_code": bw.get("promo_code") or CONFIG.get("promo_code") or "",
     }
+
+
+def _facebook_sports_image(slate_id: str) -> Path | None:
+    """Image Facebook : programme du jour ou carte club, jamais une pub."""
+    if affiche_mod is None:
+        return None
+    brand = CONFIG.get("brand_name") or "BetandWin"
+    matches = []
+    if predictions_engine is not None:
+        try:
+            matches = predictions_engine.slate_matches() or []
+        except Exception as e:  # noqa: BLE001
+            log.warning("Programme Facebook indisponible (%s).", e)
+            matches = []
+    if matches:
+        return affiche_mod.render_slate_affiche(
+            matches[:18],
+            kind="programme",
+            title="Matchs du jour",
+            subtitle="Dis le score en commentaire",
+            brand=brand,
+            footer="",
+            promo_code="",
+            slate_id=slate_id,
+            for_facebook=True,
+        )
+    return affiche_mod.render_community_card(
+        title="Quel match tu regardes ?",
+        subtitle="Écris le club et le score que tu attends",
+        brand=brand,
+        slate_id=slate_id,
+    )
+
+
+def send_facebook_community() -> bool:
+    """Post Facebook de croissance : question sur le match, un lien Telegram."""
+    day = _now_local().strftime("%Y-%m-%d-%H%M")
+    try:
+        image = _facebook_sports_image(f"club-{day}")
+    except Exception as e:  # noqa: BLE001
+        log.warning("Image club Facebook KO (%s).", e)
+        return False
+    if image is None:
+        log.warning("Image club Facebook absente — post annulé.")
+        return False
+    text = ""
+    if predictions_engine is not None:
+        try:
+            text = build_message("matchs_du_jour")
+        except Exception:  # noqa: BLE001
+            text = ""
+    publish_facebook(text or "Le foot du jour.", image_path=image)
+    log.info("Post club publié sur Facebook.")
+    return True
 
 
 def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
@@ -468,12 +503,26 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
             promo_code=meta["promo_code"],
             slate_id=f"programme-{day}",
         )
+        fb_image = None
+        if facebook:
+            fb_image = affiche_mod.render_slate_affiche(
+                matches[:18],
+                kind="programme",
+                title="Matchs du jour",
+                subtitle="Dis le score en commentaire",
+                brand=meta["brand"],
+                footer="",
+                promo_code="",
+                slate_id=f"programme-{day}",
+                for_facebook=True,
+            )
     except Exception as e:  # noqa: BLE001
         log.warning("Affiche programme KO (%s) — publication annulée.", e)
         return False
     return _publish_channels(
         text,
         image_path=image_path,
+        facebook_image=fb_image,
         telegram=telegram,
         facebook=facebook,
         log_label="matchs_du_jour",
@@ -514,9 +563,27 @@ def send_tips_slate(
             image_path = None
     if image_path is None:
         return send_promo(category, telegram=telegram, facebook=facebook, text=text)
+    fb_image = None
+    if facebook and affiche_mod is not None:
+        try:
+            fb_image = affiche_mod.render_slate_affiche(
+                tips,
+                kind="pronos",
+                title="Matchs du jour",
+                subtitle="Dis le score en commentaire",
+                brand=meta["brand"],
+                footer="",
+                promo_code="",
+                slate_id=f"pronos-{day}",
+                for_facebook=True,
+            )
+        except Exception as e:  # noqa: BLE001
+            log.warning("Affiche Facebook pronos KO (%s).", e)
+            fb_image = None
     return _publish_channels(
         text,
         image_path=image_path,
+        facebook_image=fb_image,
         telegram=telegram,
         facebook=facebook,
         log_label=category,
@@ -540,7 +607,7 @@ def _promo_affiche_payload(category: str) -> dict:
         "offer": "BONUS BIENVENUE",
         "tagline": "1xBet & BetWinner — inscris-toi avec le code",
         "promo_code": code,
-        "footer_short": "18+ · Jouer responsable",
+        "footer_short": "",
     }
 
 
@@ -565,9 +632,19 @@ def send_promo(
     except Exception as e:  # noqa: BLE001
         log.warning("Affiche promo indisponible (%s) — publication annulée.", e)
         return False
+    fb_image = None
+    if facebook:
+        try:
+            fb_image = _facebook_sports_image(
+                f"promo-fb-{category}-{_now_local().strftime('%Y-%m-%d')}"
+            )
+        except Exception as e:  # noqa: BLE001
+            log.warning("Image Facebook promo KO (%s).", e)
+            fb_image = None
     return _publish_channels(
         text,
         image_path=image_path,
+        facebook_image=fb_image,
         telegram=telegram,
         facebook=facebook,
         log_label=category,
@@ -584,7 +661,9 @@ def _poster_caption(raw: str, campaign: str = "poster") -> str:
 
 
 def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
-    """Envoie un poster (image + légende). Fichier manquant → affiche promo, jamais du texte."""
+    """Envoie un poster (image + légende). Facebook reçoit une carte club, pas l'affiche promo."""
+    if facebook and not telegram:
+        return send_facebook_community()
     if not POSTERS:
         log.warning("Aucun poster défini dans posters.json — repli affiche promo.")
         return send_promo("promo_joueur", telegram=telegram, facebook=facebook)
@@ -609,9 +688,17 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
             log.warning("Affiche promo KO (%s) — publication poster annulée.", e)
             return False
 
+    fb_image = None
+    if facebook:
+        try:
+            fb_image = _facebook_sports_image(f"poster-fb-{idx}")
+        except Exception as e:  # noqa: BLE001
+            log.warning("Image Facebook poster KO (%s).", e)
+            fb_image = None
     return _publish_channels(
         caption,
         image_path=image_path,
+        facebook_image=fb_image,
         telegram=telegram,
         facebook=facebook,
         log_label=f"poster:{image_path.name}",
@@ -686,8 +773,14 @@ def _send_campaign_item(item: dict) -> bool:
         ok = _post_photo(image_path, caption)
         if ok:
             log.info("Campagne [poster] %s publié", file_name)
-            fb_text = item.get("facebook") or _facebook_from_telegram(caption)
-            publish_facebook(fb_text, image_path=image_path)
+            fb_note = item.get("facebook")
+            fb_text = fb_note if isinstance(fb_note, str) and fb_note else caption
+            try:
+                fb_image = _facebook_sports_image(f"campaign-{file_name}")
+            except Exception as e:  # noqa: BLE001
+                log.warning("Image Facebook campagne KO (%s).", e)
+                fb_image = None
+            publish_facebook(fb_text, image_path=fb_image)
         return ok
 
     text = item.get("text", "")
@@ -706,8 +799,14 @@ def _send_campaign_item(item: dict) -> bool:
     ok = _post_photo(image_path, text)
     if ok:
         log.info("Campagne [image] %s publié", item.get("datetime"))
-        fb_text = item.get("facebook") or _facebook_from_telegram(text)
-        publish_facebook(fb_text, image_path=image_path)
+        fb_note = item.get("facebook")
+        fb_text = fb_note if isinstance(fb_note, str) and fb_note else text
+        try:
+            fb_image = _facebook_sports_image(f"campaign-{item.get('datetime', 'item')}")
+        except Exception as e:  # noqa: BLE001
+            log.warning("Image Facebook campagne KO (%s).", e)
+            fb_image = None
+        publish_facebook(fb_text, image_path=fb_image)
     return ok
 
 
@@ -782,21 +881,21 @@ def test_facebook() -> None:
 
     tokens = _affiliate_tokens("facebook", "test")
     url = tokens.get("telegram_channel_url", "")
-    c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
-    c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', '')}"
     message = (
-        "Pronos du canal + bonus d’inscription 1xBet et BetWinner.\n\n"
-        f"Telegram : {url}\n"
-        f"{c1}\n"
-        f"{c2}\n"
-        "18+ · Jouer responsable."
+        "Arsenal vs Chelsea\n"
+        "Premier League · aujourd'hui\n\n"
+        "Quel score tu vois ?\n"
+        "Écris ta réponse en commentaire.\n\n"
+        f"La suite des matchs : {url}"
     )
     if affiche_mod is None:
         raise SystemExit("Affiche indisponible — pas de publication Facebook sans image.")
     try:
-        image_path = affiche_mod.render_promo_affiche(_promo_affiche_payload("facebook-test"))
+        image_path = _facebook_sports_image("facebook-test")
     except Exception as e:  # noqa: BLE001
         raise SystemExit(f"Affiche de test indisponible ({e}) — pas de publication sans image.")
+    if image_path is None:
+        raise SystemExit("Image club indisponible — pas de publication sans image.")
     try:
         res = facebook.post_photo(page_id, image_path, message)
         log.info("✅ Post Facebook publié ! Réponse API : %s", res)
@@ -885,7 +984,7 @@ def _generic_promo_caption() -> str:
     c1 = tokens.get("cta_line_1") or f"1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
     c2 = tokens.get("cta_line_2") or f"BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
     hook = tokens.get("match_hook") or "le prochain coup d’envoi"
-    return "\n".join([
+    lines = [
         f"Nouveau compte avant {hook}.",
         "",
         "Inscription ~2 minutes. Devise XOF. Mobile Money selon le pays.",
@@ -896,9 +995,10 @@ def _generic_promo_caption() -> str:
         c2,
         "",
         f"Pronos : {tokens.get('telegram_channel_url', '')}",
-        "",
-        footer,
-    ])
+    ]
+    if footer:
+        lines += ["", footer]
+    return "\n".join(lines)
 
 
 def _caption_for_user_photo(user_text: str, image_path: "Path | None" = None) -> str:
@@ -949,11 +1049,16 @@ def _caption_for_user_photo(user_text: str, image_path: "Path | None" = None) ->
 
 
 def _publish_user_photo(image_path: Path, user_text: str) -> None:
-    """Publie une photo reçue (légende générée) sur le canal ET sur Facebook."""
+    """Photo admin sur Telegram. Facebook reçoit une carte club, pas la capture bookmaker."""
     caption = _caption_for_user_photo(user_text, image_path=image_path)
     if _post_photo(image_path, caption):
         log.info("Photo reçue publiée sur le canal %s", CONFIG["channel_id"])
-        publish_facebook(_facebook_from_telegram(caption), image_path=image_path)
+        try:
+            fb_image = _facebook_sports_image(f"photo-{image_path.stem[:40]}")
+        except Exception as e:  # noqa: BLE001
+            log.warning("Image Facebook photo reçue KO (%s).", e)
+            fb_image = None
+        publish_facebook(caption, image_path=fb_image)
 
 
 def process_incoming(state: dict) -> None:
@@ -1428,7 +1533,7 @@ if __name__ == "__main__":
             "confidence": "prudente",
             "brand": "BetandWin",
             "promo_code": CONFIG.get("promo_code", "THD09"),
-            "footer_short": "18+ · Jouer responsable",
+            "footer_short": "",
         }
         if predictions_engine is not None:
             path = predictions_engine.render_affiche(demo, won=False)
@@ -1456,7 +1561,7 @@ if __name__ == "__main__":
             "confidence": "bonne",
             "brand": CONFIG.get("brand_name") or "BetandWin",
             "promo_code": CONFIG.get("promo_code", "THD09"),
-            "footer_short": "18+ · Jouer responsable",
+            "footer_short": "",
             "result": "lost",
         }
         summary = predictions_engine._fetch_espn_summary(demo_tip)

@@ -389,7 +389,7 @@ def _affiliate_tokens(campaign: str, *, for_facebook: bool) -> dict[str, str]:
 def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
     """Légende FR stats (sans sélection prono) — factuelle, 1xBet & BetWinner."""
     tokens = _affiliate_tokens(payload.get("id") or "stats", for_facebook=for_facebook)
-    footer = _cfg().get("responsible_gambling_footer", "18+ · Jouer responsable")
+    footer = (_cfg().get("responsible_gambling_footer") or "").strip()
     when = payload.get("when_label") or when_label(payload)
     lines = [
         "Statistiques du match",
@@ -420,7 +420,8 @@ def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
     lines += [c1, c2]
     if code:
         lines += ["", f"Code BetWinner : {code}"]
-    lines += ["", footer]
+    if footer:
+        lines += ["", footer]
     return "\n".join(lines)
 
 
@@ -447,7 +448,7 @@ def _payload_from_match(match: dict, summary: dict) -> dict[str, Any]:
         "when_label": when_label(match),
         "brand": cfg.get("brand_name") or "BetandWin",
         "promo_code": bw.get("promo_code") or cfg.get("promo_code") or "",
-        "footer_short": "18+ · Jouer responsable",
+        "footer_short": "",
         "score_home": sh,
         "score_away": sa,
         "score_label": f"{home} {sh}-{sa} {away}",
@@ -574,12 +575,12 @@ def eligible_matches(
     return out
 
 
-def render_stats_affiche(payload: dict) -> Path | None:
+def render_stats_affiche(payload: dict, *, for_facebook: bool = False) -> Path | None:
     if affiche_mod is None or not hasattr(affiche_mod, "render_stats_affiche"):
         return None
     if not (payload.get("match_stats") or {}).get("rows"):
         return None
-    return affiche_mod.render_stats_affiche(payload)
+    return affiche_mod.render_stats_affiche(payload, for_facebook=for_facebook)
 
 
 def _upsert_state_post(posts: list[dict], payload: dict, **flags: Any) -> list[dict]:
@@ -696,16 +697,27 @@ def publish_finished_match_stats(
 
         payload = _payload_from_match(match, summary)
         stats_path = None
+        fb_path = None
         if payload.get("match_stats"):
             try:
-                stats_path = render_stats_affiche(payload)
+                if need_tg:
+                    stats_path = render_stats_affiche(payload)
+                if need_fb:
+                    fb_path = render_stats_affiche(payload, for_facebook=True)
             except Exception as e:  # noqa: BLE001
                 log.warning("Affiche stats non générée : %s", e)
 
-        if stats_path is None:
+        if need_tg and stats_path is None:
             result["skipped_no_image"] += 1
             log.warning(
                 "Stats non publiées (%s) : image obligatoire (logos des deux clubs).",
+                payload["id"],
+            )
+            continue
+        if need_fb and not need_tg and fb_path is None:
+            result["skipped_no_image"] += 1
+            log.warning(
+                "Stats Facebook non publiées (%s) : image club indisponible.",
                 payload["id"],
             )
             continue
@@ -728,10 +740,10 @@ def publish_finished_match_stats(
                 log.error("Échec publication stats TG pour %s", payload["id"])
 
         fb_ok = False
-        if need_fb and post_facebook is not None and stats_path is not None and (ok_tg or not need_tg):
+        if need_fb and post_facebook is not None and fb_path is not None and (ok_tg or not need_tg):
             caption_fb = build_stats_caption(payload, for_facebook=True).replace("*", "")
             try:
-                post_facebook(caption_fb, stats_path)
+                post_facebook(caption_fb, fb_path)
                 fb_ok = True
                 result["posted_facebook"] += 1
                 posts = _upsert_state_post(

@@ -158,7 +158,7 @@ def build_recap_caption(stats: dict[str, Any], *, for_facebook: bool = False) ->
             "telegram_channel_url": _cfg().get("telegram_channel_url", ""),
         }
     )
-    footer = _cfg().get("responsible_gambling_footer", "⚠️ 18+")
+    footer = (_cfg().get("responsible_gambling_footer") or "").strip()
     lines = [
         f"Récap semaine {stats['week_key']}",
         f"{stats['start']} → {stats['end']}",
@@ -188,15 +188,17 @@ def build_recap_caption(stats: dict[str, Any], *, for_facebook: bool = False) ->
 
     c1 = tokens.get("cta_line_1") or f"👉 1xBet : {tokens.get('link_1xbet', tokens.get('registration_link', ''))}"
     c2 = tokens.get("cta_line_2") or f"👉 BetWinner : {tokens.get('link_betwinner', tokens.get('registration_link_secondary', ''))}"
-    lines += [c1, c2, "", footer]
+    lines += [c1, c2]
+    if footer:
+        lines += ["", footer]
     return "\n".join(lines)
 
 
-def render_recap_affiche(stats: dict[str, Any]) -> Path | None:
+def render_recap_affiche(stats: dict[str, Any], *, for_facebook: bool = False) -> Path | None:
     if affiche_mod is None:
         log.warning("Module affiche indisponible.")
         return None
-    return affiche_mod.render_weekly_recap(stats)
+    return affiche_mod.render_weekly_recap(stats, for_facebook=for_facebook)
 
 
 def should_auto_publish(stats: dict[str, Any]) -> bool:
@@ -248,6 +250,7 @@ def publish_weekly_recap(
         }
 
     affiche = render_recap_affiche(stats)
+    affiche_fb = render_recap_affiche(stats, for_facebook=True)
     caption_tg = build_recap_caption(stats, for_facebook=False)
     caption_fb = build_recap_caption(stats, for_facebook=True)
 
@@ -259,13 +262,13 @@ def publish_weekly_recap(
 
     fb_ok = False
     cfg = _cfg().get("weekly_recap", {})
-    if affiche is not None and cfg.get("post_facebook", True) and (stats["n_wins"] > 0 or force):
+    if affiche_fb is not None and cfg.get("post_facebook", True) and (stats["n_wins"] > 0 or force):
         try:
-            post_facebook(caption_fb, affiche)
+            post_facebook(caption_fb, affiche_fb)
             fb_ok = True
         except Exception as e:  # noqa: BLE001
             log.warning("Récap Facebook échoué : %s", e)
-    elif cfg.get("post_facebook", True) and affiche is None:
+    elif cfg.get("post_facebook", True) and affiche_fb is None:
         log.warning("Récap Facebook ignoré : aucune image.")
 
     video_path = None

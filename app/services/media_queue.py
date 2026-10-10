@@ -97,7 +97,7 @@ def generate_whatsapp_card(promo_code: str = "THD09", brand: str = "BetandWin") 
             "offer": "BONUS BIENVENUE",
             "tagline": "Inscris-toi avec le code",
             "promo_code": promo_code,
-            "footer_short": "18+ · Jouer responsable",
+            "footer_short": "",
         }
     )
     dest = SHARE_DIR / "whatsapp_promo.png"
