@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-10T08:11:19Z",
+  "last_updated": "2026-10-10T10:57:41Z",
   "last_daily_scan": "2026-10-10",
   "current_phase": "Liga Profesional Argentina — Unión (Santa Fe) vs Defensa y Justicia",
   "matches_confirmed": 650,
@@ -519,9 +519,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
