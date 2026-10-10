@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-10T02:55:31Z",
+  "last_updated": "2026-10-10T08:11:19Z",
   "last_daily_scan": "2026-10-10",
   "current_phase": "Liga Profesional Argentina — Unión (Santa Fe) vs Defensa y Justicia",
   "matches_confirmed": 650,
@@ -494,12 +494,12 @@
       "venue": "San Nicolás de los Garza / Estadio Universitario",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1185,28 +1185,6 @@
       }
     },
     {
-      "id": "401885426",
-      "date": "2026-10-10",
-      "time": "14:30",
-      "home": "Casa Pia",
-      "away": "Santa Clara",
-      "home_team_id": "21581",
-      "away_team_id": "12215",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
-      "stage": "Primeira Liga",
-      "venue": "Rio Maior / Estádio Municipal de Rio Maior",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401875590",
       "date": "2026-10-10",
       "time": "14:30",
@@ -1834,6 +1812,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
       "stage": "Primeira Liga",
       "venue": "Viseu / Estádio do Fontelo",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885426",
+      "date": "2026-10-10",
+      "time": "19:30",
+      "home": "Casa Pia",
+      "away": "Santa Clara",
+      "home_team_id": "21581",
+      "away_team_id": "12215",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "stage": "Primeira Liga",
+      "venue": "Rio Maior / Estádio Municipal de Rio Maior",
       "tbd": false,
       "source": "por.1",
       "score_home": 0,
