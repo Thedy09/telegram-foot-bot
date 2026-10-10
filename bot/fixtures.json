@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-10T16:26:35Z",
+  "last_updated": "2026-10-10T19:09:55Z",
   "last_daily_scan": "2026-10-10",
   "current_phase": "Liga Profesional Argentina — Unión (Santa Fe) vs Defensa y Justicia",
   "matches_confirmed": 650,
@@ -1223,9 +1223,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1245,9 +1245,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1267,9 +1267,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1286,12 +1286,12 @@
       "venue": "Milano / San Siro",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1309,11 +1309,11 @@
       "tbd": false,
       "source": "tur.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1330,12 +1330,12 @@
       "venue": "La Louvière / Easi Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1352,12 +1352,12 @@
       "venue": "Manchester / Old Trafford",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1374,12 +1374,12 @@
       "venue": "Barcelona / Spotify Camp Nou",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1396,12 +1396,12 @@
       "venue": "Leipzig / Red Bull Arena",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 0,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1418,12 +1418,12 @@
       "venue": "Athens / OPAP Arena",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1440,12 +1440,12 @@
       "venue": "Tripoli / Theodoros Kolokotronis Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1462,12 +1462,12 @@
       "venue": "Rotterdam / De Kuip",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1484,12 +1484,12 @@
       "venue": "Funchal / Estádio do Marítimo",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1506,12 +1506,12 @@
       "venue": "Toronto / BMO Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -1529,11 +1529,11 @@
       "tbd": false,
       "source": "aut.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1550,12 +1550,12 @@
       "venue": "Sittard / Fortuna Sittard Stadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1573,11 +1573,11 @@
       "tbd": false,
       "source": "usa.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1597,9 +1597,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1619,9 +1619,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1638,12 +1638,12 @@
       "venue": "Brest / Stade Francis-Le Blé",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1663,9 +1663,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1682,12 +1682,12 @@
       "venue": "Paris / Parc des Princes",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -1704,12 +1704,12 @@
       "venue": "Genk / Cegeka Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -1727,11 +1727,11 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1748,12 +1748,12 @@
       "venue": "Buenos Aires / Estadio Claudio Chiqui Tapia",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1773,9 +1773,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -1795,9 +1795,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
