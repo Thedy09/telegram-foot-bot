@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-11T01:35:22Z",
+  "updated_at": "2026-10-11T16:48:34Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -33457,16 +33457,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Crystal Palace 3-1 Nottingham Forest",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879266-2026-10-11-Crystal-Palace-Nottingham-Forest-btts_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-11 01:35"
+      "facebook_posted_at": "2026-10-11 16:47",
+      "created_at": "2026-10-11 01:35",
+      "validated_at": "2026-10-11 16:47",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 7,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 43.4
+        },
+        "away": {
+          "shots": 24,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 56.6
+        },
+        "totals": {
+          "shots": 37,
+          "shots_on_target": 13,
+          "corners": 13,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 24,
+            "total": 37
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 8,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 10,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 43.4,
+            "away": 56.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879266-2026-10-11-Crystal-Palace-Nottingham-Forest-btts_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879266-2026-10-11-Crystal-Palace-Nottingham-Forest-btts_win.mp4"
     },
     {
       "id": "401879264-2026-10-11-Liverpool-Manchester-City-over_25",
@@ -33547,16 +33650,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Elche 0-0 Celta Vigo",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882854-2026-10-11-Elche-Celta-Vigo-under_25_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-11 01:35"
+      "facebook_posted_at": "2026-10-11 16:47",
+      "created_at": "2026-10-11 01:35",
+      "validated_at": "2026-10-11 16:47",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 19,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 66.6
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 0,
+          "corners": 2,
+          "fouls": 21,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 33.4
+        },
+        "totals": {
+          "shots": 20,
+          "shots_on_target": 2,
+          "corners": 7,
+          "fouls": 40,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 7,
+            "total": 20
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 21,
+            "total": 40
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 66.6,
+            "away": 33.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882854-2026-10-11-Elche-Celta-Vigo-under_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882854-2026-10-11-Elche-Celta-Vigo-under_25_win.mp4"
     },
     {
       "id": "401882847-2026-10-11-Real-Sociedad-Deportivo-double_chance",
@@ -33592,16 +33798,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 2,
+      "score_label": "Real Sociedad 3-2 Deportivo",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882847-2026-10-11-Real-Sociedad-Deportivo-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-11 01:35"
+      "facebook_posted_at": "2026-10-11 16:48",
+      "created_at": "2026-10-11 01:35",
+      "validated_at": "2026-10-11 16:48",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 7,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 4,
+          "saves": 6,
+          "possession": 40
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 7,
+          "corners": 10,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 60
+        },
+        "totals": {
+          "shots": 33,
+          "shots_on_target": 11,
+          "corners": 17,
+          "fouls": 27,
+          "yellow_cards": 3,
+          "red_cards": 2,
+          "offsides": 4,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 21,
+            "total": 33
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 7,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 10,
+            "total": 17
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 13,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 1,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 40,
+            "away": 60,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882847-2026-10-11-Real-Sociedad-Deportivo-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882847-2026-10-11-Real-Sociedad-Deportivo-double_chance_win.mp4"
     },
     {
       "id": "401882855-2026-10-11-Real-Betis-Osasuna-double_chance",
