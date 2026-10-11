@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-11T20:51:14Z",
+  "last_updated": "2026-10-11T21:09:24Z",
   "last_daily_scan": "2026-10-11",
   "current_phase": "Brasileirão — São Paulo vs Vitória",
   "matches_confirmed": 706,
@@ -3134,12 +3134,12 @@
       "venue": "Buenos Aires / Estadio Pedro Bidegain",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3225,9 +3225,9 @@
       "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3244,12 +3244,12 @@
       "venue": "Belo Horizonte / Arena MRV",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3289,11 +3289,11 @@
       "tbd": false,
       "source": "arg.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3310,12 +3310,12 @@
       "venue": "Rosario / Gigante de Arroyito",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3335,9 +3335,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3355,11 +3355,11 @@
       "tbd": false,
       "source": "bra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -3376,12 +3376,12 @@
       "venue": "Sao Paulo / Allianz Parque",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
