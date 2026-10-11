@@ -105,6 +105,15 @@ WORLD_CUP_QUALIFIER_SLUGS: frozenset[str] = frozenset(
 
 FRIENDLY_SLUGS: frozenset[str] = frozenset({"fifa.friendly", "club.friendly"})
 
+# Résultats publiés : ligues, coupes et compétitions UEFA. Pas les championnats hors Europe.
+EUROPE_SLUGS: frozenset[str] = (
+    BIG8_SLUGS
+    | EXTRA_LEAGUE_SLUGS
+    | CUP_SLUGS
+    | UEFA_SLUGS
+    | frozenset({"uefa.euro", "uefa.nations", "fifa.worldq.uefa"})
+)
+
 # Toutes les compétitions dont on publie les stats (et qu'on priorise en tips).
 STATS_SLUGS: frozenset[str] = (
     BIG8_SLUGS
@@ -190,6 +199,11 @@ def is_friendly_source(slug: str | None) -> bool:
 
 def is_stats_source(slug: str | None) -> bool:
     return (slug or "").strip() in STATS_SLUGS
+
+
+def is_european_source(slug: str | None) -> bool:
+    """Ligues et coupes européennes, y compris l'UEFA. Hors Amériques, CAF, Asie."""
+    return (slug or "").strip() in EUROPE_SLUGS
 
 
 def source_rank(slug: str | None) -> int:

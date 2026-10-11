@@ -45,6 +45,7 @@ STATE_DIR = BASE_DIR / "state"
 STATE_DIR.mkdir(exist_ok=True)
 STATE_PATH = STATE_DIR / "campaign_state.json"
 RECURRING_STATE_PATH = STATE_DIR / "recurring_state.json"
+PROGRAMME_STATE_PATH = STATE_DIR / "programme_state.json"
 # Index de rotation (posters + banque de textes). Persisté car en mode --tick
 # chaque exécution est un process neuf : sans ça, la rotation repartirait de zéro
 # à chaque fois et publierait toujours le même poster.
@@ -440,7 +441,7 @@ def _facebook_sports_image(slate_id: str) -> Path | None:
             matches[:18],
             kind="programme",
             title="Matchs du jour",
-            subtitle="Dis le score en commentaire",
+            subtitle="Coups d'envoi en heure de Lomé",
             brand=brand,
             footer="",
             promo_code="",
@@ -448,85 +449,133 @@ def _facebook_sports_image(slate_id: str) -> Path | None:
             for_facebook=True,
         )
     return affiche_mod.render_community_card(
-        title="Quel match tu regardes ?",
-        subtitle="Écris le club et le score que tu attends",
+        title="Matchs du jour",
+        subtitle="Coups d'envoi en heure de Lomé",
         brand=brand,
         slate_id=slate_id,
     )
 
 
 def send_facebook_community() -> bool:
-    """Post Facebook de croissance : question sur le match, un lien Telegram."""
-    day = _now_local().strftime("%Y-%m-%d-%H%M")
+    """Facebook : les matchs du jour, un championnat par post."""
+    return send_match_slate(telegram=False, facebook=True)
+
+
+def _programme_state(day: str) -> dict[str, list[str]]:
+    """Championnats déjà publiés ce jour-là, par canal."""
+    empty = {"telegram": [], "facebook": []}
+    if not PROGRAMME_STATE_PATH.exists():
+        return empty
     try:
-        image = _facebook_sports_image(f"club-{day}")
-    except Exception as e:  # noqa: BLE001
-        log.warning("Image club Facebook KO (%s).", e)
-        return False
-    if image is None:
-        log.warning("Image club Facebook absente — post annulé.")
-        return False
-    text = ""
-    if predictions_engine is not None:
-        try:
-            text = build_message("matchs_du_jour")
-        except Exception:  # noqa: BLE001
-            text = ""
-    publish_facebook(text or "Le foot du jour.", image_path=image)
-    log.info("Post club publié sur Facebook.")
-    return True
+        data = json.loads(PROGRAMME_STATE_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return empty
+    if data.get("date") != day:
+        return empty
+    legacy = [str(key) for key in data.get("posted") or []]
+    return {
+        "telegram": [str(key) for key in data.get("telegram") or legacy],
+        "facebook": [str(key) for key in data.get("facebook") or legacy],
+    }
+
+
+def _programme_done(day: str, channel: str) -> set[str]:
+    return set(_programme_state(day).get(channel) or [])
+
+
+def _mark_programme_done(day: str, key: str, channel: str) -> None:
+    state = _programme_state(day)
+    posted = set(state.get(channel) or [])
+    posted.add(key)
+    state[channel] = sorted(posted)
+    PROGRAMME_STATE_PATH.write_text(
+        json.dumps({"date": day, **state}, indent=2),
+        encoding="utf-8",
+    )
 
 
 def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
-    """Programme du jour : une affiche, logo de chaque club, jamais de texte seul."""
-    text = build_message("matchs_du_jour")
-    if not text:
-        log.info("Aucun match aujourd'hui — programme non publié.")
-        return True
+    """Programme du jour : un post par championnat, avec les logos des clubs."""
     if affiche_mod is None or predictions_engine is None:
         log.warning("Affiche programme indisponible — publication annulée.")
         return False
-    matches = predictions_engine.slate_matches()
-    if not matches:
+    groups = predictions_engine.slate_by_championship()
+    if not groups:
         log.info("Aucun match aujourd'hui — programme non publié.")
         return True
     meta = _slate_meta()
-    day = matches[0].get("date") or _now_local().strftime("%Y-%m-%d")
-    try:
-        image_path = affiche_mod.render_slate_affiche(
-            matches[:18],
-            kind="programme",
-            title="Programme du jour",
-            subtitle="Coups d'envoi en heure de Lomé",
-            brand=meta["brand"],
-            footer=meta["footer"],
-            promo_code=meta["promo_code"],
-            slate_id=f"programme-{day}",
+    day = groups[0]["matches"][0].get("date") or _now_local().strftime("%Y-%m-%d")
+    tg_done = _programme_done(day, "telegram") if telegram else set()
+    fb_done = _programme_done(day, "facebook") if facebook else set()
+    failed = False
+    for group in groups:
+        key = str(group.get("key") or group.get("stage") or "football")
+        stage = str(group.get("stage") or "Football")
+        need_tg = telegram and key not in tg_done
+        need_fb = facebook and key not in fb_done
+        if not need_tg and not need_fb:
+            continue
+        matches = group.get("matches") or []
+        text = predictions_engine.build_championship_matches_post(group)
+        if not text or not matches:
+            continue
+        slate_id = f"programme-{day}-{key}"
+        try:
+            image_path = None
+            if need_tg:
+                image_path = affiche_mod.render_slate_affiche(
+                    matches,
+                    kind="programme",
+                    title=stage,
+                    subtitle="Coups d'envoi en heure de Lomé",
+                    brand=meta["brand"],
+                    footer=meta["footer"],
+                    promo_code=meta["promo_code"],
+                    slate_id=slate_id,
+                )
+            fb_image = None
+            if need_fb:
+                fb_image = affiche_mod.render_slate_affiche(
+                    matches,
+                    kind="programme",
+                    title=stage,
+                    subtitle="Coups d'envoi en heure de Lomé",
+                    brand=meta["brand"],
+                    footer="",
+                    promo_code="",
+                    slate_id=slate_id,
+                    for_facebook=True,
+                )
+        except Exception as e:  # noqa: BLE001
+            log.warning("Affiche programme %s KO (%s).", stage, e)
+            failed = True
+            continue
+        if need_tg and image_path is None:
+            log.warning("Affiche programme vide pour %s.", stage)
+            failed = True
+            continue
+        if need_fb and fb_image is None:
+            log.warning("Affiche Facebook vide pour %s.", stage)
+            failed = True
+            if not need_tg:
+                continue
+        ok = _publish_channels(
+            text,
+            image_path=image_path,
+            facebook_image=fb_image,
+            telegram=need_tg,
+            facebook=need_fb and fb_image is not None,
+            log_label=f"matchs_du_jour:{key}",
         )
-        fb_image = None
-        if facebook:
-            fb_image = affiche_mod.render_slate_affiche(
-                matches[:18],
-                kind="programme",
-                title="Matchs du jour",
-                subtitle="Dis le score en commentaire",
-                brand=meta["brand"],
-                footer="",
-                promo_code="",
-                slate_id=f"programme-{day}",
-                for_facebook=True,
-            )
-    except Exception as e:  # noqa: BLE001
-        log.warning("Affiche programme KO (%s) — publication annulée.", e)
-        return False
-    return _publish_channels(
-        text,
-        image_path=image_path,
-        facebook_image=fb_image,
-        telegram=telegram,
-        facebook=facebook,
-        log_label="matchs_du_jour",
-    )
+        if not ok:
+            failed = True
+            continue
+        if need_tg:
+            _mark_programme_done(day, key, "telegram")
+        if need_fb and fb_image is not None:
+            _mark_programme_done(day, key, "facebook")
+        log.info("Programme publié : %s (%s matchs).", stage, len(matches))
+    return not failed
 
 
 def send_tips_slate(
@@ -570,7 +619,7 @@ def send_tips_slate(
                 tips,
                 kind="pronos",
                 title="Matchs du jour",
-                subtitle="Dis le score en commentaire",
+                subtitle="Coups d'envoi en heure de Lomé",
                 brand=meta["brand"],
                 footer="",
                 promo_code="",
@@ -884,8 +933,6 @@ def test_facebook() -> None:
     message = (
         "Arsenal vs Chelsea\n"
         "Premier League · aujourd'hui\n\n"
-        "Quel score tu vois ?\n"
-        "Écris ta réponse en commentaire.\n\n"
         f"La suite des matchs : {url}"
     )
     if affiche_mod is None:

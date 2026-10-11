@@ -101,13 +101,6 @@ def _slide_intro(brand: str, week_label: str, n_wins: int, hit_rate: float) -> I
         fill=muted,
         anchor="mt",
     )
-    draw.text(
-        (TW // 2, TH - 160),
-        "Dis ton score",
-        font=_font(28, False),
-        fill=muted,
-        anchor="mt",
-    )
     return img
 
 
@@ -185,13 +178,6 @@ def _slide_cta(brand: str) -> Image.Image:
     draw.text((TW // 2, 980), tg_handle, font=_font(48), fill=ink, anchor="mt")
     draw.text((TW // 2, 1180), "1xBet & BetWinner", font=_font(40), fill=accent, anchor="mt")
     draw.text((TW // 2, 1260), "liens en bio 👇", font=_font(36, False), fill=muted, anchor="mt")
-    draw.text(
-        (TW // 2, TH - 160),
-        "Dis ton score",
-        font=_font(28, False),
-        fill=muted,
-        anchor="mt",
-    )
     return img
 
 

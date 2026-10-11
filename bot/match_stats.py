@@ -2,7 +2,7 @@
 """Stats boxscore ESPN pour CHAQUE match terminé (pas seulement les pronos).
 
 - Uniquement le jour J local (timezone config, ex. Africa/Lome) : pas hier, pas demain
-- Boxscore ESPN obligatoire (tirs, corners…) : pas de post « score seul »
+- Score final dès que le match est terminé. Les stats détaillées partent avec si ESPN les a déjà.
 - Image obligatoire (affiche avec logos) : pas de repli texte
 - Un skip sans boxscore ne marque pas le match comme posté (réessai le même jour)
 - Dédup persistée dans state/match_stats.json (et vs tips déjà postés)
@@ -23,6 +23,7 @@ import requests
 
 from competitions import (
     STATS_SLUGS,
+    is_european_source,
     is_friendly_source,
     is_stats_source,
     source_rank,
@@ -409,7 +410,7 @@ def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
     if stats_lines:
         lines += stats_lines + [""]
     elif payload.get("score_label"):
-        lines += ["Boxscore ESPN indisponible pour ce match.", ""]
+        lines += ["Score final.", ""]
     if for_facebook:
         tg = tokens.get("telegram_channel_url", "")
         if tg:
@@ -530,11 +531,12 @@ def eligible_matches(
 
     Fenêtre = date locale du match == aujourd'hui (timezone config).
     ``lookback_days`` est ignoré : pas les matchs d'hier, pas ceux de demain.
-    Un match en cours (``status.state == "in"``) n'est jamais éligible.
+    Un match encore en cours avant la fin théorique n'est pas éligible.
+    Passé ce délai, un statut « in » périmé est revérifié chez ESPN.
     """
     ms = cfg or _ms_cfg()
     post_friendlies = bool(ms.get("post_friendlies", False))
-    minutes_after = int(ms.get("minutes_after_kickoff", 105))
+    minutes_after = int(ms.get("minutes_after_kickoff", 95))
     now = now or _now()
     out: list[dict] = []
     for m in matches:
@@ -543,21 +545,18 @@ def eligible_matches(
         if not is_local_today(m, now):
             continue
         slug = m.get("source") or ""
-        if not is_stats_source(slug):
+        if not is_stats_source(slug) or not is_european_source(slug):
             continue
         if not post_friendlies and is_friendly_source(slug):
             continue
         st = m.get("status") or {}
-        if st.get("state") == "in":
-            continue
         dt = _match_dt(m)
         if dt and now < dt:
             continue
-        completed = bool(st.get("completed"))
+        completed = bool(st.get("completed")) or str(st.get("state") or "").lower() == "post"
+        # « in » périmé : on laisse ESPN confirmer la fin, sans attendre le prochain scan.
         if not completed:
-            if dt is None:
-                continue
-            if now < dt + timedelta(minutes=minutes_after):
+            if dt is None or now < dt + timedelta(minutes=minutes_after):
                 continue
         share_tg = ms.get("share_telegram", True)
         share_fb = ms.get("share_facebook", True)
@@ -566,19 +565,16 @@ def eligible_matches(
             continue
         out.append(m)
 
-    out.sort(
-        key=lambda m: (
-            _league_rank(m.get("source")),
-            _match_dt(m) or now,
-        )
-    )
+    out.sort(key=lambda m: (_match_dt(m) or now, _league_rank(m.get("source"))))
     return out
 
 
 def render_stats_affiche(payload: dict, *, for_facebook: bool = False) -> Path | None:
     if affiche_mod is None or not hasattr(affiche_mod, "render_stats_affiche"):
         return None
-    if not (payload.get("match_stats") or {}).get("rows"):
+    has_rows = bool((payload.get("match_stats") or {}).get("rows"))
+    has_score = payload.get("score_home") is not None and payload.get("score_away") is not None
+    if not has_rows and not has_score:
         return None
     return affiche_mod.render_stats_affiche(payload, for_facebook=for_facebook)
 
@@ -628,7 +624,7 @@ def publish_finished_match_stats(
     share_fb = bool(ms.get("share_facebook", True))
     now = now or _now()
     max_tick = tick_post_budget(ms, now=now)
-    require_boxscore = bool(ms.get("require_boxscore", True))
+    require_boxscore = bool(ms.get("require_boxscore", False))
 
     tips = _load_tips()
     posts = _load_state()
@@ -698,14 +694,13 @@ def publish_finished_match_stats(
         payload = _payload_from_match(match, summary)
         stats_path = None
         fb_path = None
-        if payload.get("match_stats"):
-            try:
-                if need_tg:
-                    stats_path = render_stats_affiche(payload)
-                if need_fb:
-                    fb_path = render_stats_affiche(payload, for_facebook=True)
-            except Exception as e:  # noqa: BLE001
-                log.warning("Affiche stats non générée : %s", e)
+        try:
+            if need_tg:
+                stats_path = render_stats_affiche(payload)
+            if need_fb:
+                fb_path = render_stats_affiche(payload, for_facebook=True)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Affiche stats non générée : %s", e)
 
         if need_tg and stats_path is None:
             result["skipped_no_image"] += 1

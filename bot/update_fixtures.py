@@ -699,6 +699,81 @@ def update_fixtures(
     return 0
 
 
+def refresh_today_scores(*, dry_run: bool = False) -> int:
+    """Met à jour scores et statuts du jour, sans rescanner les deux semaines.
+
+    Un appel par championnat, date du jour seulement. Assez court pour
+    tourner à chaque tick et publier le score dès le coup de sifflet final.
+    """
+    from competitions import EUROPE_SLUGS
+
+    today = _today_local()
+    day = today.strftime("%Y%m%d")
+    sources = [s for s in _sources() if s.get("slug") in EUROPE_SLUGS]
+    found: list[dict] = []
+    ok_count = 0
+    for source in sources:
+        batch, ok = _fetch_espn_range(
+            source["url"],
+            day,
+            day,
+            source["label"],
+            source["slug"],
+        )
+        if ok:
+            ok_count += 1
+            found.extend(batch)
+    if ok_count == 0:
+        log.error("Rafraîchissement des scores du jour en échec — fixtures conservées.")
+        return 1
+    if not found:
+        log.info("Aucun match européen aujourd'hui — rien à mettre à jour.")
+        return 0
+
+    if not FIXTURES_PATH.exists():
+        log.warning("fixtures.json absent — lance un scan complet d'abord.")
+        return 1
+    data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+    previous = data.get("matches") or []
+    by_id = {str(m.get("id")): m for m in previous if m.get("id")}
+    updated = 0
+    for fresh in found:
+        fid = str(fresh.get("id") or "")
+        if not fid or fid not in by_id:
+            continue
+        old = by_id[fid]
+        status = fresh.get("status") or {}
+        if status:
+            old["status"] = status
+        if fresh.get("score_home") is not None:
+            old["score_home"] = fresh["score_home"]
+        if fresh.get("score_away") is not None:
+            old["score_away"] = fresh["score_away"]
+        updated += 1
+    finished = sum(
+        1
+        for m in found
+        if (m.get("status") or {}).get("completed")
+        or str((m.get("status") or {}).get("state") or "").lower() == "post"
+    )
+    log.info(
+        "Scores du jour : %d match(s) européen(s), %d terminé(s), %d statut(s) mis à jour.",
+        len(found),
+        finished,
+        updated,
+    )
+    if dry_run:
+        return 0
+    data["matches"] = previous
+    data["last_updated"] = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+    data["matches_today"] = len(_matches_today(previous))
+    FIXTURES_PATH.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return 0
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(
@@ -708,6 +783,11 @@ def main() -> int:
         "--daily",
         action="store_true",
         help="Mode scan quotidien (même logique, libellé dédié).",
+    )
+    parser.add_argument(
+        "--today",
+        action="store_true",
+        help="Rafraîchit seulement les scores du jour (rapide, avant publication).",
     )
     parser.add_argument("--dry-run", action="store_true", help="Affiche sans écrire")
     parser.add_argument(
@@ -719,6 +799,8 @@ def main() -> int:
     )
     args = parser.parse_args()
     try:
+        if args.today:
+            return refresh_today_scores(dry_run=args.dry_run)
         return update_fixtures(
             dry_run=args.dry_run, daily=args.daily, if_stale=args.if_stale
         )

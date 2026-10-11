@@ -15,7 +15,7 @@ TG = "https://t.me/betandwin91"
 
 
 class FacebookCaptionTests(unittest.TestCase):
-    def test_strips_bookmaker_disclaimer_and_asks_a_question(self) -> None:
+    def test_strips_bookmaker_disclaimer_without_a_question(self) -> None:
         text = (
             "Premier League\n"
             "Arsenal vs Chelsea\n"
@@ -38,13 +38,13 @@ class FacebookCaptionTests(unittest.TestCase):
         self.assertNotIn("Sélection", out)
         self.assertNotIn("paris comportent", out)
         self.assertIn(TG, out)
-        self.assertTrue("Quel score" in out or "Tu vois" in out or "Tu suis" in out)
+        self.assertNotIn("Quel score", out)
+        self.assertNotIn("Tu vois", out)
+        self.assertNotIn("Tu suis", out)
+        self.assertNotIn("commentaire", out.lower())
         again = fc.facebook_caption(out, TG)
         self.assertEqual(again.count(TG), 1)
-        self.assertEqual(
-            again.count("Quel score") + again.count("Tu vois") + again.count("Tu suis"),
-            1,
-        )
+        self.assertNotIn("?", again)
 
     def test_keeps_paris_saint_germain(self) -> None:
         out = fc.facebook_caption("Paris Saint-Germain vs Marseille\nLigue 1", TG)

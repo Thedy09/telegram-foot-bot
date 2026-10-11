@@ -20,25 +20,29 @@ _FB_DROP_LINE_RE = re.compile(
 )
 _FB_URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
 _TG_URL_RE = re.compile(r"https?://(?:t\.me|telegram\.me)/\S+", re.IGNORECASE)
-_VS_LINE_RE = re.compile(r"^(.+?)\s+vs\s+(.+?)\s*$", re.IGNORECASE)
-_GROWTH_ALREADY_RE = re.compile(
-    r"quel score|tu vois .+ devant|tu suis plutôt|quel match tu regardes",
-    re.IGNORECASE,
+_FB_QUESTION_RE = re.compile(
+    r"(?i)^(?:"
+    r"quel score\b|"
+    r"tu vois\b.+devant|"
+    r"tu suis plutôt|"
+    r"quel match tu regardes|"
+    r"écris\b|ecris\b|"
+    r"dis le score|"
+    r"dis ton (?:score|match)|"
+    r"à toi de dire|a toi de dire"
+    r")"
 )
 
 
 def facebook_caption(text: str, telegram_url: str = "") -> str:
-    """Foot + une question. Un seul lien (le canal). Pas de bookmaker ni de 18+.
-
-    La question dépend de l'affiche pour ne pas répéter la même phrase.
-    """
+    """Match du jour. Un seul lien (le canal). Pas de bookmaker, de 18+, ni de question."""
     kept: list[str] = []
     for line in (text or "").replace("*", "").splitlines():
         stripped = line.strip()
         if not stripped:
             kept.append("")
             continue
-        if _FB_DROP_LINE_RE.search(stripped):
+        if _FB_DROP_LINE_RE.search(stripped) or _FB_QUESTION_RE.search(stripped):
             continue
         if _FB_URL_RE.search(stripped) and not _TG_URL_RE.search(stripped):
             continue
@@ -49,31 +53,6 @@ def facebook_caption(text: str, telegram_url: str = "") -> str:
         body = body.replace(tg, "")
     body = re.sub(r"(?im)^.*(?:pronos du canal|la suite des matchs)\s*:.*$", "", body)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
-
-    if body and not _GROWTH_ALREADY_RE.search(body):
-        match = None
-        for line in body.splitlines():
-            found = _VS_LINE_RE.match(line.strip())
-            if found:
-                match = found
-                break
-        if match:
-            home = match.group(1).strip(" -–—")
-            away = match.group(2).strip(" -–—")
-            questions = [
-                f"Quel score entre {home} et {away} ?",
-                f"Tu vois {home} ou {away} devant à la fin ?",
-                f"Tu suis plutôt {home} ou {away} ?",
-            ]
-            question = questions[hash(f"{home}|{away}") % len(questions)]
-        else:
-            question = "Quel match tu regardes aujourd'hui ?"
-        body = f"{body}\n\n{question}\nÉcris ta réponse en commentaire.".strip()
-    elif not body:
-        body = (
-            "Quel match tu regardes aujourd'hui ?\n"
-            "Écris le club et le score en commentaire."
-        )
     if tg and tg not in body:
         body += f"\n\nLa suite des matchs : {tg}"
     return re.sub(r"\n{3,}", "\n\n", body).strip()

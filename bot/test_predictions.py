@@ -431,8 +431,12 @@ class DailyMatchesPostTests(unittest.TestCase):
             patch.object(pred, "_now", return_value=_NOW),
             patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
         ):
+            groups = pred.slate_by_championship()
             text = pred.build_daily_matches_post()
-        self.assertIn("Programme du jour", text)
+        self.assertEqual([g["stage"] for g in groups], ["Premier League", "La Liga"])
+        self.assertEqual(len(groups[0]["matches"]), 1)
+        self.assertIn("Premier League", text)
+        self.assertIn("La Liga", text)
         self.assertIn("Rayo Vallecano – Alavés", text)
         self.assertIn("Arsenal – Chelsea", text)
         self.assertNotIn("PSG", text)  # match de demain

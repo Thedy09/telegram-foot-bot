@@ -7,7 +7,7 @@ name: Foot Bot
 # Africa/Lome (UTC+0, sans heure d'été) → les heures coïncident, aucun décalage.
 on:
   schedule:
-    - cron: "*/30 * * * *"   # toutes les 30 min
+    - cron: "*/15 * * * *"   # toutes les 15 min, pour publier le score dès la fin
   workflow_dispatch:           # bouton "Run workflow" pour tester à la main
     inputs:
       action:
@@ -45,8 +45,8 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
-      - name: Scanner les matchs du jour (ESPN)
-        run: python update_fixtures.py --daily || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
+      - name: Rafraîchir les scores du jour (ESPN)
+        run: python update_fixtures.py --today || echo "Scores ESPN indisponibles — on publie avec fixtures.json local."
 
       - name: Publier les posts dus
         env:

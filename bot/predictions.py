@@ -27,7 +27,12 @@ try:
 except Exception:  # pragma: no cover
     affiliate_links = None
 
-from competitions import is_friendly_source, is_stats_source, source_rank
+from competitions import (
+    is_european_source,
+    is_friendly_source,
+    is_stats_source,
+    source_rank,
+)
 from match_stats import fetch_espn_summary
 
 log = logging.getLogger("foot-bot.predictions")
@@ -527,29 +532,6 @@ def _fixtures_for_day(day: str) -> list[dict]:
     return out
 
 
-def _grouped_match_lines(
-    matches: list[dict],
-    line_fn: Callable[[dict], list[str]],
-    *,
-    max_matches: int,
-) -> list[str]:
-    """Lignes groupées par compétition (stage), dans l'ordre de priorité."""
-    lines: list[str] = []
-    current = None
-    for m in matches[:max_matches]:
-        stage = m.get("stage") or "Football"
-        if stage != current:
-            if current is not None:
-                lines.append("")
-            lines.append(stage)
-            current = stage
-        lines += line_fn(m)
-    rest = len(matches) - max_matches
-    if rest > 0:
-        lines.append(f"… et {rest} autres matchs")
-    return lines
-
-
 def slate_matches() -> list[dict]:
     """Matchs du programme du jour (même sélection que la légende et l'affiche)."""
     matches = _fixtures_for_day(_now().strftime("%Y-%m-%d"))
@@ -557,30 +539,59 @@ def slate_matches() -> list[dict]:
     return leagues or matches
 
 
-def build_daily_matches_post(*, max_matches: int = 18) -> str:
-    """Programme du jour : les matchs du calendrier, ligues suivies d'abord.
+def slate_by_championship() -> list[dict]:
+    """Un groupe par compétition, dans l'ordre de priorité des ligues."""
+    groups: dict[str, dict] = {}
+    order: list[str] = []
+    for match in slate_matches():
+        key = str(match.get("source") or match.get("stage") or "football").strip() or "football"
+        if key not in groups:
+            groups[key] = {
+                "key": key,
+                "source": match.get("source") or "",
+                "stage": match.get("stage") or "Football",
+                "matches": [],
+            }
+            order.append(key)
+        groups[key]["matches"].append(match)
+    return [groups[key] for key in order]
 
-    Vide si aucun match aujourd'hui (on ne publie pas un post creux).
-    """
-    now = _now()
-    shown = slate_matches()
-    if not shown:
+
+def build_championship_matches_post(group: dict) -> str:
+    """Légende d'un seul championnat. Vide s'il n'y a aucun match."""
+    matches = list(group.get("matches") or [])
+    if not matches:
         return ""
+    now = _now()
+    stage = str(group.get("stage") or "Football")
     day_label = f"{_JOURS_FR[now.weekday()]} {now.strftime('%d/%m')}"
     lines = [
-        f"Programme du jour — {day_label}",
+        f"{stage} — {day_label}",
         "",
         "Coups d'envoi en heure de Lomé.",
         "",
     ]
-    lines += _grouped_match_lines(
-        shown,
-        lambda m: [f"{m.get('time') or 'À confirmer'} · {m['home']} – {m['away']}"],
-        max_matches=max_matches,
-    )
+    for match in matches:
+        lines.append(
+            f"{match.get('time') or 'À confirmer'} · {match['home']} – {match['away']}"
+        )
     lines += ["", "Pronos du jour sur le canal à 09:00.", ""]
     lines += _cta_block("programme")
     return "\n".join(lines)
+
+
+def build_daily_matches_post(*, max_matches: int = 18) -> str:
+    """Aperçu du jour, un bloc par championnat.
+
+    La publication envoie un post séparé par compétition.
+    ``max_matches`` reste accepté pour les appelants existants.
+    """
+    del max_matches
+    chunks = [
+        build_championship_matches_post(group)
+        for group in slate_by_championship()
+    ]
+    return "\n\n".join(chunk for chunk in chunks if chunk)
 
 
 
@@ -915,8 +926,8 @@ def validate_and_promote(
                 dt = datetime.strptime(f"{tip['date']} {tip['time']}", "%Y-%m-%d %H:%M")
             except ValueError:
                 dt = None
-        if dt and _now() < dt + timedelta(minutes=105):
-            continue  # match probablement pas fini
+        if dt and _now() < dt + timedelta(minutes=95):
+            continue  # trop tôt : ESPN dira encore « en cours »
 
         summary = _fetch_espn_summary(tip)
         if summary is None:
@@ -933,15 +944,21 @@ def validate_and_promote(
             tip["match_stats"] = summary["stats"]
         changed = True
         log.info("Prono %s → %s (%s)", tip["id"], result, tip["score_label"])
+        if not is_european_source(tip.get("source")):
+            log.info(
+                "Résultat hors Europe, non publié : %s vs %s",
+                tip.get("home"),
+                tip.get("away"),
+            )
+            continue
 
         stats_path = None
-        if tip.get("match_stats"):
-            try:
-                stats_path = render_stats_affiche(tip)
-                if stats_path:
-                    tip["affiche_stats_path"] = str(stats_path)
-            except Exception as e:  # noqa: BLE001
-                log.warning("Affiche stats non générée : %s", e)
+        try:
+            stats_path = render_stats_affiche(tip)
+            if stats_path:
+                tip["affiche_stats_path"] = str(stats_path)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Affiche stats non générée : %s", e)
 
         # Affiche win en complément (badge PRONO VALIDÉ) — utile si pas de stats
         win_path = None
@@ -972,9 +989,8 @@ def validate_and_promote(
         if share_stats_fb and not tip.get("facebook_posted_at"):
             fb_image = None
             try:
-                if tip.get("match_stats"):
-                    fb_image = render_stats_affiche(tip, for_facebook=True)
-                elif result == "won":
+                fb_image = render_stats_affiche(tip, for_facebook=True)
+                if fb_image is None and result == "won":
                     fb_image = render_affiche(tip, won=True, for_facebook=True)
             except Exception as e:  # noqa: BLE001
                 log.warning("Affiche Facebook non générée : %s", e)

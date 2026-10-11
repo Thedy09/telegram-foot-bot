@@ -591,7 +591,7 @@ def _footer_columns(pad: int, col_w: int, *, for_facebook: bool) -> list[tuple[i
     return [
         (pad + col_w // 2, "ANALYSE EXPERTE", "Données & stats à jour"),
         (pad + col_w + col_w // 2, second[0], second[1]),
-        (pad + 2 * col_w + col_w // 2, "COMMUNAUTÉ", "Dis ton score"),
+        (pad + 2 * col_w + col_w // 2, "RÉSULTATS", "Scores du jour"),
     ]
 
 
@@ -757,7 +757,7 @@ def render_tip_affiche(
     )
     draw = ImageDraw.Draw(img)
 
-    # Label SÉLECTION + cible. Sur Facebook : pas de marché, une question.
+    # Label SÉLECTION + cible. Sur Facebook : le coup d'envoi, pas un marché.
     label = "LE MATCH" if for_facebook else "SÉLECTION"
     lw = draw.textlength(label, font=f_sel_label)
     lx = (W - lw) / 2 + 18
@@ -766,7 +766,7 @@ def render_tip_affiche(
 
     _draw_laurel_badge(draw, pad + 78, (sel_top + sel_bot) // 2 + 8)
 
-    shown = "À TOI DE DIRE" if for_facebook else str(selection).upper()
+    shown = (str(when or competition or "Football")).upper() if for_facebook else str(selection).upper()
     pick = _fit_text(draw, shown, f_pick, W - 2 * pad - 220)
     # « VICTOIRE » blanc + reste or si présent
     pick_x = pad + 170
@@ -781,23 +781,8 @@ def render_tip_affiche(
     else:
         draw.text((pick_x, pick_y), pick, font=f_pick, fill=CREAM, anchor="lm")
 
-    # —— Zone partenaires (Telegram seulement). Facebook : question, pas de bookmaker.
-    if for_facebook:
-        draw.text(
-            (W // 2, 820),
-            "QUEL SCORE TU VOIS ?",
-            font=_font(36, weight="bold"),
-            fill=GOLD,
-            anchor="mm",
-        )
-        draw.text(
-            (W // 2, 880),
-            "Écris-le en commentaire",
-            font=_font(26, weight="medium"),
-            fill=MUTED,
-            anchor="mm",
-        )
-    else:
+    # —— Zone partenaires (Telegram seulement). Facebook : pas de bookmaker.
+    if not for_facebook:
         promo_top, promo_bot = 720, 930
         img = _draw_partners_block(
             img,
@@ -1024,15 +1009,6 @@ def render_weekly_recap(stats: dict[str, Any], *, for_facebook: bool = False) ->
         draw = ImageDraw.Draw(img)
         draw.text((W // 2, box_top + 22), "1xBET & BETWINNER", font=f_label, fill=GOLD, anchor="mt")
         draw.text((W // 2, box_top + 70), code.upper(), font=f_promo, fill=GOLD_BRIGHT, anchor="mt")
-    else:
-        draw.text(
-            (W // 2, H - 80),
-            "Dis ton match de la semaine",
-            font=f_foot,
-            fill=MUTED,
-            anchor="mt",
-        )
-
     out = OUT_DIR / f"recap_{week}{'_fb' if for_facebook else ''}.png"
     img.save(out, "PNG", optimize=True)
     return out
@@ -1044,8 +1020,6 @@ def render_stats_affiche(tip: dict[str, Any], *, for_facebook: bool = False) -> 
     tip_id = tip.get("id") or "stats"
     ms = tip.get("match_stats") or {}
     rows = list(ms.get("rows") or [])
-    if not rows:
-        raise ValueError("match_stats.rows manquant pour l'affiche stats")
 
     img = _stadium_base(won=bool(tip.get("result") == "won"))
     draw = ImageDraw.Draw(img)
@@ -1136,6 +1110,18 @@ def render_stats_affiche(tip: dict[str, Any], *, for_facebook: bool = False) -> 
         anchor="mt",
     )
 
+    if not rows:
+        draw.text(
+            (W // 2, 420),
+            "SCORE FINAL",
+            font=_font(28, weight="bold"),
+            fill=GOLD,
+            anchor="mm",
+        )
+        out = OUT_DIR / f"{tip_id}_stats{'_fb' if for_facebook else ''}.png"
+        img.save(out, "PNG", optimize=True)
+        return out
+
     # Tableau stats
     table_top = 360
     table_bot = 1120 if promo_code else 1180
@@ -1222,15 +1208,6 @@ def render_stats_affiche(tip: dict[str, Any], *, for_facebook: bool = False) -> 
             fill=GOLD_BRIGHT,
             anchor="mt",
         )
-
-    age_y = H - 48
-    draw.text(
-        (W // 2, age_y),
-        "Quel score tu voyais ? Dis-le en commentaire.",
-        font=f_foot,
-        fill=MUTED,
-        anchor="mm",
-    )
 
     out = OUT_DIR / f"{tip_id}_stats{'_fb' if for_facebook else ''}.png"
     img.save(out, "PNG", optimize=True)
@@ -1413,15 +1390,6 @@ def render_slate_affiche(
             anchor="mt",
         )
         foot_y += 52
-    elif for_facebook:
-        draw.text(
-            (W // 2, foot_y),
-            "ÉCRIS LE SCORE EN COMMENTAIRE",
-            font=f_foot,
-            fill=GOLD,
-            anchor="mt",
-        )
-        foot_y += 36
     draw.line([(pad, foot_y), (W - pad, foot_y)], fill=RULE, width=1)
 
     out = OUT_DIR / f"{_safe_slate_id(slate_id)}_{kind}{'_fb' if for_facebook else ''}.png"
@@ -1436,7 +1404,7 @@ def render_community_card(
     brand: str = "BetandWin",
     slate_id: str = "club",
 ) -> Path:
-    """Carte Facebook : match et question, sans bookmaker ni avertissement."""
+    """Carte Facebook : match du jour, sans bookmaker ni avertissement."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     img = _stadium_base(won=False)
     draw = ImageDraw.Draw(img)
@@ -1459,18 +1427,6 @@ def render_community_card(
             font=f_sub,
             fill=MUTED,
         )
-    draw.text(
-        (pad, 700),
-        "Quel score tu vois ?",
-        font=_font(36, weight="bold"),
-        fill=GOLD,
-    )
-    draw.text(
-        (pad, 770),
-        "Écris-le en commentaire. On lit tout.",
-        font=f_sub,
-        fill=MUTED,
-    )
     out = OUT_DIR / f"{_safe_slate_id(slate_id)}_club.png"
     img.save(out, "PNG", optimize=True)
     return out

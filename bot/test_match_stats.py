@@ -218,10 +218,15 @@ class EligibleTests(unittest.TestCase):
         )
         self.assertEqual(len(cands), 1)
 
-    def test_in_play_excluded(self) -> None:
-        m = _match(status={"state": "in", "completed": False, "detail": "45'"})
+    def test_in_play_still_early_excluded(self) -> None:
+        m = _match(time="22:40", status={"state": "in", "completed": False, "detail": "45'"})
         cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
         self.assertEqual(cands, [])
+
+    def test_stale_in_play_after_full_time_is_checked(self) -> None:
+        m = _match(time="20:00", status={"state": "in", "completed": False, "detail": "90'"})
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
 
     def test_not_yet_kicked_off_excluded(self) -> None:
         m = _match(time="23:30", status={"state": "pre", "completed": False})
@@ -245,12 +250,17 @@ class EligibleTests(unittest.TestCase):
         self.assertEqual(len(cands), 1)
         self.assertEqual(cands[0]["source"], "uefa.nations")
 
-    def test_americas_league_eligible_for_stats(self) -> None:
-        """Ligues Amériques (MLS, Liga MX, Brasileirão) éligibles."""
-        m = _match(source="bra.1", stage="Brasileirão", home="Flamengo", away="Palmeiras")
-        cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
-        self.assertEqual(len(cands), 1)
-        self.assertEqual(cands[0]["source"], "bra.1")
+    def test_non_european_league_excluded_from_results(self) -> None:
+        """Pas de résultats hors Europe (Brésil, CONMEBOL, CAF)."""
+        for source, stage, home, away in (
+            ("bra.1", "Brasileirão", "Flamengo", "Palmeiras"),
+            ("conmebol.libertadores", "Copa Libertadores", "Boca", "River"),
+            ("caf.champions", "Ligue des champions CAF", "Al Ahly", "Wydad"),
+            ("usa.1", "MLS", "Miami", "Atlanta"),
+        ):
+            m = _match(source=source, stage=stage, home=home, away=away)
+            cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
+            self.assertEqual(cands, [], source)
 
     def test_already_posted_excluded(self) -> None:
         posts = [
@@ -312,7 +322,8 @@ class _FakeAffiche:
 
     def render_stats_affiche(self, payload: dict, **_kwargs) -> Path | None:
         rows = (payload.get("match_stats") or {}).get("rows") or []
-        if not rows:
+        has_score = payload.get("score_home") is not None and payload.get("score_away") is not None
+        if not rows and not has_score:
             return None
         self.calls += 1
         path = self.folder / f"stats-{self.calls}.png"
@@ -390,6 +401,21 @@ class PublishDryRunTests(unittest.TestCase):
         self.assertEqual(result["posted_telegram"], 0)
         self.assertFalse(calls)
         self.assertTrue(state is None or not (state.get("posts") or []))
+
+    def test_score_posts_before_boxscore_when_allowed(self) -> None:
+        now = datetime(2026, 8, 14, 23, 0)
+        cfg = {**_PUBLISH_CFG, "require_boxscore": False}
+        result, state, calls = self._run_isolated(
+            fixture_match=_match(date="2026-08-14", time="20:00"),
+            fetch_fn=lambda _m: {"score_home": 2, "score_away": 1, "stats": None},
+            now=now,
+            cfg=cfg,
+        )
+        self.assertEqual(result["posted_telegram"], 1)
+        self.assertEqual(result["skipped_no_boxscore"], 0)
+        self.assertIn("photo", calls)
+        assert state is not None
+        self.assertTrue(state["posts"][0].get("telegram_posted_at"))
 
     def test_today_without_boxscore_not_posted(self) -> None:
         now = datetime(2026, 8, 14, 23, 0)

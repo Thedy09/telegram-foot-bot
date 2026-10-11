@@ -1,10 +1,10 @@
 name: Foot Bot (Telegram + Facebook)
 
-# Tick toutes les 30 min : publie les posts dus + relève les photos.
+# Tick toutes les 15 min : le score part dès la fin du match.
 # Cron GitHub = UTC. Fuseau bot = Africa/Lome (UTC+0) → heures alignées.
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -50,10 +50,9 @@ jobs:
         run: pip install -r requirements.txt
         working-directory: .
 
-      # Skip si fixtures < 1h : garde les scores frais pour publier les stats
-      # de chaque match dès sa fin, sans rescanner à chaque tick de 30 min.
-      - name: Scanner les matchs du jour (ESPN)
-        run: python update_fixtures.py --daily --if-stale 1 || echo "Scrape ESPN échoué — on continue avec fixtures.json local."
+      # Scores du jour seulement : un appel par championnat, puis publication.
+      - name: Rafraîchir les scores du jour (ESPN)
+        run: python update_fixtures.py --today || echo "Scores ESPN indisponibles — on publie avec fixtures.json local."
 
       - name: Publier les posts dus
         env:

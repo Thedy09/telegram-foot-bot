@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any, Callable
 from zoneinfo import ZoneInfo
 
+from competitions import is_european_source
+
 try:
     import affiche as affiche_mod
 except Exception:  # pragma: no cover
@@ -110,6 +112,11 @@ def collect_week_stats(ref: datetime | None = None) -> dict[str, Any]:
         if start <= moment <= end:
             in_week.append(t)
 
+    in_week = [
+        t
+        for t in in_week
+        if not t.get("source") or is_european_source(t.get("source"))
+    ]
     wins = [t for t in in_week if t.get("result") == "won" or t.get("status") == "won"]
     losses = [t for t in in_week if t.get("result") == "lost" or t.get("status") == "lost"]
     pending = [
