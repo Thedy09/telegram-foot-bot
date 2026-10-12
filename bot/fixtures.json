@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-12T22:51:30Z",
+  "last_updated": "2026-10-12T23:52:44Z",
   "last_daily_scan": "2026-10-12",
   "current_phase": "Liga Profesional Argentina — Talleres (Córdoba) vs Independiente",
   "matches_confirmed": 698,
@@ -3310,12 +3310,12 @@
       "venue": "Curitiba / Couto Pereira",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3332,12 +3332,12 @@
       "venue": "Buenos Aires / Ciudad de Lanús",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3376,12 +3376,12 @@
       "venue": "Mendoza / Estadio Víctor Antonio Legrotaglie",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3399,11 +3399,11 @@
       "tbd": false,
       "source": "bra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
