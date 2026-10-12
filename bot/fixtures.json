@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-12T13:39:42Z",
+  "last_updated": "2026-10-12T15:56:41Z",
   "last_daily_scan": "2026-10-12",
   "current_phase": "Liga Profesional Argentina — Talleres (Córdoba) vs Independiente",
   "matches_confirmed": 698,
@@ -3178,12 +3178,12 @@
       "venue": "Thessaloniki / Toumba Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
