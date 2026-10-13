@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-13T10:57:32Z",
+  "last_updated": "2026-10-13T12:26:25Z",
   "last_daily_scan": "2026-10-13",
   "current_phase": "Brasileirão — Red Bull Bragantino vs Cruzeiro",
   "matches_confirmed": 637,
@@ -3649,28 +3649,6 @@
       }
     },
     {
-      "id": "401914221",
-      "date": "2026-10-16",
-      "time": "18:00",
-      "home": "15 de Agosto",
-      "away": "Simba SC",
-      "home_team_id": "132932",
-      "away_team_id": "19414",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132932.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19414.png",
-      "stage": "CAF Champions League",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401884770",
       "date": "2026-10-16",
       "time": "18:30",
@@ -4991,6 +4969,28 @@
       }
     },
     {
+      "id": "401914221",
+      "date": "2026-10-17",
+      "time": "16:00",
+      "home": "15 de Agosto",
+      "away": "Simba SC",
+      "home_team_id": "132932",
+      "away_team_id": "19414",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132932.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19414.png",
+      "stage": "CAF Champions League",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401914247",
       "date": "2026-10-17",
       "time": "16:00",
@@ -5013,17 +5013,17 @@
       }
     },
     {
-      "id": "401924430",
+      "id": "401924380",
       "date": "2026-10-17",
       "time": "16:00",
-      "home": "FC Penafiel",
-      "away": "Leca",
-      "home_team_id": "3695",
-      "away_team_id": "21624",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3695.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21624.png",
+      "home": "Louletano",
+      "away": "Rio Ave",
+      "home_team_id": "21609",
+      "away_team_id": "3822",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21609.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
       "stage": "Taça de Portugal",
-      "venue": "Penafiel / Estadio Municipal 25 de Abril",
+      "venue": "Almancil / Estadio Algarve",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -5120,28 +5120,6 @@
         "state": "post",
         "completed": false,
         "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401924380",
-      "date": "2026-10-17",
-      "time": "17:00",
-      "home": "Louletano",
-      "away": "Rio Ave",
-      "home_team_id": "21609",
-      "away_team_id": "3822",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21609.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
-      "stage": "Taça de Portugal",
-      "venue": "Almancil / Estadio Algarve",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
       }
     },
     {
@@ -5376,6 +5354,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22050.png",
       "stage": "Taça de Portugal",
       "venue": "Coimbra / Estádio Cidade de Coimbra",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924430",
+      "date": "2026-10-17",
+      "time": "19:00",
+      "home": "FC Penafiel",
+      "away": "Leca",
+      "home_team_id": "3695",
+      "away_team_id": "21624",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3695.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21624.png",
+      "stage": "Taça de Portugal",
+      "venue": "Penafiel / Estadio Municipal 25 de Abril",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -5939,7 +5939,7 @@
     {
       "id": "401876939",
       "date": "2026-10-18",
-      "time": "03:00",
+      "time": "03:10",
       "home": "Cruz Azul",
       "away": "FC Juárez",
       "home_team_id": "218",
@@ -6324,28 +6324,6 @@
       "venue": "Dire Dawa / Dire Dawa Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401924424",
-      "date": "2026-10-18",
-      "time": "13:00",
-      "home": "Os Belenenses",
-      "away": "Arouca",
-      "home_team_id": "21596",
-      "away_team_id": "15784",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21596.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      "stage": "Taça de Portugal",
-      "venue": "Lisbon / Estádio do Restelo",
-      "tbd": false,
-      "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -7204,6 +7182,28 @@
       "venue": "Lyon / Groupama Stadium",
       "tbd": false,
       "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924424",
+      "date": "2026-10-18",
+      "time": "18:45",
+      "home": "Os Belenenses",
+      "away": "Arouca",
+      "home_team_id": "21596",
+      "away_team_id": "15784",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21596.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
+      "stage": "Taça de Portugal",
+      "venue": "Lisbon / Estádio do Restelo",
+      "tbd": false,
+      "source": "por.taca.portugal",
       "score_home": 0,
       "score_away": 0,
       "status": {
