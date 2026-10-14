@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-14T06:44:56Z",
+  "last_updated": "2026-10-14T09:54:29Z",
   "last_daily_scan": "2026-10-14",
   "current_phase": "Copa Sudamericana — Boca Juniors vs Vasco da Gama",
   "matches_confirmed": 633,
@@ -717,9 +717,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -4089,28 +4089,6 @@
       }
     },
     {
-      "id": "401924406",
-      "date": "2026-10-17",
-      "time": "19:00",
-      "home": "Académica de Coimbra",
-      "away": "Amarante",
-      "home_team_id": "3698",
-      "away_team_id": "22050",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3698.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22050.png",
-      "stage": "Taça de Portugal",
-      "venue": "Coimbra / Estádio Cidade de Coimbra",
-      "tbd": false,
-      "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401924430",
       "date": "2026-10-17",
       "time": "19:00",
@@ -4122,6 +4100,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21624.png",
       "stage": "Taça de Portugal",
       "venue": "Penafiel / Estadio Municipal 25 de Abril",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401924406",
+      "date": "2026-10-17",
+      "time": "19:15",
+      "home": "Académica de Coimbra",
+      "away": "Amarante",
+      "home_team_id": "3698",
+      "away_team_id": "22050",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3698.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22050.png",
+      "stage": "Taça de Portugal",
+      "venue": "Coimbra / Estádio Cidade de Coimbra",
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
@@ -7127,7 +7127,7 @@
     {
       "id": "401876929",
       "date": "2026-10-22",
-      "time": "03:00",
+      "time": "03:10",
       "home": "Santos",
       "away": "Pumas UNAM",
       "home_team_id": "225",
@@ -11965,28 +11965,6 @@
       }
     },
     {
-      "id": "401876922",
-      "date": "2026-10-25",
-      "time": "23:00",
-      "home": "América",
-      "away": "Pachuca",
-      "home_team_id": "227",
-      "away_team_id": "234",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/234.png",
-      "stage": "Liga MX",
-      "venue": "Mexico City / Estadio Banorte",
-      "tbd": false,
-      "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401876923",
       "date": "2026-10-25",
       "time": "23:00",
@@ -12044,6 +12022,28 @@
       "venue": "Santiago del Estero / Alfredo Terrera",
       "tbd": false,
       "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876922",
+      "date": "2026-10-26",
+      "time": "01:00",
+      "home": "América",
+      "away": "Pachuca",
+      "home_team_id": "227",
+      "away_team_id": "234",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/234.png",
+      "stage": "Liga MX",
+      "venue": "Mexico City / Estadio Banorte",
+      "tbd": false,
+      "source": "mex.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
