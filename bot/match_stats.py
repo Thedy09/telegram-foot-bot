@@ -2,8 +2,7 @@
 """Stats boxscore ESPN pour CHAQUE match terminé (pas seulement les pronos).
 
 - Uniquement le jour J local (timezone config, ex. Africa/Lome) : pas hier, pas demain
-- Score et stats publiés très tard (heure locale `publish_from`, ex. 23:00), jamais au coup de sifflet.
-- Les stats détaillées partent avec si ESPN les a déjà.
+- Score final dès que le match est terminé (prochain tick). Les stats détaillées partent avec si ESPN les a déjà.
 - Image obligatoire (affiche avec logos) : pas de repli texte
 - Un skip sans boxscore ne marque pas le match comme posté (réessai le même jour)
 - Dédup persistée dans state/match_stats.json (et vs tips déjà postés)

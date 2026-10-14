@@ -7,7 +7,7 @@ name: Foot Bot
 # Africa/Lome (UTC+0, sans heure d'été) → les heures coïncident, aucun décalage.
 on:
   schedule:
-    - cron: "*/15 * * * *"   # toutes les 15 min ; stats à partir de 23:00 (heure de Lomé)
+    - cron: "*/15 * * * *"   # toutes les 15 min, pour publier le score dès la fin
   workflow_dispatch:           # bouton "Run workflow" pour tester à la main
     inputs:
       action:
