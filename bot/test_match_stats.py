@@ -191,6 +191,18 @@ class EligibleTests(unittest.TestCase):
         cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
         self.assertEqual(cands, [])
 
+    def test_completed_match_waits_until_late_hour(self) -> None:
+        cfg = {**self.cfg, "publish_from": "23:00"}
+        m = _match(time="16:00")
+        early = datetime(2026, 8, 14, 18, 30)
+        self.assertEqual(
+            ms.eligible_matches([m], tips=[], posts=[], now=early, cfg=cfg),
+            [],
+        )
+        late = datetime(2026, 8, 14, 23, 0)
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=late, cfg=cfg)
+        self.assertEqual(len(cands), 1)
+
     def test_late_tick_today_still_eligible(self) -> None:
         m = _match(date="2026-08-14", time="20:00")
         now = datetime(2026, 8, 14, 23, 50)

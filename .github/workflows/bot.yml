@@ -1,6 +1,6 @@
 name: Foot Bot (Telegram + Facebook)
 
-# Tick toutes les 15 min : le score part dès la fin du match.
+# Tick toutes les 15 min. Les stats partent très tard (publish_from, 23:00 heure de Lomé).
 # Cron GitHub = UTC. Fuseau bot = Africa/Lome (UTC+0) → heures alignées.
 on:
   schedule:

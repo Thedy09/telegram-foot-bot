@@ -2,7 +2,8 @@
 """Stats boxscore ESPN pour CHAQUE match terminé (pas seulement les pronos).
 
 - Uniquement le jour J local (timezone config, ex. Africa/Lome) : pas hier, pas demain
-- Score final dès que le match est terminé. Les stats détaillées partent avec si ESPN les a déjà.
+- Score et stats publiés très tard (heure locale `publish_from`, ex. 23:00), jamais au coup de sifflet.
+- Les stats détaillées partent avec si ESPN les a déjà.
 - Image obligatoire (affiche avec logos) : pas de repli texte
 - Un skip sans boxscore ne marque pas le match comme posté (réessai le même jour)
 - Dédup persistée dans state/match_stats.json (et vs tips déjà postés)
@@ -124,9 +125,9 @@ def _load_state() -> list[dict]:
     return _load_json_list(STATE_PATH, "posts")
 
 
-def _save_state(posts: list[dict]) -> None:
+def _save_state(posts: list[dict], *, now: datetime | None = None) -> None:
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    cutoff = (_now() - timedelta(days=60)).strftime("%Y-%m-%d")
+    cutoff = ((now or _now()) - timedelta(days=60)).strftime("%Y-%m-%d")
     kept = [p for p in posts if str(p.get("date") or "9999") >= cutoff]
     payload = {
         "updated_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -510,6 +511,22 @@ def _league_rank(slug: str | None) -> int:
     return source_rank(slug)
 
 
+def _publish_from_reached(now: datetime, cfg: dict | None) -> bool:
+    """False avant l'heure locale `publish_from` (HH:MM). Clé absente = pas de report."""
+    raw = str((cfg or {}).get("publish_from") or "").strip()
+    if not raw:
+        return True
+    try:
+        hour_s, minute_s = raw.split(":", 1)
+        hour, minute = int(hour_s), int(minute_s)
+    except ValueError:
+        log.warning("publish_from invalide (%s) — stats non reportées.", raw)
+        return True
+    if not (0 <= hour <= 23 and 0 <= minute <= 59):
+        return True
+    return (now.hour, now.minute) >= (hour, minute)
+
+
 def tick_post_budget(cfg: dict | None = None, now: datetime | None = None) -> int:
     """Plus de posts le week-end (journées chargées), sans spammer un tick."""
     ms = cfg or _ms_cfg()
@@ -531,13 +548,16 @@ def eligible_matches(
 
     Fenêtre = date locale du match == aujourd'hui (timezone config).
     ``lookback_days`` est ignoré : pas les matchs d'hier, pas ceux de demain.
+    Si ``publish_from`` est défini, rien ne part avant cette heure locale.
     Un match encore en cours avant la fin théorique n'est pas éligible.
     Passé ce délai, un statut « in » périmé est revérifié chez ESPN.
     """
     ms = cfg or _ms_cfg()
+    now = now or _now()
+    if not _publish_from_reached(now, ms):
+        return []
     post_friendlies = bool(ms.get("post_friendlies", False))
     minutes_after = int(ms.get("minutes_after_kickoff", 95))
-    now = now or _now()
     out: list[dict] = []
     for m in matches:
         if m.get("tbd"):
@@ -625,6 +645,20 @@ def publish_finished_match_stats(
     now = now or _now()
     max_tick = tick_post_budget(ms, now=now)
     require_boxscore = bool(ms.get("require_boxscore", False))
+
+    if not _publish_from_reached(now, ms):
+        log.info(
+            "Stats matchs : reportées jusqu'à %s (heure locale).",
+            ms.get("publish_from"),
+        )
+        return {
+            "candidates": 0,
+            "posted_telegram": 0,
+            "posted_facebook": 0,
+            "skipped": "too_early",
+            "dry_run": [],
+            "posted": [],
+        }
 
     tips = _load_tips()
     posts = _load_state()
@@ -755,11 +789,11 @@ def publish_finished_match_stats(
             result["posted"].append(payload["id"])
             published_n += 1
             if changed:
-                _save_state(posts)
+                _save_state(posts, now=now)
                 changed = False
 
     if changed:
-        _save_state(posts)
+        _save_state(posts, now=now)
     return result
 
 

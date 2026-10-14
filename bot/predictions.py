@@ -573,7 +573,7 @@ def build_championship_matches_post(group: dict) -> str:
     ]
     for match in matches:
         lines.append(
-            f"{match.get('time') or 'À confirmer'} · {match['home']} – {match['away']}"
+            f"{match.get('time') or 'À confirmer'} · {match['home']} vs {match['away']}"
         )
     lines += ["", "Pronos du jour sur le canal à 09:00.", ""]
     lines += _cta_block("programme")

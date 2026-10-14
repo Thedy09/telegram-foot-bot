@@ -1214,6 +1214,18 @@ def render_stats_affiche(tip: dict[str, Any], *, for_facebook: bool = False) -> 
     return out
 
 
+def _draw_versus_badge(draw: ImageDraw.ImageDraw, cx: int, cy: int) -> None:
+    """Pastille VS : les deux clubs se font face."""
+    font = _font(20, weight="bold")
+    label = "VS"
+    tw = draw.textlength(label, font=font)
+    bw = int(tw) + 26
+    bh = 36
+    box = [cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2]
+    draw.rounded_rectangle(box, radius=bh // 2, fill=PANEL_GOLD, outline=GOLD, width=2)
+    draw.text((cx, cy + 1), label, font=font, fill=GOLD_BRIGHT, anchor="mm")
+
+
 def _slate_stage(item: dict[str, Any]) -> str:
     return str(item.get("stage") or item.get("competition") or "Football")
 
@@ -1254,11 +1266,13 @@ def render_slate_affiche(
     row_h = 128 if is_prono else 100
     footer_h = 160
 
+    title_key = str(title).strip().upper()
     sections = 0
     prev: str | None = None
     for item in rows:
         stage = _slate_stage(item)
-        if stage != prev:
+        # Le titre est déjà la compétition : pas de second bandeau identique.
+        if stage != prev and stage.strip().upper() != title_key:
             sections += 1
             prev = stage
 
@@ -1306,15 +1320,16 @@ def render_slate_affiche(
 
     y = header_h
     prev = None
-    name_w = 250
+    logo_r = 32
     for item in rows:
         stage = _slate_stage(item)
         if stage != prev:
-            draw = ImageDraw.Draw(img)
-            draw.text((pad, y + 8), stage.upper(), font=f_section, fill=GOLD)
-            draw.line([(pad, y + 36), (W - pad, y + 36)], fill=RULE, width=1)
-            y += section_h
             prev = stage
+            if stage.strip().upper() != title_key:
+                draw = ImageDraw.Draw(img)
+                draw.text((pad, y + 8), stage.upper(), font=f_section, fill=GOLD)
+                draw.line([(pad, y + 36), (W - pad, y + 36)], fill=RULE, width=1)
+                y += section_h
 
         home = str(item.get("home") or "")
         away = str(item.get("away") or "")
@@ -1338,16 +1353,26 @@ def render_slate_affiche(
         if away_im is None:
             log.warning("Logo extérieur introuvable : %s", away)
 
-        home_cx, away_cx = 214, 620
+        # Heure à gauche, puis domicile | VS | extérieur : logos face à face.
+        time_col = pad + 118
+        zone_right = W - pad
+        vs_cx = (time_col + zone_right) // 2
+        badge_half = 34
+        home_cx = vs_cx - (badge_half + 14 + logo_r)
+        away_cx = vs_cx + (badge_half + 14 + logo_r)
+        home_name_right = home_cx - logo_r - 12
+        away_name_left = away_cx + logo_r + 12
+        home_name_w = max(80, home_name_right - time_col)
+        away_name_w = max(80, zone_right - away_name_left)
         img = _paste_club_logo(
-            img, home_im, cx=home_cx, cy=cy, r=32, ring=GOLD, fallback_text=home_main
+            img, home_im, cx=home_cx, cy=cy, r=logo_r, ring=GOLD, fallback_text=home_main
         )
         img = _paste_club_logo(
             img,
             away_im,
             cx=away_cx,
             cy=cy,
-            r=32,
+            r=logo_r,
             ring=GOLD_SOFT,
             fallback_text=away_main,
         )
@@ -1355,15 +1380,21 @@ def render_slate_affiche(
         when = _fit_text(draw, str(item.get("time") or "—"), f_time, 110)
         draw.text((pad, cy), when, font=f_time, fill=GOLD, anchor="lm")
         draw.text(
-            (home_cx + 44, cy),
-            _fit_text(draw, home, f_team, name_w),
+            (home_name_right, cy),
+            _fit_text(draw, home, f_team, home_name_w),
             font=f_team,
             fill=CREAM,
-            anchor="lm",
+            anchor="rm",
         )
+        draw.line(
+            [(home_cx + logo_r + 6, cy), (away_cx - logo_r - 6, cy)],
+            fill=GOLD_DARK,
+            width=2,
+        )
+        _draw_versus_badge(draw, vs_cx, cy)
         draw.text(
-            (away_cx + 44, cy),
-            _fit_text(draw, away, f_team, name_w),
+            (away_name_left, cy),
+            _fit_text(draw, away, f_team, away_name_w),
             font=f_team,
             fill=CREAM,
             anchor="lm",
