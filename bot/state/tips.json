@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-14T01:42:16Z",
+  "updated_at": "2026-10-14T21:00:54Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -35671,16 +35671,118 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 1,
+      "score_label": "Norwich City 0-1 Southampton",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-14 01:42"
+      "facebook_posted_at": "2026-10-14 20:59",
+      "created_at": "2026-10-14 01:42",
+      "validated_at": "2026-10-14 20:58",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 49
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 51
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 8,
+          "corners": 8,
+          "fouls": 24,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 15,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 9,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 49,
+            "away": 51,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880223-2026-10-14-Norwich-City-Southampton-over_25_stats.png"
     },
     {
       "id": "401880221-2026-10-14-Queens-Park-Rangers-Derby-County-double_chance",
@@ -35716,16 +35818,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 1,
+      "score_label": "Queens Park Rangers 4-1 Derby County",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880221-2026-10-14-Queens-Park-Rangers-Derby-County-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-14 01:42"
+      "facebook_posted_at": "2026-10-14 20:59",
+      "created_at": "2026-10-14 01:42",
+      "validated_at": "2026-10-14 20:59",
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 7,
+          "corners": 1,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 48.2
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 10,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 51.8
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 13,
+          "corners": 4,
+          "fouls": 20,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 10,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 48.2,
+            "away": 51.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880221-2026-10-14-Queens-Park-Rangers-Derby-County-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401880221-2026-10-14-Queens-Park-Rangers-Derby-County-double_chance_win.mp4"
     },
     {
       "id": "401880224-2026-10-14-Lincoln-City-West-Ham-United-double_chance",
@@ -35761,16 +35966,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 6,
+      "score_label": "Lincoln City 0-6 West Ham United",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880224-2026-10-14-Lincoln-City-West-Ham-United-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-14 01:42"
+      "facebook_posted_at": "2026-10-14 20:59",
+      "created_at": "2026-10-14 01:42",
+      "validated_at": "2026-10-14 20:59",
+      "match_stats": {
+        "home": {
+          "shots": 5,
+          "shots_on_target": 0,
+          "corners": 3,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 2,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 17.2
+        },
+        "away": {
+          "shots": 32,
+          "shots_on_target": 12,
+          "corners": 11,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 0,
+          "possession": 82.8
+        },
+        "totals": {
+          "shots": 37,
+          "shots_on_target": 12,
+          "corners": 14,
+          "fouls": 21,
+          "yellow_cards": 2,
+          "red_cards": 2,
+          "offsides": 5,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 5,
+            "away": 32,
+            "total": 37
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 12,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 11,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 14,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 5,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 0,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 17.2,
+            "away": 82.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401880224-2026-10-14-Lincoln-City-West-Ham-United-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401880224-2026-10-14-Lincoln-City-West-Ham-United-double_chance_win.mp4"
     },
     {
       "id": "401915415-2026-10-14-LASK-Linz-Liverpool-1x2",
@@ -35806,16 +36114,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 6,
+      "score_label": "LASK Linz 3-6 Liverpool",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915415-2026-10-14-LASK-Linz-Liverpool-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-14 01:42"
+      "facebook_posted_at": "2026-10-14 21:00",
+      "created_at": "2026-10-14 01:42",
+      "validated_at": "2026-10-14 21:00",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 35.8
+        },
+        "away": {
+          "shots": 26,
+          "shots_on_target": 9,
+          "corners": 11,
+          "fouls": 4,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 1,
+          "possession": 64.2
+        },
+        "totals": {
+          "shots": 38,
+          "shots_on_target": 13,
+          "corners": 14,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 9,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 26,
+            "total": 38
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 9,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 11,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 35.8,
+            "away": 64.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915415-2026-10-14-LASK-Linz-Liverpool-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915415-2026-10-14-LASK-Linz-Liverpool-1x2_win.mp4"
     },
     {
       "id": "401915409-2026-10-14-Aston-Villa-Fenerbahce-double_chance",
@@ -35851,16 +36262,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 6,
+      "score_away": 0,
+      "score_label": "Aston Villa 6-0 Fenerbahce",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915409-2026-10-14-Aston-Villa-Fenerbahce-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-14 01:42"
+      "facebook_posted_at": "2026-10-14 21:00",
+      "created_at": "2026-10-14 01:42",
+      "validated_at": "2026-10-14 21:00",
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 11,
+          "corners": 9,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 44.8
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 7,
+          "fouls": 6,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": 55.2
+        },
+        "totals": {
+          "shots": 35,
+          "shots_on_target": 15,
+          "corners": 16,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 15,
+            "total": 35
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 11,
+            "away": 4,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 7,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 6,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 44.8,
+            "away": 55.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915409-2026-10-14-Aston-Villa-Fenerbahce-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915409-2026-10-14-Aston-Villa-Fenerbahce-double_chance_win.mp4"
     }
   ]
 }

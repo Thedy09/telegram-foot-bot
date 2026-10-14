@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-14T17:34:13Z",
+  "last_updated": "2026-10-14T20:58:58Z",
   "last_daily_scan": "2026-10-14",
   "current_phase": "Copa Sudamericana — Boca Juniors vs Vasco da Gama",
   "matches_confirmed": 634,
@@ -736,12 +736,12 @@
       "venue": "Rotterdam / De Kuip",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -758,12 +758,12 @@
       "venue": "Linz / Raiffeisen Arena (Linz)",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 3,
+      "score_home": 3,
+      "score_away": 6,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -780,12 +780,12 @@
       "venue": "Santarem / Campo Chã das Padeiras",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -803,11 +803,11 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -824,12 +824,12 @@
       "venue": "Portsmouth / Fratton Park",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -846,12 +846,12 @@
       "venue": "London / MATRADE Loftus Road",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -869,11 +869,11 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -890,12 +890,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -912,12 +912,12 @@
       "venue": "Birmingham / Villa Park",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -934,12 +934,12 @@
       "venue": "Bodø/Glimt / Aspmyra Stadion",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -956,12 +956,12 @@
       "venue": "Manchester / Etihad Stadium",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -978,12 +978,12 @@
       "venue": "Sevilla / Estadio La Cartuja",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1000,12 +1000,12 @@
       "venue": "London / Stamford Bridge",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1023,11 +1023,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
