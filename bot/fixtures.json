@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-15T20:35:55Z",
+  "last_updated": "2026-10-15T21:39:55Z",
   "last_daily_scan": "2026-10-15",
   "current_phase": "MLS — Chicago Fire FC vs Philadelphia Union",
   "matches_confirmed": 637,
@@ -1572,12 +1572,12 @@
       "venue": "Bournemouth / Vitality Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1594,12 +1594,12 @@
       "venue": "Lisbon / Estádio da Luz",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1617,11 +1617,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1638,12 +1638,12 @@
       "venue": "Zagreb / Maksimir Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1660,12 +1660,12 @@
       "venue": "Budapest / Groupama Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1685,9 +1685,9 @@
       "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1707,9 +1707,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1729,9 +1729,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1748,12 +1748,12 @@
       "venue": "Rennes / Roazhon Park",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1770,12 +1770,12 @@
       "venue": "Sinsheim / PreZero Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1793,11 +1793,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 3,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1817,9 +1817,9 @@
       "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1836,12 +1836,12 @@
       "venue": "Copenhagen / Parken Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1861,9 +1861,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1881,11 +1881,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1903,11 +1903,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 3,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1924,12 +1924,12 @@
       "venue": "Sint-Truiden / Daio Wasabi Stayen Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1946,12 +1946,12 @@
       "venue": "Bergen / Brann Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
