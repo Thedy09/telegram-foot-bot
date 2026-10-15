@@ -605,6 +605,23 @@ def _draw_footer_icons(draw: ImageDraw.ImageDraw, cols: list[tuple[int, str, str
         draw.text((cx, y + 68), sub, font=f_sub, fill=GOLD_SOFT, anchor="mt")
 
 
+def _public_clock(raw: str) -> str:
+    """Libellé affiché : GMT, jamais « heure de Lomé »."""
+    text = str(raw or "")
+    for old in (
+        "(heure de Lomé)",
+        "(Heure de Lomé)",
+        "(heure Lomé)",
+        "(Heure Lomé)",
+        "heure de Lomé",
+        "Heure de Lomé",
+        "heure Lomé",
+        "Heure Lomé",
+    ):
+        text = text.replace(old, "GMT")
+    return " ".join(text.split())
+
+
 def render_tip_affiche(
     tip: dict[str, Any], *, won: bool = False, for_facebook: bool = False
 ) -> Path:
@@ -619,7 +636,7 @@ def render_tip_affiche(
     competition = tip.get("competition", "Football")
     home = tip.get("home", "Home")
     away = tip.get("away", "Away")
-    when = tip.get("when_label", "")
+    when = _public_clock(str(tip.get("when_label", "")))
     selection = tip.get("selection_label", tip.get("selection", ""))
     promo_code = "" if for_facebook else str(tip.get("promo_code") or "").strip()
 
@@ -823,7 +840,7 @@ def render_promo_affiche(promo: dict[str, Any]) -> Path:
 
     brand = str(promo.get("brand", "BetandWin"))
     competition = promo.get("headline", "Bonus & inscription")
-    when = promo.get("when_label", "Offre du moment")
+    when = _public_clock(str(promo.get("when_label", "Offre du moment")))
     selection = promo.get("selection_label", promo.get("offer", "BONUS BIENVENUE"))
     confidence = promo.get("tagline", "Inscris-toi maintenant")
     promo_code = str(promo.get("promo_code") or "").strip()
@@ -1313,7 +1330,7 @@ def render_slate_affiche(
         y = 164
         draw.text(
             (pad, y),
-            _fit_text(draw, str(subtitle), f_sub, W - 2 * pad),
+            _fit_text(draw, _public_clock(str(subtitle)), f_sub, W - 2 * pad),
             font=f_sub,
             fill=MUTED,
         )
@@ -1454,7 +1471,7 @@ def render_community_card(
     if subtitle:
         draw.text(
             (pad, 460),
-            _fit_text(draw, subtitle, f_sub, W - 2 * pad),
+            _fit_text(draw, _public_clock(str(subtitle)), f_sub, W - 2 * pad),
             font=f_sub,
             fill=MUTED,
         )

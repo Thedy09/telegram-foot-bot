@@ -363,7 +363,7 @@ def _when_label(match: dict) -> str:
         day = "Aujourd'hui"
     else:
         day = f"{_JOURS_FR[dt.weekday()]} {dt.strftime('%d/%m')}"
-    return f"{day} · {dt.strftime('%H:%M')} (heure Lomé)"
+    return f"{day} · {dt.strftime('%H:%M')} GMT"
 
 
 def _format_stats_block(tip: dict) -> list[str]:
@@ -497,8 +497,6 @@ def build_daily_digest(*, max_tips: int = 5) -> str:
     lines = [
         "Pronos du jour",
         "",
-        "Horaires en heure de Lomé. Un marché par match.",
-        "",
     ]
     for tip in tips[:max_tips]:
         lines += [
@@ -568,13 +566,10 @@ def build_championship_matches_post(group: dict) -> str:
     lines = [
         f"{stage} — {day_label}",
         "",
-        "Coups d'envoi en heure de Lomé.",
-        "",
     ]
     for match in matches:
-        lines.append(
-            f"{match.get('time') or 'À confirmer'} · {match['home']} vs {match['away']}"
-        )
+        kick = match.get("time") or "À confirmer"
+        lines.append(f"{kick} GMT · {match['home']} vs {match['away']}")
     lines += ["", "Pronos du jour sur le canal à 09:00.", ""]
     lines += _cta_block("programme")
     return "\n".join(lines)
@@ -753,7 +748,9 @@ def render_affiche(tip: dict, *, won: bool = False, for_facebook: bool = False) 
     if affiche_mod is None:
         log.warning("Module affiche indisponible (Pillow ?).")
         return None
-    path = affiche_mod.render_tip_affiche(tip, won=won, for_facebook=for_facebook)
+    shown = dict(tip)
+    shown["when_label"] = _when_label(shown)
+    path = affiche_mod.render_tip_affiche(shown, won=won, for_facebook=for_facebook)
     return path
 
 

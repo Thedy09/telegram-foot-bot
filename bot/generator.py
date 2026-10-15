@@ -146,7 +146,8 @@ _SYSTEM = (
     "\n"
     "DATES / HORAIRES : recopie EXACTEMENT le libellé fourni (ex. « aujourd'hui à "
     "16:00 », « vendredi 07/08 à 17:00 »). N'écris PAS « demain » sauf si ce libellé "
-    "le contient déjà. Préfère les matchs d'aujourd'hui. Horaires = heure de Lomé.\n"
+    "le contient déjà. Préfère les matchs d'aujourd'hui. Horaires = GMT. "
+    "N'écris jamais « heure de Lomé » ni « un marché par match ».\n"
     "\n"
     "Structure : titre court → affiche → compétition → horaire. "
     "N'invente JAMAIS de sélection, ni de confiance, ni de « Pourquoi », "
@@ -189,7 +190,8 @@ _HYPE_RE = re.compile(
     r"écart technique(?:\s+net)?|"
     r"forme récente et motivation|"
     r"style offensif marqué|"
-    r"on gagne (?:ce soir|aujourd))"
+    r"on gagne (?:ce soir|aujourd)|"
+    r"heure de lom[eé]|heure lom[eé]|un marché par match)"
 )
 
 _META_OPENINGS = (
@@ -677,7 +679,7 @@ def _when_label(m: dict) -> str:
         day = "aujourd'hui"
     else:
         day = f"{_JOURS_FR[d.weekday()]} {d.strftime('%d/%m')}"
-    return f"{day} à {m['time']}" if m.get("time") else f"{day} (heure à confirmer)"
+    return f"{day} à {m['time']} GMT" if m.get("time") else f"{day} (heure à confirmer)"
 
 
 def _format_matches(matches: list) -> str:
@@ -717,8 +719,8 @@ def _generate_match_post(category: str) -> str:
 
     fixtures_txt = _format_matches(matches)
     intro = (
-        f"Voici les VRAIS prochains {COMPETITION.lower()} (horaires en heure "
-        f"de Lomé) :\n{fixtures_txt}\n\n"
+        f"Voici les VRAIS prochains {COMPETITION.lower()} (horaires GMT) :\n"
+        f"{fixtures_txt}\n\n"
     )
     if category == "gros_match":
         brief = intro + (

@@ -190,7 +190,7 @@ def when_label(match: dict) -> str:
         day = "Aujourd'hui"
     else:
         day = f"{_JOURS_FR[dt.weekday()]} {dt.strftime('%d/%m')}"
-    return f"{day} · {dt.strftime('%H:%M')} (heure Lomé)"
+    return f"{day} · {dt.strftime('%H:%M')} GMT"
 
 
 def _stat_number(raw: Any) -> int | float | None:
@@ -391,7 +391,13 @@ def build_stats_caption(payload: dict, *, for_facebook: bool = False) -> str:
     """Légende FR stats (sans sélection prono) — factuelle, 1xBet & BetWinner."""
     tokens = _affiliate_tokens(payload.get("id") or "stats", for_facebook=for_facebook)
     footer = (_cfg().get("responsible_gambling_footer") or "").strip()
-    when = payload.get("when_label") or when_label(payload)
+    when = when_label(payload) if payload.get("date") else str(payload.get("when_label") or "")
+    when = (
+        when.replace("(heure de Lomé)", "GMT")
+        .replace("(heure Lomé)", "GMT")
+        .replace("heure de Lomé", "GMT")
+        .replace("heure Lomé", "GMT")
+    )
     lines = [
         "Statistiques du match",
         "",

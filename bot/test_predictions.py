@@ -437,8 +437,10 @@ class DailyMatchesPostTests(unittest.TestCase):
         self.assertEqual(len(groups[0]["matches"]), 1)
         self.assertIn("Premier League", text)
         self.assertIn("La Liga", text)
-        self.assertIn("Rayo Vallecano – Alavés", text)
-        self.assertIn("Arsenal – Chelsea", text)
+        self.assertIn("19:00 GMT · Rayo Vallecano vs Alavés", text)
+        self.assertIn("18:00 GMT · Arsenal vs Chelsea", text)
+        self.assertNotIn("heure de Lomé", text)
+        self.assertNotIn("Un marché par match", text)
         self.assertNotIn("PSG", text)  # match de demain
         self.assertNotIn("Ajax U21", text)  # équipe réserve
         # Premier League (eng.1) prioritaire sur La Liga (esp.1)
@@ -493,7 +495,7 @@ class SlateAfficheTests(unittest.TestCase):
                 matches,
                 kind="programme",
                 title="Programme du jour",
-                subtitle="Heure de Lomé",
+                subtitle="GMT",
                 slate_id="test-programme",
             )
         self.assertIsNotNone(path)
