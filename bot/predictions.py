@@ -465,6 +465,36 @@ def public_tips_today() -> list[dict]:
     return open_tips
 
 
+def build_tip_caption(tip: dict) -> str:
+    """Légende d'un prono (sélection + match). Facebook la filtre ensuite."""
+    return _build_caption(tip, for_facebook=False)
+
+
+def mark_digest_posted(tip_id: str, channel: str) -> None:
+    """Mémorise qu'un prono a déjà sa publication du créneau 09:00."""
+    field = {
+        "telegram": "digest_telegram_at",
+        "facebook": "digest_facebook_at",
+    }.get(channel)
+    if not field or not tip_id:
+        return
+    tips = _load_tips()
+    now = _now().strftime("%Y-%m-%d %H:%M")
+    found = False
+    for tip in tips:
+        if tip.get("id") != tip_id:
+            continue
+        tip[field] = now
+        if channel == "telegram":
+            tip["telegram_posted_at"] = tip.get("telegram_posted_at") or now
+            if tip.get("status") == "pending":
+                tip["status"] = "posted_tg"
+        found = True
+        break
+    if found:
+        _save_tips(tips)
+
+
 def _cta_block(campaign: str) -> list[str]:
     """Lignes CTA partenaires + code promo (communes aux posts)."""
     tokens = (

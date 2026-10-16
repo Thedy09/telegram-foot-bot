@@ -521,6 +521,26 @@ class SlateAfficheTests(unittest.TestCase):
         self.assertIsNone(affiche.render_slate_affiche([]))
 
 
+class DigestPostedTests(unittest.TestCase):
+    def test_mark_digest_posted_remembers_telegram(self) -> None:
+        import json
+        import tempfile
+
+        tip = {"id": "t1", "status": "pending"}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tips.json"
+            path.write_text(json.dumps({"tips": [tip]}), encoding="utf-8")
+            with (
+                patch.object(pred, "TIPS_PATH", path),
+                patch.object(pred, "_now", return_value=_NOW),
+            ):
+                pred.mark_digest_posted("t1", "telegram")
+                saved = json.loads(path.read_text(encoding="utf-8"))["tips"][0]
+        self.assertEqual(saved["status"], "posted_tg")
+        self.assertEqual(saved["digest_telegram_at"], "2026-08-20 08:00")
+        self.assertEqual(saved["telegram_posted_at"], "2026-08-20 08:00")
+
+
 class DiversifyTests(unittest.TestCase):
     def test_caps_same_selection_at_half_the_day(self) -> None:
         tips = [

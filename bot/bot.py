@@ -425,33 +425,18 @@ def _slate_meta() -> dict:
 
 
 def _facebook_sports_image(slate_id: str) -> Path | None:
-    """Image Facebook : programme du jour ou carte club, jamais une pub."""
+    """Carte Facebook sans bookmaker.
+
+    Le programme part à 08:00, un championnat par post. Cette image ne
+    reprend pas les matchs : sinon la promo de 16:00 republie une affiche
+    « Matchs du jour » qui mélange toutes les compétitions.
+    """
     if affiche_mod is None:
         return None
-    brand = CONFIG.get("brand_name") or "BetandWin"
-    matches = []
-    if predictions_engine is not None:
-        try:
-            matches = predictions_engine.slate_matches() or []
-        except Exception as e:  # noqa: BLE001
-            log.warning("Programme Facebook indisponible (%s).", e)
-            matches = []
-    if matches:
-        return affiche_mod.render_slate_affiche(
-            matches[:18],
-            kind="programme",
-            title="Matchs du jour",
-            subtitle="GMT",
-            brand=brand,
-            footer="",
-            promo_code="",
-            slate_id=slate_id,
-            for_facebook=True,
-        )
     return affiche_mod.render_community_card(
-        title="Matchs du jour",
+        title="Le foot du jour",
         subtitle="GMT",
-        brand=brand,
+        brand=CONFIG.get("brand_name") or "BetandWin",
         slate_id=slate_id,
     )
 
@@ -581,22 +566,43 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
 def send_tips_slate(
     category: str = "prono_du_jour", *, telegram: bool = True, facebook: bool = True
 ) -> bool:
-    """Pronos du jour avec logos. Sans tip, affiche promo — toujours une image."""
-    text = build_message(category)
-    if not text:
-        log.warning("Aucun post pour la catégorie '%s'", category)
-        return True
-    tips = []
+    """Tous les pronos du jour sur une seule affiche. Sans tip, affiche promo."""
+    tips: list[dict] = []
     if predictions_engine is not None:
         try:
             tips = predictions_engine.public_tips_today()[:5]
         except Exception as e:  # noqa: BLE001
             log.warning("Tips du jour indisponibles (%s).", e)
+    if not tips:
+        text = build_message(category)
+        if not text:
+            log.warning("Aucun post pour la catégorie '%s'", category)
+            return True
+        return send_promo(category, telegram=telegram, facebook=facebook, text=text)
+    need_tg = telegram and any(not tip.get("digest_telegram_at") for tip in tips)
+    need_fb = facebook and any(not tip.get("digest_facebook_at") for tip in tips)
+    if not need_tg and not need_fb:
+        return True
+    if affiche_mod is None or predictions_engine is None:
+        log.warning("Affiche prono indisponible — publication annulée.")
+        return False
+
+    text = ""
+    try:
+        text = predictions_engine.build_daily_digest()
+    except Exception as e:  # noqa: BLE001
+        log.warning("Digest pronos indisponible (%s).", e)
+    if not text:
+        text = build_message(category)
+    if not text:
+        log.warning("Aucun texte pour les pronos du jour.")
+        return True
+
     meta = _slate_meta()
     day = _now_local().strftime("%Y-%m-%d")
-    image_path = None
-    if tips and affiche_mod is not None:
-        try:
+    try:
+        image_path = None
+        if need_tg:
             image_path = affiche_mod.render_slate_affiche(
                 tips,
                 kind="pronos",
@@ -607,18 +613,12 @@ def send_tips_slate(
                 promo_code=meta["promo_code"],
                 slate_id=f"pronos-{day}",
             )
-        except Exception as e:  # noqa: BLE001
-            log.warning("Affiche pronos KO (%s).", e)
-            image_path = None
-    if image_path is None:
-        return send_promo(category, telegram=telegram, facebook=facebook, text=text)
-    fb_image = None
-    if facebook and affiche_mod is not None:
-        try:
+        fb_image = None
+        if need_fb:
             fb_image = affiche_mod.render_slate_affiche(
                 tips,
                 kind="pronos",
-                title="Matchs du jour",
+                title="Pronos du jour",
                 subtitle="GMT",
                 brand=meta["brand"],
                 footer="",
@@ -626,17 +626,34 @@ def send_tips_slate(
                 slate_id=f"pronos-{day}",
                 for_facebook=True,
             )
-        except Exception as e:  # noqa: BLE001
-            log.warning("Affiche Facebook pronos KO (%s).", e)
-            fb_image = None
-    return _publish_channels(
+    except Exception as e:  # noqa: BLE001
+        log.warning("Affiche pronos KO (%s).", e)
+        return False
+    if need_tg and image_path is None:
+        log.warning("Affiche pronos vide — publication annulée.")
+        return False
+    if need_fb and fb_image is None:
+        log.warning("Affiche Facebook pronos vide.")
+        if not need_tg:
+            return False
+    ok = _publish_channels(
         text,
         image_path=image_path,
         facebook_image=fb_image,
-        telegram=telegram,
-        facebook=facebook,
+        telegram=need_tg,
+        facebook=need_fb and fb_image is not None,
         log_label=category,
     )
+    if not ok:
+        return False
+    for tip in tips:
+        tip_id = str(tip.get("id") or "")
+        if need_tg:
+            predictions_engine.mark_digest_posted(tip_id, "telegram")
+        if need_fb and fb_image is not None:
+            predictions_engine.mark_digest_posted(tip_id, "facebook")
+    log.info("Pronos du jour publiés sur une affiche (%s).", len(tips))
+    return True
 
 
 def _promo_affiche_payload(category: str) -> dict:

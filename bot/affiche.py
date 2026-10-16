@@ -1312,7 +1312,12 @@ def render_slate_affiche(
 
     y = 52
     _draw_brand(draw, brand, (pad, y), f_brand)
-    badge = "MATCHS" if for_facebook else ("PRONOS" if is_prono else "PROGRAMME")
+    if is_prono:
+        badge = "PRONOS"
+    elif for_facebook:
+        badge = "MATCHS"
+    else:
+        badge = "PROGRAMME"
     bw = draw.textlength(badge, font=f_badge) + 40
     bx0, by0 = W - pad - bw, y + 4
     draw.rounded_rectangle(
@@ -1416,7 +1421,7 @@ def render_slate_affiche(
             fill=CREAM,
             anchor="lm",
         )
-        if is_prono and not for_facebook:
+        if is_prono:
             pick = str(item.get("selection_label") or item.get("selection") or "").strip()
             if pick:
                 draw.text(
