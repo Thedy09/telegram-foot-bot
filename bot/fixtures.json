@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-16T17:53:50Z",
+  "last_updated": "2026-10-16T20:09:56Z",
   "last_daily_scan": "2026-10-16",
   "current_phase": "Copa Libertadores — Estudiantes de La Plata vs Flamengo",
   "matches_confirmed": 636,
@@ -1617,7 +1617,7 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "post",
         "completed": true,
@@ -1639,11 +1639,11 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1660,12 +1660,12 @@
       "venue": "Çorum / Çorum Sehir Stadyumu",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1682,12 +1682,12 @@
       "venue": "Wien / Allianz Stadion",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1726,12 +1726,12 @@
       "venue": "Heerenveen / Abe Lenstra Stadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1748,12 +1748,12 @@
       "venue": "Frankfurt / Deutsche Bank Park",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1770,12 +1770,12 @@
       "venue": "Frosinone / Stadio Benito Stirpe",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1793,11 +1793,11 @@
       "tbd": false,
       "source": "fra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1817,9 +1817,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1836,12 +1836,12 @@
       "venue": "Burnley / Turf Moor",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1858,12 +1858,12 @@
       "venue": "Chaves / Estádio Municipal Manuel Branco Teixeira",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
