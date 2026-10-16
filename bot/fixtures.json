@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-16T13:50:46Z",
+  "last_updated": "2026-10-16T15:38:40Z",
   "last_daily_scan": "2026-10-16",
   "current_phase": "Copa Libertadores — Estudiantes de La Plata vs Flamengo",
   "matches_confirmed": 636,
-  "matches_today": 16,
+  "matches_today": 15,
   "window_start": "2026-10-14",
   "window_end": "2026-10-30",
   "sources": [
@@ -1619,9 +1619,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1636,28 +1636,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8392.png",
       "stage": "CAF Champions League",
       "venue": "Kigali / Stade Amahoro",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401914242",
-      "date": "2026-10-16",
-      "time": "16:00",
-      "home": "Star Sport Academy",
-      "away": "RSB Berkane",
-      "home_team_id": "132935",
-      "away_team_id": "19221",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132935.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19221.png",
-      "stage": "CAF Champions League",
-      "venue": "Monrovia / Samuel Kanyon Doe Sports Complex",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -1717,7 +1695,7 @@
       "date": "2026-10-16",
       "time": "17:30",
       "home": "Bellinzona",
-      "away": "FC COLLINA D'ORO",
+      "away": "FC Collina D'Oro",
       "home_team_id": "7690",
       "away_team_id": "133414",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7690.png",
@@ -2967,28 +2945,6 @@
       }
     },
     {
-      "id": "401914221",
-      "date": "2026-10-17",
-      "time": "15:00",
-      "home": "15 de Agosto",
-      "away": "Simba SC",
-      "home_team_id": "132932",
-      "away_team_id": "19414",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132932.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19414.png",
-      "stage": "CAF Champions League",
-      "venue": "Benjamin Mkapa National Stadium / Uhuru Stadium",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401924409",
       "date": "2026-10-17",
       "time": "15:00",
@@ -3132,6 +3088,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20219.png",
       "stage": "CAF Champions League",
       "venue": "San-Pedro / Stade Laurent Pokou",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914242",
+      "date": "2026-10-17",
+      "time": "16:00",
+      "home": "Star Sport Academy",
+      "away": "RSB Berkane",
+      "home_team_id": "132935",
+      "away_team_id": "19221",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132935.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19221.png",
+      "stage": "CAF Champions League",
+      "venue": "Monrovia / Samuel Kanyon Doe Sports Complex",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -6082,6 +6060,28 @@
       "venue": "San Nicolás de los Garza / Estadio Universitario",
       "tbd": false,
       "source": "mex.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914221",
+      "date": "2026-10-21",
+      "time": "12:00",
+      "home": "15 de Agosto",
+      "away": "Simba SC",
+      "home_team_id": "132932",
+      "away_team_id": "19414",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132932.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19414.png",
+      "stage": "CAF Champions League",
+      "venue": "Benjamin Mkapa National Stadium / Uhuru Stadium",
+      "tbd": false,
+      "source": "caf.champions",
       "score_home": 0,
       "score_away": 0,
       "status": {
