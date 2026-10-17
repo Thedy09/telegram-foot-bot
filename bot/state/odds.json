@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-16T20:09:56Z",
+  "updated_at": "2026-10-17T01:47:26Z",
   "sources": [
     "espn",
     "odds_api"
@@ -10,1146 +10,6 @@
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
   "matches": {
-    "401875587": {
-      "event_id": "401875587",
-      "home": "FC Utrecht",
-      "away": "Willem II",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.53,
-          "draw": 4.4,
-          "away": 5.75,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.05,
-          "under": 1.71,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.53,
-          "draw": 4.7,
-          "away": 5.73,
-          "updated_at": "2026-10-07T11:30:41Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ned.1"
-    },
-    "401874940": {
-      "event_id": "401874940",
-      "home": "Como",
-      "away": "AS Roma",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.25,
-          "draw": 3.45,
-          "away": 2.95,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.25,
-          "under": 1.65,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.62,
-          "draw": 3.71,
-          "away": 2.75,
-          "updated_at": "2026-10-07T11:30:57Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ita.1"
-    },
-    "401888281": {
-      "event_id": "401888281",
-      "home": "Konyaspor",
-      "away": "Istanbul Basaksehir",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.3,
-          "draw": 3.4,
-          "away": 3.05,
-          "over_25": 1.69,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.1,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.72,
-          "draw": 3.65,
-          "away": 2.57,
-          "updated_at": "2026-10-07T11:31:29Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "tur.1"
-    },
-    "401878370": {
-      "event_id": "401878370",
-      "home": "Motherwell",
-      "away": "Celtic",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.5,
-          "draw": 4.7,
-          "away": 1.51,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.1,
-          "under": 1.67,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 4.68,
-          "draw": 4.4,
-          "away": 1.59,
-          "updated_at": "2026-10-07T11:31:18Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "sco.1"
-    },
-    "401880237": {
-      "event_id": "401880237",
-      "home": "Southampton",
-      "away": "Portsmouth",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.53,
-          "draw": 4.4,
-          "away": 6.0,
-          "over_25": 1.61,
-          "under_25": 2.3,
-          "totals_line": 2.5,
-          "over": 1.61,
-          "under": 2.3,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.61,
-          "draw": 4.0,
-          "away": 5.03,
-          "updated_at": "2026-10-07T11:31:28Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "eng.2"
-    },
-    "401882854": {
-      "event_id": "401882854",
-      "home": "Elche",
-      "away": "Celta Vigo",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.1,
-          "draw": 3.3,
-          "away": 2.4,
-          "over_25": 1.91,
-          "under_25": 1.87,
-          "totals_line": 2.5,
-          "over": 1.91,
-          "under": 1.87,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.93,
-          "draw": 3.33,
-          "away": 2.68,
-          "updated_at": "2026-10-07T11:31:14Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "esp.1"
-    },
-    "401875586": {
-      "event_id": "401875586",
-      "home": "PEC Zwolle",
-      "away": "SC Cambuur",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.05,
-          "draw": 3.8,
-          "away": 3.25,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.15,
-          "under": 1.65,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.93,
-          "draw": 3.96,
-          "away": 3.69,
-          "updated_at": "2026-10-07T11:30:41Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ned.1"
-    },
-    "401875585": {
-      "event_id": "401875585",
-      "home": "Telstar",
-      "away": "ADO Den Haag",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.25,
-          "draw": 3.5,
-          "away": 3.0,
-          "over_25": 1.67,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.15,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.01,
-          "draw": 3.79,
-          "away": 3.55,
-          "updated_at": "2026-10-07T11:30:41Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ned.1"
-    },
-    "401881775": {
-      "event_id": "401881775",
-      "home": "SC Rheindorf Altach",
-      "away": "Wolfsberger",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.8,
-          "draw": 4.0,
-          "away": 3.9,
-          "over_25": 1.56,
-          "under_25": 2.35,
-          "totals_line": 2.5,
-          "over": 1.56,
-          "under": 2.35,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.97,
-          "draw": 3.7,
-          "away": 3.42,
-          "updated_at": "2026-10-07T11:30:34Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "aut.1"
-    },
-    "401881778": {
-      "event_id": "401881778",
-      "home": "TSV Hartberg",
-      "away": "Austria Lustenau",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.35,
-          "draw": 3.55,
-          "away": 2.8,
-          "over_25": 1.74,
-          "under_25": 2.05,
-          "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.05,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.11,
-          "draw": 3.48,
-          "away": 3.25,
-          "updated_at": "2026-10-07T11:30:34Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "aut.1"
-    },
-    "401879266": {
-      "event_id": "401879266",
-      "home": "Crystal Palace",
-      "away": "Nottingham Forest",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.75,
-          "draw": 3.35,
-          "away": 2.6,
-          "over_25": 1.87,
-          "under_25": 1.91,
-          "totals_line": 2.5,
-          "over": 1.87,
-          "under": 1.91,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.74,
-          "draw": 3.44,
-          "away": 2.77,
-          "updated_at": "2026-10-07T11:31:09Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "eng.1"
-    },
-    "401878774": {
-      "event_id": "401878774",
-      "home": "Hull City",
-      "away": "Everton",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.65,
-          "draw": 3.25,
-          "away": 2.15,
-          "over_25": 2.1,
-          "under_25": 1.74,
-          "totals_line": 2.5,
-          "over": 2.1,
-          "under": 1.74,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 3.84,
-          "draw": 3.54,
-          "away": 2.12,
-          "updated_at": "2026-10-07T11:31:09Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "eng.1"
-    },
-    "401874951": {
-      "event_id": "401874951",
-      "home": "Lazio",
-      "away": "Monza",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.71,
-          "draw": 3.7,
-          "away": 4.4,
-          "over_25": 1.74,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.1,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.63,
-          "draw": 4.17,
-          "away": 6.18,
-          "updated_at": "2026-10-07T11:30:57Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ita.1"
-    },
-    "401874776": {
-      "event_id": "401874776",
-      "home": "Lecce",
-      "away": "Bologna",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.9,
-          "draw": 3.15,
-          "away": 1.95,
-          "over_25": 2.15,
-          "under_25": 1.69,
-          "totals_line": 2.5,
-          "over": 2.15,
-          "under": 1.69,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 4.58,
-          "draw": 3.44,
-          "away": 1.98,
-          "updated_at": "2026-10-07T11:30:57Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ita.1"
-    },
-    "401876443": {
-      "event_id": "401876443",
-      "home": "Nice",
-      "away": "Strasbourg",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.25,
-          "draw": 3.75,
-          "away": 3.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.35,
-          "under": 1.57,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.36,
-          "draw": 3.75,
-          "away": 3.07,
-          "updated_at": "2026-10-07T11:26:36Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "fra.1"
-    },
-    "401888380": {
-      "event_id": "401888380",
-      "home": "Gaziantep FK",
-      "away": "Çorum FK",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.35,
-          "draw": 3.5,
-          "away": 2.9,
-          "over_25": 1.71,
-          "under_25": 2.05,
-          "totals_line": 2.5,
-          "over": 1.71,
-          "under": 2.05,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "tur.1"
-    },
-    "401878374": {
-      "event_id": "401878374",
-      "home": "Aberdeen",
-      "away": "St Johnstone",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.05,
-          "draw": 3.45,
-          "away": 3.6,
-          "over_25": 1.87,
-          "under_25": 1.87,
-          "totals_line": 2.5,
-          "over": 1.87,
-          "under": 1.87,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.16,
-          "draw": 3.28,
-          "away": 3.31,
-          "updated_at": "2026-10-07T11:31:18Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "sco.1"
-    },
-    "401884774": {
-      "event_id": "401884774",
-      "home": "FC Cologne",
-      "away": "Borussia Mönchengladbach",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.91,
-          "draw": 3.7,
-          "away": 3.5,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.3,
-          "under": 1.59,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ger.1"
-    },
-    "401896818": {
-      "event_id": "401896818",
-      "home": "Iraklis",
-      "away": "Levadiakos",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.35,
-          "draw": 3.05,
-          "away": 3.3,
-          "over_25": 2.25,
-          "under_25": 1.61,
-          "totals_line": 2.5,
-          "over": 2.25,
-          "under": 1.61,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.27,
-          "draw": 2.98,
-          "away": 3.41,
-          "updated_at": "2026-10-07T11:30:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "gre.1"
-    },
-    "401896751": {
-      "event_id": "401896751",
-      "home": "Kifisia",
-      "away": "Panetolikos",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.87,
-          "draw": 3.5,
-          "away": 4.1,
-          "over_25": 2.1,
-          "under_25": 1.69,
-          "totals_line": 2.5,
-          "over": 2.1,
-          "under": 1.69,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.91,
-          "draw": 3.4,
-          "away": 3.96,
-          "updated_at": "2026-10-07T11:30:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "gre.1"
-    },
-    "401882847": {
-      "event_id": "401882847",
-      "home": "Real Sociedad",
-      "away": "Deportivo",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.62,
-          "draw": 4.1,
-          "away": 5.5,
-          "over_25": 1.71,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.71,
-          "under": 2.15,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.75,
-          "draw": 3.98,
-          "away": 5.23,
-          "updated_at": "2026-10-07T11:31:14Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "esp.1"
-    },
-    "401885422": {
-      "event_id": "401885422",
-      "home": "Rio Ave",
-      "away": "C.D. Nacional",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.1,
-          "draw": 3.25,
-          "away": 3.55,
-          "over_25": 1.91,
-          "under_25": 1.83,
-          "totals_line": 2.5,
-          "over": 1.91,
-          "under": 1.83,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "por.1"
-    },
-    "401875584": {
-      "event_id": "401875584",
-      "home": "Excelsior",
-      "away": "FC Groningen",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.55,
-          "draw": 3.65,
-          "away": 2.5,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.25,
-          "under": 1.59,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.61,
-          "draw": 3.69,
-          "away": 2.58,
-          "updated_at": "2026-10-07T11:30:41Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ned.1"
-    },
-    "401881779": {
-      "event_id": "401881779",
-      "home": "LASK Linz",
-      "away": "Rapid Vienna",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.95,
-          "draw": 4.0,
-          "away": 3.45,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.0,
-          "under": 1.77,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "aut.1"
-    },
-    "401876441": {
-      "event_id": "401876441",
-      "home": "Stade Rennais",
-      "away": "AJ Auxerre",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.43,
-          "draw": 5.0,
-          "away": 6.5,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.1,
-          "under": 1.71,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "fra.1"
-    },
-    "401879264": {
-      "event_id": "401879264",
-      "home": "Liverpool",
-      "away": "Manchester City",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.25,
-          "draw": 3.75,
-          "away": 2.1,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.45,
-          "under": 1.56,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.64,
-          "draw": 3.82,
-          "away": 2.67,
-          "updated_at": "2026-10-07T11:31:09Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "eng.1"
-    },
-    "401884778": {
-      "event_id": "401884778",
-      "home": "SC Freiburg",
-      "away": "Schalke 04",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.65,
-          "draw": 3.8,
-          "away": 4.8,
-          "over_25": 1.62,
-          "under_25": 2.25,
-          "totals_line": 2.5,
-          "over": 1.62,
-          "under": 2.25,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.71,
-          "draw": 4.07,
-          "away": 5.44,
-          "updated_at": "2026-10-07T11:31:09Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ger.1"
-    },
-    "401874789": {
-      "event_id": "401874789",
-      "home": "Sassuolo",
-      "away": "AC Milan",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.1,
-          "draw": 3.6,
-          "away": 1.8,
-          "over_25": 1.67,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.2,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 4.42,
-          "draw": 3.91,
-          "away": 1.87,
-          "updated_at": "2026-10-07T11:30:57Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ita.1"
-    },
-    "401888279": {
-      "event_id": "401888279",
-      "home": "Besiktas",
-      "away": "Kocaelispor",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.24,
-          "draw": 6.0,
-          "away": 11.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.15,
-          "under": 1.67,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.27,
-          "draw": 6.21,
-          "away": 11.6,
-          "updated_at": "2026-10-07T11:31:29Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "tur.1"
-    },
-    "401896752": {
-      "event_id": "401896752",
-      "home": "Aris",
-      "away": "Volos NFC",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.51,
-          "draw": 4.4,
-          "away": 6.0,
-          "over_25": 1.77,
-          "under_25": 1.95,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 1.95,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "gre.1"
-    },
-    "401882855": {
-      "event_id": "401882855",
-      "home": "Real Betis",
-      "away": "Osasuna",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.5,
-          "draw": 4.6,
-          "away": 6.0,
-          "over_25": 1.62,
-          "under_25": 2.3,
-          "totals_line": 2.5,
-          "over": 1.62,
-          "under": 2.3,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.64,
-          "draw": 4.32,
-          "away": 5.7,
-          "updated_at": "2026-10-07T11:31:14Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "esp.1"
-    },
-    "401885421": {
-      "event_id": "401885421",
-      "home": "Benfica",
-      "away": "Vitória de Guimaraes",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.22,
-          "draw": 6.5,
-          "away": 11.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.15,
-          "under": 1.65,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "por.1"
-    },
-    "401896750": {
-      "event_id": "401896750",
-      "home": "Olympiacos",
-      "away": "Panathinaikos",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.15,
-          "draw": 3.15,
-          "away": 3.6,
-          "over_25": 2.1,
-          "under_25": 1.67,
-          "totals_line": 2.5,
-          "over": 2.1,
-          "under": 1.67,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "gre.1"
-    },
-    "401874764": {
-      "event_id": "401874764",
-      "home": "Cagliari",
-      "away": "Juventus",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 6.5,
-          "draw": 3.9,
-          "away": 1.49,
-          "over_25": 1.95,
-          "under_25": 1.83,
-          "totals_line": 2.5,
-          "over": 1.95,
-          "under": 1.83,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 6.54,
-          "draw": 4.09,
-          "away": 1.62,
-          "updated_at": "2026-10-07T11:30:57Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "ita.1"
-    },
-    "401876440": {
-      "event_id": "401876440",
-      "home": "Troyes",
-      "away": "Marseille",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.35,
-          "draw": 3.7,
-          "away": 2.1,
-          "over_25": 1.61,
-          "under_25": 2.3,
-          "totals_line": 2.5,
-          "over": 1.61,
-          "under": 2.3,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 4.03,
-          "draw": 4.05,
-          "away": 1.92,
-          "updated_at": "2026-10-07T11:26:36Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "fra.1"
-    },
-    "401882850": {
-      "event_id": "401882850",
-      "home": "Racing Santander",
-      "away": "Valencia",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.2,
-          "draw": 3.55,
-          "away": 3.2,
-          "over_25": 1.67,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.2,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.42,
-          "draw": 3.71,
-          "away": 3.0,
-          "updated_at": "2026-10-07T11:31:14Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "esp.1"
-    },
-    "401885428": {
-      "event_id": "401885428",
-      "home": "Arouca",
-      "away": "Estrela",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.15,
-          "draw": 3.5,
-          "away": 3.3,
-          "over_25": 1.77,
-          "under_25": 1.95,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 1.95,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "por.1"
-    },
     "401896819": {
       "event_id": "401896819",
       "home": "PAOK",
@@ -1599,138 +459,6 @@
       ],
       "date": "2026-10-13",
       "source": "uefa.champions"
-    },
-    "401878971": {
-      "event_id": "401878971",
-      "home": "Standard Liege",
-      "away": "Royal Charleroi SC",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.8,
-          "draw": 3.45,
-          "away": 2.45,
-          "over_25": 1.77,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.0,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.91,
-          "draw": 3.57,
-          "away": 2.36,
-          "updated_at": "2026-10-07T11:29:21Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bel.1"
-    },
-    "401878975": {
-      "event_id": "401878975",
-      "home": "Union St.-Gilloise",
-      "away": "OH Leuven",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.26,
-          "draw": 6.0,
-          "away": 11.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.62,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 1.23,
-          "draw": 6.64,
-          "away": 11.8,
-          "updated_at": "2026-10-07T11:29:21Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bel.1"
-    },
-    "401878970": {
-      "event_id": "401878970",
-      "home": "KVC Westerlo",
-      "away": "Antwerp",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.05,
-          "draw": 3.8,
-          "away": 3.25,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.62,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 2.12,
-          "draw": 3.92,
-          "away": 3.13,
-          "updated_at": "2026-10-07T11:29:21Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bel.1"
-    },
-    "401878972": {
-      "event_id": "401878972",
-      "home": "KV Mechelen",
-      "away": "Sint-Truidense",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.15,
-          "draw": 3.45,
-          "away": 2.25,
-          "over_25": 1.67,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.15,
-          "updated_at": "2026-10-11T11:42:30Z"
-        },
-        {
-          "book": "onexbet",
-          "label": "1xBet",
-          "partner": true,
-          "home": 3.27,
-          "draw": 3.75,
-          "away": 2.1,
-          "updated_at": "2026-10-07T11:29:21Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bel.1"
     },
     "401915416": {
       "event_id": "401915416",
@@ -3032,12 +1760,12 @@
           "home": 3.15,
           "draw": 3.7,
           "away": 2.2,
-          "over_25": 1.67,
-          "under_25": 2.2,
+          "over_25": 1.65,
+          "under_25": 2.25,
           "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.65,
+          "under": 2.25,
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3065,12 +1793,12 @@
           "home": 4.8,
           "draw": 3.95,
           "away": 1.71,
-          "over_25": 1.8,
-          "under_25": 2.0,
+          "over_25": 1.77,
+          "under_25": 2.05,
           "totals_line": 2.5,
-          "over": 1.8,
-          "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.77,
+          "under": 2.05,
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3095,15 +1823,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 4.4,
-          "draw": 3.9,
+          "home": 4.6,
+          "draw": 3.85,
           "away": 1.67,
-          "over_25": 1.71,
+          "over_25": 1.74,
           "under_25": 2.1,
           "totals_line": 2.5,
-          "over": 1.71,
+          "over": 1.74,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3135,8 +1863,8 @@
           "under_25": null,
           "totals_line": 3.5,
           "over": 2.25,
-          "under": 1.62,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 1.65,
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3164,12 +1892,12 @@
           "home": 2.85,
           "draw": 3.5,
           "away": 2.25,
-          "over_25": 1.62,
+          "over_25": 1.65,
           "under_25": 2.25,
           "totals_line": 2.5,
-          "over": 1.62,
+          "over": 1.65,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3202,7 +1930,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3235,7 +1963,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3261,14 +1989,14 @@
           "provider": "DraftKings",
           "partner": false,
           "home": 2.4,
-          "draw": 3.7,
-          "away": 2.8,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.4,
-          "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "draw": 3.65,
+          "away": 2.75,
+          "over_25": 1.57,
+          "under_25": 2.4,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.4,
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3296,12 +2024,12 @@
           "home": 1.71,
           "draw": 4.0,
           "away": 4.7,
-          "over_25": 1.77,
+          "over_25": 1.74,
           "under_25": 2.05,
           "totals_line": 2.5,
-          "over": 1.77,
+          "over": 1.74,
           "under": 2.05,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3326,15 +2054,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.25,
-          "draw": 6.5,
-          "away": 10.0,
+          "home": 1.24,
+          "draw": 7.0,
+          "away": 10.5,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.0,
-          "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3359,15 +2087,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.44,
-          "draw": 5.0,
-          "away": 6.5,
+          "home": 1.47,
+          "draw": 4.9,
+          "away": 6.0,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3394,13 +2122,13 @@
           "partner": false,
           "home": 6.5,
           "draw": 5.5,
-          "away": 1.41,
+          "away": 1.42,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3433,7 +2161,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -3457,7 +2185,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3490,7 +2218,7 @@
           "totals_line": 3.5,
           "over": 1.61,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3523,7 +2251,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3548,15 +2276,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.87,
-          "draw": 3.9,
-          "away": 3.95,
-          "over_25": 1.69,
-          "under_25": 2.15,
+          "home": 1.95,
+          "draw": 3.75,
+          "away": 3.7,
+          "over_25": 1.71,
+          "under_25": 2.1,
           "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.71,
+          "under": 2.1,
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3589,7 +2317,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.35,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3622,7 +2350,7 @@
           "totals_line": 2.5,
           "over": 2.1,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -3655,7 +2383,7 @@
           "totals_line": 4.5,
           "over": 1.83,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -3688,7 +2416,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -3730,7 +2458,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.77,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3758,12 +2486,12 @@
           "home": 2.0,
           "draw": 3.75,
           "away": 3.55,
-          "over_25": 1.62,
+          "over_25": 1.61,
           "under_25": 2.3,
           "totals_line": 2.5,
-          "over": 1.62,
+          "over": 1.61,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3788,15 +2516,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.1,
-          "draw": 3.55,
+          "home": 2.15,
+          "draw": 3.5,
           "away": 3.45,
           "over_25": 1.87,
           "under_25": 1.95,
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3829,7 +2557,7 @@
           "totals_line": 3.5,
           "over": 2.35,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3862,7 +2590,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3895,7 +2623,7 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3928,7 +2656,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3961,7 +2689,7 @@
           "totals_line": 2.5,
           "over": 2.25,
           "under": 1.65,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -3994,7 +2722,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4027,7 +2755,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.87,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4060,7 +2788,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.87,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4087,13 +2815,13 @@
           "partner": false,
           "home": 1.77,
           "draw": 3.7,
-          "away": 4.0,
+          "away": 4.2,
           "over_25": 1.74,
           "under_25": 2.1,
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4126,7 +2854,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.05,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4159,7 +2887,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4192,7 +2920,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4225,7 +2953,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.77,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4267,7 +2995,7 @@
           "totals_line": 3.5,
           "over": 2.15,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -4299,8 +3027,8 @@
           "under_25": null,
           "totals_line": 3.5,
           "over": 1.95,
-          "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 1.83,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -4333,7 +3061,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -4366,7 +3094,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -4399,7 +3127,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.61,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -4432,7 +3160,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -4465,155 +3193,11 @@
           "totals_line": 2.5,
           "over": 1.65,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
       "source": "aut.1"
-    },
-    "761856": {
-      "event_id": "761856",
-      "home": "Austin FC",
-      "away": "Nashville SC",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.7,
-          "draw": 4.0,
-          "away": 1.62,
-          "over_25": 1.67,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.15,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "usa.1"
-    },
-    "761854": {
-      "event_id": "761854",
-      "home": "Minnesota United FC",
-      "away": "Houston Dynamo FC",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.1,
-          "draw": 3.4,
-          "away": 3.2,
-          "over_25": 1.77,
-          "under_25": 2.05,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.05,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "usa.1"
-    },
-    "761855": {
-      "event_id": "761855",
-      "home": "Sporting Kansas City",
-      "away": "Portland Timbers",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.7,
-          "draw": 3.95,
-          "away": 2.2,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.83,
-          "under": 1.95,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "usa.1"
-    },
-    "401876951": {
-      "event_id": "401876951",
-      "home": "Atlas",
-      "away": "Guadalajara",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.3,
-          "draw": 3.45,
-          "away": 2.15,
-          "over_25": 1.77,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.0,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "mex.1"
-    },
-    "761857": {
-      "event_id": "761857",
-      "home": "Colorado Rapids",
-      "away": "San Jose Earthquakes",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.87,
-          "draw": 3.7,
-          "away": 3.55,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.35,
-          "under": 1.57,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "usa.1"
-    },
-    "761859": {
-      "event_id": "761859",
-      "home": "St. Louis CITY SC",
-      "away": "LA Galaxy",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.47,
-          "draw": 4.8,
-          "away": 5.25,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.0,
-          "under": 1.8,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "usa.1"
     },
     "401913958": {
       "event_id": "401913958",
@@ -4729,7 +3313,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4762,7 +3346,7 @@
           "totals_line": 2.5,
           "over": 2.35,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4795,7 +3379,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.4,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4828,7 +3412,7 @@
           "totals_line": 1.5,
           "over": 1.54,
           "under": 2.5,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         },
         {
           "book": "onexbet",
@@ -4861,59 +3445,11 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-19",
       "source": "por.1"
-    },
-    "401841603": {
-      "event_id": "401841603",
-      "home": "River Plate",
-      "away": "Estudiantes de Río Cuarto",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.21,
-          "draw": 6.0,
-          "away": 15.0,
-          "over_25": 1.87,
-          "under_25": 1.87,
-          "totals_line": 2.5,
-          "over": 1.87,
-          "under": 1.87,
-          "updated_at": "2026-10-11T01:35:22Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "arg.1"
-    },
-    "401841604": {
-      "event_id": "401841604",
-      "home": "Racing Club",
-      "away": "Belgrano (Córdoba)",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.3,
-          "draw": 3.1,
-          "away": 3.3,
-          "over_25": 2.3,
-          "under_25": 1.59,
-          "totals_line": 2.5,
-          "over": 2.3,
-          "under": 1.59,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "arg.1"
     },
     "401841600": {
       "event_id": "401841600",
@@ -5011,54 +3547,6 @@
       "date": "2026-10-15",
       "source": "uefa.europa"
     },
-    "401876948": {
-      "event_id": "401876948",
-      "home": "Atlético de San Luis",
-      "away": "Santos",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.15,
-          "draw": 3.6,
-          "away": 3.15,
-          "over_25": 1.62,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.62,
-          "under": 2.2,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "mex.1"
-    },
-    "401876949": {
-      "event_id": "401876949",
-      "home": "Pachuca",
-      "away": "Necaxa",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.71,
-          "draw": 4.0,
-          "away": 4.5,
-          "over_25": 1.62,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.62,
-          "under": 2.2,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "mex.1"
-    },
     "401876947": {
       "event_id": "401876947",
       "home": "Pumas UNAM",
@@ -5137,13 +3625,13 @@
           "partner": false,
           "home": 8.0,
           "draw": 6.5,
-          "away": 1.28,
+          "away": 1.27,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 1.61,
+          "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -5168,15 +3656,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 8.0,
+          "home": 7.5,
           "draw": 5.5,
-          "away": 1.33,
+          "away": 1.35,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -5207,9 +3695,9 @@
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.15,
+          "over": 2.1,
           "under": 1.67,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -5242,7 +3730,7 @@
           "totals_line": 3.5,
           "over": 2.1,
           "under": 1.67,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -5275,7 +3763,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -5308,7 +3796,7 @@
           "totals_line": 3.5,
           "over": 1.8,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -5341,7 +3829,7 @@
           "totals_line": 3.5,
           "over": 1.91,
           "under": 1.77,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -5611,102 +4099,6 @@
       "date": "2026-10-13",
       "source": "eng.2"
     },
-    "401876950": {
-      "event_id": "401876950",
-      "home": "América",
-      "away": "Monterrey",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.83,
-          "draw": 3.75,
-          "away": 4.1,
-          "over_25": 1.57,
-          "under_25": 2.35,
-          "totals_line": 2.5,
-          "over": 1.57,
-          "under": 2.35,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "mex.1"
-    },
-    "401841601": {
-      "event_id": "401841601",
-      "home": "San Lorenzo",
-      "away": "Deportivo Riestra",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.5,
-          "draw": 2.7,
-          "away": 3.45,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 1.5,
-          "over": 1.69,
-          "under": 2.1,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "arg.1"
-    },
-    "401841605": {
-      "event_id": "401841605",
-      "home": "Platense",
-      "away": "Argentinos Juniors",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.75,
-          "draw": 2.8,
-          "away": 2.95,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 1.5,
-          "over": 1.71,
-          "under": 2.05,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "arg.1"
-    },
-    "401841602": {
-      "event_id": "401841602",
-      "home": "Rosario Central",
-      "away": "Independiente Rivadavia",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.0,
-          "draw": 3.25,
-          "away": 3.95,
-          "over_25": 2.3,
-          "under_25": 1.57,
-          "totals_line": 2.5,
-          "over": 2.3,
-          "under": 1.57,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "arg.1"
-    },
     "401841606": {
       "event_id": "401841606",
       "home": "Lanús",
@@ -5755,78 +4147,6 @@
       "date": "2026-10-12",
       "source": "arg.1"
     },
-    "761858": {
-      "event_id": "761858",
-      "home": "LAFC",
-      "away": "Vancouver Whitecaps",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.35,
-          "draw": 3.5,
-          "away": 2.7,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.3,
-          "under": 1.59,
-          "updated_at": "2026-10-11T02:25:33Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "usa.1"
-    },
-    "401841259": {
-      "event_id": "401841259",
-      "home": "São Paulo",
-      "away": "Vitória",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.74,
-          "draw": 3.5,
-          "away": 5.0,
-          "over_25": 2.1,
-          "under_25": 1.67,
-          "totals_line": 2.5,
-          "over": 2.1,
-          "under": 1.67,
-          "updated_at": "2026-10-11T01:35:22Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bra.1"
-    },
-    "401841267": {
-      "event_id": "401841267",
-      "home": "Grêmio",
-      "away": "Internacional",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.7,
-          "draw": 3.2,
-          "away": 2.65,
-          "over_25": 2.1,
-          "under_25": 1.69,
-          "totals_line": 2.5,
-          "over": 2.1,
-          "under": 1.69,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bra.1"
-    },
     "401841260": {
       "event_id": "401841260",
       "home": "Red Bull Bragantino",
@@ -5849,102 +4169,6 @@
         }
       ],
       "date": "2026-10-13",
-      "source": "bra.1"
-    },
-    "401841258": {
-      "event_id": "401841258",
-      "home": "Atlético-MG",
-      "away": "Santos",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.2,
-          "draw": 3.5,
-          "away": 3.15,
-          "over_25": 1.77,
-          "under_25": 1.95,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 1.95,
-          "updated_at": "2026-10-11T11:42:30Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bra.1"
-    },
-    "401841263": {
-      "event_id": "401841263",
-      "home": "Flamengo",
-      "away": "Fluminense",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.56,
-          "draw": 4.1,
-          "away": 5.75,
-          "over_25": 1.77,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.0,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bra.1"
-    },
-    "401841261": {
-      "event_id": "401841261",
-      "home": "Palmeiras",
-      "away": "Corinthians",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.61,
-          "draw": 3.6,
-          "away": 6.0,
-          "over_25": 2.3,
-          "under_25": 1.57,
-          "totals_line": 2.5,
-          "over": 2.3,
-          "under": 1.57,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
-      "source": "bra.1"
-    },
-    "401841266": {
-      "event_id": "401841266",
-      "home": "Bahia",
-      "away": "Mirassol",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.67,
-          "draw": 4.1,
-          "away": 4.7,
-          "over_25": 1.59,
-          "under_25": 2.25,
-          "totals_line": 2.5,
-          "over": 1.59,
-          "under": 2.25,
-          "updated_at": "2026-10-11T21:09:24Z"
-        }
-      ],
-      "date": "2026-10-11",
       "source": "bra.1"
     },
     "401841264": {
@@ -6059,9 +4283,9 @@
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.65,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 2.05,
+          "under": 1.71,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6085,7 +4309,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6109,7 +4333,7 @@
           "totals_line": 3.5,
           "over": 2.35,
           "under": 1.56,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6133,7 +4357,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6157,7 +4381,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6605,15 +4829,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.77,
-          "draw": 3.85,
-          "away": 4.3,
-          "over_25": 1.74,
-          "under_25": 2.0,
+          "home": 1.71,
+          "draw": 3.9,
+          "away": 4.6,
+          "over_25": 1.71,
+          "under_25": 2.05,
           "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.71,
+          "under": 2.05,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6632,12 +4856,12 @@
           "home": 1.91,
           "draw": 3.6,
           "away": 3.85,
-          "over_25": 1.87,
+          "over_25": 1.83,
           "under_25": 1.87,
           "totals_line": 2.5,
-          "over": 1.87,
+          "over": 1.83,
           "under": 1.87,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6661,7 +4885,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6677,15 +4901,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 3.25,
+          "home": 3.1,
           "draw": 3.7,
-          "away": 2.1,
+          "away": 2.15,
           "over_25": 1.59,
           "under_25": 2.25,
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6709,7 +4933,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6725,15 +4949,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 7.0,
-          "draw": 5.25,
-          "away": 1.37,
+          "home": 7.5,
+          "draw": 5.0,
+          "away": 1.38,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.05,
-          "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6750,14 +4974,14 @@
           "provider": "DraftKings",
           "partner": false,
           "home": 1.83,
-          "draw": 3.55,
-          "away": 4.1,
+          "draw": 3.6,
+          "away": 4.2,
           "over_25": 1.77,
           "under_25": 1.95,
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -6773,15 +4997,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.05,
+          "home": 2.1,
           "draw": 3.45,
-          "away": 3.45,
+          "away": 3.35,
           "over_25": 2.0,
-          "under_25": 1.71,
+          "under_25": 1.74,
           "totals_line": 2.5,
           "over": 2.0,
-          "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 1.74,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6800,12 +5024,12 @@
           "home": 3.2,
           "draw": 3.5,
           "away": 2.15,
-          "over_25": 1.65,
-          "under_25": 2.1,
+          "over_25": 1.67,
+          "under_25": 2.15,
           "totals_line": 2.5,
-          "over": 1.65,
-          "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6829,7 +5053,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6853,7 +5077,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6877,7 +5101,7 @@
           "totals_line": 3.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6896,12 +5120,12 @@
           "home": 2.3,
           "draw": 3.4,
           "away": 3.15,
-          "over_25": 1.65,
+          "over_25": 1.67,
           "under_25": 2.2,
           "totals_line": 2.5,
-          "over": 1.65,
+          "over": 1.67,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6917,15 +5141,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.67,
+          "home": 1.62,
           "draw": 4.1,
-          "away": 4.5,
+          "away": 4.7,
           "over_25": 1.57,
           "under_25": 2.25,
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6949,7 +5173,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -6973,7 +5197,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.05,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-23",
@@ -6997,7 +5221,7 @@
           "totals_line": 3.5,
           "over": 2.35,
           "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7021,7 +5245,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7045,7 +5269,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7133,15 +5357,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.53,
-          "draw": 3.95,
-          "away": 6.5,
+          "home": 1.43,
+          "draw": 4.1,
+          "away": 8.5,
           "over_25": 2.05,
           "under_25": 1.71,
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7157,15 +5381,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.7,
-          "draw": 3.55,
-          "away": 2.45,
-          "over_25": 1.69,
-          "under_25": 2.1,
+          "home": 3.45,
+          "draw": 3.7,
+          "away": 2.0,
+          "over_25": 1.65,
+          "under_25": 2.2,
           "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.65,
+          "under": 2.2,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7181,15 +5405,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.65,
+          "home": 2.75,
           "draw": 3.45,
-          "away": 2.55,
-          "over_25": 1.74,
-          "under_25": 2.0,
+          "away": 2.45,
+          "over_25": 1.8,
+          "under_25": 1.95,
           "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7205,15 +5429,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 3.65,
-          "draw": 3.25,
-          "away": 2.1,
+          "home": 4.1,
+          "draw": 3.45,
+          "away": 1.91,
           "over_25": 2.2,
-          "under_25": 1.62,
+          "under_25": 1.65,
           "totals_line": 2.5,
           "over": 2.2,
-          "under": 1.62,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 1.65,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7229,15 +5453,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.32,
+          "home": 1.33,
           "draw": 5.5,
           "away": 7.5,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 1.95,
-          "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 2.0,
+          "under": 1.77,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7261,7 +5485,7 @@
           "totals_line": 3.5,
           "over": 2.25,
           "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7285,7 +5509,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7301,15 +5525,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.2,
+          "home": 2.25,
           "draw": 3.35,
-          "away": 3.2,
+          "away": 3.1,
           "over_25": 1.91,
-          "under_25": 1.8,
+          "under_25": 1.77,
           "totals_line": 2.5,
           "over": 1.91,
-          "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 1.77,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7333,7 +5557,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7357,7 +5581,7 @@
           "totals_line": 3.5,
           "over": 1.69,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-23",
@@ -7381,7 +5605,7 @@
           "totals_line": 3.5,
           "over": 2.35,
           "under": 1.56,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7405,7 +5629,7 @@
           "totals_line": 2.5,
           "over": 1.54,
           "under": 2.35,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7429,7 +5653,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7453,7 +5677,7 @@
           "totals_line": 3.5,
           "over": 1.67,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7477,7 +5701,7 @@
           "totals_line": 3.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -7501,7 +5725,7 @@
           "totals_line": 3.5,
           "over": 1.91,
           "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -7525,7 +5749,7 @@
           "totals_line": 3.5,
           "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -7549,7 +5773,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-27",
@@ -7573,7 +5797,7 @@
           "totals_line": 3.5,
           "over": 1.83,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-27",
@@ -7589,15 +5813,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.95,
-          "draw": 3.15,
-          "away": 4.0,
+          "home": 2.0,
+          "draw": 3.2,
+          "away": 4.1,
           "over_25": 2.4,
-          "under_25": 1.51,
+          "under_25": 1.53,
           "totals_line": 2.5,
           "over": 2.4,
-          "under": 1.51,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 1.53,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7614,14 +5838,14 @@
           "provider": "DraftKings",
           "partner": false,
           "home": 2.75,
-          "draw": 2.9,
+          "draw": 2.95,
           "away": 2.8,
           "over_25": null,
           "under_25": null,
           "totals_line": 1.5,
-          "over": 1.61,
-          "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7638,14 +5862,14 @@
           "provider": "DraftKings",
           "partner": false,
           "home": 3.1,
-          "draw": 2.95,
-          "away": 2.45,
+          "draw": 3.0,
+          "away": 2.5,
           "over_25": null,
           "under_25": null,
           "totals_line": 1.5,
-          "over": 1.5,
-          "under": 2.4,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.51,
+          "under": 2.45,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7661,15 +5885,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.77,
-          "draw": 3.5,
-          "away": 4.5,
-          "over_25": 2.05,
+          "home": 1.8,
+          "draw": 3.55,
+          "away": 4.6,
+          "over_25": 2.1,
           "under_25": 1.69,
           "totals_line": 2.5,
-          "over": 2.05,
+          "over": 2.1,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7693,7 +5917,7 @@
           "totals_line": 2.5,
           "over": 2.2,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7717,7 +5941,7 @@
           "totals_line": 1.5,
           "over": 1.53,
           "under": 2.35,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7733,15 +5957,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.8,
+          "home": 2.75,
           "draw": 2.9,
-          "away": 2.7,
+          "away": 2.75,
           "over_25": null,
           "under_25": null,
           "totals_line": 1.5,
           "over": 1.61,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -7758,14 +5982,14 @@
           "provider": "DraftKings",
           "partner": false,
           "home": 1.95,
-          "draw": 3.15,
-          "away": 4.0,
-          "over_25": 2.3,
-          "under_25": 1.51,
+          "draw": 3.2,
+          "away": 4.1,
+          "over_25": 2.35,
+          "under_25": 1.53,
           "totals_line": 2.5,
-          "over": 2.3,
-          "under": 1.51,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 2.35,
+          "under": 1.53,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-19",
@@ -7781,15 +6005,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.25,
-          "draw": 2.8,
-          "away": 3.5,
+          "home": 2.3,
+          "draw": 2.85,
+          "away": 3.55,
           "over_25": null,
           "under_25": null,
           "totals_line": 1.5,
-          "over": 1.57,
+          "over": 1.59,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -7856,12 +6080,12 @@
           "home": 1.61,
           "draw": 3.85,
           "away": 5.75,
-          "over_25": 2.0,
-          "under_25": 1.74,
+          "over_25": 2.1,
+          "under_25": 1.69,
           "totals_line": 2.5,
-          "over": 2.0,
-          "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7877,15 +6101,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.31,
+          "home": 1.32,
           "draw": 5.5,
-          "away": 8.0,
+          "away": 8.5,
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.15,
-          "under": 1.62,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 2.2,
+          "under": 1.65,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7901,15 +6125,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.51,
+          "home": 1.57,
           "draw": 4.1,
-          "away": 6.0,
-          "over_25": 1.74,
+          "away": 5.5,
+          "over_25": 1.77,
           "under_25": 2.0,
           "totals_line": 2.5,
-          "over": 1.74,
+          "over": 1.77,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7925,15 +6149,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.8,
-          "draw": 3.4,
+          "home": 2.85,
+          "draw": 3.45,
           "away": 2.4,
-          "over_25": 1.91,
-          "under_25": 1.8,
+          "over_25": 1.87,
+          "under_25": 1.87,
           "totals_line": 2.5,
-          "over": 1.91,
-          "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "over": 1.87,
+          "under": 1.87,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7952,12 +6176,12 @@
           "home": 2.4,
           "draw": 3.5,
           "away": 2.75,
-          "over_25": 1.62,
+          "over_25": 1.65,
           "under_25": 2.15,
           "totals_line": 2.5,
-          "over": 1.62,
+          "over": 1.65,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -7981,7 +6205,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -8005,7 +6229,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -8029,7 +6253,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.56,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-19",
@@ -8045,15 +6269,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.62,
-          "draw": 3.65,
+          "home": 1.65,
+          "draw": 3.7,
           "away": 5.25,
-          "over_25": 1.95,
+          "over_25": 2.0,
           "under_25": 1.71,
           "totals_line": 2.5,
-          "over": 1.95,
+          "over": 2.0,
           "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-19",
@@ -8077,7 +6301,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-28",
@@ -8101,7 +6325,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-28",
@@ -8125,7 +6349,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-28",
@@ -8149,7 +6373,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-28",
@@ -8173,7 +6397,7 @@
           "totals_line": 3.5,
           "over": 2.25,
           "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-28",
@@ -8197,7 +6421,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-29",
@@ -8221,7 +6445,7 @@
           "totals_line": 3.5,
           "over": 1.95,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -8237,15 +6461,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.45,
-          "draw": 3.45,
-          "away": 2.85,
+          "home": 2.5,
+          "draw": 3.4,
+          "away": 2.8,
           "over_25": 1.91,
           "under_25": 1.87,
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.87,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -8269,7 +6493,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -8293,7 +6517,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -8317,7 +6541,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-19",
@@ -8341,7 +6565,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -8365,7 +6589,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-23",
@@ -8389,7 +6613,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-23",
@@ -8413,7 +6637,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.71,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-23",
@@ -8437,7 +6661,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8461,7 +6685,7 @@
           "totals_line": 2.5,
           "over": 2.1,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8485,7 +6709,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.62,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8509,7 +6733,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8533,7 +6757,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8557,7 +6781,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8581,7 +6805,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8605,7 +6829,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.8,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8629,7 +6853,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8653,7 +6877,7 @@
           "totals_line": 3.5,
           "over": 2.25,
           "under": 1.62,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-24",
@@ -8677,7 +6901,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8701,7 +6925,7 @@
           "totals_line": 2.5,
           "over": 2.15,
           "under": 1.65,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8725,7 +6949,7 @@
           "totals_line": 3.5,
           "over": 2.1,
           "under": 1.67,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8749,7 +6973,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8773,7 +6997,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.05,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8797,7 +7021,7 @@
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8821,7 +7045,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8845,7 +7069,7 @@
           "totals_line": 2.5,
           "over": 1.95,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8869,7 +7093,7 @@
           "totals_line": 2.5,
           "over": 1.56,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8893,7 +7117,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8917,7 +7141,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8941,7 +7165,7 @@
           "totals_line": 2.5,
           "over": 1.87,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8965,7 +7189,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -8989,7 +7213,7 @@
           "totals_line": 3.5,
           "over": 1.61,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-25",
@@ -9013,7 +7237,7 @@
           "totals_line": 2.5,
           "over": 2.1,
           "under": 1.67,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-26",
@@ -9037,7 +7261,7 @@
           "totals_line": 2.5,
           "over": 2.15,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -9061,7 +7285,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-29",
@@ -9109,7 +7333,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9133,7 +7357,7 @@
           "totals_line": 2.5,
           "over": 1.83,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9157,7 +7381,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9181,7 +7405,7 @@
           "totals_line": 2.5,
           "over": 1.91,
           "under": 1.87,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9197,15 +7421,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.83,
-          "draw": 3.8,
-          "away": 4.2,
+          "home": 1.87,
+          "draw": 3.7,
+          "away": 4.0,
           "over_25": 1.74,
           "under_25": 2.05,
           "totals_line": 2.5,
           "over": 1.74,
           "under": 2.05,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9229,7 +7453,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9245,15 +7469,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 3.0,
+          "home": 2.95,
           "draw": 3.65,
-          "away": 2.25,
+          "away": 2.3,
           "over_25": 1.74,
-          "under_25": 1.41,
+          "under_25": 2.1,
           "totals_line": 2.5,
           "over": 1.74,
-          "under": 1.41,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 2.1,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9277,7 +7501,7 @@
           "totals_line": 3.5,
           "over": 1.83,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9301,7 +7525,7 @@
           "totals_line": 3.5,
           "over": 2.15,
           "under": 1.67,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9325,7 +7549,7 @@
           "totals_line": 3.5,
           "over": 1.8,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9349,7 +7573,7 @@
           "totals_line": 3.5,
           "over": 2.15,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9373,7 +7597,7 @@
           "totals_line": 2.5,
           "over": 1.71,
           "under": 2.1,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9396,8 +7620,8 @@
           "under_25": null,
           "totals_line": 3.5,
           "over": 1.8,
-          "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "under": 2.0,
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9421,7 +7645,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -9443,9 +7667,9 @@
           "over_25": null,
           "under_25": null,
           "totals_line": 3.5,
-          "over": 2.25,
+          "over": 2.2,
           "under": 1.65,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9461,15 +7685,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 2.2,
+          "home": 2.25,
           "draw": 3.4,
-          "away": 3.0,
+          "away": 2.95,
           "over_25": 1.77,
           "under_25": 2.0,
           "totals_line": 2.5,
           "over": 1.77,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9493,7 +7717,7 @@
           "totals_line": 3.5,
           "over": 2.15,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9517,7 +7741,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9541,7 +7765,7 @@
           "totals_line": 3.5,
           "over": 2.4,
           "under": 1.57,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9565,7 +7789,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.61,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9589,7 +7813,7 @@
           "totals_line": 3.5,
           "over": 2.15,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9613,7 +7837,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9637,7 +7861,7 @@
           "totals_line": 1.5,
           "over": 1.49,
           "under": 2.45,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-18",
@@ -9655,13 +7879,13 @@
           "partner": false,
           "home": 2.25,
           "draw": 2.85,
-          "away": 3.5,
+          "away": 3.55,
           "over_25": null,
           "under_25": null,
           "totals_line": 1.5,
-          "over": 1.56,
+          "over": 1.57,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-19",
@@ -9685,7 +7909,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9709,7 +7933,7 @@
           "totals_line": 3.5,
           "over": 2.0,
           "under": 1.77,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9733,7 +7957,7 @@
           "totals_line": 3.5,
           "over": 1.8,
           "under": 1.95,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9757,7 +7981,7 @@
           "totals_line": 2.5,
           "over": 1.54,
           "under": 2.4,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9781,7 +8005,7 @@
           "totals_line": 3.5,
           "over": 2.25,
           "under": 1.62,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9805,7 +8029,7 @@
           "totals_line": 3.5,
           "over": 1.69,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9829,7 +8053,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.65,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9853,7 +8077,7 @@
           "totals_line": 4.5,
           "over": 2.2,
           "under": 1.65,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9877,7 +8101,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.59,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-20",
@@ -9901,7 +8125,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.25,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -9925,7 +8149,7 @@
           "totals_line": 2.5,
           "over": 1.62,
           "under": 2.2,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -9949,7 +8173,7 @@
           "totals_line": 3.5,
           "over": 1.77,
           "under": 2.0,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -9973,7 +8197,7 @@
           "totals_line": 2.5,
           "over": 1.59,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -9997,7 +8221,7 @@
           "totals_line": 2.5,
           "over": 1.61,
           "under": 2.3,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -10021,7 +8245,7 @@
           "totals_line": 3.5,
           "over": 2.05,
           "under": 1.74,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -10045,7 +8269,7 @@
           "totals_line": 3.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -10069,7 +8293,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.87,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -10093,7 +8317,7 @@
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.91,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-21",
@@ -10117,7 +8341,7 @@
           "totals_line": 2.5,
           "over": 2.0,
           "under": 1.69,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-22",
@@ -10165,7 +8389,7 @@
           "totals_line": 2.5,
           "over": 2.05,
           "under": 1.67,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-23",
@@ -10189,7 +8413,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.83,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -10208,12 +8432,12 @@
           "home": 7.0,
           "draw": 4.6,
           "away": 1.35,
-          "over_25": 1.57,
+          "over_25": 1.56,
           "under_25": 2.15,
           "totals_line": 2.5,
-          "over": 1.57,
+          "over": 1.56,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -10237,7 +8461,7 @@
           "totals_line": 2.5,
           "over": 1.57,
           "under": 2.15,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
@@ -10261,7 +8485,7 @@
           "totals_line": 3.5,
           "over": 2.2,
           "under": 1.54,
-          "updated_at": "2026-10-16T20:09:56Z"
+          "updated_at": "2026-10-17T01:47:26Z"
         }
       ],
       "date": "2026-10-17",
