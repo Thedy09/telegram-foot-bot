@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-17T10:35:24Z",
+  "updated_at": "2026-10-17T17:01:02Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -37786,18 +37786,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Brentford 1-2 Liverpool",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879262-2026-10-17-Brentford-Liverpool-over_25_win.png",
       "telegram_posted_at": "2026-10-17 10:35",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-10-17 16:59",
       "created_at": "2026-10-17 01:20",
       "digest_telegram_at": "2026-10-17 10:35",
-      "digest_facebook_at": "2026-10-17 10:35"
+      "digest_facebook_at": "2026-10-17 10:35",
+      "validated_at": "2026-10-17 16:59",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 7,
+          "yellow_cards": 2,
+          "red_cards": 2,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 40.1
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 5,
+          "corners": 9,
+          "fouls": 13,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 59.9
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 7,
+          "corners": 12,
+          "fouls": 20,
+          "yellow_cards": 5,
+          "red_cards": 2,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 21,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 9,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 13,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 40.1,
+            "away": 59.9,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879262-2026-10-17-Brentford-Liverpool-over_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879262-2026-10-17-Brentford-Liverpool-over_25_win.mp4"
     },
     {
       "id": "401878770-2026-10-17-Fulham-Hull-City-double_chance",
@@ -37833,18 +37936,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Fulham 1-0 Hull City",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878770-2026-10-17-Fulham-Hull-City-double_chance_win.png",
       "telegram_posted_at": "2026-10-17 10:35",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-10-17 17:00",
       "created_at": "2026-10-17 01:20",
       "digest_telegram_at": "2026-10-17 10:35",
-      "digest_facebook_at": "2026-10-17 10:35"
+      "digest_facebook_at": "2026-10-17 10:35",
+      "validated_at": "2026-10-17 17:00",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 6,
+          "corners": 10,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 76.2
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 0,
+          "corners": 2,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 23.8
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 6,
+          "corners": 12,
+          "fouls": 24,
+          "yellow_cards": 4,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 5,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 0,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 2,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 11,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 5,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 76.2,
+            "away": 23.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878770-2026-10-17-Fulham-Hull-City-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878770-2026-10-17-Fulham-Hull-City-double_chance_win.mp4"
     },
     {
       "id": "401879259-2026-10-17-Manchester-City-Ipswich-Town-1x2",
@@ -37880,18 +38086,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 2,
+      "score_label": "Manchester City 3-2 Ipswich Town",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879259-2026-10-17-Manchester-City-Ipswich-Town-1x2_win.png",
       "telegram_posted_at": "2026-10-17 10:35",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-10-17 17:00",
       "created_at": "2026-10-17 01:20",
       "digest_telegram_at": "2026-10-17 10:35",
-      "digest_facebook_at": "2026-10-17 10:35"
+      "digest_facebook_at": "2026-10-17 10:35",
+      "validated_at": "2026-10-17 17:00",
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 6,
+          "corners": 2,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 69.8
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 3,
+          "fouls": 16,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": 30.2
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 9,
+          "corners": 5,
+          "fouls": 24,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 8,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 3,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 16,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 69.8,
+            "away": 30.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879259-2026-10-17-Manchester-City-Ipswich-Town-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879259-2026-10-17-Manchester-City-Ipswich-Town-1x2_win.mp4"
     },
     {
       "id": "401882837-2026-10-17-Villarreal-Elche-double_chance",
@@ -37927,18 +38236,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Villarreal 0-0 Elche",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882837-2026-10-17-Villarreal-Elche-double_chance_win.png",
       "telegram_posted_at": "2026-10-17 10:35",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-10-17 17:00",
       "created_at": "2026-10-17 01:20",
       "digest_telegram_at": "2026-10-17 10:35",
-      "digest_facebook_at": "2026-10-17 10:35"
+      "digest_facebook_at": "2026-10-17 10:35",
+      "validated_at": "2026-10-17 17:00",
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 7,
+          "corners": 10,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 1,
+          "possession": 57.6
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 1,
+          "corners": 5,
+          "fouls": 7,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 6,
+          "possession": 42.4
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 8,
+          "corners": 15,
+          "fouls": 19,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 7,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 5,
+            "total": 15
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 7,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 6,
+            "away": 0,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 57.6,
+            "away": 42.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882837-2026-10-17-Villarreal-Elche-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882837-2026-10-17-Villarreal-Elche-double_chance_win.mp4"
     },
     {
       "id": "401882846-2026-10-17-Real-Betis-Barcelona-1x2",
