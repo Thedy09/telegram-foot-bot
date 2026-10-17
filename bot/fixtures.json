@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-17T19:15:44Z",
+  "last_updated": "2026-10-17T19:47:15Z",
   "last_daily_scan": "2026-10-17",
   "current_phase": "Liga Profesional Argentina — Boca Juniors vs Talleres (Córdoba)",
   "matches_confirmed": 677,
@@ -1441,7 +1441,7 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 4,
       "status": {
         "state": "post",
         "completed": true,
@@ -1529,11 +1529,11 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1550,12 +1550,12 @@
       "venue": "Lubumbashi / Stade TP Mazembe",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2307,28 +2307,6 @@
       }
     },
     {
-      "id": "401882846",
-      "date": "2026-10-17",
-      "time": "16:00",
-      "home": "Real Betis",
-      "away": "Barcelona",
-      "home_team_id": "244",
-      "away_team_id": "83",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "stage": "La Liga",
-      "venue": "Sevilla / Estadio La Cartuja",
-      "tbd": false,
-      "source": "esp.1",
-      "score_home": 2,
-      "score_away": 5,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
       "id": "401874953",
       "date": "2026-10-17",
       "time": "16:00",
@@ -2386,12 +2364,12 @@
       "venue": "San-Pedro / Stade Laurent Pokou",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2409,11 +2387,11 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2454,6 +2432,28 @@
       "source": "eng.1",
       "score_home": 0,
       "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
+      }
+    },
+    {
+      "id": "401882846",
+      "date": "2026-10-17",
+      "time": "16:30",
+      "home": "Real Betis",
+      "away": "Barcelona",
+      "home_team_id": "244",
+      "away_team_id": "83",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "stage": "La Liga",
+      "venue": "Sevilla / Estadio La Cartuja",
+      "tbd": false,
+      "source": "esp.1",
+      "score_home": 2,
+      "score_away": 5,
       "status": {
         "state": "post",
         "completed": true,
@@ -2519,11 +2519,11 @@
       "tbd": false,
       "source": "aut.1",
       "score_home": 3,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2540,8 +2540,8 @@
       "venue": "Velsen-Zuid / 711 Stadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 2,
-      "score_away": 3,
+      "score_home": 3,
+      "score_away": 4,
       "status": {
         "state": "in",
         "completed": false,
@@ -2563,11 +2563,11 @@
       "tbd": false,
       "source": "arg.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2584,12 +2584,12 @@
       "venue": "Chester, Pennsylvania / Subaru Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2611,7 +2611,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2633,7 +2633,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2651,11 +2651,11 @@
       "tbd": false,
       "source": "fra.1",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -2694,8 +2694,8 @@
       "venue": "Rotterdam / Sparta-Stadion Het Kasteel",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
@@ -2716,8 +2716,8 @@
       "venue": "Dundee / The Scot Foam Stadium at Dens Park",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
@@ -2739,11 +2739,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "In Progress"
       }
     },
     {
@@ -2760,12 +2760,12 @@
       "venue": "Coimbra / Estádio Cidade de Coimbra",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
