@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-18T19:45:05Z",
+  "last_updated": "2026-10-18T20:21:37Z",
   "last_daily_scan": "2026-10-18",
   "current_phase": "Brasileirão — São Paulo vs Vasco da Gama",
   "matches_confirmed": 691,
@@ -3577,9 +3577,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3596,12 +3596,12 @@
       "venue": "Nijmegen / Goffertstadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3618,12 +3618,12 @@
       "venue": "Thessaloniki / Toumba Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 1,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3685,11 +3685,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "Second Half"
       }
     },
     {
@@ -3711,7 +3711,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "Second Half"
       }
     },
     {
@@ -3728,12 +3728,12 @@
       "venue": "Lisbon / Estádio do Restelo",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "Second Half"
       }
     },
     {
@@ -3755,7 +3755,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
