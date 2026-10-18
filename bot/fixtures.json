@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-18T06:31:19Z",
+  "last_updated": "2026-10-18T09:18:26Z",
   "last_daily_scan": "2026-10-18",
   "current_phase": "Brasileirão — São Paulo vs Vasco da Gama",
   "matches_confirmed": 691,
@@ -2257,9 +2257,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2277,11 +2277,11 @@
       "tbd": false,
       "source": "usa.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2298,12 +2298,12 @@
       "venue": "Houston, Texas / Shell Energy Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2321,11 +2321,11 @@
       "tbd": false,
       "source": "usa.1",
       "score_home": 1,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2342,12 +2342,12 @@
       "venue": "León de los Aldamas / Estadio León",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 3,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2364,12 +2364,12 @@
       "venue": "Toluca / Estadio Nemesio Díez Riega",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2386,12 +2386,12 @@
       "venue": "Carson, California / Dignity Health Sports Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2411,9 +2411,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2430,12 +2430,12 @@
       "venue": "San Jose, California / PayPal Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2452,12 +2452,12 @@
       "venue": "Seattle, Washington / Lumen Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2474,12 +2474,12 @@
       "venue": "Mexico City / Estadio Banorte",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -5849,28 +5849,6 @@
       }
     },
     {
-      "id": "401914240",
-      "date": "2026-10-23",
-      "time": "17:30",
-      "home": "Orlando Pirates",
-      "away": "African Stars",
-      "home_team_id": "7085",
-      "away_team_id": "132919",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132919.png",
-      "stage": "CAF Champions League",
-      "venue": "Johannesburg / Orlando Stadium",
-      "tbd": false,
-      "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401875574",
       "date": "2026-10-23",
       "time": "18:00",
@@ -5904,6 +5882,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132914.png",
       "stage": "CAF Champions League",
       "venue": "Pretoria / Loftus Versfeld Stadium",
+      "tbd": false,
+      "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401914240",
+      "date": "2026-10-23",
+      "time": "18:00",
+      "home": "Orlando Pirates",
+      "away": "African Stars",
+      "home_team_id": "7085",
+      "away_team_id": "132919",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132919.png",
+      "stage": "CAF Champions League",
+      "venue": "Johannesburg / Orlando Stadium",
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
@@ -6971,6 +6971,28 @@
       }
     },
     {
+      "id": "401928429",
+      "date": "2026-10-24",
+      "time": "14:00",
+      "home": "Bonnyton Thistle",
+      "away": "Clachnacuddin",
+      "home_team_id": "131394",
+      "away_team_id": "2831",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131394.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2831.png",
+      "stage": "Scottish Cup",
+      "venue": "Kilmarnock / Chilton Flooring Arena",
+      "tbd": false,
+      "source": "sco.tennents",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401928414",
       "date": "2026-10-24",
       "time": "14:00",
@@ -7004,6 +7026,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20845.png",
       "stage": "Scottish Cup",
       "venue": "Clydebank / Holm Park",
+      "tbd": false,
+      "source": "sco.tennents",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928412",
+      "date": "2026-10-24",
+      "time": "14:00",
+      "home": "Cumbernauld Colts",
+      "away": "Banks O'Dee",
+      "home_team_id": "18012",
+      "away_team_id": "9980",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18012.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9980.png",
+      "stage": "Scottish Cup",
+      "venue": "Cumbernauld / Broadwood Stadium",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -7191,6 +7235,28 @@
       }
     },
     {
+      "id": "401928430",
+      "date": "2026-10-24",
+      "time": "14:00",
+      "home": "Stirling University",
+      "away": "Elgin City",
+      "home_team_id": "18019",
+      "away_team_id": "419",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18019.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/419.png",
+      "stage": "Scottish Cup",
+      "venue": "Stirling / Forthbank Stadium",
+      "tbd": false,
+      "source": "sco.tennents",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401928428",
       "date": "2026-10-24",
       "time": "14:00",
@@ -7202,6 +7268,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22010.png",
       "stage": "Scottish Cup",
       "venue": "Stranraer / Stair Park",
+      "tbd": false,
+      "source": "sco.tennents",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928408",
+      "date": "2026-10-24",
+      "time": "14:00",
+      "home": "Threave Rovers",
+      "away": "Pollok",
+      "home_team_id": "652",
+      "away_team_id": "8571",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/652.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8571.png",
+      "stage": "Scottish Cup",
+      "venue": "Castle Douglas / Meadow Park, Castle Douglas",
       "tbd": false,
       "source": "sco.tennents",
       "score_home": 0,
@@ -7754,94 +7842,6 @@
       "venue": "Buenos Aires / Florencio Solá",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401928429",
-      "date": "2026-10-24",
-      "time": "18:00",
-      "home": "Bonnyton Thistle",
-      "away": "Clachnacuddin",
-      "home_team_id": "131394",
-      "away_team_id": "2831",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131394.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2831.png",
-      "stage": "Scottish Cup",
-      "venue": "Kilmarnock / Chilton Flooring Arena",
-      "tbd": false,
-      "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401928412",
-      "date": "2026-10-24",
-      "time": "18:00",
-      "home": "Cumbernauld Colts",
-      "away": "Banks O'Dee",
-      "home_team_id": "18012",
-      "away_team_id": "9980",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18012.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9980.png",
-      "stage": "Scottish Cup",
-      "venue": "Cumbernauld / Broadwood Stadium",
-      "tbd": false,
-      "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401928430",
-      "date": "2026-10-24",
-      "time": "18:00",
-      "home": "Stirling University",
-      "away": "Elgin City",
-      "home_team_id": "18019",
-      "away_team_id": "419",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18019.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/419.png",
-      "stage": "Scottish Cup",
-      "venue": "Stirling / Forthbank Stadium",
-      "tbd": false,
-      "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401928408",
-      "date": "2026-10-24",
-      "time": "18:00",
-      "home": "Threave Rovers",
-      "away": "Pollok",
-      "home_team_id": "652",
-      "away_team_id": "8571",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/652.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8571.png",
-      "stage": "Scottish Cup",
-      "venue": "Castle Douglas / Meadow Park, Castle Douglas",
-      "tbd": false,
-      "source": "sco.tennents",
       "score_home": 0,
       "score_away": 0,
       "status": {
