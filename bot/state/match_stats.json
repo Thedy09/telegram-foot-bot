@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-18T14:54:28Z",
+  "updated_at": "2026-10-18T17:57:37Z",
   "posts": [
     {
       "id": "stats-401881803",
@@ -88312,6 +88312,1714 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
       "time": "13:00",
       "facebook_posted_at": "2026-10-18 14:53"
+    },
+    {
+      "id": "stats-401879263",
+      "event_id": "401879263",
+      "date": "2026-10-18",
+      "home": "AFC Bournemouth",
+      "away": "Sunderland",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "score_label": "AFC Bournemouth 2-0 Sunderland",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 29,
+          "shots_on_target": 6,
+          "corners": 5,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 65
+        },
+        "away": {
+          "shots": 3,
+          "shots_on_target": 0,
+          "corners": 3,
+          "fouls": 7,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 35
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 23,
+          "yellow_cards": 5,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 29,
+            "away": 3,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 0,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 7,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 65,
+            "away": 35,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "time": "13:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401874774",
+      "event_id": "401874774",
+      "date": "2026-10-18",
+      "home": "Fiorentina",
+      "away": "Como",
+      "source": "ita.1",
+      "competition": "Serie A",
+      "score_label": "Fiorentina 1-3 Como",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 7,
+          "corners": 11,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": 46.7
+        },
+        "away": {
+          "shots": 16,
+          "shots_on_target": 8,
+          "corners": 5,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 53.3
+        },
+        "totals": {
+          "shots": 35,
+          "shots_on_target": 15,
+          "corners": 16,
+          "fouls": 24,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 16,
+            "total": 35
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 8,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 11,
+            "away": 5,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 12,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 46.7,
+            "away": 53.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 3,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "time": "13:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401888272",
+      "event_id": "401888272",
+      "date": "2026-10-18",
+      "home": "Kocaelispor",
+      "away": "Goztepe",
+      "source": "tur.1",
+      "competition": "Super Lig",
+      "score_label": "Kocaelispor 1-2 Goztepe",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 13,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 62.5
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 1,
+          "fouls": 25,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 37.5
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 38,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 8,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 25,
+            "total": 38
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 62.5,
+            "away": 37.5,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/995.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/789.png",
+      "time": "13:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401896817",
+      "event_id": "401896817",
+      "date": "2026-10-18",
+      "home": "Kalamata",
+      "away": "OFI Crete",
+      "source": "gre.1",
+      "competition": "Super League Grèce",
+      "score_label": "Kalamata 4-3 OFI Crete",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 9,
+          "corners": 1,
+          "fouls": 17,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 0,
+          "possession": 37.8
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 6,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 62.2
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 12,
+          "corners": 7,
+          "fouls": 26,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 8,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 3,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 9,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 5,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 37.8,
+            "away": 62.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 4,
+      "score_away": 3,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
+      "time": "13:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401884771",
+      "event_id": "401884771",
+      "date": "2026-10-18",
+      "home": "Bayer Leverkusen",
+      "away": "SC Freiburg",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "score_label": "Bayer Leverkusen 2-1 SC Freiburg",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 48.9
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 5,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 51.1
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 17,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 11,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 5,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 48.9,
+            "away": 51.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+      "time": "13:30",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401878367",
+      "event_id": "401878367",
+      "date": "2026-10-18",
+      "home": "Celtic",
+      "away": "Heart of Midlothian",
+      "source": "sco.1",
+      "competition": "Scottish Premiership",
+      "score_label": "Celtic 7-1 Heart of Midlothian",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 10,
+          "corners": 6,
+          "fouls": 17,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 47.9
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 52.1
+        },
+        "totals": {
+          "shots": 38,
+          "shots_on_target": 15,
+          "corners": 9,
+          "fouls": 25,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 20,
+            "total": 38
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 10,
+            "away": 5,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 3,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 8,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.9,
+            "away": 52.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 7,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401896745",
+      "event_id": "401896745",
+      "date": "2026-10-18",
+      "home": "Panetolikos",
+      "away": "Olympiacos",
+      "source": "gre.1",
+      "competition": "Super League Grèce",
+      "score_label": "Panetolikos 0-2 Olympiacos",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 22,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 45.8
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 7,
+          "corners": 3,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 54.2
+        },
+        "totals": {
+          "shots": 34,
+          "shots_on_target": 9,
+          "corners": 8,
+          "fouls": 38,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 21,
+            "total": 34
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 22,
+            "away": 16,
+            "total": 38
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45.8,
+            "away": 54.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924412",
+      "event_id": "401924412",
+      "date": "2026-10-18",
+      "home": "Alcochetense",
+      "away": "Maritimo",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Alcochetense 1-2 Maritimo",
+      "has_boxscore": false,
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133194.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924381",
+      "event_id": "401924381",
+      "date": "2026-10-18",
+      "home": "Alpendorada",
+      "away": "Casa Pia",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Alpendorada 0-1 Casa Pia",
+      "has_boxscore": false,
+      "score_home": 0,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22402.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21581.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924427",
+      "event_id": "401924427",
+      "date": "2026-10-18",
+      "home": "Brito",
+      "away": "Vitoria Sernache",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Brito 0-1 Vitoria Sernache",
+      "has_boxscore": false,
+      "score_home": 0,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130232.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132849.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924407",
+      "event_id": "401924407",
+      "date": "2026-10-18",
+      "home": "Fatima",
+      "away": "Académico de Viseu",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Fatima 1-0 Académico de Viseu",
+      "has_boxscore": false,
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133193.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21607.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924429",
+      "event_id": "401924429",
+      "date": "2026-10-18",
+      "home": "Felgueiras 1932",
+      "away": "Fafe",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Felgueiras 1932 1-0 Fafe",
+      "has_boxscore": false,
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21625.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21616.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924415",
+      "event_id": "401924415",
+      "date": "2026-10-18",
+      "home": "Lusitania",
+      "away": "Limianos",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Lusitania 2-1 Limianos",
+      "has_boxscore": false,
+      "score_home": 2,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22055.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133196.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924410",
+      "event_id": "401924410",
+      "date": "2026-10-18",
+      "home": "Mafra",
+      "away": "Santa Clara",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Mafra 3-2 Santa Clara",
+      "has_boxscore": false,
+      "score_home": 3,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21622.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924416",
+      "event_id": "401924416",
+      "date": "2026-10-18",
+      "home": "Olhanense",
+      "away": "Oliveira Hospital",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Olhanense 1-1 Oliveira Hospital",
+      "has_boxscore": false,
+      "score_home": 1,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3712.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21597.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924413",
+      "event_id": "401924413",
+      "date": "2026-10-18",
+      "home": "Sagueiros",
+      "away": "Estoril",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Sagueiros 1-1 Estoril",
+      "has_boxscore": false,
+      "score_home": 1,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132772.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924426",
+      "event_id": "401924426",
+      "date": "2026-10-18",
+      "home": "Tondela",
+      "away": "Alverca",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Tondela 2-0 Alverca",
+      "has_boxscore": false,
+      "score_home": 2,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12706.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401924428",
+      "event_id": "401924428",
+      "date": "2026-10-18",
+      "home": "Vitoria Setubal",
+      "away": "Uniao da Serra",
+      "source": "por.taca.portugal",
+      "competition": "Taça de Portugal",
+      "score_label": "Vitoria Setubal 1-1 Uniao da Serra",
+      "has_boxscore": false,
+      "score_home": 1,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5308.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132894.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401882845",
+      "event_id": "401882845",
+      "date": "2026-10-18",
+      "home": "Celta Vigo",
+      "away": "Alavés",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "score_label": "Celta Vigo 2-1 Alavés",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 6,
+          "shots_on_target": 3,
+          "corners": 0,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 8,
+          "possession": 47.8
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 9,
+          "corners": 4,
+          "fouls": 17,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 1,
+          "possession": 52.2
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 12,
+          "corners": 4,
+          "fouls": 31,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 6,
+            "away": 20,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 9,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 17,
+            "total": 31
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.8,
+            "away": 52.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+      "time": "14:15",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401896746",
+      "event_id": "401896746",
+      "date": "2026-10-18",
+      "home": "Panathinaikos",
+      "away": "Asteras Tripoli",
+      "source": "gre.1",
+      "competition": "Super League Grèce",
+      "score_label": "Panathinaikos 5-1 Asteras Tripoli",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 27,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 10,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 71.9
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 1,
+          "corners": 1,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 28.1
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 9,
+          "corners": 10,
+          "fouls": 17,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 27,
+            "away": 5,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 1,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 7,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 71.9,
+            "away": 28.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 5,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8354.png",
+      "time": "14:30",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401875575",
+      "event_id": "401875575",
+      "date": "2026-10-18",
+      "home": "FC Groningen",
+      "away": "Ajax Amsterdam",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "score_label": "FC Groningen 2-5 Ajax Amsterdam",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 12,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 49.8
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 11,
+          "corners": 4,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 50.2
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 16,
+          "corners": 11,
+          "fouls": 29,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 15,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 11,
+            "total": 16
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 17,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 49.8,
+            "away": 50.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 5,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+      "time": "14:45",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401881773",
+      "event_id": "401881773",
+      "date": "2026-10-18",
+      "home": "SK Sturm Graz",
+      "away": "Grazer AK",
+      "source": "aut.1",
+      "competition": "Bundesliga Autriche",
+      "score_label": "SK Sturm Graz 6-1 Grazer AK",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "away": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 0
+        },
+        "totals": {
+          "shots": 0,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 0,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 0,
+            "away": 0,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 6,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21846.png",
+      "time": "15:00",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401876438",
+      "event_id": "401876438",
+      "date": "2026-10-18",
+      "home": "Le Havre AC",
+      "away": "AJ Auxerre",
+      "source": "fra.1",
+      "competition": "Ligue 1",
+      "score_label": "Le Havre AC 1-3 AJ Auxerre",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 51.8
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 22,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": 48.2
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 12,
+          "corners": 11,
+          "fouls": 38,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 13,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 6,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 22,
+            "total": 38
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 51.8,
+            "away": 48.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 3,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "time": "15:15",
+      "facebook_posted_at": "2026-10-18 17:55"
+    },
+    {
+      "id": "stats-401876435",
+      "event_id": "401876435",
+      "date": "2026-10-18",
+      "home": "Lorient",
+      "away": "AS Monaco",
+      "source": "fra.1",
+      "competition": "Ligue 1",
+      "score_label": "Lorient 1-0 AS Monaco",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 3,
+          "corners": 3,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 42.2
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 16,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 57.8
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 26,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 16,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 42.2,
+            "away": 57.8,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      "time": "15:15",
+      "facebook_posted_at": "2026-10-18 17:55"
     }
   ]
 }
