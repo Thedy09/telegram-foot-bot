@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-18T17:54:47Z",
+  "last_updated": "2026-10-18T19:45:05Z",
   "last_daily_scan": "2026-10-18",
   "current_phase": "Brasileirão — São Paulo vs Vasco da Gama",
   "matches_confirmed": 691,
@@ -2804,12 +2804,12 @@
       "venue": "Abeokuta / MKO Abiola Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2826,12 +2826,12 @@
       "venue": "Harare / Harare National Sports Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2849,11 +2849,11 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3102,7 +3102,7 @@
       "id": "401924413",
       "date": "2026-10-18",
       "time": "14:00",
-      "home": "Sagueiros",
+      "home": "Salgueiros",
       "away": "Estoril",
       "home_team_id": "132772",
       "away_team_id": "12216",
@@ -3269,9 +3269,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3401,9 +3401,9 @@
       "score_home": 3,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3442,12 +3442,12 @@
       "venue": "Conakry / Stade du 28 Septembre",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3465,11 +3465,11 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 2,
-      "score_away": 3,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3486,12 +3486,12 @@
       "venue": "Athens / Apostolos Nikolaidis",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3508,12 +3508,12 @@
       "venue": "Misurata / Misurata Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3531,11 +3531,11 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3552,12 +3552,12 @@
       "venue": "Buenos Aires / Presidente Perón (Cilindro de Avellaneda)",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3574,12 +3574,12 @@
       "venue": "Enschede / De Grolsch Veste",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3596,12 +3596,12 @@
       "venue": "Nijmegen / Goffertstadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3618,12 +3618,12 @@
       "venue": "Thessaloniki / Toumba Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3662,12 +3662,12 @@
       "venue": "Paredes / Estádio Municipal das Laranjeiras",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -3685,11 +3685,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3706,12 +3706,12 @@
       "venue": "Lyon / Groupama Stadium",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3729,11 +3729,11 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3750,12 +3750,12 @@
       "venue": "Madrid / Santiago Bernabéu",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3772,12 +3772,12 @@
       "venue": "Rio de Janeiro / Estadio do Maracana",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3794,12 +3794,12 @@
       "venue": "Porto Alegre / Arena do Grêmio",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3923,7 +3923,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
       "stage": "Liga Profesional Argentina",
-      "venue": "Córdoba / El Gigante de Alberdi",
+      "venue": "Córdoba / Mario Alberto Kempes",
       "tbd": false,
       "source": "arg.1",
       "score_home": 0,
@@ -4643,7 +4643,7 @@
       "date": "2026-10-21",
       "time": "19:00",
       "home": "Aston Villa",
-      "away": "VIKING FK",
+      "away": "Viking FK",
       "home_team_id": "362",
       "away_team_id": "510",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
