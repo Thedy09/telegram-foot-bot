@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-18T14:53:36Z",
+  "last_updated": "2026-10-18T14:58:35Z",
   "last_daily_scan": "2026-10-18",
   "current_phase": "Brasileirão — São Paulo vs Vasco da Gama",
   "matches_confirmed": 691,
@@ -2675,9 +2675,9 @@
       "score_home": 5,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2697,9 +2697,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2763,9 +2763,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3227,7 +3227,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "In Progress"
+        "detail": "First Half"
       }
     },
     {
@@ -5785,7 +5785,7 @@
     {
       "id": "401914219",
       "date": "2026-10-23",
-      "time": "15:00",
+      "time": "14:30",
       "home": "Petro de Luanda",
       "away": "Scottland Mabvuku",
       "home_team_id": "19436",
