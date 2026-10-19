@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-19T05:22:53Z",
+  "last_updated": "2026-10-19T10:30:21Z",
   "last_daily_scan": "2026-10-19",
   "current_phase": "Liga MX — Monterrey vs Pachuca",
   "matches_confirmed": 688,
@@ -3575,11 +3575,11 @@
       "tbd": false,
       "source": "mex.1",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -11139,7 +11139,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17606.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18418.png",
       "stage": "MLS",
-      "venue": "New York City / Yankee Stadium",
+      "venue": "New York, New York / Citi Field",
       "tbd": false,
       "source": "usa.1",
       "score_home": 0,
@@ -11690,28 +11690,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2022.png",
       "stage": "Brasileirão",
       "venue": "Belo Horizonte / Arena MRV",
-      "tbd": false,
-      "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401841294",
-      "date": "2026-10-29",
-      "time": "22:30",
-      "home": "Coritiba",
-      "away": "Vitória",
-      "home_team_id": "3456",
-      "away_team_id": "3457",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3457.png",
-      "stage": "Brasileirão",
-      "venue": "Curitiba / Couto Pereira",
       "tbd": false,
       "source": "bra.1",
       "score_home": 0,
@@ -13232,6 +13210,28 @@
       "venue": "Linz / Raiffeisen Arena (Linz)",
       "tbd": false,
       "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841294",
+      "date": "2026-10-31",
+      "time": "19:00",
+      "home": "Coritiba",
+      "away": "Vitória",
+      "home_team_id": "3456",
+      "away_team_id": "3457",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3457.png",
+      "stage": "Brasileirão",
+      "venue": "Curitiba / Couto Pereira",
+      "tbd": false,
+      "source": "bra.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
