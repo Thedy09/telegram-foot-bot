@@ -2,7 +2,8 @@
 """Stats boxscore ESPN pour CHAQUE match terminé (pas seulement les pronos).
 
 - Uniquement le jour J local (timezone config, ex. Africa/Lome) : pas hier, pas demain
-- Score final dès que le match est terminé (prochain tick). Les stats détaillées partent avec si ESPN les a déjà.
+- Score dès le libellé final (FT, Full Time, AET) ou le scoreboard « post »,
+  sans attendre que le summary ESPN quitte l'état « in ». Les stats partent avec si elles sont déjà là.
 - Image obligatoire (affiche avec logos) : pas de repli texte
 - Un skip sans boxscore ne marque pas le match comme posté (réessai le même jour)
 - Dédup persistée dans state/match_stats.json (et vs tips déjà postés)
@@ -74,6 +75,26 @@ _JOURS_FR = (
     "Samedi",
     "Dimanche",
 )
+
+# « FT » / STATUS_FULL_TIME alors que state est encore « in » : le score est déjà final.
+# Halftime, 90'+4' et « in progress » ne matchent pas.
+_FINAL_RE = re.compile(
+    r"(?i)(?:\bft\b|full[\s_-]?time|\baet\b|\bfinal\b|"
+    r"après\s+prolongation|after\s+extra\s+time|penalt\w*|tirs?\s+au\s+but|termin[ée]e?)"
+)
+
+
+def status_is_final(status: dict | None) -> bool:
+    """True si le scoreboard ou le summary a déjà le score définitif."""
+    st = status or {}
+    state = str(st.get("state") or "").lower()
+    if state == "post" or bool(st.get("completed")):
+        return True
+    blob = " ".join(
+        str(st.get(key) or "")
+        for key in ("name", "description", "detail", "shortDetail")
+    )
+    return bool(_FINAL_RE.search(blob))
 
 
 def _cfg() -> dict:
@@ -290,23 +311,25 @@ def _score_from_fixtures(match: dict) -> tuple[int, int] | None:
         if not (same_id or same_teams):
             continue
         st = m.get("status") or {}
-        if st.get("state") == "in":
+        if not status_is_final(st):
             return None
-        if st.get("completed") and m.get("score_home") is not None and m.get("score_away") is not None:
-            return int(m["score_home"]), int(m["score_away"])
+        if m.get("score_home") is None or m.get("score_away") is None:
+            continue
+        return int(m["score_home"]), int(m["score_away"])
     return None
 
 
-def _espn_header_status(data: dict) -> tuple[str, bool]:
-    """Retourne (state, completed) depuis un summary ESPN."""
+def _summary_status(data: dict) -> dict:
     header = data.get("header") or {}
     competitions = header.get("competitions") or []
     if not competitions:
-        return "", False
-    status = (competitions[0].get("status") or {}).get("type") or {}
-    state = str(status.get("state") or "").lower()
-    completed = bool(status.get("completed")) or state == "post"
-    return state, completed
+        return {}
+    return (competitions[0].get("status") or {}).get("type") or {}
+
+
+def _summary_is_final(data: dict) -> bool:
+    """Le summary dit parfois encore « in » alors que le détail est déjà FT."""
+    return status_is_final(_summary_status(data))
 
 
 def _espn_scores(data: dict) -> tuple[int | None, int | None]:
@@ -347,21 +370,19 @@ def fetch_espn_summary(match: dict) -> dict[str, Any] | None:
 
     score_home = score_away = None
     stats = None
-    if data:
-        state, completed = _espn_header_status(data)
-        if state == "in":
-            return None
-        if completed:
-            score_home, score_away = _espn_scores(data)
-            stats = parse_match_stats(data)
-        elif state == "pre":
-            return None
+    if data and _summary_is_final(data):
+        score_home, score_away = _espn_scores(data)
+        stats = parse_match_stats(data)
 
+    # Summary encore « en cours » alors que le scoreboard du tick a déjà FT :
+    # on publie le score tout de suite, avec les stats si le summary les a.
     if score_home is None or score_away is None:
         fx = _score_from_fixtures(match)
         if fx is None:
             return None
         score_home, score_away = fx
+        if stats is None and data:
+            stats = parse_match_stats(data)
 
     return {
         "score_home": int(score_home),
@@ -578,9 +599,9 @@ def eligible_matches(
         dt = _match_dt(m)
         if dt and now < dt:
             continue
-        completed = bool(st.get("completed")) or str(st.get("state") or "").lower() == "post"
-        # « in » périmé : on laisse ESPN confirmer la fin, sans attendre le prochain scan.
-        if not completed:
+        # FT / post : on ne garde pas le match jusqu'au soir. Sinon, après la
+        # fin théorique, un statut « in » périmé est revérifié chez ESPN.
+        if not status_is_final(st):
             if dt is None or now < dt + timedelta(minutes=minutes_after):
                 continue
         share_tg = ms.get("share_telegram", True)
@@ -731,6 +752,10 @@ def publish_finished_match_stats(
             continue
 
         payload = _payload_from_match(match, summary)
+        tip = _find_tip_for_match(match, tips)
+        if tip and tip.get("result") == "won" and not tip.get("facebook_posted_at"):
+            payload["result"] = "won"
+            payload["selection_label"] = tip.get("selection_label") or ""
         stats_path = None
         fb_path = None
         try:

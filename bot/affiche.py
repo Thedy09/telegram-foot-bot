@@ -605,6 +605,18 @@ def _draw_footer_icons(draw: ImageDraw.ImageDraw, cols: list[tuple[int, str, str
         draw.text((cx, y + 68), sub, font=f_sub, fill=GOLD_SOFT, anchor="mt")
 
 
+def tip_banner(tip: dict[str, Any], *, won: bool, for_facebook: bool) -> tuple[str, str]:
+    """Badge + ligne principale. Sur Facebook, un prono gagné reste lisible."""
+    selection = str(tip.get("selection_label") or tip.get("selection") or "").strip()
+    when = str(tip.get("when_label") or "").strip()
+    competition = str(tip.get("competition") or "Football").strip()
+    if won:
+        return "PRONO VALIDÉ", (selection or competition).upper()
+    if for_facebook:
+        return "MATCH", (when or competition).upper()
+    return "PRONO DU JOUR", (selection or competition).upper()
+
+
 def _public_clock(raw: str) -> str:
     """Libellé affiché : GMT, jamais « heure de Lomé »."""
     text = str(raw or "")
@@ -629,7 +641,9 @@ def render_tip_affiche(
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tip_id = tip.get("id") or "tip"
 
-    img = _stadium_base(won=won)
+    # Facebook n'a pas le bloc bookmaker : carte plus courte, pas un bas vide.
+    canvas_h = 980 if for_facebook else H
+    img = _stadium_base(won=won, height=canvas_h)
     draw = ImageDraw.Draw(img)
 
     brand = str(tip.get("brand", "BetandWin"))
@@ -637,7 +651,6 @@ def render_tip_affiche(
     home = tip.get("home", "Home")
     away = tip.get("away", "Away")
     when = _public_clock(str(tip.get("when_label", "")))
-    selection = tip.get("selection_label", tip.get("selection", ""))
     promo_code = "" if for_facebook else str(tip.get("promo_code") or "").strip()
 
     f_brand = _font(40, weight="bold")
@@ -661,10 +674,7 @@ def render_tip_affiche(
     y = 56
     _draw_brand(draw, brand, (pad, y), f_brand)
 
-    if for_facebook:
-        badge = "SCORE" if won else "MATCH"
-    else:
-        badge = "PRONO VALIDÉ" if won else "PRONO DU JOUR"
+    badge, shown_pick = tip_banner(tip, won=won, for_facebook=for_facebook)
     bw = draw.textlength(badge, font=f_badge) + 44
     bx0, by0 = W - pad - bw, y + 2
     bx1, by1 = W - pad, y + 46
@@ -774,8 +784,8 @@ def render_tip_affiche(
     )
     draw = ImageDraw.Draw(img)
 
-    # Label SÉLECTION + cible. Sur Facebook : le coup d'envoi, pas un marché.
-    label = "LE MATCH" if for_facebook else "SÉLECTION"
+    # Facebook avant le match : l'horaire. Prono gagné : la sélection reste visible.
+    label = "LE MATCH" if for_facebook and not won else "SÉLECTION"
     lw = draw.textlength(label, font=f_sel_label)
     lx = (W - lw) / 2 + 18
     _draw_target_icon(draw, int(lx - 28), sel_top + 30, r=12)
@@ -783,11 +793,18 @@ def render_tip_affiche(
 
     _draw_laurel_badge(draw, pad + 78, (sel_top + sel_bot) // 2 + 8)
 
-    shown = (str(when or competition or "Football")).upper() if for_facebook else str(selection).upper()
+    shown = shown_pick
     pick = _fit_text(draw, shown, f_pick, W - 2 * pad - 220)
+    score_line = ""
+    if (
+        won
+        and tip.get("score_home") is not None
+        and tip.get("score_away") is not None
+    ):
+        score_line = f"{tip.get('score_home')} – {tip.get('score_away')}"
     # « VICTOIRE » blanc + reste or si présent
     pick_x = pad + 170
-    pick_y = (sel_top + sel_bot) // 2 + 2
+    pick_y = (sel_top + sel_bot) // 2 + (2 if not score_line else -18)
     words = pick.split()
     if words and words[0] in {"VICTOIRE", "NUL", "DOUBLE", "PLUS", "MOINS"}:
         draw.text((pick_x, pick_y), words[0], font=f_pick, fill=CREAM, anchor="lm")
@@ -797,6 +814,14 @@ def render_tip_affiche(
             draw.text((pick_x + w0, pick_y), rest, font=f_pick, fill=GOLD, anchor="lm")
     else:
         draw.text((pick_x, pick_y), pick, font=f_pick, fill=CREAM, anchor="lm")
+    if score_line:
+        draw.text(
+            (pick_x, pick_y + 46),
+            score_line,
+            font=_font(32, weight="bold"),
+            fill=GOLD,
+            anchor="lm",
+        )
 
     # —— Zone partenaires (Telegram seulement). Facebook : pas de bookmaker.
     if not for_facebook:
@@ -811,7 +836,7 @@ def render_tip_affiche(
         draw = ImageDraw.Draw(img)
 
     # —— Footer 3 colonnes
-    foot_y = 960
+    foot_y = 740 if for_facebook else 960
     draw.line([(pad, foot_y), (W - pad, foot_y)], fill=RULE, width=1)
     col_w = (W - 2 * pad) // 3
     cols = _footer_columns(pad, col_w, for_facebook=for_facebook)
@@ -1065,7 +1090,15 @@ def render_stats_affiche(tip: dict[str, Any], *, for_facebook: bool = False) -> 
     y = 48
     _draw_brand(draw, brand, (pad, y), f_brand)
 
-    badge = "SCORE" if for_facebook else "STATS DU MATCH"
+    if for_facebook and tip.get("result") == "won":
+        badge = "PRONO VALIDÉ"
+    elif for_facebook:
+        badge = "SCORE"
+    else:
+        badge = "STATS DU MATCH"
+    winning_pick = ""
+    if tip.get("result") == "won":
+        winning_pick = str(tip.get("selection_label") or tip.get("selection") or "").strip()
     bw = draw.textlength(badge, font=f_badge) + 36
     bx0, by0 = W - pad - bw, y + 4
     draw.rounded_rectangle(
@@ -1091,6 +1124,13 @@ def render_stats_affiche(tip: dict[str, Any], *, for_facebook: bool = False) -> 
         font=f_meta,
         fill=MUTED,
     )
+    if winning_pick:
+        draw.text(
+            (pad, y + 36),
+            _fit_text(draw, winning_pick.upper(), f_meta, W - 2 * pad),
+            font=f_meta,
+            fill=GOLD,
+        )
 
     # Logos + score
     home_logo, away_logo = _resolve_side_logos(tip)
@@ -1456,30 +1496,8 @@ def render_community_card(
     subtitle: str = "",
     brand: str = "BetandWin",
     slate_id: str = "club",
-) -> Path:
-    """Carte Facebook : match du jour, sans bookmaker ni avertissement."""
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    img = _stadium_base(won=False)
-    draw = ImageDraw.Draw(img)
-    pad = 48
-    f_brand = _font(40, weight="bold")
-    f_title = _font(48, weight="bold")
-    f_sub = _font(28, weight="medium")
-    _draw_brand(draw, brand, (pad, 72), f_brand)
-    draw.text((pad, 220), "CLUB", font=_font(22, weight="bold"), fill=GOLD)
-    draw.text(
-        (pad, 280),
-        _fit_text(draw, str(title).upper(), f_title, W - 2 * pad),
-        font=f_title,
-        fill=CREAM,
-    )
-    if subtitle:
-        draw.text(
-            (pad, 460),
-            _fit_text(draw, _public_clock(str(subtitle)), f_sub, W - 2 * pad),
-            font=f_sub,
-            fill=MUTED,
-        )
-    out = OUT_DIR / f"{_safe_slate_id(slate_id)}_club.png"
-    img.save(out, "PNG", optimize=True)
-    return out
+) -> Path | None:
+    """Ancienne carte sans match. On ne la produit plus : elle partait vide sur Facebook."""
+    del title, subtitle, brand
+    log.info("Carte club ignorée (%s) : aucun match à afficher.", slate_id)
+    return None

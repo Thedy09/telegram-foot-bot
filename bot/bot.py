@@ -345,6 +345,9 @@ def publish_facebook(fb_text: str, image_path: Path = None) -> None:
     if image is None:
         log.warning("Facebook ignoré : publication sans image interdite.")
         return
+    if image.name.endswith("_club.png"):
+        log.warning("Facebook ignoré : affiche vide (carte sans match).")
+        return
     try:
         facebook.post_photo(page_id, image, facebook_caption(fb_text))
         log.info("Publié sur Facebook ✅")
@@ -422,23 +425,6 @@ def _slate_meta() -> dict:
         "footer": (CONFIG.get("responsible_gambling_footer") or "").strip(),
         "promo_code": bw.get("promo_code") or CONFIG.get("promo_code") or "",
     }
-
-
-def _facebook_sports_image(slate_id: str) -> Path | None:
-    """Carte Facebook sans bookmaker.
-
-    Le programme part à 08:00, un championnat par post. Cette image ne
-    reprend pas les matchs : sinon la promo de 16:00 republie une affiche
-    « Matchs du jour » qui mélange toutes les compétitions.
-    """
-    if affiche_mod is None:
-        return None
-    return affiche_mod.render_community_card(
-        title="Le foot du jour",
-        subtitle="GMT",
-        brand=CONFIG.get("brand_name") or "BetandWin",
-        slate_id=slate_id,
-    )
 
 
 def send_facebook_community() -> bool:
@@ -698,21 +684,16 @@ def send_promo(
     except Exception as e:  # noqa: BLE001
         log.warning("Affiche promo indisponible (%s) — publication annulée.", e)
         return False
-    fb_image = None
     if facebook:
-        try:
-            fb_image = _facebook_sports_image(
-                f"promo-fb-{category}-{_now_local().strftime('%Y-%m-%d')}"
-            )
-        except Exception as e:  # noqa: BLE001
-            log.warning("Image Facebook promo KO (%s).", e)
-            fb_image = None
+        log.info(
+            "Facebook promo ignorée : une affiche sans match ne part pas."
+        )
     return _publish_channels(
         text,
         image_path=image_path,
-        facebook_image=fb_image,
+        facebook_image=None,
         telegram=telegram,
-        facebook=facebook,
+        facebook=False,
         log_label=category,
     )
 
@@ -727,7 +708,7 @@ def _poster_caption(raw: str, campaign: str = "poster") -> str:
 
 
 def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
-    """Envoie un poster (image + légende). Facebook reçoit une carte club, pas l'affiche promo."""
+    """Envoie un poster (image + légende). Facebook ne reçoit pas une carte sans match."""
     if facebook and not telegram:
         return send_facebook_community()
     if not POSTERS:
@@ -754,19 +735,14 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
             log.warning("Affiche promo KO (%s) — publication poster annulée.", e)
             return False
 
-    fb_image = None
     if facebook:
-        try:
-            fb_image = _facebook_sports_image(f"poster-fb-{idx}")
-        except Exception as e:  # noqa: BLE001
-            log.warning("Image Facebook poster KO (%s).", e)
-            fb_image = None
+        log.info("Facebook poster ignoré : une affiche sans match ne part pas.")
     return _publish_channels(
         caption,
         image_path=image_path,
-        facebook_image=fb_image,
+        facebook_image=None,
         telegram=telegram,
-        facebook=facebook,
+        facebook=False,
         log_label=f"poster:{image_path.name}",
     )
 
@@ -839,14 +815,7 @@ def _send_campaign_item(item: dict) -> bool:
         ok = _post_photo(image_path, caption)
         if ok:
             log.info("Campagne [poster] %s publié", file_name)
-            fb_note = item.get("facebook")
-            fb_text = fb_note if isinstance(fb_note, str) and fb_note else caption
-            try:
-                fb_image = _facebook_sports_image(f"campaign-{file_name}")
-            except Exception as e:  # noqa: BLE001
-                log.warning("Image Facebook campagne KO (%s).", e)
-                fb_image = None
-            publish_facebook(fb_text, image_path=fb_image)
+            log.info("Facebook campagne ignorée : une affiche sans match ne part pas.")
         return ok
 
     text = item.get("text", "")
@@ -865,14 +834,7 @@ def _send_campaign_item(item: dict) -> bool:
     ok = _post_photo(image_path, text)
     if ok:
         log.info("Campagne [image] %s publié", item.get("datetime"))
-        fb_note = item.get("facebook")
-        fb_text = fb_note if isinstance(fb_note, str) and fb_note else text
-        try:
-            fb_image = _facebook_sports_image(f"campaign-{item.get('datetime', 'item')}")
-        except Exception as e:  # noqa: BLE001
-            log.warning("Image Facebook campagne KO (%s).", e)
-            fb_image = None
-        publish_facebook(fb_text, image_path=fb_image)
+        log.info("Facebook campagne ignorée : une affiche sans match ne part pas.")
     return ok
 
 
@@ -955,11 +917,26 @@ def test_facebook() -> None:
     if affiche_mod is None:
         raise SystemExit("Affiche indisponible — pas de publication Facebook sans image.")
     try:
-        image_path = _facebook_sports_image("facebook-test")
+        image_path = affiche_mod.render_slate_affiche(
+            [
+                {
+                    "home": "Arsenal",
+                    "away": "Chelsea",
+                    "time": "20:00",
+                    "stage": "Premier League",
+                }
+            ],
+            kind="programme",
+            title="Premier League",
+            subtitle="GMT",
+            brand=CONFIG.get("brand_name") or "BetandWin",
+            slate_id="facebook-test",
+            for_facebook=True,
+        )
     except Exception as e:  # noqa: BLE001
         raise SystemExit(f"Affiche de test indisponible ({e}) — pas de publication sans image.")
     if image_path is None:
-        raise SystemExit("Image club indisponible — pas de publication sans image.")
+        raise SystemExit("Affiche de test vide — pas de publication sans match.")
     try:
         res = facebook.post_photo(page_id, image_path, message)
         log.info("✅ Post Facebook publié ! Réponse API : %s", res)
@@ -1117,12 +1094,7 @@ def _publish_user_photo(image_path: Path, user_text: str) -> None:
     caption = _caption_for_user_photo(user_text, image_path=image_path)
     if _post_photo(image_path, caption):
         log.info("Photo reçue publiée sur le canal %s", CONFIG["channel_id"])
-        try:
-            fb_image = _facebook_sports_image(f"photo-{image_path.stem[:40]}")
-        except Exception as e:  # noqa: BLE001
-            log.warning("Image Facebook photo reçue KO (%s).", e)
-            fb_image = None
-        publish_facebook(caption, image_path=fb_image)
+        log.info("Facebook photo reçue ignorée : une affiche sans match ne part pas.")
 
 
 def process_incoming(state: dict) -> None:

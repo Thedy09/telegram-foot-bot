@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -520,6 +522,43 @@ class SlateAfficheTests(unittest.TestCase):
 
         self.assertIsNone(affiche.render_slate_affiche([]))
 
+    def test_community_card_is_not_an_image(self) -> None:
+        import affiche
+
+        self.assertIsNone(
+            affiche.render_community_card(title="Le foot du jour", subtitle="GMT")
+        )
+
+    def test_facebook_win_shows_the_pick(self) -> None:
+        import affiche
+
+        badge, line = affiche.tip_banner(
+            {
+                "selection_label": "Victoire Arsenal",
+                "when_label": "Aujourd'hui · 20:00 GMT",
+                "competition": "Premier League",
+            },
+            won=True,
+            for_facebook=True,
+        )
+        self.assertEqual(badge, "PRONO VALIDÉ")
+        self.assertEqual(line, "VICTOIRE ARSENAL")
+
+    def test_facebook_preview_does_not_show_the_pick(self) -> None:
+        import affiche
+
+        badge, line = affiche.tip_banner(
+            {
+                "selection_label": "Victoire Arsenal",
+                "when_label": "Aujourd'hui · 20:00 GMT",
+                "competition": "Premier League",
+            },
+            won=False,
+            for_facebook=True,
+        )
+        self.assertEqual(badge, "MATCH")
+        self.assertNotIn("VICTOIRE", line)
+
 
 class DigestPostedTests(unittest.TestCase):
     def test_mark_digest_posted_remembers_telegram(self) -> None:
@@ -561,6 +600,97 @@ class DiversifyTests(unittest.TestCase):
         chosen = pred.diversify_tips(tips, budget=5, already=[])
         self.assertEqual(len(chosen), 2)
         self.assertTrue(all(t["selection"] == "home_or_draw" for t in chosen))
+
+
+class FacebookWinTests(unittest.TestCase):
+    def _tip(self, **extra: object) -> dict:
+        tip = {
+            "id": "win-1",
+            "status": "posted_tg",
+            "date": "2026-08-14",
+            "time": "20:00",
+            "home": "Arsenal",
+            "away": "Chelsea",
+            "selection": "home",
+            "selection_label": "Victoire Arsenal",
+            "source": "eng.1",
+            "competition": "Premier League",
+            "market": "1x2",
+        }
+        tip.update(extra)
+        return tip
+
+    def _run(self, tips: list[dict], *, now: datetime, fixtures: list[dict] | None = None):
+        def summary(tip: dict) -> dict:
+            if tip["id"] == "loss-1":
+                return {"score_home": 0, "score_away": 1, "stats": None}
+            return {"score_home": 2, "score_away": 0, "stats": None}
+
+        posted: list[tuple[str, Path]] = []
+        win_path = Path("/tmp/prono-valide.png")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tips.json"
+            path.write_text(json.dumps({"tips": tips}), encoding="utf-8")
+            with (
+                patch.object(pred, "TIPS_PATH", path),
+                patch.object(pred, "_now", return_value=now),
+                patch.object(pred, "_fetch_espn_summary", side_effect=summary),
+                patch.object(pred, "_load_fixtures", return_value=fixtures or []),
+                patch.object(pred, "render_affiche", return_value=win_path),
+                patch.object(pred, "render_stats_affiche", return_value=Path("/tmp/stats.png")),
+                patch.object(
+                    pred,
+                    "_pred_cfg",
+                    return_value={
+                        "enabled": True,
+                        "facebook_only_wins": True,
+                        "share_stats_telegram": False,
+                        "share_stats_facebook": True,
+                        "tiktok_on_win": False,
+                    },
+                ),
+            ):
+                pred.validate_and_promote(
+                    post_facebook=lambda caption, image: posted.append((caption, image)),
+                    post_photo=None,
+                )
+        return posted
+
+    def test_only_the_winning_pick_goes_to_facebook(self) -> None:
+        posted = self._run(
+            [
+                self._tip(),
+                self._tip(
+                    id="loss-1",
+                    home="Liverpool",
+                    away="Everton",
+                    selection_label="Victoire Liverpool",
+                ),
+            ],
+            now=datetime(2026, 8, 14, 23, 0),
+        )
+        self.assertEqual(len(posted), 1)
+        caption, image = posted[0]
+        self.assertIn("Victoire Arsenal", caption)
+        self.assertIn("Prono gagné", caption)
+        self.assertNotIn("Liverpool", caption)
+        self.assertEqual(image, Path("/tmp/prono-valide.png"))
+
+    def test_full_time_scoreboard_does_not_wait(self) -> None:
+        posted = self._run(
+            [self._tip()],
+            now=datetime(2026, 8, 14, 21, 10),
+            fixtures=[
+                {
+                    "date": "2026-08-14",
+                    "home": "Arsenal",
+                    "away": "Chelsea",
+                    "status": {"state": "in", "completed": False, "detail": "FT"},
+                }
+            ],
+        )
+        self.assertEqual(len(posted), 1)
+        self.assertIn("Victoire Arsenal", posted[0][0])
 
 
 if __name__ == "__main__":

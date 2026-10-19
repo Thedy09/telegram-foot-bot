@@ -13,8 +13,6 @@ _FB_DROP_LINE_RE = re.compile(
     r"jeu responsable|jouer responsable|18\s*\+|"
     r"interdit aux mineurs|jouez avec modération|"
     r"les paris comportent|"
-    r"^sélection\s*:|^selection\s*:|"
-    r"^prono|"
     r"^code\b"
     r")"
 )

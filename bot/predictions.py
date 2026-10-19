@@ -4,7 +4,7 @@ Moteur de pronostics :
   1) Veille matchs (fixtures.json multi-compétitions)
   2) Crée un prono (Telegram seulement avec affiche ; digest 09:00 illustré)
   3) Vérifie le résultat ESPN + stats boxscore (tirs, corners, fautes…)
-  4) Partage stats clubs + totaux sur Facebook (chaque match) ; Telegram optionnel
+  4) Facebook : affiche « PRONO VALIDÉ » seulement si le prono est gagné
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ from competitions import (
     is_stats_source,
     source_rank,
 )
-from match_stats import fetch_espn_summary
+from match_stats import fetch_espn_summary, status_is_final
 
 log = logging.getLogger("foot-bot.predictions")
 
@@ -813,6 +813,21 @@ def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
     return "void"
 
 
+def _fixture_is_final(tip: dict) -> bool:
+    """True si le scoreboard du jour a déjà le score définitif de ce prono."""
+    event_id = str(tip.get("event_id") or "").strip()
+    for match in _load_fixtures():
+        same_id = event_id and str(match.get("id") or "") == event_id
+        same_teams = (
+            match.get("date") == tip.get("date")
+            and match.get("home") == tip.get("home")
+            and match.get("away") == tip.get("away")
+        )
+        if same_id or same_teams:
+            return status_is_final(match.get("status"))
+    return False
+
+
 def _fetch_espn_summary(tip: dict) -> dict[str, Any] | None:
     """Score final + stats boxscore via ESPN summary (fixtures en repli score)."""
     return fetch_espn_summary(tip)
@@ -953,8 +968,12 @@ def validate_and_promote(
                 dt = datetime.strptime(f"{tip['date']} {tip['time']}", "%Y-%m-%d %H:%M")
             except ValueError:
                 dt = None
-        if dt and _now() < dt + timedelta(minutes=95):
-            continue  # trop tôt : ESPN dira encore « en cours »
+        if dt and _now() < dt:
+            continue
+        # Le délai de 95 min ne s'applique que si le scoreboard n'a pas encore FT.
+        # Sinon le prono gagnant part au tick suivant le coup de sifflet.
+        if dt and _now() < dt + timedelta(minutes=95) and not _fixture_is_final(tip):
+            continue
 
         summary = _fetch_espn_summary(tip)
         if summary is None:
@@ -1012,19 +1031,28 @@ def validate_and_promote(
             except Exception as e:  # noqa: BLE001
                 log.warning("Publication stats TG échouée pour %s : %s", tip["id"], e)
 
-        # Facebook : image club (pas l'affiche bookmaker), stats de chaque match
+        # Facebook : le prono gagnant, avec la sélection et le score.
+        # Les autres résultats restent sur l'affiche stats du match (match_stats).
+        only_wins = bool(pc.get("facebook_only_wins", True))
         if share_stats_fb and not tip.get("facebook_posted_at"):
+            if only_wins and result != "won":
+                log.info(
+                    "Facebook : %s n'est pas gagné — pas d'affiche prono.",
+                    tip["id"],
+                )
+                continue
             fb_image = None
             try:
-                fb_image = render_stats_affiche(tip, for_facebook=True)
-                if fb_image is None and result == "won":
+                if result == "won":
                     fb_image = render_affiche(tip, won=True, for_facebook=True)
+                if fb_image is None:
+                    fb_image = render_stats_affiche(tip, for_facebook=True)
             except Exception as e:  # noqa: BLE001
                 log.warning("Affiche Facebook non générée : %s", e)
                 fb_image = None
             if fb_image is None:
                 log.warning(
-                    "Facebook ignoré pour %s : image club indisponible.",
+                    "Facebook ignoré pour %s : affiche du prono indisponible.",
                     tip["id"],
                 )
             else:

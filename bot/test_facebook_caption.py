@@ -35,7 +35,7 @@ class FacebookCaptionTests(unittest.TestCase):
         self.assertNotIn("BetWinner", out)
         self.assertNotIn("THD09", out)
         self.assertNotIn("18+", out)
-        self.assertNotIn("Sélection", out)
+        self.assertIn("Sélection : Victoire Arsenal", out)
         self.assertNotIn("paris comportent", out)
         self.assertIn(TG, out)
         self.assertNotIn("Quel score", out)
@@ -50,6 +50,22 @@ class FacebookCaptionTests(unittest.TestCase):
         out = fc.facebook_caption("Paris Saint-Germain vs Marseille\nLigue 1", TG)
         self.assertIn("Paris Saint-Germain", out)
         self.assertNotIn("1xBet", out)
+
+    def test_keeps_winning_pick(self) -> None:
+        text = (
+            "Prono gagné — stats du match\n\n"
+            "Premier League\n"
+            "Arsenal vs Chelsea\n"
+            "Sélection : Victoire Arsenal\n"
+            "Score : Arsenal 2-0 Chelsea\n"
+            "1xBet : https://example.com/1x\n"
+        )
+        out = fc.facebook_caption(text, TG)
+        self.assertIn("Prono gagné", out)
+        self.assertIn("Victoire Arsenal", out)
+        self.assertIn("2-0", out)
+        self.assertNotIn("1xBet", out)
+        self.assertNotIn("example.com", out)
 
 
 if __name__ == "__main__":

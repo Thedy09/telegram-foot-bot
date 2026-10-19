@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -197,6 +198,25 @@ class EligibleTests(unittest.TestCase):
         cands = ms.eligible_matches([m], tips=[], posts=[], now=just_after, cfg=self.cfg)
         self.assertEqual(len(cands), 1)
 
+    def test_full_time_label_posts_before_the_late_window(self) -> None:
+        """ESPN laisse souvent state=in avec le détail FT. On ne garde pas le match."""
+        m = _match(
+            time="20:00",
+            status={"state": "in", "completed": False, "detail": "FT"},
+        )
+        now = datetime(2026, 8, 14, 21, 20)  # 80 min après le coup d'envoi
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
+
+    def test_live_clock_is_not_eligible_early(self) -> None:
+        m = _match(
+            time="20:00",
+            status={"state": "in", "completed": False, "detail": "67'"},
+        )
+        now = datetime(2026, 8, 14, 21, 20)
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
     def test_completed_match_waits_until_late_hour(self) -> None:
         cfg = {**self.cfg, "publish_from": "23:00"}
         m = _match(time="16:00")
@@ -314,6 +334,108 @@ class EligibleTests(unittest.TestCase):
             [other, pl], tips=[], posts=[], now=self.now, cfg=self.cfg
         )
         self.assertEqual(cands[0]["source"], "eng.1")
+
+
+class SummaryFallbackTests(unittest.TestCase):
+    def _fetch(self, match: dict, summary: dict) -> dict | None:
+        tmp = Path(tempfile.mkdtemp())
+        old = ms.FIXTURES_PATH
+        ms.FIXTURES_PATH = tmp / "fixtures.json"
+        ms.FIXTURES_PATH.write_text(
+            json.dumps({"matches": [match]}),
+            encoding="utf-8",
+        )
+        try:
+            with patch("match_stats.requests.get") as get:
+                get.return_value.raise_for_status.return_value = None
+                get.return_value.json.return_value = summary
+                return ms.fetch_espn_summary(match)
+        finally:
+            ms.FIXTURES_PATH = old
+
+    def test_live_summary_uses_scoreboard_full_time(self) -> None:
+        summary = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {
+                            "type": {
+                                "state": "in",
+                                "completed": False,
+                                "detail": "90'+2'",
+                            }
+                        },
+                        "competitors": [
+                            {"homeAway": "home", "score": "0"},
+                            {"homeAway": "away", "score": "0"},
+                        ],
+                    }
+                ]
+            }
+        }
+        match = _match(
+            status={"state": "in", "completed": False, "detail": "FT"},
+            score_home=2,
+            score_away=1,
+        )
+        result = self._fetch(match, summary)
+        assert result is not None
+        self.assertEqual((result["score_home"], result["score_away"]), (2, 1))
+
+    def test_summary_full_time_while_scoreboard_still_live(self) -> None:
+        summary = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {
+                            "type": {
+                                "state": "in",
+                                "completed": False,
+                                "name": "STATUS_FULL_TIME",
+                                "detail": "FT",
+                            }
+                        },
+                        "competitors": [
+                            {"homeAway": "home", "score": "3"},
+                            {"homeAway": "away", "score": "1"},
+                        ],
+                    }
+                ]
+            },
+            "boxscore": ESPN_SUMMARY["boxscore"],
+        }
+        match = _match(
+            status={"state": "in", "completed": False, "detail": "90'"},
+            score_home=0,
+            score_away=0,
+        )
+        result = self._fetch(match, summary)
+        assert result is not None
+        self.assertEqual((result["score_home"], result["score_away"]), (3, 1))
+        self.assertTrue(result["stats"]["rows"])
+
+    def test_both_still_live_returns_none(self) -> None:
+        summary = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {
+                            "type": {"state": "in", "completed": False, "detail": "45'"}
+                        },
+                        "competitors": [
+                            {"homeAway": "home", "score": "1"},
+                            {"homeAway": "away", "score": "0"},
+                        ],
+                    }
+                ]
+            }
+        }
+        match = _match(
+            status={"state": "in", "completed": False, "detail": "45'"},
+            score_home=1,
+            score_away=0,
+        )
+        self.assertIsNone(self._fetch(match, summary))
 
 
 class BoxscoreGateTests(unittest.TestCase):
