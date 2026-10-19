@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-19T11:07:35Z",
+  "updated_at": "2026-10-19T21:44:50Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -39284,18 +39284,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 1,
+      "score_label": "Tottenham Hotspur 3-1 Coventry City",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879257-2026-10-19-Tottenham-Hotspur-Coventry-City-double_chance_win.png",
       "telegram_posted_at": "2026-10-19 11:07",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-10-19 21:44",
       "created_at": "2026-10-19 00:32",
       "digest_telegram_at": "2026-10-19 11:07",
-      "digest_facebook_at": "2026-10-19 11:07"
+      "digest_facebook_at": "2026-10-19 11:07",
+      "validated_at": "2026-10-19 21:43",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 15,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 0,
+          "possession": 65.4
+        },
+        "away": {
+          "shots": 12,
+          "shots_on_target": 1,
+          "corners": 4,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 34.6
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 29,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 12,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 14,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 6,
+            "away": 1,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 65.4,
+            "away": 34.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879257-2026-10-19-Tottenham-Hotspur-Coventry-City-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879257-2026-10-19-Tottenham-Hotspur-Coventry-City-double_chance_win.mp4"
     },
     {
       "id": "401882842-2026-10-19-Getafe-Rayo-Vallecano-under_25",
@@ -39331,18 +39434,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Getafe 1-1 Rayo Vallecano",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882842-2026-10-19-Getafe-Rayo-Vallecano-under_25_win.png",
       "telegram_posted_at": "2026-10-19 11:07",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-10-19 21:44",
       "created_at": "2026-10-19 00:32",
       "digest_telegram_at": "2026-10-19 11:07",
-      "digest_facebook_at": "2026-10-19 11:07"
+      "digest_facebook_at": "2026-10-19 11:07",
+      "validated_at": "2026-10-19 21:44",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 8,
+          "fouls": 12,
+          "yellow_cards": 6,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 31.7
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 5,
+          "corners": 8,
+          "fouls": 9,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 68.3
+        },
+        "totals": {
+          "shots": 33,
+          "shots_on_target": 9,
+          "corners": 16,
+          "fouls": 21,
+          "yellow_cards": 9,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 21,
+            "total": 33
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 8,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 6,
+            "away": 3,
+            "total": 9
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 31.7,
+            "away": 68.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882842-2026-10-19-Getafe-Rayo-Vallecano-under_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882842-2026-10-19-Getafe-Rayo-Vallecano-under_25_win.mp4"
     },
     {
       "id": "401885480-2026-10-19-Braga-Gil-Vicente-double_chance",
@@ -39378,18 +39584,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Braga 1-2 Gil Vicente",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-10-19 11:07",
       "facebook_posted_at": null,
       "created_at": "2026-10-19 00:32",
       "digest_telegram_at": "2026-10-19 11:07",
-      "digest_facebook_at": "2026-10-19 11:07"
+      "digest_facebook_at": "2026-10-19 11:07",
+      "validated_at": "2026-10-19 21:44",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 13,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 60.4
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 4,
+          "corners": 1,
+          "fouls": 9,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 39.6
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 10,
+          "corners": 5,
+          "fouls": 22,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 10,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 9,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 60.4,
+            "away": 39.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885480-2026-10-19-Braga-Gil-Vicente-double_chance_stats.png"
     },
     {
       "id": "401888277-2026-10-19-Trabzonspor-Besiktas-over_25",
@@ -39425,18 +39733,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 2,
+      "score_away": 0,
+      "score_label": "Trabzonspor 2-0 Besiktas",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-10-19 11:07",
       "facebook_posted_at": null,
       "created_at": "2026-10-19 00:32",
       "digest_telegram_at": "2026-10-19 11:07",
-      "digest_facebook_at": "2026-10-19 11:07"
+      "digest_facebook_at": "2026-10-19 11:07",
+      "validated_at": "2026-10-19 21:44",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 8,
+          "corners": 4,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": 37.6
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 17,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 6,
+          "possession": 62.4
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 15,
+          "corners": 10,
+          "fouls": 28,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 13,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 19,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 7,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 6,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 17,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 37.6,
+            "away": 62.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888277-2026-10-19-Trabzonspor-Besiktas-over_25_stats.png"
     }
   ]
 }
