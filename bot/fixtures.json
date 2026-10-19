@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-19T17:30:00Z",
+  "last_updated": "2026-10-19T17:50:00Z",
   "last_daily_scan": "2026-10-19",
   "current_phase": "Liga MX — Monterrey vs Pachuca",
   "matches_confirmed": 688,
@@ -3596,12 +3596,12 @@
       "venue": "Monza / U-Power Stadium",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "Halftime"
+        "detail": "Second Half"
       }
     },
     {
@@ -3623,7 +3623,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
