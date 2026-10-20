@@ -274,7 +274,11 @@ def publish_weekly_recap(
             post_facebook(caption_fb, affiche_fb)
             fb_ok = True
         except Exception as e:  # noqa: BLE001
-            log.warning("Récap Facebook échoué : %s", e)
+            name = type(e).__name__
+            if name == "FacebookDeferred":
+                log.info("Récap Facebook reporté (%s).", e)
+            else:
+                log.warning("Récap Facebook échoué : %s", e)
     elif cfg.get("post_facebook", True) and affiche_fb is None:
         log.warning("Récap Facebook ignoré : aucune image.")
 

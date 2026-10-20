@@ -44,6 +44,7 @@ CAMPAIGN = json.loads(_campaign_path.read_text(encoding="utf-8")) if _campaign_p
 STATE_DIR = BASE_DIR / "state"
 STATE_DIR.mkdir(exist_ok=True)
 STATE_PATH = STATE_DIR / "campaign_state.json"
+FACEBOOK_PACE_PATH = STATE_DIR / "facebook_pace.json"
 RECURRING_STATE_PATH = STATE_DIR / "recurring_state.json"
 PROGRAMME_STATE_PATH = STATE_DIR / "programme_state.json"
 # Index de rotation (posters + banque de textes). Persisté car en mode --tick
@@ -332,8 +333,21 @@ def _usable_image(image_path: Path | None) -> Path | None:
     return None
 
 
-def publish_facebook(fb_text: str, image_path: Path = None) -> None:
-    """Publie une photo sur la page Facebook. Jamais de post texte seul."""
+def publish_facebook(
+    fb_text: str,
+    image_path: Path = None,
+    *,
+    ignore_run_budget: bool = False,
+    immediate: bool = False,
+) -> None:
+    """Publie une photo sur la page Facebook. Jamais de post texte seul.
+
+    Deux posts de planning sont séparés de ``min_minutes_between_posts``.
+    Au-delà de ``max_posts_per_run``, FacebookDeferred est levée : l'appelant
+    laisse le post pour le prochain tick. ``ignore_run_budget`` (créneau du
+    planning, récap) attend quand même l'écart, puis publie.
+    ``immediate`` poste un résultat de match tout de suite, sans pause ni quota.
+    """
     fb_cfg = CONFIG.get("facebook", {})
     if not fb_cfg.get("enabled") or facebook is None:
         return
@@ -348,8 +362,18 @@ def publish_facebook(fb_text: str, image_path: Path = None) -> None:
     if image.name.endswith("_club.png"):
         log.warning("Facebook ignoré : affiche vide (carte sans match).")
         return
+    min_minutes = float(fb_cfg.get("min_minutes_between_posts", 3) or 0)
+    max_posts = int(fb_cfg.get("max_posts_per_run", 4) or 0)
+    facebook.acquire_slot(
+        FACEBOOK_PACE_PATH,
+        min_minutes=min_minutes,
+        max_posts_per_run=max_posts,
+        ignore_run_budget=ignore_run_budget,
+        immediate=immediate,
+    )
     try:
         facebook.post_photo(page_id, image, facebook_caption(fb_text))
+        facebook.remember_post(FACEBOOK_PACE_PATH)
         log.info("Publié sur Facebook ✅")
     except Exception as e:
         log.warning("Facebook indisponible (%s) — publication FB ignorée.", e)
@@ -398,7 +422,7 @@ def _publish_channels(
                 log_label,
             )
         else:
-            publish_facebook(text, image_path=fb_image)
+            publish_facebook(text, image_path=fb_image, ignore_run_budget=True)
     return True
 
 
@@ -1216,7 +1240,7 @@ def _run_predictions_pipeline() -> None:
         return
 
     def post_fb(caption: str, image_path: Path = None) -> None:
-        publish_facebook(caption, image_path=image_path)
+        publish_facebook(caption, image_path=image_path, immediate=True)
 
     result = predictions_engine.run_prediction_cycle(
         post_photo=_post_photo,
@@ -1239,7 +1263,7 @@ def _run_match_stats_pipeline(*, dry_run: bool = False) -> None:
         return
 
     def post_fb(caption: str, image_path: Path = None) -> None:
-        publish_facebook(caption, image_path=image_path)
+        publish_facebook(caption, image_path=image_path, immediate=True)
 
     result = match_stats_engine.publish_finished_match_stats(
         post_photo=_post_photo,
@@ -1278,7 +1302,7 @@ def _run_weekly_recap(*, force: bool = False) -> None:
         return
 
     def post_fb(caption: str, image_path: Path = None) -> None:
-        publish_facebook(caption, image_path=image_path)
+        publish_facebook(caption, image_path=image_path, ignore_run_budget=True)
 
     result = recap_engine.publish_weekly_recap(
         post_photo=_post_photo,
@@ -1371,6 +1395,8 @@ def run_once() -> None:
     log.info("=== Tick unique (mode --tick) ===")
     log.info("Fuseau : %s | Heure : %s",
              CONFIG.get("timezone", "UTC"), _now_local().strftime("%Y-%m-%d %H:%M"))
+    if facebook is not None:
+        facebook.reset_run_pace()
 
     # 0) Pipeline prioritaire : veille matchs + pronos + validation Facebook
     _run_predictions_pipeline()
@@ -1445,6 +1471,8 @@ def main() -> None:
         # 0) Pipeline pronos toutes les ~15 min
         now_ts = time.time()
         if now_ts - last_pred >= 900:
+            if facebook is not None:
+                facebook.reset_run_pace()
             _run_predictions_pipeline()
             _run_match_stats_pipeline()
             _run_odds_pipeline()

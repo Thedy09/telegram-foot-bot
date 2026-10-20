@@ -27,7 +27,9 @@
     "enabled": true,
     "page_id": "103344299529682",
     "post_images": true,
-    "funnel": "telegram"
+    "funnel": "telegram",
+    "min_minutes_between_posts": 3,
+    "max_posts_per_run": 4
   },
   "photo_intake": {
     "enabled": true,

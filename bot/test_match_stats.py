@@ -271,6 +271,14 @@ class EligibleTests(unittest.TestCase):
         cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
         self.assertEqual(cands, [])
 
+    def test_most_recent_kickoff_is_published_first(self) -> None:
+        early = _match(id="early", time="18:00", home="Liverpool", away="Everton")
+        late = _match(id="late", time="21:00", home="Arsenal", away="Chelsea")
+        cands = ms.eligible_matches(
+            [early, late], tips=[], posts=[], now=self.now, cfg=self.cfg
+        )
+        self.assertEqual([m["id"] for m in cands], ["late", "early"])
+
     def test_friendly_excluded_by_default(self) -> None:
         m = _match(source="club.friendly", stage="Match amical clubs")
         cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
@@ -655,6 +663,55 @@ class PublishDryRunTests(unittest.TestCase):
         assert state is not None
         self.assertTrue(state["posts"][0].get("facebook_posted_at"))
         self.assertFalse(state["posts"][0].get("telegram_posted_at"))
+
+    def test_facebook_pause_leaves_the_next_match_for_later(self) -> None:
+        parsed = ms.parse_match_stats(ESPN_SUMMARY)
+        now = datetime(2026, 8, 14, 23, 0)
+        cfg = {**_PUBLISH_CFG, "share_telegram": False, "share_facebook": True}
+        first = _match(id="401000001", home="Arsenal", away="Chelsea")
+        second = _match(id="401000002", home="Liverpool", away="Everton", time="18:00")
+        tmp = Path(tempfile.mkdtemp())
+        old_state = ms.STATE_PATH
+        old_fix = ms.FIXTURES_PATH
+        old_tips = ms.TIPS_PATH
+        old_affiche = ms.affiche_mod
+        calls: list[str] = []
+        try:
+            ms.affiche_mod = _FakeAffiche(tmp)
+            ms.STATE_PATH = tmp / "match_stats.json"
+            ms.FIXTURES_PATH = tmp / "fixtures.json"
+            ms.TIPS_PATH = tmp / "tips.json"
+            ms.FIXTURES_PATH.write_text(
+                json.dumps({"matches": [first, second]}),
+                encoding="utf-8",
+            )
+            ms.TIPS_PATH.write_text(json.dumps({"tips": []}), encoding="utf-8")
+
+            def post_fb(_caption: str, _path) -> None:
+                calls.append("fb")
+                if len(calls) >= 2:
+                    raise ms.FacebookDeferred("budget du passage atteint")
+
+            result = ms.publish_finished_match_stats(
+                post_photo=lambda *_a, **_k: True,
+                post_text=lambda _t: True,
+                post_facebook=post_fb,
+                dry_run=False,
+                fetch_summary=lambda _m: {"score_home": 2, "score_away": 1, "stats": parsed},
+                cfg=cfg,
+                now=now,
+            )
+            self.assertEqual(result["posted_facebook"], 1)
+            self.assertTrue(result.get("facebook_deferred"))
+            self.assertEqual(calls, ["fb", "fb"])
+            state = json.loads(ms.STATE_PATH.read_text(encoding="utf-8"))
+            posted_ids = {p["id"] for p in state["posts"] if p.get("facebook_posted_at")}
+            self.assertEqual(posted_ids, {"stats-401000001"})
+        finally:
+            ms.STATE_PATH = old_state
+            ms.FIXTURES_PATH = old_fix
+            ms.TIPS_PATH = old_tips
+            ms.affiche_mod = old_affiche
 
     def test_skip_without_boxscore_can_retry_same_day(self) -> None:
         parsed = ms.parse_match_stats(ESPN_SUMMARY)

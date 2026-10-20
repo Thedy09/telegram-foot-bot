@@ -17,14 +17,136 @@ Comment obtenir le token :
      contre un token longue durée (60 jours / permanent selon la config).
 """
 
-import os
+import json
 import logging
+import os
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Callable
 
 import requests
 
 log = logging.getLogger("foot-bot.facebook")
 
 GRAPH = "https://graph.facebook.com/v21.0"
+
+# Compteur du process en cours. Remis à zéro à chaque tick (process neuf en CI).
+_posts_this_run = 0
+
+
+class FacebookDeferred(Exception):
+    """Publication reportée : l'écart minimum ou le budget du passage est atteint."""
+
+
+def reset_run_pace() -> None:
+    """Remet le compteur du passage à zéro (tests, ou nouveau cycle long)."""
+    global _posts_this_run
+    _posts_this_run = 0
+
+
+def posts_this_run() -> int:
+    return _posts_this_run
+
+
+def _format_wait(seconds: float) -> str:
+    total = max(0, int(round(seconds)))
+    minutes, secs = divmod(total, 60)
+    if minutes and secs:
+        return f"{minutes} min {secs} s"
+    if minutes:
+        return f"{minutes} min"
+    return f"{secs} s"
+
+
+def _parse_stamp(raw: str) -> datetime | None:
+    text = (raw or "").strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        stamp = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp.astimezone(timezone.utc)
+
+
+def load_last_posted(state_path: Path) -> datetime | None:
+    if not state_path.is_file():
+        return None
+    try:
+        data = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return _parse_stamp(str(data.get("last_posted_at") or ""))
+
+
+def seconds_until_next(
+    last: datetime | None,
+    now: datetime,
+    min_minutes: float,
+) -> float:
+    """Secondes à attendre avant le prochain post. 0 si l'écart est déjà respecté."""
+    if last is None or min_minutes <= 0:
+        return 0.0
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    elapsed = (now.astimezone(timezone.utc) - last.astimezone(timezone.utc)).total_seconds()
+    return max(0.0, float(min_minutes) * 60.0 - elapsed)
+
+
+def acquire_slot(
+    state_path: Path,
+    *,
+    min_minutes: float,
+    max_posts_per_run: int,
+    now: datetime | None = None,
+    sleep: Callable[[float], None] = time.sleep,
+    ignore_run_budget: bool = False,
+    immediate: bool = False,
+) -> None:
+    """Attend l'écart minimum avant un post Facebook.
+
+    ``immediate`` (résultat de match) ne dort pas et n'est pas limité par le
+    budget du passage : le score part dès que le match est terminé.
+    Sinon, lève FacebookDeferred sans dormir quand ce passage a déjà publié
+    ``max_posts_per_run`` posts : le suivant partira au tick d'après, et le job
+    peut se terminer pour enregistrer l'état.
+    """
+    if immediate:
+        return
+    if (
+        not ignore_run_budget
+        and max_posts_per_run > 0
+        and _posts_this_run >= max_posts_per_run
+    ):
+        raise FacebookDeferred(
+            f"{_posts_this_run} post(s) déjà envoyés sur ce passage "
+            f"(max {max_posts_per_run}) — la suite part au prochain tick"
+        )
+
+    current = now or datetime.now(timezone.utc)
+    wait = seconds_until_next(load_last_posted(state_path), current, min_minutes)
+    if wait <= 0:
+        return
+    log.info("Pause Facebook de %s avant le prochain post.", _format_wait(wait))
+    sleep(wait)
+
+
+def remember_post(state_path: Path, *, now: datetime | None = None) -> None:
+    """Mémorise l'heure du post réussi pour le prochain écart."""
+    global _posts_this_run
+    _posts_this_run += 1
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    stamp = current.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"last_posted_at": stamp}
+    state_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 def _token() -> str:

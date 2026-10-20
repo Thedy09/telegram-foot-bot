@@ -37,6 +37,12 @@ except Exception:  # pragma: no cover
     affiche_mod = None
 
 try:
+    from facebook import FacebookDeferred
+except Exception:  # pragma: no cover
+    class FacebookDeferred(Exception):
+        """Repli si le module facebook est indisponible."""
+
+try:
     import links as affiliate_links
 except Exception:  # pragma: no cover
     affiliate_links = None
@@ -611,7 +617,11 @@ def eligible_matches(
             continue
         out.append(m)
 
-    out.sort(key=lambda m: (_match_dt(m) or now, _league_rank(m.get("source"))))
+    # Le match qui vient de se terminer (coup d'envoi le plus récent) part en premier.
+    out.sort(
+        key=lambda m: (_match_dt(m) or datetime.min, -_league_rank(m.get("source"))),
+        reverse=True,
+    )
     return out
 
 
@@ -812,6 +822,13 @@ def publish_finished_match_stats(
                 )
                 changed = True
                 log.info("Stats FB : %s", payload["score_label"])
+            except FacebookDeferred as e:
+                log.info(
+                    "Stats Facebook en pause (%s). Les matchs restants partent au prochain passage.",
+                    e,
+                )
+                result["facebook_deferred"] = True
+                break
             except Exception as e:  # noqa: BLE001
                 log.warning("Facebook stats échoué pour %s : %s", payload["id"], e)
 

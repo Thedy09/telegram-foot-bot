@@ -23,6 +23,12 @@ except Exception:  # pragma: no cover
     affiche_mod = None
 
 try:
+    from facebook import FacebookDeferred
+except Exception:  # pragma: no cover
+    class FacebookDeferred(Exception):
+        """Repli si le module facebook est indisponible."""
+
+try:
     import links as affiliate_links
 except Exception:  # pragma: no cover
     affiliate_links = None
@@ -1066,6 +1072,12 @@ def validate_and_promote(
                         result,
                         tip["id"],
                     )
+                except FacebookDeferred as e:
+                    log.info(
+                        "Facebook en pause (%s). Les pronos restants partent au prochain passage.",
+                        e,
+                    )
+                    break
                 except Exception as e:  # noqa: BLE001
                     log.warning("Facebook échoué pour %s : %s", tip["id"], e)
 
