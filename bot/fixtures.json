@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-20T19:31:09Z",
+  "last_updated": "2026-10-20T20:56:52Z",
   "last_daily_scan": "2026-10-20",
   "current_phase": "Liga Profesional Argentina — Deportivo Riestra vs Unión (Santa Fe)",
   "matches_confirmed": 615,
@@ -1814,12 +1814,12 @@
       "venue": "Wolverhampton / Molineux Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1836,12 +1836,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1859,11 +1859,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1880,12 +1880,12 @@
       "venue": "Liverpool / Anfield",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 4,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1902,12 +1902,12 @@
       "venue": "Manchester / Etihad Stadium",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 5,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1924,12 +1924,12 @@
       "venue": "Napoli / Stadio Diego Armando Maradona",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 4,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1946,12 +1946,12 @@
       "venue": "Paris / Parc des Princes",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -1968,12 +1968,12 @@
       "venue": "Stuttgart / MHPArena",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3739,7 +3739,7 @@
     {
       "id": "401841638",
       "date": "2026-10-23",
-      "time": "20:00",
+      "time": "21:00",
       "home": "Gimnasia La Plata",
       "away": "Sarmiento (Junín)",
       "home_team_id": "9",
