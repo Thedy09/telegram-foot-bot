@@ -692,6 +692,87 @@ class FacebookWinTests(unittest.TestCase):
         self.assertEqual(len(posted), 1)
         self.assertIn("Victoire Arsenal", posted[0][0])
 
+    def test_won_tip_from_yesterday_is_not_retried(self) -> None:
+        posted = self._run(
+            [
+                self._tip(
+                    status="won",
+                    result="won",
+                    date="2026-08-14",
+                    facebook_posted_at=None,
+                )
+            ],
+            now=datetime(2026, 8, 15, 10, 0),
+        )
+        self.assertEqual(posted, [])
+
+    def test_won_tip_from_today_is_retried_when_facebook_missed(self) -> None:
+        posted = self._run(
+            [
+                self._tip(
+                    status="won",
+                    result="won",
+                    date="2026-08-15",
+                    time="08:00",
+                    facebook_posted_at=None,
+                )
+            ],
+            now=datetime(2026, 8, 15, 12, 0),
+        )
+        self.assertEqual(len(posted), 1)
+
+    def test_old_win_without_facebook_is_not_replayed(self) -> None:
+        posted = self._run(
+            [
+                self._tip(
+                    status="won",
+                    result="won",
+                    date="2026-07-01",
+                    facebook_posted_at=None,
+                )
+            ],
+            now=datetime(2026, 8, 15, 10, 0),
+        )
+        self.assertEqual(posted, [])
+
+    def test_facebook_error_does_not_mark_the_tip_posted(self) -> None:
+        tip = self._tip()
+        now = datetime(2026, 8, 14, 23, 0)
+
+        def explode(_caption: str, _image: Path) -> None:
+            raise RuntimeError("HTTP 400 — Invalid OAuth access token. — code 190")
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tips.json"
+            path.write_text(json.dumps({"tips": [tip]}), encoding="utf-8")
+            with (
+                patch.object(pred, "TIPS_PATH", path),
+                patch.object(pred, "_now", return_value=now),
+                patch.object(
+                    pred,
+                    "_fetch_espn_summary",
+                    return_value={"score_home": 2, "score_away": 0, "stats": None},
+                ),
+                patch.object(pred, "_load_fixtures", return_value=[]),
+                patch.object(pred, "render_affiche", return_value=Path("/tmp/prono-valide.png")),
+                patch.object(pred, "render_stats_affiche", return_value=Path("/tmp/stats.png")),
+                patch.object(
+                    pred,
+                    "_pred_cfg",
+                    return_value={
+                        "enabled": True,
+                        "facebook_only_wins": True,
+                        "share_stats_telegram": False,
+                        "share_stats_facebook": True,
+                        "tiktok_on_win": False,
+                    },
+                ),
+            ):
+                pred.validate_and_promote(post_facebook=explode, post_photo=None)
+                saved = json.loads(path.read_text(encoding="utf-8"))["tips"][0]
+        self.assertEqual(saved["status"], "won")
+        self.assertIsNone(saved.get("facebook_posted_at"))
+
 
 if __name__ == "__main__":
     unittest.main()

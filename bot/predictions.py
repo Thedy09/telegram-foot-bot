@@ -946,6 +946,22 @@ def publish_new_tips(
     return published
 
 
+def _facebook_retry_due(tip: dict, *, share_stats_fb: bool, only_wins: bool) -> bool:
+    """Prono du jour déjà validé dont le post Facebook n'est pas parti.
+
+    Uniquement la date du jour. Les matchs d'hier ne sont pas rejoués.
+    """
+    if not share_stats_fb or tip.get("facebook_posted_at"):
+        return False
+    result = str(tip.get("result") or "")
+    if result not in {"won", "lost"}:
+        return False
+    if only_wins and result != "won":
+        return False
+    day = str(tip.get("date") or "")
+    return day == _now().strftime("%Y-%m-%d")
+
+
 def validate_and_promote(
     *,
     post_facebook: Callable[[str, Path | None], None],
@@ -961,9 +977,13 @@ def validate_and_promote(
     tips = _load_tips()
     changed = False
     promoted = []
+    only_wins = bool(pc.get("facebook_only_wins", True))
 
     for tip in tips:
-        if tip.get("status") not in {"posted_tg", "pending"}:
+        retry_fb = _facebook_retry_due(
+            tip, share_stats_fb=share_stats_fb, only_wins=only_wins
+        )
+        if tip.get("status") not in {"posted_tg", "pending"} and not retry_fb:
             continue
         if tip.get("facebook_posted_at") and tip.get("telegram_stats_posted_at"):
             continue
@@ -1039,7 +1059,6 @@ def validate_and_promote(
 
         # Facebook : le prono gagnant, avec la sélection et le score.
         # Les autres résultats restent sur l'affiche stats du match (match_stats).
-        only_wins = bool(pc.get("facebook_only_wins", True))
         if share_stats_fb and not tip.get("facebook_posted_at"):
             if only_wins and result != "won":
                 log.info(
@@ -1082,7 +1101,7 @@ def validate_and_promote(
                     log.warning("Facebook échoué pour %s : %s", tip["id"], e)
 
         # Clip TikTok local (upload manuel) quand un prono est gagné
-        if result == "won" and pc.get("tiktok_on_win", True):
+        if result == "won" and pc.get("tiktok_on_win", True) and not tip.get("tiktok_path"):
             try:
                 import tiktok_video as tv
 

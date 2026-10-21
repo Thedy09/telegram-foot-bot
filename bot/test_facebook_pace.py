@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -91,6 +93,43 @@ class FacebookPaceTests(unittest.TestCase):
         facebook.reset_run_pace()
         self._acquire(T0 + timedelta(seconds=5), min_minutes=0)
         self.assertEqual(self.slept, [])
+
+
+class GraphErrorTests(unittest.TestCase):
+    def test_graph_error_text_keeps_code_and_drops_token(self) -> None:
+        class Response:
+            text = "access_token=secret"
+            status_code = 400
+
+            def json(self) -> dict:
+                return {
+                    "error": {
+                        "message": "Invalid OAuth access token.",
+                        "code": 190,
+                        "error_subcode": 463,
+                    }
+                }
+
+        text = facebook.graph_error_text(Response())
+        self.assertIn("Invalid OAuth access token.", text)
+        self.assertIn("code 190", text)
+        self.assertIn("subcode 463", text)
+        self.assertNotIn("secret", text)
+
+    def test_rejected_me_still_uses_the_page_token(self) -> None:
+        class Response:
+            ok = False
+            status_code = 400
+            text = ""
+
+            def json(self) -> dict:
+                return {"error": {"message": "Invalid OAuth access token.", "code": 190}}
+
+        with (
+            patch.dict(os.environ, {"FB_PAGE_TOKEN": "page-token"}),
+            patch.object(facebook.requests, "get", return_value=Response()),
+        ):
+            self.assertEqual(facebook._page_access_token("103344299529682"), "page-token")
 
 
 if __name__ == "__main__":

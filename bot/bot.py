@@ -63,8 +63,12 @@ except Exception:  # pragma: no cover - dépend de l'environnement
 # token manque, Telegram fonctionne quand même normalement.
 try:
     import facebook
+    from facebook import FacebookDeferred
 except Exception:  # pragma: no cover
     facebook = None
+
+    class FacebookDeferred(Exception):
+        """Repli si le module facebook est indisponible."""
 
 try:
     import links as affiliate_links
@@ -376,7 +380,12 @@ def publish_facebook(
         facebook.remember_post(FACEBOOK_PACE_PATH)
         log.info("Publié sur Facebook ✅")
     except Exception as e:
-        log.warning("Facebook indisponible (%s) — publication FB ignorée.", e)
+        detail = facebook.describe_http_error(e)
+        log.warning(
+            "Facebook indisponible (%s) — publication non enregistrée.",
+            detail,
+        )
+        raise RuntimeError(detail) from e
 
 
 # ---------------------------------------------------------------------------
@@ -391,8 +400,11 @@ def _publish_channels(
     facebook: bool = True,
     markdown: bool = True,
     log_label: str = "",
-) -> bool:
+) -> tuple[bool, bool]:
     """Publie photo + légende. Sans fichier image, rien ne part.
+
+    Retourne (telegram_ok, facebook_ok). Un canal non demandé compte comme réussi.
+    Un échec Facebook n'est pas un succès : l'appelant ne doit pas le mémoriser.
 
     Facebook ne reçoit jamais l'image Telegram si elle porte un bookmaker :
     passer facebook_image, sinon le post Facebook est ignoré.
@@ -401,19 +413,20 @@ def _publish_channels(
     image = _usable_image(image_path)
     if image is None and telegram:
         log.warning("Publication annulée [%s] : image obligatoire.", log_label)
-        return False
+        return False, False
     tg_ok = True
+    fb_ok = True
     if telegram:
         if image is None:
             log.warning("Publication annulée [%s] : image obligatoire.", log_label)
-            return False
+            return False, False
         tg_ok = _post_photo(image, text)
         if tg_ok:
             log.info("Publié [%s] sur %s", log_label, CONFIG["channel_id"])
         else:
             if facebook:
                 log.warning("Facebook ignoré [%s] : échec Telegram.", log_label)
-            return False
+            return False, False
     if facebook:
         fb_image = _usable_image(facebook_image)
         if fb_image is None:
@@ -421,9 +434,20 @@ def _publish_channels(
                 "Facebook ignoré [%s] : image club (sans bookmaker) manquante.",
                 log_label,
             )
+            fb_ok = False
         else:
-            publish_facebook(text, image_path=fb_image, ignore_run_budget=True)
-    return True
+            try:
+                publish_facebook(text, image_path=fb_image, ignore_run_budget=True)
+            except FacebookDeferred:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log.warning(
+                    "Facebook non publié [%s] (%s) — nouvel essai au prochain tick.",
+                    log_label,
+                    e,
+                )
+                fb_ok = False
+    return tg_ok, fb_ok
 
 
 def send(category: str, telegram: bool = True, facebook: bool = True) -> bool:
@@ -489,8 +513,27 @@ def _mark_programme_done(day: str, key: str, channel: str) -> None:
     )
 
 
+def _programme_has_remaining(
+    groups: list[dict],
+    day: str,
+    *,
+    telegram: bool,
+    facebook: bool,
+) -> bool:
+    """True s'il reste au moins un championnat à publier sur un canal demandé."""
+    tg_done = _programme_done(day, "telegram") if telegram else set()
+    fb_done = _programme_done(day, "facebook") if facebook else set()
+    for group in groups:
+        key = str(group.get("key") or group.get("stage") or "football")
+        if telegram and key not in tg_done:
+            return True
+        if facebook and key not in fb_done:
+            return True
+    return False
+
+
 def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
-    """Programme du jour : un post par championnat, avec les logos des clubs."""
+    """Programme du jour : un championnat par passage, pas toute la journée d'un coup."""
     if affiche_mod is None or predictions_engine is None:
         log.warning("Affiche programme indisponible — publication annulée.")
         return False
@@ -554,7 +597,7 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
             failed = True
             if not need_tg:
                 continue
-        ok = _publish_channels(
+        tg_ok, fb_ok = _publish_channels(
             text,
             image_path=image_path,
             facebook_image=fb_image,
@@ -562,14 +605,21 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
             facebook=need_fb and fb_image is not None,
             log_label=f"matchs_du_jour:{key}",
         )
-        if not ok:
-            failed = True
-            continue
-        if need_tg:
+        if need_tg and not tg_ok:
+            return False
+        if need_tg and tg_ok:
             _mark_programme_done(day, key, "telegram")
-        if need_fb and fb_image is not None:
+        if need_fb and fb_image is not None and fb_ok:
             _mark_programme_done(day, key, "facebook")
+        elif need_fb and not fb_ok:
+            return False
         log.info("Programme publié : %s (%s matchs).", stage, len(matches))
+        if _programme_has_remaining(groups, day, telegram=telegram, facebook=facebook):
+            log.info(
+                "Programme : un championnat sur ce passage (%s). La suite au prochain tick.",
+                stage,
+            )
+            return False
     return not failed
 
 
@@ -646,7 +696,7 @@ def send_tips_slate(
         log.warning("Affiche Facebook pronos vide.")
         if not need_tg:
             return False
-    ok = _publish_channels(
+    tg_ok, fb_ok = _publish_channels(
         text,
         image_path=image_path,
         facebook_image=fb_image,
@@ -654,14 +704,17 @@ def send_tips_slate(
         facebook=need_fb and fb_image is not None,
         log_label=category,
     )
-    if not ok:
+    if need_tg and not tg_ok:
         return False
     for tip in tips:
         tip_id = str(tip.get("id") or "")
-        if need_tg:
+        if need_tg and tg_ok:
             predictions_engine.mark_digest_posted(tip_id, "telegram")
-        if need_fb and fb_image is not None:
+        if need_fb and fb_image is not None and fb_ok:
             predictions_engine.mark_digest_posted(tip_id, "facebook")
+    if need_fb and fb_image is not None and not fb_ok:
+        log.warning("Pronos du jour : Facebook non publié — nouvel essai au prochain tick.")
+        return False
     log.info("Pronos du jour publiés sur une affiche (%s).", len(tips))
     return True
 
@@ -712,7 +765,7 @@ def send_promo(
         log.info(
             "Facebook promo ignorée : une affiche sans match ne part pas."
         )
-    return _publish_channels(
+    tg_ok, _fb_ok = _publish_channels(
         text,
         image_path=image_path,
         facebook_image=None,
@@ -720,6 +773,7 @@ def send_promo(
         facebook=False,
         log_label=category,
     )
+    return tg_ok
 
 
 def _poster_caption(raw: str, campaign: str = "poster") -> str:
@@ -761,7 +815,7 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
 
     if facebook:
         log.info("Facebook poster ignoré : une affiche sans match ne part pas.")
-    return _publish_channels(
+    tg_ok, _fb_ok = _publish_channels(
         caption,
         image_path=image_path,
         facebook_image=None,
@@ -769,6 +823,7 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
         facebook=False,
         log_label=f"poster:{image_path.name}",
     )
+    return tg_ok
 
 
 # ---------------------------------------------------------------------------
@@ -911,11 +966,17 @@ def run_recurring_tick(rec_state: dict) -> None:
             rec_state[key] = today
             _save_recurring_state(rec_state)
             continue
+        posted_before = facebook.posts_this_run() if facebook is not None else 0
         if send(slot["category"], telegram=use_tg, facebook=use_fb):
             rec_state[key] = today
             _save_recurring_state(rec_state)
         else:
             log.warning("Créneau %s non marqué — nouvel essai au prochain tick.", key)
+        if facebook is not None and facebook.posts_this_run() > posted_before:
+            log.info(
+                "Un post Facebook sur ce passage. Les autres créneaux attendent le prochain tick."
+            )
+            break
 
 
 def test_facebook() -> None:

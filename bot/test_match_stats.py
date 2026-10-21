@@ -181,6 +181,20 @@ class EligibleTests(unittest.TestCase):
         cands = ms.eligible_matches([m], tips=[], posts=[], now=self.now, cfg=self.cfg)
         self.assertEqual(cands, [])
 
+    def test_yesterday_facebook_miss_is_not_retried(self) -> None:
+        m = _match(date="2026-08-13", time="20:00")
+        posts = [
+            {
+                "id": "401000001",
+                "event_id": "401000001",
+                "date": "2026-08-13",
+                "home": "Arsenal",
+                "away": "Chelsea",
+            }
+        ]
+        cands = ms.eligible_matches([m], tips=[], posts=posts, now=self.now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
     def test_yesterday_not_eligible_even_with_lookback_cfg(self) -> None:
         cfg = {**self.cfg, "lookback_days": 1}
         m = _match(date="2026-08-13", time="20:00")

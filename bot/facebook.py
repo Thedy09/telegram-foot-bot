@@ -149,6 +149,48 @@ def remember_post(state_path: Path, *, now: datetime | None = None) -> None:
     state_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+def graph_error_text(response: requests.Response | None) -> str:
+    """Message Graph sans URL ni token (code, sous-code, texte)."""
+    if response is None:
+        return ""
+    err: dict = {}
+    try:
+        payload = response.json()
+        if isinstance(payload, dict):
+            raw = payload.get("error")
+            if isinstance(raw, dict):
+                err = raw
+    except ValueError:
+        err = {}
+    message = str(err.get("message") or "").strip()
+    parts: list[str] = []
+    if message:
+        parts.append(message)
+    code = err.get("code")
+    sub = err.get("error_subcode")
+    if code is not None:
+        parts.append(f"code {code}")
+    if sub is not None:
+        parts.append(f"subcode {sub}")
+    if parts:
+        return " — ".join(parts)
+    body = " ".join((response.text or "").split())
+    return body[:300]
+
+
+def describe_http_error(exc: BaseException) -> str:
+    """Résumé lisible d'une erreur HTTP Graph, sans coller le token dans les logs."""
+    response = getattr(exc, "response", None)
+    detail = graph_error_text(response)
+    status = getattr(response, "status_code", None)
+    if status and detail:
+        return f"HTTP {status} — {detail}"
+    if detail:
+        return detail
+    text = str(exc)
+    return text.split(" for url:", 1)[0]
+
+
 def _token() -> str:
     token = (os.environ.get("FB_PAGE_TOKEN") or "").strip()
     if not token:
@@ -164,6 +206,7 @@ def _page_access_token(page_id: str) -> str:
     le type via /me et on réutilise le token directement.
 
     Si c'est un token utilisateur, on demande à l'API le token de la page ciblée.
+    Si /me refuse le token, on l'utilise quand même : c'est le jeton de page stocké.
     """
     token = _token()
 
@@ -172,8 +215,13 @@ def _page_access_token(page_id: str) -> str:
         params={"fields": "id", "access_token": token},
         timeout=30,
     )
-    r.raise_for_status()
-    if r.json().get("id") == page_id:
+    if not r.ok:
+        log.warning(
+            "Lecture du token /me refusée (%s). Envoi avec le token de page tel quel.",
+            graph_error_text(r) or f"HTTP {r.status_code}",
+        )
+        return token
+    if str(r.json().get("id") or "") == str(page_id):
         return token
 
     r = requests.get(
