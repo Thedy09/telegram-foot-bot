@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-21T16:11:39Z",
+  "last_updated": "2026-10-21T16:54:39Z",
   "last_daily_scan": "2026-10-21",
   "current_phase": "Liga MX — Guadalajara vs Necaxa",
   "matches_confirmed": 564,
@@ -692,12 +692,12 @@
       "venue": "Como / Giuseppe Sinigaglia",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -714,12 +714,12 @@
       "venue": "Lille / Decathlon Arena - Stade Pierre-Mauroy",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
