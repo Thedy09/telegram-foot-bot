@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-21T16:54:39Z",
+  "last_updated": "2026-10-21T20:29:13Z",
   "last_daily_scan": "2026-10-21",
   "current_phase": "Liga MX — Guadalajara vs Necaxa",
   "matches_confirmed": 564,
@@ -692,12 +692,12 @@
       "venue": "Como / Giuseppe Sinigaglia",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -714,12 +714,12 @@
       "venue": "Lille / Decathlon Arena - Stade Pierre-Mauroy",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -736,12 +736,12 @@
       "venue": "Manises / Estadi Ciutat de València",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -758,12 +758,12 @@
       "venue": "Birmingham / Villa Park",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -780,12 +780,12 @@
       "venue": "München / Allianz Arena",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -802,12 +802,12 @@
       "venue": "Brugge / Jan Breydel Stadium",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -827,9 +827,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -846,12 +846,12 @@
       "venue": "Sevilla / Estadio La Cartuja",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -868,12 +868,12 @@
       "venue": "Madrid / Santiago Bernabéu",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -890,12 +890,12 @@
       "venue": "Lisbon / Estádio José Alvalade",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
