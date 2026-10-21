@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-21T20:29:13Z",
+  "last_updated": "2026-10-21T20:58:57Z",
   "last_daily_scan": "2026-10-21",
   "current_phase": "Liga MX — Guadalajara vs Necaxa",
-  "matches_confirmed": 564,
+  "matches_confirmed": 565,
   "matches_today": 20,
   "window_start": "2026-10-19",
   "window_end": "2026-11-04",
@@ -670,12 +670,12 @@
       "venue": "Benjamin Mkapa National Stadium / Azam Complex Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -759,11 +759,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 3,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -781,11 +781,11 @@
       "tbd": false,
       "source": "uefa.champions",
       "score_home": 2,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -802,12 +802,12 @@
       "venue": "Brugge / Jan Breydel Stadium",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -824,12 +824,12 @@
       "venue": "Milano / San Siro",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -849,9 +849,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -868,12 +868,12 @@
       "venue": "Madrid / Santiago Bernabéu",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 2,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -890,7 +890,7 @@
       "venue": "Lisbon / Estádio José Alvalade",
       "tbd": false,
       "source": "uefa.champions",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 3,
       "status": {
         "state": "in",
@@ -1078,15 +1078,15 @@
       "id": "401930976",
       "date": "2026-10-22",
       "time": "09:30",
-      "home": "TBD Home",
+      "home": "Delhi FC",
       "away": "Rajasthan United FC",
-      "home_team_id": "131556",
+      "home_team_id": "22070",
       "away_team_id": "21312",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131556.png",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22070.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21312.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": true,
+      "venue": "Mahamaya Northern United Arena",
+      "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
