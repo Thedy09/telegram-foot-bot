@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-22T17:59:45Z",
+  "last_updated": "2026-10-22T20:54:18Z",
   "last_daily_scan": "2026-10-22",
   "current_phase": "Copa Libertadores — Palmeiras vs Fluminense",
   "matches_confirmed": 649,
@@ -913,11 +913,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -935,11 +935,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 2,
-      "score_away": 3,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -956,12 +956,12 @@
       "venue": "Budapest / Groupama Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 4,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -978,12 +978,12 @@
       "venue": "Torino / Allianz Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1000,12 +1000,12 @@
       "venue": "Poznan / Municipal Stadium-Poznan",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1025,9 +1025,9 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1047,9 +1047,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1066,12 +1066,12 @@
       "venue": "Düsseldorf / Merkur Spiel-Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1088,12 +1088,12 @@
       "venue": "Farum / Right to Dream Park",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1110,12 +1110,12 @@
       "venue": "Getafe / Estadio Coliseum",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 4,
+      "score_home": 2,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1133,11 +1133,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1154,12 +1154,12 @@
       "venue": "Encamp / Estadi de la FAF d'Encamp",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1179,9 +1179,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1199,11 +1199,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 1,
-      "score_away": 3,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1220,12 +1220,12 @@
       "venue": "Kolossi / Alphamega Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1243,11 +1243,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 2,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1264,12 +1264,12 @@
       "venue": "Trabzon / Papara Park",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1286,12 +1286,12 @@
       "venue": "Bournemouth / Vitality Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1308,12 +1308,12 @@
       "venue": "Istanbul / Vodafone Park",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1330,12 +1330,12 @@
       "venue": "Glasgow / Celtic Park",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1353,11 +1353,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1375,11 +1375,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1396,12 +1396,12 @@
       "venue": "Celje / Stadion Z'dezele",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1418,12 +1418,12 @@
       "venue": "Piraeus / Georgios Karaiskakis Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1440,12 +1440,12 @@
       "venue": "Nicosia / GSP Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1462,12 +1462,12 @@
       "venue": "Sinsheim / PreZero Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1484,12 +1484,12 @@
       "venue": "Plzen / Doosan Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1506,12 +1506,12 @@
       "venue": "Randers / Cepheus Park Randers",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1528,12 +1528,12 @@
       "venue": "Amsterdam / Johan Cruijff Arena",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1550,12 +1550,12 @@
       "venue": "Monaco / Stade Louis II",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1572,12 +1572,12 @@
       "venue": "Banja Luka / Gradski Stadion Banja Luka",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1594,12 +1594,12 @@
       "venue": "Braga / Estádio Municipal de Braga",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1617,11 +1617,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1639,11 +1639,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1660,12 +1660,12 @@
       "venue": "Gibraltar / Europa Point Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -6226,7 +6226,7 @@
       "id": "401928520",
       "date": "2026-10-27",
       "time": "18:00",
-      "home": "CF CALAMOCHA",
+      "home": "CF Calamocha",
       "away": "CE Europa",
       "home_team_id": "133839",
       "away_team_id": "21290",
@@ -6270,7 +6270,7 @@
       "id": "401928521",
       "date": "2026-10-27",
       "time": "18:45",
-      "home": "UD CASTELLONENSE",
+      "home": "UD Castellonense",
       "away": "Almería",
       "home_team_id": "133845",
       "away_team_id": "6832",
@@ -6336,7 +6336,7 @@
       "id": "401928534",
       "date": "2026-10-27",
       "time": "19:00",
-      "home": "CIUDAD DE LUCENA",
+      "home": "Ciudad De Lucena",
       "away": "Rayo Majadahonda",
       "home_team_id": "133834",
       "away_team_id": "9028",
@@ -7150,7 +7150,7 @@
       "id": "401928516",
       "date": "2026-10-28",
       "time": "18:00",
-      "home": "CD PAMPLONA",
+      "home": "CD Pamplona",
       "away": "Eibar",
       "home_team_id": "133835",
       "away_team_id": "3752",
@@ -7172,7 +7172,7 @@
       "id": "401928527",
       "date": "2026-10-28",
       "time": "18:00",
-      "home": "CD TARANCÓN",
+      "home": "CD Tarancon",
       "away": "Levante",
       "home_team_id": "133837",
       "away_team_id": "1538",
