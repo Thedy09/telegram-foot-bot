@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-22T16:09:11Z",
+  "last_updated": "2026-10-22T17:59:45Z",
   "last_daily_scan": "2026-10-22",
   "current_phase": "Copa Libertadores — Palmeiras vs Fluminense",
   "matches_confirmed": 649,
@@ -890,12 +890,12 @@
       "venue": "Almaty / Almaty Ortalyk Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -913,11 +913,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -934,12 +934,12 @@
       "venue": "Zagreb / Maksimir Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -956,12 +956,12 @@
       "venue": "Budapest / Groupama Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -978,12 +978,12 @@
       "venue": "Torino / Allianz Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1001,11 +1001,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1023,11 +1023,11 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1044,12 +1044,12 @@
       "venue": "Graz / Merkur Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1066,12 +1066,12 @@
       "venue": "Düsseldorf / Merkur Spiel-Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1089,11 +1089,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1110,12 +1110,12 @@
       "venue": "Getafe / Estadio Coliseum",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1132,12 +1132,12 @@
       "venue": "Tbilisi / Mikheil Meskhi Stadioni",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1155,11 +1155,11 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1179,9 +1179,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1198,12 +1198,12 @@
       "venue": "Kaunas / S. Darius and S. Gireno Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1223,9 +1223,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -1242,12 +1242,12 @@
       "venue": "Belgrade / Rajko Mitic Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -1264,12 +1264,12 @@
       "venue": "Trabzon / Papara Park",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
