@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-22T07:19:48Z",
+  "last_updated": "2026-10-22T09:49:53Z",
   "last_daily_scan": "2026-10-22",
   "current_phase": "Copa Libertadores — Palmeiras vs Fluminense",
   "matches_confirmed": 593,
@@ -431,9 +431,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Canceled"
       }
     },
     {
@@ -737,11 +737,11 @@
       "tbd": false,
       "source": "conmebol.libertadores",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -758,12 +758,12 @@
       "venue": "Guadalajara / Estadio Jalisco",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 2,
+      "score_home": 2,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -780,12 +780,12 @@
       "venue": "Puebla / Estadio Cuauhtémoc",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 3,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -802,12 +802,12 @@
       "venue": "Toluca / Estadio Nemesio Díez Riega",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -824,12 +824,12 @@
       "venue": "Pachuca / Estadio Hidalgo",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -846,12 +846,12 @@
       "venue": "Torreón / Estadio Corona",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
