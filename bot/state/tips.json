@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-22T17:59:46Z",
+  "updated_at": "2026-10-22T21:30:12Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -41232,7 +41232,7 @@
       "telegram_posted_at": null,
       "facebook_posted_at": null,
       "created_at": "2026-10-21 23:35",
-      "validated_at": "2026-10-22 17:59",
+      "validated_at": "2026-10-22 21:28",
       "match_stats": {
         "home": {
           "shots": 12,
@@ -41368,16 +41368,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 4,
+      "score_label": "Ararat-Armenia 0-4 AZ Alkmaar",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915548-2026-10-22-Ararat-Armenia-AZ-Alkmaar-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-22 01:54"
+      "facebook_posted_at": "2026-10-22 21:28",
+      "created_at": "2026-10-22 01:54",
+      "validated_at": "2026-10-22 21:28",
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 39.2
+        },
+        "away": {
+          "shots": 17,
+          "shots_on_target": 9,
+          "corners": 6,
+          "fouls": 15,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 60.8
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 13,
+          "corners": 11,
+          "fouls": 24,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 17,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 9,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.2,
+            "away": 60.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915548-2026-10-22-Ararat-Armenia-AZ-Alkmaar-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915548-2026-10-22-Ararat-Armenia-AZ-Alkmaar-double_chance_win.mp4"
     },
     {
       "id": "401915556-2026-10-22-Dinamo-Zagreb-NEC-Nijmegen-double_chance",
@@ -41413,16 +41516,118 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 2,
+      "score_away": 4,
+      "score_label": "Dinamo Zagreb 2-4 NEC Nijmegen",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": null,
       "facebook_posted_at": null,
-      "created_at": "2026-10-22 01:54"
+      "created_at": "2026-10-22 01:54",
+      "validated_at": "2026-10-22 21:29",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 10,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 58.6
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 5,
+          "corners": 2,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": 41.4
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 15,
+          "corners": 7,
+          "fouls": 29,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 15,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 10,
+            "away": 5,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 18,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 58.6,
+            "away": 41.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915556-2026-10-22-Dinamo-Zagreb-NEC-Nijmegen-double_chance_stats.png"
     },
     {
       "id": "401915558-2026-10-22-Ferencvaros-Torreense-1x2",
@@ -41458,16 +41663,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 1,
+      "score_label": "Ferencvaros 4-1 Torreense",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915558-2026-10-22-Ferencvaros-Torreense-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-22 01:54"
+      "facebook_posted_at": "2026-10-22 21:29",
+      "created_at": "2026-10-22 01:54",
+      "validated_at": "2026-10-22 21:29",
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 18,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 57.7
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 42.3
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 9,
+          "corners": 11,
+          "fouls": 29,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 8,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 18,
+            "away": 11,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 57.7,
+            "away": 42.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915558-2026-10-22-Ferencvaros-Torreense-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915558-2026-10-22-Ferencvaros-Torreense-1x2_win.mp4"
     },
     {
       "id": "401915547-2026-10-22-Juventus-Stade-Rennais-double_chance",
@@ -41503,16 +41811,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 2,
+      "score_label": "Juventus 2-2 Stade Rennais",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915547-2026-10-22-Juventus-Stade-Rennais-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-22 01:54"
+      "facebook_posted_at": "2026-10-22 21:29",
+      "created_at": "2026-10-22 01:54",
+      "validated_at": "2026-10-22 21:29",
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 4,
+          "corners": 7,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 53.9
+        },
+        "away": {
+          "shots": 16,
+          "shots_on_target": 5,
+          "corners": 5,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 46.1
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 9,
+          "corners": 12,
+          "fouls": 24,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 16,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 10,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 53.9,
+            "away": 46.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915547-2026-10-22-Juventus-Stade-Rennais-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915547-2026-10-22-Juventus-Stade-Rennais-double_chance_win.mp4"
     },
     {
       "id": "401915546-2026-10-22-Lech-Poznan-Sunderland-double_chance",
@@ -41548,16 +41959,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Lech Poznan 1-1 Sunderland",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915546-2026-10-22-Lech-Poznan-Sunderland-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-22 01:54"
+      "facebook_posted_at": "2026-10-22 21:29",
+      "created_at": "2026-10-22 01:54",
+      "validated_at": "2026-10-22 21:29",
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 11,
+          "possession": 43.3
+        },
+        "away": {
+          "shots": 25,
+          "shots_on_target": 11,
+          "corners": 6,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 56.7
+        },
+        "totals": {
+          "shots": 41,
+          "shots_on_target": 17,
+          "corners": 9,
+          "fouls": 20,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 16,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 25,
+            "total": 41
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 11,
+            "total": 17
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 13,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 11,
+            "away": 5,
+            "total": 16
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 43.3,
+            "away": 56.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915546-2026-10-22-Lech-Poznan-Sunderland-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915546-2026-10-22-Lech-Poznan-Sunderland-double_chance_win.mp4"
     }
   ]
 }
