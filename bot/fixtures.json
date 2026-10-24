@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-24T19:30:13Z",
+  "last_updated": "2026-10-24T19:54:36Z",
   "last_daily_scan": "2026-10-24",
   "current_phase": "Liga Profesional Argentina — Tigre vs Atlético Tucumán",
   "matches_confirmed": 733,
-  "matches_today": 97,
+  "matches_today": 94,
   "window_start": "2026-10-22",
   "window_end": "2026-11-07",
   "sources": [
@@ -2175,28 +2175,6 @@
       }
     },
     {
-      "id": "401928434",
-      "date": "2026-10-24",
-      "time": "14:00",
-      "home": "Hill of Beath Hawthorn",
-      "away": "Musselburgh Athletic",
-      "home_team_id": "20124",
-      "away_team_id": "21664",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20124.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21664.png",
-      "stage": "Scottish Cup",
-      "venue": "Hill of Beath / Keirs Park",
-      "tbd": false,
-      "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
       "id": "401928410",
       "date": "2026-10-24",
       "time": "14:00",
@@ -2216,28 +2194,6 @@
         "state": "post",
         "completed": true,
         "detail": "Final Score - After Penalties"
-      }
-    },
-    {
-      "id": "401928427",
-      "date": "2026-10-24",
-      "time": "14:00",
-      "home": "Johnstone Burgh FC",
-      "away": "Formartine United",
-      "home_team_id": "131396",
-      "away_team_id": "13397",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131396.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13397.png",
-      "stage": "Scottish Cup",
-      "venue": "Johnstone / James Y. Keanie Park",
-      "tbd": false,
-      "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
       }
     },
     {
@@ -2326,28 +2282,6 @@
         "state": "post",
         "completed": true,
         "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401928408",
-      "date": "2026-10-24",
-      "time": "14:00",
-      "home": "Threave Rovers",
-      "away": "Pollok",
-      "home_team_id": "652",
-      "away_team_id": "8571",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/652.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8571.png",
-      "stage": "Scottish Cup",
-      "venue": "Castle Douglas / Meadow Park, Castle Douglas",
-      "tbd": false,
-      "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
       }
     },
     {
@@ -2562,12 +2496,12 @@
       "venue": "Hammadi Agrebi Stadium / Stade Olympique de Radès",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2760,12 +2694,12 @@
       "venue": "Kigali / Stade Amahoro",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -2782,12 +2716,12 @@
       "venue": "Cairo / 30 June Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2804,12 +2738,12 @@
       "venue": "Cairo / Cairo International Stadium",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2849,11 +2783,11 @@
       "tbd": false,
       "source": "usa.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2870,12 +2804,12 @@
       "venue": "Buenos Aires / Florencio Solá",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2897,7 +2831,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2915,11 +2849,11 @@
       "tbd": false,
       "source": "fra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2936,12 +2870,12 @@
       "venue": "Westerlo / Het Kuipje",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2963,7 +2897,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2985,7 +2919,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -3007,7 +2941,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Halftime"
       }
     },
     {
@@ -3049,9 +2983,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3071,9 +3005,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
@@ -3090,12 +3024,12 @@
       "venue": "Mirassol / Estadio Municipal José Maria de Campos Maia",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3115,9 +3049,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3137,9 +3071,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -5353,7 +5287,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133832.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
       "stage": "Copa del Rey",
-      "venue": "Estadio José Antonio Pérez",
+      "venue": "San Pedro del Pinatar / Estadio José Antonio Pérez",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -5375,7 +5309,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133839.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21290.png",
       "stage": "Copa del Rey",
-      "venue": "Campo De Fútbol Jumaya Calamocha",
+      "venue": "Teruel / Campo De Fútbol Jumaya Calamocha",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -5397,7 +5331,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6856.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
       "stage": "Copa del Rey",
-      "venue": "Vizcaya / Las Llanas",
+      "venue": "Sestao / Las Llanas",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -5419,7 +5353,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133845.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6832.png",
       "stage": "Copa del Rey",
-      "venue": "Lieu à confirmer",
+      "venue": "Castellón / Campe de Fútbol Eliseo Pla Ramírez",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -5485,7 +5419,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133834.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9028.png",
       "stage": "Copa del Rey",
-      "venue": "Nuevo Estadio Municipal de Lucena",
+      "venue": "Lucena / Nuevo Estadio Municipal de Lucena",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -5947,7 +5881,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22080.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3748.png",
       "stage": "Copa del Rey",
-      "venue": "Vilagarcía de Arousa / Estadio de A Lomba",
+      "venue": "Villagarcía de Arosa / Estadio de A Lomba",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -6013,7 +5947,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21713.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "stage": "Copa del Rey",
-      "venue": "Poliesportiu Municipal Na Capellera",
+      "venue": "Manacor / Poliesportiu Municipal Na Capellera",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -6343,7 +6277,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133837.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
       "stage": "Copa del Rey",
-      "venue": "Polideportivo Estadio Municipal Tarancón",
+      "venue": "Cuenca / Polideportivo Estadio Municipal Tarancón",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -6365,7 +6299,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8961.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17565.png",
       "stage": "Copa del Rey",
-      "venue": "Campo do Vao",
+      "venue": "Galicia / Campo do Vao",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -6387,7 +6321,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7041.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5413.png",
       "stage": "Copa del Rey",
-      "venue": "Estadio de San Francisco",
+      "venue": "Tafalia / Estadio de San Francisco",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -6409,7 +6343,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9414.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
       "stage": "Copa del Rey",
-      "venue": "Camp Nou de Sa Pobla",
+      "venue": "Sa Pobla / Camp Nou de Sa Pobla",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -7971,7 +7905,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17888.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12597.png",
       "stage": "Copa del Rey",
-      "venue": "Estadio El Paloma",
+      "venue": "Cantabria / Estadio El Paloma",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -8015,7 +7949,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4475.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4438.png",
       "stage": "Copa del Rey",
-      "venue": "Estadio La Fuensanta",
+      "venue": "Cuenca / Estadio La Fuensanta",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -9448,6 +9382,72 @@
       "venue": "Wolverhampton / Molineux Stadium",
       "tbd": false,
       "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928434",
+      "date": "2026-10-31",
+      "time": "15:00",
+      "home": "Hill of Beath Hawthorn",
+      "away": "Musselburgh Athletic",
+      "home_team_id": "20124",
+      "away_team_id": "21664",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20124.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21664.png",
+      "stage": "Scottish Cup",
+      "venue": "Hill of Beath / Keirs Park",
+      "tbd": false,
+      "source": "sco.tennents",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928427",
+      "date": "2026-10-31",
+      "time": "15:00",
+      "home": "Johnstone Burgh FC",
+      "away": "Formartine United",
+      "home_team_id": "131396",
+      "away_team_id": "13397",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131396.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13397.png",
+      "stage": "Scottish Cup",
+      "venue": "Johnstone / James Y. Keanie Park",
+      "tbd": false,
+      "source": "sco.tennents",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928408",
+      "date": "2026-10-31",
+      "time": "15:00",
+      "home": "Threave Rovers",
+      "away": "Pollok",
+      "home_team_id": "652",
+      "away_team_id": "8571",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/652.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8571.png",
+      "stage": "Scottish Cup",
+      "venue": "Castle Douglas / Meadow Park, Castle Douglas",
+      "tbd": false,
+      "source": "sco.tennents",
       "score_home": 0,
       "score_away": 0,
       "status": {
