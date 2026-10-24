@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-24T19:54:36Z",
+  "last_updated": "2026-10-24T21:50:40Z",
   "last_daily_scan": "2026-10-24",
   "current_phase": "Liga Profesional Argentina — Tigre vs Atlético Tucumán",
   "matches_confirmed": 733,
@@ -2826,12 +2826,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2848,12 +2848,12 @@
       "venue": "Lens / Stade Bollaert-Delelis",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2870,12 +2870,12 @@
       "venue": "Westerlo / Het Kuipje",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 2,
-      "score_away": 1,
+      "score_home": 4,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2892,12 +2892,12 @@
       "venue": "La Louvière / Easi Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2914,12 +2914,12 @@
       "venue": "Madrid / Riyadh Air Metropolitano",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2936,12 +2936,12 @@
       "venue": "Den Haag / ADO Den Haag Stadium",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2981,11 +2981,11 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
