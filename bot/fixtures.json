@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-25T19:58:40Z",
+  "last_updated": "2026-10-25T20:05:43Z",
   "last_daily_scan": "2026-10-25",
   "current_phase": "Brasileirão — Santos vs Bahia",
   "matches_confirmed": 769,
@@ -3222,12 +3222,12 @@
       "venue": "Yaoundé / Stade Omnisport Ahmadou Ahidjo",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3376,12 +3376,12 @@
       "venue": "Kigali / Stade Amahoro",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3398,12 +3398,12 @@
       "venue": "Abidjan / Felix Houphouet-Boigny",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3596,12 +3596,12 @@
       "venue": "Hammadi Agrebi Stadium / Stade Olympique de Radès",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3618,12 +3618,12 @@
       "venue": "Nouakchott / Stade Cheikha Ould Boïdiya",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3706,12 +3706,12 @@
       "venue": "Buenos Aires / José María Minella",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3731,9 +3731,9 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3863,9 +3863,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3885,9 +3885,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "In Progress"
       }
     },
     {
