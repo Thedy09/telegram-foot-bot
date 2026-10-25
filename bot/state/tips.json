@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-25T00:07:13Z",
+  "updated_at": "2026-10-25T13:54:06Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -43626,16 +43626,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 1,
+      "score_label": "Internazionale 2-1 Fiorentina",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875036-2026-10-25-Internazionale-Fiorentina-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-10-25 00:07"
+      "facebook_posted_at": "2026-10-25 13:53",
+      "created_at": "2026-10-25 00:07",
+      "validated_at": "2026-10-25 13:53",
+      "match_stats": {
+        "home": {
+          "shots": 33,
+          "shots_on_target": 11,
+          "corners": 6,
+          "fouls": 13,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 63.3
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 2,
+          "corners": 1,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 8,
+          "possession": 36.7
+        },
+        "totals": {
+          "shots": 40,
+          "shots_on_target": 13,
+          "corners": 7,
+          "fouls": 27,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 33,
+            "away": 7,
+            "total": 40
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 11,
+            "away": 2,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 1,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 13,
+            "away": 14,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 8,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 63.3,
+            "away": 36.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401875036-2026-10-25-Internazionale-Fiorentina-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401875036-2026-10-25-Internazionale-Fiorentina-1x2_win.mp4"
     },
     {
       "id": "401874772-2026-10-25-Lecce-Juventus-1x2",

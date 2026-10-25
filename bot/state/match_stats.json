@@ -1,1540 +1,6 @@
 {
-  "updated_at": "2026-10-24T21:51:40Z",
+  "updated_at": "2026-10-25T13:54:17Z",
   "posts": [
-    {
-      "id": "stats-401908122",
-      "event_id": "401908122",
-      "date": "2026-08-25",
-      "home": "Blackpool",
-      "away": "Lincoln City",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Blackpool 1-4 Lincoln City",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 8,
-          "shots_on_target": 3,
-          "corners": 1,
-          "fouls": 12,
-          "yellow_cards": 2,
-          "red_cards": 1,
-          "offsides": 1,
-          "saves": 5,
-          "possession": 38.2
-        },
-        "away": {
-          "shots": 14,
-          "shots_on_target": 9,
-          "corners": 1,
-          "fouls": 10,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 2,
-          "possession": 61.8
-        },
-        "totals": {
-          "shots": 22,
-          "shots_on_target": 12,
-          "corners": 2,
-          "fouls": 22,
-          "yellow_cards": 3,
-          "red_cards": 1,
-          "offsides": 2,
-          "saves": 7,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 8,
-            "away": 14,
-            "total": 22
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 3,
-            "away": 9,
-            "total": 12
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 12,
-            "away": 10,
-            "total": 22
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 2,
-            "away": 1,
-            "total": 3
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 1,
-            "away": 0,
-            "total": 1
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 5,
-            "away": 2,
-            "total": 7
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 38.2,
-            "away": 61.8,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 1,
-      "score_away": 4,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401907952",
-      "event_id": "401907952",
-      "date": "2026-08-25",
-      "home": "Cambridge United",
-      "away": "Millwall",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Cambridge United 0-1 Millwall",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 9,
-          "shots_on_target": 1,
-          "corners": 4,
-          "fouls": 11,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 2,
-          "possession": 43.6
-        },
-        "away": {
-          "shots": 10,
-          "shots_on_target": 4,
-          "corners": 1,
-          "fouls": 17,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 1,
-          "possession": 56.4
-        },
-        "totals": {
-          "shots": 19,
-          "shots_on_target": 5,
-          "corners": 5,
-          "fouls": 28,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 3,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 9,
-            "away": 10,
-            "total": 19
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 1,
-            "away": 4,
-            "total": 5
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 4,
-            "away": 1,
-            "total": 5
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 11,
-            "away": 17,
-            "total": 28
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 2,
-            "away": 0,
-            "total": 2
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 2,
-            "away": 1,
-            "total": 3
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 43.6,
-            "away": 56.4,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 0,
-      "score_away": 1,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401908135",
-      "event_id": "401908135",
-      "date": "2026-08-25",
-      "home": "Fleetwood Town",
-      "away": "Shrewsbury Town",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Fleetwood Town 4-0 Shrewsbury Town",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 8,
-          "shots_on_target": 3,
-          "corners": 3,
-          "fouls": 8,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 4,
-          "possession": 44.6
-        },
-        "away": {
-          "shots": 11,
-          "shots_on_target": 4,
-          "corners": 7,
-          "fouls": 12,
-          "yellow_cards": 3,
-          "red_cards": 0,
-          "offsides": 5,
-          "saves": 0,
-          "possession": 55.4
-        },
-        "totals": {
-          "shots": 19,
-          "shots_on_target": 7,
-          "corners": 10,
-          "fouls": 20,
-          "yellow_cards": 4,
-          "red_cards": 0,
-          "offsides": 7,
-          "saves": 4,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 8,
-            "away": 11,
-            "total": 19
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 3,
-            "away": 4,
-            "total": 7
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 3,
-            "away": 7,
-            "total": 10
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 8,
-            "away": 12,
-            "total": 20
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 1,
-            "away": 3,
-            "total": 4
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 2,
-            "away": 5,
-            "total": 7
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 4,
-            "away": 0,
-            "total": 4
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 44.6,
-            "away": 55.4,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 4,
-      "score_away": 0,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3891.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/302.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401907954",
-      "event_id": "401907954",
-      "date": "2026-08-25",
-      "home": "Ipswich Town",
-      "away": "Leicester City",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Ipswich Town 3-1 Leicester City",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 15,
-          "shots_on_target": 9,
-          "corners": 5,
-          "fouls": 11,
-          "yellow_cards": 3,
-          "red_cards": 0,
-          "offsides": 11,
-          "saves": 7,
-          "possession": 42.6
-        },
-        "away": {
-          "shots": 22,
-          "shots_on_target": 9,
-          "corners": 3,
-          "fouls": 13,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 6,
-          "possession": 57.4
-        },
-        "totals": {
-          "shots": 37,
-          "shots_on_target": 18,
-          "corners": 8,
-          "fouls": 24,
-          "yellow_cards": 5,
-          "red_cards": 0,
-          "offsides": 12,
-          "saves": 13,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 15,
-            "away": 22,
-            "total": 37
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 9,
-            "away": 9,
-            "total": 18
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 5,
-            "away": 3,
-            "total": 8
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 11,
-            "away": 13,
-            "total": 24
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 3,
-            "away": 2,
-            "total": 5
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 11,
-            "away": 1,
-            "total": 12
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 7,
-            "away": 6,
-            "total": 13
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 42.6,
-            "away": 57.4,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 3,
-      "score_away": 1,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401908416",
-      "event_id": "401908416",
-      "date": "2026-08-25",
-      "home": "Plymouth Argyle",
-      "away": "Coventry City",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Plymouth Argyle 2-4 Coventry City",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 11,
-          "shots_on_target": 5,
-          "corners": 3,
-          "fouls": 22,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 1,
-          "possession": 34.3
-        },
-        "away": {
-          "shots": 12,
-          "shots_on_target": 5,
-          "corners": 3,
-          "fouls": 13,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 3,
-          "saves": 3,
-          "possession": 65.7
-        },
-        "totals": {
-          "shots": 23,
-          "shots_on_target": 10,
-          "corners": 6,
-          "fouls": 35,
-          "yellow_cards": 3,
-          "red_cards": 0,
-          "offsides": 5,
-          "saves": 4,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 11,
-            "away": 12,
-            "total": 23
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 5,
-            "away": 5,
-            "total": 10
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 3,
-            "away": 3,
-            "total": 6
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 22,
-            "away": 13,
-            "total": 35
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 1,
-            "away": 2,
-            "total": 3
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 2,
-            "away": 3,
-            "total": 5
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 1,
-            "away": 3,
-            "total": 4
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 34.3,
-            "away": 65.7,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 2,
-      "score_away": 4,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401908121",
-      "event_id": "401908121",
-      "date": "2026-08-25",
-      "home": "Sheffield Wednesday",
-      "away": "Wolverhampton Wanderers",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Sheffield Wednesday 0-2 Wolverhampton Wanderers",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 11,
-          "shots_on_target": 3,
-          "corners": 2,
-          "fouls": 5,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 2,
-          "possession": 48.2
-        },
-        "away": {
-          "shots": 13,
-          "shots_on_target": 3,
-          "corners": 6,
-          "fouls": 10,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 3,
-          "possession": 51.8
-        },
-        "totals": {
-          "shots": 24,
-          "shots_on_target": 6,
-          "corners": 8,
-          "fouls": 15,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 4,
-          "saves": 5,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 11,
-            "away": 13,
-            "total": 24
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 3,
-            "away": 3,
-            "total": 6
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 2,
-            "away": 6,
-            "total": 8
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 5,
-            "away": 10,
-            "total": 15
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 2,
-            "away": 2,
-            "total": 4
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 2,
-            "away": 3,
-            "total": 5
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 48.2,
-            "away": 51.8,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 0,
-      "score_away": 2,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/399.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401907950",
-      "event_id": "401907950",
-      "date": "2026-08-25",
-      "home": "Southampton",
-      "away": "West Ham United",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Southampton 1-4 West Ham United",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 12,
-          "shots_on_target": 5,
-          "corners": 2,
-          "fouls": 7,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 0,
-          "saves": 4,
-          "possession": 57.7
-        },
-        "away": {
-          "shots": 18,
-          "shots_on_target": 8,
-          "corners": 5,
-          "fouls": 8,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "offsides": 0,
-          "saves": 3,
-          "possession": 42.3
-        },
-        "totals": {
-          "shots": 30,
-          "shots_on_target": 13,
-          "corners": 7,
-          "fouls": 15,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 0,
-          "saves": 7,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 12,
-            "away": 18,
-            "total": 30
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 5,
-            "away": 8,
-            "total": 13
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 2,
-            "away": 5,
-            "total": 7
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 7,
-            "away": 8,
-            "total": 15
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 2,
-            "away": 0,
-            "total": 2
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 4,
-            "away": 3,
-            "total": 7
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 57.7,
-            "away": 42.3,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 1,
-      "score_away": 4,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401907953",
-      "event_id": "401907953",
-      "date": "2026-08-25",
-      "home": "Stevenage",
-      "away": "Reading",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Stevenage 0-3 Reading",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 13,
-          "shots_on_target": 3,
-          "corners": 5,
-          "fouls": 6,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 2,
-          "possession": 57.1
-        },
-        "away": {
-          "shots": 10,
-          "shots_on_target": 5,
-          "corners": 5,
-          "fouls": 13,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 4,
-          "possession": 42.9
-        },
-        "totals": {
-          "shots": 23,
-          "shots_on_target": 8,
-          "corners": 10,
-          "fouls": 19,
-          "yellow_cards": 4,
-          "red_cards": 0,
-          "offsides": 3,
-          "saves": 6,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 13,
-            "away": 10,
-            "total": 23
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 3,
-            "away": 5,
-            "total": 8
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 5,
-            "away": 5,
-            "total": 10
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 6,
-            "away": 13,
-            "total": 19
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 2,
-            "away": 2,
-            "total": 4
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 2,
-            "away": 1,
-            "total": 3
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 2,
-            "away": 4,
-            "total": 6
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 57.1,
-            "away": 42.9,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 0,
-      "score_away": 3,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 20:59",
-      "facebook_posted_at": "2026-08-25 20:59"
-    },
-    {
-      "id": "stats-401908126",
-      "event_id": "401908126",
-      "date": "2026-08-25",
-      "home": "Stoke City",
-      "away": "Hull City",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Stoke City 1-1 Hull City",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 10,
-          "shots_on_target": 4,
-          "corners": 1,
-          "fouls": 11,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 5,
-          "possession": 44.4
-        },
-        "away": {
-          "shots": 18,
-          "shots_on_target": 6,
-          "corners": 4,
-          "fouls": 6,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 3,
-          "possession": 55.6
-        },
-        "totals": {
-          "shots": 28,
-          "shots_on_target": 10,
-          "corners": 5,
-          "fouls": 17,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 3,
-          "saves": 8,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 10,
-            "away": 18,
-            "total": 28
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 4,
-            "away": 6,
-            "total": 10
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 1,
-            "away": 4,
-            "total": 5
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 11,
-            "away": 6,
-            "total": 17
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 1,
-            "away": 2,
-            "total": 3
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 5,
-            "away": 3,
-            "total": 8
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 44.4,
-            "away": 55.6,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 1,
-      "score_away": 1,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 21:31",
-      "facebook_posted_at": "2026-08-25 21:31"
-    },
-    {
-      "id": "stats-401907949",
-      "event_id": "401907949",
-      "date": "2026-08-25",
-      "home": "Watford",
-      "away": "Peterborough United",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Watford 1-5 Peterborough United",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 17,
-          "shots_on_target": 5,
-          "corners": 2,
-          "fouls": 7,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 6,
-          "possession": 63.3
-        },
-        "away": {
-          "shots": 19,
-          "shots_on_target": 10,
-          "corners": 2,
-          "fouls": 9,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 0,
-          "saves": 3,
-          "possession": 36.7
-        },
-        "totals": {
-          "shots": 36,
-          "shots_on_target": 15,
-          "corners": 4,
-          "fouls": 16,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 9,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 17,
-            "away": 19,
-            "total": 36
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 5,
-            "away": 10,
-            "total": 15
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 2,
-            "away": 2,
-            "total": 4
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 7,
-            "away": 9,
-            "total": 16
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 0,
-            "away": 1,
-            "total": 1
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 2,
-            "away": 0,
-            "total": 2
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 6,
-            "away": 3,
-            "total": 9
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 63.3,
-            "away": 36.7,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 1,
-      "score_away": 5,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 21:31",
-      "facebook_posted_at": "2026-08-25 21:31"
-    },
-    {
-      "id": "stats-401907951",
-      "event_id": "401907951",
-      "date": "2026-08-25",
-      "home": "Birmingham City",
-      "away": "Brentford",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Birmingham City 1-6 Brentford",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 8,
-          "shots_on_target": 2,
-          "corners": 4,
-          "fouls": 9,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 0,
-          "saves": 2,
-          "possession": 31.5
-        },
-        "away": {
-          "shots": 18,
-          "shots_on_target": 8,
-          "corners": 7,
-          "fouls": 12,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 1,
-          "possession": 68.5
-        },
-        "totals": {
-          "shots": 26,
-          "shots_on_target": 10,
-          "corners": 11,
-          "fouls": 21,
-          "yellow_cards": 3,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 3,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 8,
-            "away": 18,
-            "total": 26
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 2,
-            "away": 8,
-            "total": 10
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 4,
-            "away": 7,
-            "total": 11
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 9,
-            "away": 12,
-            "total": 21
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 2,
-            "away": 1,
-            "total": 3
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 0,
-            "away": 1,
-            "total": 1
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 2,
-            "away": 1,
-            "total": 3
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 31.5,
-            "away": 68.5,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 1,
-      "score_away": 6,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-      "time": "19:00",
-      "telegram_posted_at": "2026-08-25 21:31",
-      "facebook_posted_at": "2026-08-25 21:31"
-    },
-    {
-      "id": "stats-401908138",
-      "event_id": "401908138",
-      "date": "2026-08-25",
-      "home": "Nottingham Forest",
-      "away": "Leeds United",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Nottingham Forest 0-2 Leeds United",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 8,
-          "shots_on_target": 3,
-          "corners": 3,
-          "fouls": 15,
-          "yellow_cards": 4,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 3,
-          "possession": 50.3
-        },
-        "away": {
-          "shots": 13,
-          "shots_on_target": 5,
-          "corners": 2,
-          "fouls": 12,
-          "yellow_cards": 3,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 2,
-          "possession": 49.7
-        },
-        "totals": {
-          "shots": 21,
-          "shots_on_target": 8,
-          "corners": 5,
-          "fouls": 27,
-          "yellow_cards": 7,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 5,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 8,
-            "away": 13,
-            "total": 21
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 3,
-            "away": 5,
-            "total": 8
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 3,
-            "away": 2,
-            "total": 5
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 15,
-            "away": 12,
-            "total": 27
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 4,
-            "away": 3,
-            "total": 7
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 3,
-            "away": 2,
-            "total": 5
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 50.3,
-            "away": 49.7,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 0,
-      "score_away": 2,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-      "time": "19:00",
-      "telegram_posted_at": "2026-08-25 21:31",
-      "facebook_posted_at": "2026-08-25 21:31"
-    },
-    {
-      "id": "stats-401908120",
-      "event_id": "401908120",
-      "date": "2026-08-25",
-      "home": "Walsall",
-      "away": "Leyton Orient",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Walsall 0-0 Leyton Orient",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 13,
-          "shots_on_target": 4,
-          "corners": 2,
-          "fouls": 18,
-          "yellow_cards": 2,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 5,
-          "possession": 39.6
-        },
-        "away": {
-          "shots": 20,
-          "shots_on_target": 5,
-          "corners": 8,
-          "fouls": 14,
-          "yellow_cards": 1,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 3,
-          "possession": 60.4
-        },
-        "totals": {
-          "shots": 33,
-          "shots_on_target": 9,
-          "corners": 10,
-          "fouls": 32,
-          "yellow_cards": 3,
-          "red_cards": 0,
-          "offsides": 2,
-          "saves": 8,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 13,
-            "away": 20,
-            "total": 33
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 4,
-            "away": 5,
-            "total": 9
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 2,
-            "away": 8,
-            "total": 10
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 18,
-            "away": 14,
-            "total": 32
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 2,
-            "away": 1,
-            "total": 3
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 1,
-            "away": 1,
-            "total": 2
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 5,
-            "away": 3,
-            "total": 8
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 39.6,
-            "away": 60.4,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 0,
-      "score_away": 0,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/401.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
-      "time": "18:45",
-      "telegram_posted_at": "2026-08-25 22:26",
-      "facebook_posted_at": "2026-08-25 22:26"
-    },
     {
       "id": "stats-401908123",
       "event_id": "401908123",
@@ -93540,6 +92006,240 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4691.png",
       "time": "18:45",
       "facebook_posted_at": "2026-10-24 21:51"
+    },
+    {
+      "id": "stats-401878360",
+      "event_id": "401878360",
+      "date": "2026-10-25",
+      "home": "Hibernian",
+      "away": "Celtic",
+      "source": "sco.1",
+      "competition": "Scottish Premiership",
+      "score_label": "Hibernian 1-2 Celtic",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 38.8
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 6,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 61.2
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 30,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 15,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 15,
+            "total": 30
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 38.8,
+            "away": 61.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/258.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "time": "12:00",
+      "facebook_posted_at": "2026-10-25 13:54"
+    },
+    {
+      "id": "stats-401875570",
+      "event_id": "401875570",
+      "date": "2026-10-25",
+      "home": "Fortuna Sittard",
+      "away": "Excelsior",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "score_label": "Fortuna Sittard 1-0 Excelsior",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 7,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 42.8
+        },
+        "away": {
+          "shots": 6,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 57.2
+        },
+        "totals": {
+          "shots": 13,
+          "shots_on_target": 7,
+          "corners": 11,
+          "fouls": 27,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 13,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 42.8,
+            "away": 57.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
+      "time": "11:15",
+      "facebook_posted_at": "2026-10-25 13:54"
     }
   ]
 }
