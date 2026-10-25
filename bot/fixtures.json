@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-25T00:07:13Z",
-  "last_daily_scan": "2026-10-24",
-  "current_phase": "Liga Profesional Argentina — Tigre vs Atlético Tucumán",
-  "matches_confirmed": 733,
+  "last_updated": "2026-10-25T01:55:26Z",
+  "last_daily_scan": "2026-10-25",
+  "current_phase": "Brasileirão — Santos vs Bahia",
+  "matches_confirmed": 769,
   "matches_today": 66,
-  "window_start": "2026-10-22",
-  "window_end": "2026-11-07",
+  "window_start": "2026-10-23",
+  "window_end": "2026-11-08",
   "sources": [
     "eng.1",
     "esp.1",
@@ -62,820 +62,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401915846",
-      "date": "2026-10-22",
-      "time": "14:30",
-      "home": "Kairat Almaty",
-      "away": "Panathinaikos",
-      "home_team_id": "2528",
-      "away_team_id": "443",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
-      "stage": "Ligue Conférence",
-      "venue": "Almaty / Almaty Ortalyk Stadium",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 5,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915548",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Ararat-Armenia",
-      "away": "AZ Alkmaar",
-      "home_team_id": "20024",
-      "away_team_id": "140",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20024.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
-      "stage": "Ligue Europa",
-      "venue": "Yerevan / Vazgen Sargsyan Republican Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915556",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Dinamo Zagreb",
-      "away": "NEC Nijmegen",
-      "home_team_id": "597",
-      "away_team_id": "147",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/597.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
-      "stage": "Ligue Europa",
-      "venue": "Zagreb / Maksimir Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 2,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915558",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Ferencvaros",
-      "away": "Torreense",
-      "home_team_id": "622",
-      "away_team_id": "21615",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/622.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21615.png",
-      "stage": "Ligue Europa",
-      "venue": "Budapest / Groupama Arena",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 4,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915547",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Juventus",
-      "away": "Stade Rennais",
-      "home_team_id": "111",
-      "away_team_id": "169",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
-      "stage": "Ligue Europa",
-      "venue": "Torino / Allianz Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915546",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Lech Poznan",
-      "away": "Sunderland",
-      "home_team_id": "2990",
-      "away_team_id": "366",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2990.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-      "stage": "Ligue Europa",
-      "venue": "Poznan / Municipal Stadium-Poznan",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915559",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "OFI Crete",
-      "away": "Bayer Leverkusen",
-      "home_team_id": "1010",
-      "away_team_id": "131",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-      "stage": "Ligue Europa",
-      "venue": "Crete / Pankritio Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915557",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "SK Sturm Graz",
-      "away": "Marseille",
-      "home_team_id": "3746",
-      "away_team_id": "176",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
-      "stage": "Ligue Europa",
-      "venue": "Graz / Merkur Arena",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915545",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Union St.-Gilloise",
-      "away": "Hapoel Be'er",
-      "home_team_id": "5807",
-      "away_team_id": "13083",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png",
-      "stage": "Ligue Europa",
-      "venue": "Düsseldorf / Merkur Spiel-Arena",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 4,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915844",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "FC Nordsjælland",
-      "away": "CSKA Sofia",
-      "home_team_id": "3101",
-      "away_team_id": "10834",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png",
-      "stage": "Ligue Conférence",
-      "venue": "Farum / Right to Dream Park",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915840",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Getafe",
-      "away": "FC Lugano",
-      "home_team_id": "2922",
-      "away_team_id": "7672",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
-      "stage": "Ligue Conférence",
-      "venue": "Getafe / Estadio Coliseum",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 5,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915845",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Iberia 1999",
-      "away": "Mjällby AIF",
-      "home_team_id": "20025",
-      "away_team_id": "20301",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
-      "stage": "Ligue Conférence",
-      "venue": "Tbilisi / Mikheil Meskhi Stadioni",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915839",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Inter D'Escaldes",
-      "away": "CSU Craiova",
-      "home_team_id": "20703",
-      "away_team_id": "8089",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
-      "stage": "Ligue Conférence",
-      "venue": "Encamp / Estadi de la FAF d'Encamp",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915842",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Jablonec",
-      "away": "Brighton & Hove Albion",
-      "home_team_id": "7922",
-      "away_team_id": "331",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-      "stage": "Ligue Conférence",
-      "venue": "Jablonec / Stadion Strelnice",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915841",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Kauno Zalgiris",
-      "away": "SK Brann",
-      "home_team_id": "20028",
-      "away_team_id": "620",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
-      "stage": "Ligue Conférence",
-      "venue": "Kaunas / S. Darius and S. Gireno Stadium",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915838",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Pafos",
-      "away": "Riga FC",
-      "home_team_id": "22281",
-      "away_team_id": "19246",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
-      "stage": "Ligue Conférence",
-      "venue": "Kolossi / Alphamega Stadium",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915843",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Red Star Belgrade",
-      "away": "F.C. København",
-      "home_team_id": "2290",
-      "away_team_id": "909",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
-      "stage": "Ligue Conférence",
-      "venue": "Belgrade / Rajko Mitic Stadium",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915745",
-      "date": "2026-10-22",
-      "time": "16:45",
-      "home": "Trabzonspor",
-      "away": "Heart of Midlothian",
-      "home_team_id": "997",
-      "away_team_id": "262",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-      "stage": "Ligue Conférence",
-      "venue": "Trabzon / Papara Park",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915552",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "AFC Bournemouth",
-      "away": "AC Milan",
-      "home_team_id": "349",
-      "away_team_id": "103",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-      "stage": "Ligue Europa",
-      "venue": "Bournemouth / Vitality Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915553",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Besiktas",
-      "away": "Crystal Palace",
-      "home_team_id": "1895",
-      "away_team_id": "384",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-      "stage": "Ligue Europa",
-      "venue": "Istanbul / Vodafone Park",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915555",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Celtic",
-      "away": "Celta Vigo",
-      "home_team_id": "256",
-      "away_team_id": "85",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-      "stage": "Ligue Europa",
-      "venue": "Glasgow / Celtic Park",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915542",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Jagiellonia Bialystok",
-      "away": "Anderlecht",
-      "home_team_id": "11505",
-      "away_team_id": "441",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11505.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
-      "stage": "Ligue Europa",
-      "venue": "Bialystok / Stadion Miejski Bialystok",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915540",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Lillestrom",
-      "away": "Real Sociedad",
-      "home_team_id": "987",
-      "away_team_id": "89",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/987.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-      "stage": "Ligue Europa",
-      "venue": "Lillestrøm / Arasen Stadion",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 6,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915541",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "NK Celje",
-      "away": "RB Salzburg",
-      "home_team_id": "3362",
-      "away_team_id": "2790",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3362.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2790.png",
-      "stage": "Ligue Europa",
-      "venue": "Celje / Stadion Z'dezele",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915554",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Olympiacos",
-      "away": "Sparta Prague",
-      "home_team_id": "435",
-      "away_team_id": "433",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/433.png",
-      "stage": "Ligue Europa",
-      "venue": "Piraeus / Georgios Karaiskakis Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915544",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Omonia Nicosia",
-      "away": "Benfica",
-      "home_team_id": "617",
-      "away_team_id": "1929",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/617.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-      "stage": "Ligue Europa",
-      "venue": "Nicosia / GSP Stadium",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915543",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "TSG Hoffenheim",
-      "away": "Lyon",
-      "home_team_id": "7911",
-      "away_team_id": "167",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
-      "stage": "Ligue Europa",
-      "venue": "Sinsheim / PreZero Arena",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915539",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Viktoria Plzen",
-      "away": "Levski Sofia",
-      "home_team_id": "11706",
-      "away_team_id": "490",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11706.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png",
-      "stage": "Ligue Europa",
-      "venue": "Plzen / Doosan Arena",
-      "tbd": false,
-      "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915744",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "AGF",
-      "away": "Egnatia",
-      "home_team_id": "7853",
-      "away_team_id": "21943",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
-      "stage": "Ligue Conférence",
-      "venue": "Randers / Cepheus Park Randers",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915837",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Ajax Amsterdam",
-      "away": "Atalanta",
-      "home_team_id": "139",
-      "away_team_id": "105",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-      "stage": "Ligue Conférence",
-      "venue": "Amsterdam / Johan Cruijff Arena",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915836",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "AS Monaco",
-      "away": "SC Freiburg",
-      "home_team_id": "174",
-      "away_team_id": "126",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
-      "stage": "Ligue Conférence",
-      "venue": "Monaco / Stade Louis II",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915743",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Borac Banja Luka",
-      "away": "KuPS Kuopio",
-      "home_team_id": "20710",
-      "away_team_id": "8169",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20710.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
-      "stage": "Ligue Conférence",
-      "venue": "Banja Luka / Gradski Stadion Banja Luka",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915832",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Braga",
-      "away": "KAA Gent",
-      "home_team_id": "2994",
-      "away_team_id": "3611",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
-      "stage": "Ligue Conférence",
-      "venue": "Braga / Estádio Municipal de Braga",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915835",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "FC Midtjylland",
-      "away": "Sint-Truidense",
-      "home_team_id": "572",
-      "away_team_id": "936",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/572.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
-      "stage": "Ligue Conférence",
-      "venue": "Herning / MCH Arena",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915834",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "FC Thun",
-      "away": "Hajduk Split",
-      "home_team_id": "3024",
-      "away_team_id": "489",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3024.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
-      "stage": "Ligue Conférence",
-      "venue": "Thun / Stockhorn Arena",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401915833",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "home": "Lincoln Red Imps",
-      "away": "FC Twente",
-      "home_team_id": "17856",
-      "away_team_id": "152",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
-      "stage": "Ligue Conférence",
-      "venue": "Gibraltar / Europa Point Stadium",
-      "tbd": false,
-      "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401912521",
-      "date": "2026-10-23",
-      "time": "00:30",
-      "home": "Flamengo",
-      "away": "Estudiantes de La Plata",
-      "home_team_id": "819",
-      "away_team_id": "8",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8.png",
-      "stage": "Copa Libertadores",
-      "venue": "Rio de Janeiro / Estadio do Maracana",
-      "tbd": false,
-      "source": "conmebol.libertadores",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Final Score - After Penalties"
-      }
-    },
     {
       "id": "401914219",
       "date": "2026-10-23",
@@ -2501,7 +1687,7 @@
       "status": {
         "state": "post",
         "completed": true,
-        "detail": "Full Time"
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -2958,12 +2144,12 @@
       "venue": "Berkane / Stade Municipal de Berkane",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3002,12 +2188,12 @@
       "venue": "Porto Alegre / Estadio Beira-Rio",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3025,11 +2211,11 @@
       "tbd": false,
       "source": "bra.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3046,12 +2232,12 @@
       "venue": "Salvador / Estadio Manoel Barradas",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3068,12 +2254,12 @@
       "venue": "Columbus, Ohio / ScottsMiracle-Gro Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3090,12 +2276,12 @@
       "venue": "Córdoba / Mario Alberto Kempes",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3112,12 +2298,12 @@
       "venue": "Barueri / Arena Barueri",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3134,12 +2320,12 @@
       "venue": "Rio de Janeiro / Estádio São Januário",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3156,12 +2342,12 @@
       "venue": "Harrison, New Jersey / Sports Illustrated Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3181,9 +2367,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3200,12 +2386,12 @@
       "venue": "Chapecó / Arena Condá",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3222,12 +2408,12 @@
       "venue": "León de los Aldamas / Estadio León",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3244,12 +2430,12 @@
       "venue": "Atlanta, Georgia / Mercedes-Benz Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3267,11 +2453,11 @@
       "tbd": false,
       "source": "usa.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3288,12 +2474,12 @@
       "venue": "Orlando, Florida / Inter&Co Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3310,12 +2496,12 @@
       "venue": "Chester, Pennsylvania / Subaru Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3333,11 +2519,11 @@
       "tbd": false,
       "source": "bra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3354,12 +2540,12 @@
       "venue": "Rosario / Gigante de Arroyito",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3379,9 +2565,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3401,9 +2587,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3423,9 +2609,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -3443,11 +2629,11 @@
       "tbd": false,
       "source": "mex.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Halftime"
       }
     },
     {
@@ -3467,9 +2653,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -3489,9 +2675,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -16178,6 +15364,1612 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png",
       "stage": "Liga MX",
       "venue": "Mexico City / Estadio Olímpico Universitario",
+      "tbd": false,
+      "source": "mex.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401888253",
+      "date": "2026-11-08",
+      "time": "10:30",
+      "home": "Caykur Rizespor",
+      "away": "Erzurum BB",
+      "home_team_id": "7656",
+      "away_team_id": "19267",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7656.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19267.png",
+      "stage": "Super Lig",
+      "venue": "Rize / Estadio Caykur Didi",
+      "tbd": false,
+      "source": "tur.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875551",
+      "date": "2026-11-08",
+      "time": "11:15",
+      "home": "Heerenveen",
+      "away": "Feyenoord Rotterdam",
+      "home_team_id": "146",
+      "away_team_id": "142",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "stage": "Eredivisie",
+      "venue": "Heerenveen / Abe Lenstra Stadion",
+      "tbd": false,
+      "source": "ned.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401874810",
+      "date": "2026-11-08",
+      "time": "11:30",
+      "home": "Napoli",
+      "away": "Lazio",
+      "home_team_id": "114",
+      "away_team_id": "112",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+      "stage": "Serie A",
+      "venue": "Napoli / Stadio Diego Armando Maradona",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401931079",
+      "date": "2026-11-08",
+      "time": "12:00",
+      "home": "Stafford Rangers",
+      "away": "Grimsby Town",
+      "home_team_id": "2589",
+      "away_team_id": "386",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2589.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png",
+      "stage": "FA Cup",
+      "venue": "Stafford / The Stan Robinson Stadium",
+      "tbd": false,
+      "source": "eng.fa",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878946",
+      "date": "2026-11-08",
+      "time": "12:30",
+      "home": "Club Brugge",
+      "away": "Anderlecht",
+      "home_team_id": "570",
+      "away_team_id": "441",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/441.png",
+      "stage": "Pro League Belgique",
+      "venue": "Brugge / Jan Breydel Stadium",
+      "tbd": false,
+      "source": "bel.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401882814",
+      "date": "2026-11-08",
+      "time": "13:00",
+      "home": "Elche",
+      "away": "Real Betis",
+      "home_team_id": "3751",
+      "away_team_id": "244",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "stage": "La Liga",
+      "venue": "Elche / Estadio Martínez Valero",
+      "tbd": false,
+      "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401888372",
+      "date": "2026-11-08",
+      "time": "13:00",
+      "home": "Çorum FK",
+      "away": "Fenerbahce",
+      "home_team_id": "132334",
+      "away_team_id": "436",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      "stage": "Super Lig",
+      "venue": "Çorum / Çorum Sehir Stadyumu",
+      "tbd": false,
+      "source": "tur.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875550",
+      "date": "2026-11-08",
+      "time": "13:30",
+      "home": "FC Twente",
+      "away": "Ajax Amsterdam",
+      "home_team_id": "152",
+      "away_team_id": "139",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+      "stage": "Eredivisie",
+      "venue": "Enschede / De Grolsch Veste",
+      "tbd": false,
+      "source": "ned.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401881753",
+      "date": "2026-11-08",
+      "time": "13:30",
+      "home": "TSV Hartberg",
+      "away": "SC Rheindorf Altach",
+      "home_team_id": "6907",
+      "away_team_id": "4405",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6907.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4405.png",
+      "stage": "Bundesliga Autriche",
+      "venue": "Hartberg / Profertil Arena",
+      "tbd": false,
+      "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401881751",
+      "date": "2026-11-08",
+      "time": "13:30",
+      "home": "WSG Swarovski Tirol",
+      "away": "Austria Vienna",
+      "home_team_id": "18794",
+      "away_team_id": "1382",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18794.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1382.png",
+      "stage": "Bundesliga Autriche",
+      "venue": "Innsbruck / Tivoli Stadion Tirol",
+      "tbd": false,
+      "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879244",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Brighton & Hove Albion",
+      "away": "Brentford",
+      "home_team_id": "331",
+      "away_team_id": "337",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "stage": "Premier League",
+      "venue": "Falmer / American Express Stadium",
+      "tbd": false,
+      "source": "eng.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879243",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Crystal Palace",
+      "away": "Liverpool",
+      "home_team_id": "384",
+      "away_team_id": "364",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "stage": "Premier League",
+      "venue": "London / Selhurst Park",
+      "tbd": false,
+      "source": "eng.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878759",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Ipswich Town",
+      "away": "AFC Bournemouth",
+      "home_team_id": "373",
+      "away_team_id": "349",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "stage": "Premier League",
+      "venue": "Ipswich / Portman Road",
+      "tbd": false,
+      "source": "eng.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879239",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Sunderland",
+      "away": "Chelsea",
+      "home_team_id": "366",
+      "away_team_id": "363",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "stage": "Premier League",
+      "venue": "Sunderland / Stadium of Light",
+      "tbd": false,
+      "source": "eng.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875018",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Genoa",
+      "away": "AC Milan",
+      "home_team_id": "3263",
+      "away_team_id": "103",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+      "stage": "Serie A",
+      "venue": "Genova / Stadio Luigi Ferraris",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401874800",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Monza",
+      "away": "Atalanta",
+      "home_team_id": "4007",
+      "away_team_id": "105",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+      "stage": "Serie A",
+      "venue": "Monza / U-Power Stadium",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876406",
+      "date": "2026-11-08",
+      "time": "14:00",
+      "home": "Stade Rennais",
+      "away": "Lille",
+      "home_team_id": "169",
+      "away_team_id": "166",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
+      "stage": "Ligue 1",
+      "venue": "Rennes / Roazhon Park",
+      "tbd": false,
+      "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401931080",
+      "date": "2026-11-08",
+      "time": "14:15",
+      "home": "Cray Wanderers",
+      "away": "Stockport County",
+      "home_team_id": "20770",
+      "away_team_id": "400",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20770.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png",
+      "stage": "FA Cup",
+      "venue": "Chislehurst / Flamingo Park",
+      "tbd": false,
+      "source": "eng.fa",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401884738",
+      "date": "2026-11-08",
+      "time": "14:30",
+      "home": "FC Cologne",
+      "away": "Bayer Leverkusen",
+      "home_team_id": "122",
+      "away_team_id": "131",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+      "stage": "Bundesliga",
+      "venue": "Cologne / RheinEnergieStadion",
+      "tbd": false,
+      "source": "ger.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878945",
+      "date": "2026-11-08",
+      "time": "15:00",
+      "home": "KAA Gent",
+      "away": "KV Kortrijk",
+      "home_team_id": "3611",
+      "away_team_id": "5786",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
+      "stage": "Pro League Belgique",
+      "venue": "Ghent / Ghelamco Arena",
+      "tbd": false,
+      "source": "bel.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878339",
+      "date": "2026-11-08",
+      "time": "15:00",
+      "home": "Heart of Midlothian",
+      "away": "Falkirk",
+      "home_team_id": "262",
+      "away_team_id": "254",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+      "stage": "Scottish Premiership",
+      "venue": "Edinburgh / Tynecastle Park",
+      "tbd": false,
+      "source": "sco.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401896733",
+      "date": "2026-11-08",
+      "time": "15:00",
+      "home": "AEK Athens",
+      "away": "Levadiakos",
+      "home_team_id": "887",
+      "away_team_id": "5276",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5276.png",
+      "stage": "Super League Grèce",
+      "venue": "Athens / OPAP Arena",
+      "tbd": false,
+      "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401896812",
+      "date": "2026-11-08",
+      "time": "15:00",
+      "home": "Asteras Tripoli",
+      "away": "Kalamata",
+      "home_team_id": "8354",
+      "away_team_id": "132429",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8354.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
+      "stage": "Super League Grèce",
+      "venue": "Tripoli / Theodoros Kolokotronis Stadium",
+      "tbd": false,
+      "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401931093",
+      "date": "2026-11-08",
+      "time": "15:00",
+      "home": "Wimborne Town",
+      "away": "Crawley Town",
+      "home_team_id": "133370",
+      "away_team_id": "2594",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133370.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2594.png",
+      "stage": "FA Cup",
+      "venue": "Somerset / The Wyatt Homes Stadium",
+      "tbd": false,
+      "source": "eng.fa",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401882810",
+      "date": "2026-11-08",
+      "time": "15:15",
+      "home": "Real Sociedad",
+      "away": "Rayo Vallecano",
+      "home_team_id": "89",
+      "away_team_id": "101",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+      "stage": "La Liga",
+      "venue": "San Sebastian / Reale Arena",
+      "tbd": false,
+      "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885400",
+      "date": "2026-11-08",
+      "time": "15:30",
+      "home": "Estoril",
+      "away": "Maritimo",
+      "home_team_id": "12216",
+      "away_team_id": "552",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12216.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
+      "stage": "Primeira Liga",
+      "venue": "Estoril / Estádio António Coimbra da Mota",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885396",
+      "date": "2026-11-08",
+      "time": "15:30",
+      "home": "Santa Clara",
+      "away": "Gil Vicente",
+      "home_team_id": "12215",
+      "away_team_id": "3699",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+      "stage": "Primeira Liga",
+      "venue": "Ponta Delgada / Estádio de São Miguel",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401888254",
+      "date": "2026-11-08",
+      "time": "15:30",
+      "home": "Alanyaspor",
+      "away": "Trabzonspor",
+      "home_team_id": "9078",
+      "away_team_id": "997",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9078.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
+      "stage": "Super Lig",
+      "venue": "Antalya / Kirbiyik Holding Stadyumu",
+      "tbd": false,
+      "source": "tur.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401896811",
+      "date": "2026-11-08",
+      "time": "15:30",
+      "home": "Iraklis",
+      "away": "Panathinaikos",
+      "home_team_id": "2575",
+      "away_team_id": "443",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+      "stage": "Super League Grèce",
+      "venue": "Thessaloniki / Kaftanzoglio Ethniko Stadio",
+      "tbd": false,
+      "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875548",
+      "date": "2026-11-08",
+      "time": "15:45",
+      "home": "AZ Alkmaar",
+      "away": "FC Groningen",
+      "home_team_id": "140",
+      "away_team_id": "145",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
+      "stage": "Eredivisie",
+      "venue": "Alkmaar / AFAS Stadion",
+      "tbd": false,
+      "source": "ned.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875553",
+      "date": "2026-11-08",
+      "time": "15:45",
+      "home": "SC Cambuur",
+      "away": "PSV Eindhoven",
+      "home_team_id": "3736",
+      "away_team_id": "148",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "stage": "Eredivisie",
+      "venue": "Leeuwarden / Kooi Stadium",
+      "tbd": false,
+      "source": "ned.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878343",
+      "date": "2026-11-08",
+      "time": "16:00",
+      "home": "Celtic",
+      "away": "Kilmarnock",
+      "home_team_id": "256",
+      "away_team_id": "260",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+      "stage": "Scottish Premiership",
+      "venue": "Glasgow / Celtic Park",
+      "tbd": false,
+      "source": "sco.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401881755",
+      "date": "2026-11-08",
+      "time": "16:00",
+      "home": "SK Sturm Graz",
+      "away": "RB Salzburg",
+      "home_team_id": "3746",
+      "away_team_id": "2790",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3746.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2790.png",
+      "stage": "Bundesliga Autriche",
+      "venue": "Graz / Merkur Arena",
+      "tbd": false,
+      "source": "aut.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876412",
+      "date": "2026-11-08",
+      "time": "16:15",
+      "home": "Angers",
+      "away": "Nice",
+      "home_team_id": "7868",
+      "away_team_id": "2502",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7868.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+      "stage": "Ligue 1",
+      "venue": "Angers / Stade Raymond Kopa",
+      "tbd": false,
+      "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876410",
+      "date": "2026-11-08",
+      "time": "16:15",
+      "home": "Brest",
+      "away": "Lyon",
+      "home_team_id": "6997",
+      "away_team_id": "167",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6997.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "stage": "Ligue 1",
+      "venue": "Brest / Stade Francis-Le Blé",
+      "tbd": false,
+      "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876409",
+      "date": "2026-11-08",
+      "time": "16:15",
+      "home": "Le Havre AC",
+      "away": "Lorient",
+      "home_team_id": "3236",
+      "away_team_id": "273",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3236.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/273.png",
+      "stage": "Ligue 1",
+      "venue": "Le Havre / Stade Océane",
+      "tbd": false,
+      "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876408",
+      "date": "2026-11-08",
+      "time": "16:15",
+      "home": "Le Mans",
+      "away": "AS Monaco",
+      "home_team_id": "2697",
+      "away_team_id": "174",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2697.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
+      "stage": "Ligue 1",
+      "venue": "Le Mans / Stade Marie-Marvingt",
+      "tbd": false,
+      "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879240",
+      "date": "2026-11-08",
+      "time": "16:30",
+      "home": "Manchester United",
+      "away": "Aston Villa",
+      "home_team_id": "360",
+      "away_team_id": "362",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "stage": "Premier League",
+      "venue": "Manchester / Old Trafford",
+      "tbd": false,
+      "source": "eng.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401884741",
+      "date": "2026-11-08",
+      "time": "16:30",
+      "home": "SC Freiburg",
+      "away": "1. FC Union Berlin",
+      "home_team_id": "126",
+      "away_team_id": "598",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+      "stage": "Bundesliga",
+      "venue": "Freiburg im Breisgau / Europa-Park Stadion",
+      "tbd": false,
+      "source": "ger.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401896729",
+      "date": "2026-11-08",
+      "time": "16:30",
+      "home": "OFI Crete",
+      "away": "Atromitos",
+      "home_team_id": "1010",
+      "away_team_id": "6790",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
+      "stage": "Super League Grèce",
+      "venue": "Crete / Pankritio Stadium",
+      "tbd": false,
+      "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401874808",
+      "date": "2026-11-08",
+      "time": "17:00",
+      "home": "Internazionale",
+      "away": "Como",
+      "home_team_id": "110",
+      "away_team_id": "2572",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+      "stage": "Serie A",
+      "venue": "Milano / San Siro",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401931108",
+      "date": "2026-11-08",
+      "time": "17:15",
+      "home": "Oldham Athletic",
+      "away": "Sheffield Wednesday",
+      "home_team_id": "332",
+      "away_team_id": "399",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/332.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/399.png",
+      "stage": "FA Cup",
+      "venue": "Oldham / Boundary Park",
+      "tbd": false,
+      "source": "eng.fa",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401882815",
+      "date": "2026-11-08",
+      "time": "17:30",
+      "home": "Celta Vigo",
+      "away": "Levante",
+      "home_team_id": "85",
+      "away_team_id": "1538",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+      "stage": "La Liga",
+      "venue": "Vigo / Balaidos",
+      "tbd": false,
+      "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401882807",
+      "date": "2026-11-08",
+      "time": "17:30",
+      "home": "Villarreal",
+      "away": "Getafe",
+      "home_team_id": "102",
+      "away_team_id": "2922",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+      "stage": "La Liga",
+      "venue": "Villarreal / Estadio de la Cerámica",
+      "tbd": false,
+      "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878943",
+      "date": "2026-11-08",
+      "time": "17:30",
+      "home": "Union St.-Gilloise",
+      "away": "Racing Genk",
+      "home_team_id": "5807",
+      "away_team_id": "938",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
+      "stage": "Pro League Belgique",
+      "venue": "Saint-Gilles, Brussels / Stade Joseph Marien",
+      "tbd": false,
+      "source": "bel.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885394",
+      "date": "2026-11-08",
+      "time": "18:00",
+      "home": "Vitória de Guimaraes",
+      "away": "FC Porto",
+      "home_team_id": "5309",
+      "away_team_id": "437",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "stage": "Primeira Liga",
+      "venue": "Guimarães / Estádio D. Afonso Henriques",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401888251",
+      "date": "2026-11-08",
+      "time": "18:00",
+      "home": "Besiktas",
+      "away": "Genclerbirligi",
+      "home_team_id": "1895",
+      "away_team_id": "996",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/996.png",
+      "stage": "Super Lig",
+      "venue": "Istanbul / Vodafone Park",
+      "tbd": false,
+      "source": "tur.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401878944",
+      "date": "2026-11-08",
+      "time": "18:15",
+      "home": "Sint-Truidense",
+      "away": "Zulte-Waregem",
+      "home_team_id": "936",
+      "away_team_id": "4691",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4691.png",
+      "stage": "Pro League Belgique",
+      "venue": "Sint-Truiden / Daio Wasabi Stayen Stadium",
+      "tbd": false,
+      "source": "bel.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401884742",
+      "date": "2026-11-08",
+      "time": "18:30",
+      "home": "TSG Hoffenheim",
+      "away": "Schalke 04",
+      "home_team_id": "7911",
+      "away_team_id": "133",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+      "stage": "Bundesliga",
+      "venue": "Sinsheim / PreZero Arena",
+      "tbd": false,
+      "source": "ger.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875549",
+      "date": "2026-11-08",
+      "time": "19:00",
+      "home": "FC Utrecht",
+      "away": "NEC Nijmegen",
+      "home_team_id": "153",
+      "away_team_id": "147",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "stage": "Eredivisie",
+      "venue": "Utrecht / Stadion Galgenwaard",
+      "tbd": false,
+      "source": "ned.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401896730",
+      "date": "2026-11-08",
+      "time": "19:00",
+      "home": "Olympiacos",
+      "away": "PAOK",
+      "home_team_id": "435",
+      "away_team_id": "605",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+      "stage": "Super League Grèce",
+      "venue": "Piraeus / Georgios Karaiskakis Stadium",
+      "tbd": false,
+      "source": "gre.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401875003",
+      "date": "2026-11-08",
+      "time": "19:45",
+      "home": "Fiorentina",
+      "away": "Juventus",
+      "home_team_id": "109",
+      "away_team_id": "111",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+      "stage": "Serie A",
+      "venue": "Firenze / Stadio Artemio Franchi",
+      "tbd": false,
+      "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876404",
+      "date": "2026-11-08",
+      "time": "19:45",
+      "home": "Lens",
+      "away": "Marseille",
+      "home_team_id": "175",
+      "away_team_id": "176",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      "stage": "Ligue 1",
+      "venue": "Lens / Stade Bollaert-Delelis",
+      "tbd": false,
+      "source": "fra.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401882816",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Atlético Madrid",
+      "away": "Barcelona",
+      "home_team_id": "1068",
+      "away_team_id": "83",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "stage": "La Liga",
+      "venue": "Madrid / Riyadh Air Metropolitano",
+      "tbd": false,
+      "source": "esp.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841659",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Aldosivi",
+      "away": "River Plate",
+      "home_team_id": "9739",
+      "away_team_id": "16",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9739.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / José María Minella",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841672",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Argentinos Juniors",
+      "away": "Huracán",
+      "home_team_id": "3",
+      "away_team_id": "10",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / Diego Armando Maradona",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841671",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Banfield",
+      "away": "Atlético Tucumán",
+      "home_team_id": "235",
+      "away_team_id": "9785",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/235.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9785.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / Florencio Solá",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841670",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Barracas Central",
+      "away": "Racing Club",
+      "home_team_id": "10060",
+      "away_team_id": "15",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10060.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / Estadio Claudio Chiqui Tapia",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841669",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Boca Juniors",
+      "away": "Defensa y Justicia",
+      "home_team_id": "5",
+      "away_team_id": "8950",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8950.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / Alberto José Armando (La Bombonera)",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841668",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Central Córdoba (Santiago del Estero)",
+      "away": "Lanús",
+      "home_team_id": "11989",
+      "away_team_id": "12",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11989.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Santiago del Estero / Alfredo Terrera",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841666",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Gimnasia (Mendoza)",
+      "away": "Independiente Rivadavia",
+      "home_team_id": "11972",
+      "away_team_id": "9744",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11972.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9744.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Mendoza / Estadio Víctor Antonio Legrotaglie",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841667",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Gimnasia La Plata",
+      "away": "Belgrano (Córdoba)",
+      "home_team_id": "9",
+      "away_team_id": "4",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "La Plata / Juan Carmelo Zerillo (El Bosque)",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841665",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Independiente",
+      "away": "Deportivo Riestra",
+      "home_team_id": "11",
+      "away_team_id": "17702",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17702.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Avellaneda / Estadio Libertadores de América",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841664",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Instituto (Córdoba)",
+      "away": "Newell's Old Boys",
+      "home_team_id": "2975",
+      "away_team_id": "14",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2975.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/14.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Córdoba / Monumental Presidente Perón",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841663",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Rosario Central",
+      "away": "Estudiantes de Río Cuarto",
+      "home_team_id": "17",
+      "away_team_id": "19685",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19685.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Rosario / Gigante de Arroyito",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841662",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "San Lorenzo",
+      "away": "Platense",
+      "home_team_id": "18",
+      "away_team_id": "7764",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7764.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / Estadio Pedro Bidegain",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841661",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Talleres (Córdoba)",
+      "away": "Estudiantes de La Plata",
+      "home_team_id": "19",
+      "away_team_id": "8",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Córdoba / Mario Alberto Kempes",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841673",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Tigre",
+      "away": "Sarmiento (Junín)",
+      "home_team_id": "7767",
+      "away_team_id": "10158",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7767.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10158.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Buenos Aires / Monumental de Victoria (José Dellagiovanna)",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401841660",
+      "date": "2026-11-08",
+      "time": "20:00",
+      "home": "Unión (Santa Fe)",
+      "away": "Vélez Sarsfield",
+      "home_team_id": "20",
+      "away_team_id": "21",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "Rosario, Santa Fe / 15 de Abril",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885401",
+      "date": "2026-11-08",
+      "time": "20:30",
+      "home": "Estrela",
+      "away": "Benfica",
+      "home_team_id": "21610",
+      "away_team_id": "1929",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
+      "stage": "Primeira Liga",
+      "venue": "Amadora / Estádio José Gomes",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401885397",
+      "date": "2026-11-08",
+      "time": "20:30",
+      "home": "Rio Ave",
+      "away": "Braga",
+      "home_team_id": "3822",
+      "away_team_id": "2994",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3822.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
+      "stage": "Primeira Liga",
+      "venue": "Vila do Conde / Estádio do Rio Ave",
+      "tbd": false,
+      "source": "por.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876903",
+      "date": "2026-11-09",
+      "time": "00:00",
+      "home": "Querétaro",
+      "away": "Puebla",
+      "home_team_id": "222",
+      "away_team_id": "231",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/222.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/231.png",
+      "stage": "Liga MX",
+      "venue": "Santiago de Querétaro / Estadio Corregidora",
+      "tbd": false,
+      "source": "mex.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401876902",
+      "date": "2026-11-09",
+      "time": "02:00",
+      "home": "León",
+      "away": "Guadalajara",
+      "home_team_id": "228",
+      "away_team_id": "219",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/228.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
+      "stage": "Liga MX",
+      "venue": "León de los Aldamas / Estadio León",
       "tbd": false,
       "source": "mex.1",
       "score_home": 0,
