@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-25T09:27:41Z",
+  "last_updated": "2026-10-25T09:35:03Z",
   "last_daily_scan": "2026-10-25",
   "current_phase": "Brasileirão — Santos vs Bahia",
   "matches_confirmed": 769,
@@ -2518,12 +2518,12 @@
       "venue": "Santos / Estádio Vila Belmiro (Urbano Caldeira)",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2540,12 +2540,12 @@
       "venue": "Rosario / Gigante de Arroyito",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2562,12 +2562,12 @@
       "venue": "Toyota Stadium / Toyota Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2587,9 +2587,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2606,12 +2606,12 @@
       "venue": "Kansas City, Kansas / Sporting Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2631,9 +2631,9 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2650,12 +2650,12 @@
       "venue": "Commerce City, Colorado / Dick's Sporting Goods Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2672,12 +2672,12 @@
       "venue": "Sandy, Utah / America First Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2694,12 +2694,12 @@
       "venue": "Portland, Oregon / Providence Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2716,12 +2716,12 @@
       "venue": "San Diego, California / Snapdragon Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2738,12 +2738,12 @@
       "venue": "Mexico City / Estadio Olímpico Universitario",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -7509,7 +7509,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3454.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
       "stage": "Brasileirão",
-      "venue": "Lieu à confirmer",
+      "venue": "Rio de Janeiro / Joao Havelange Stadium",
       "tbd": false,
       "source": "bra.1",
       "score_home": 0,
@@ -13087,6 +13087,28 @@
       }
     },
     {
+      "id": "401931079",
+      "date": "2026-11-07",
+      "time": "12:00",
+      "home": "Stafford Rangers",
+      "away": "Grimsby Town",
+      "home_team_id": "2589",
+      "away_team_id": "386",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2589.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png",
+      "stage": "FA Cup",
+      "venue": "Stafford / The Stan Robinson Stadium",
+      "tbd": false,
+      "source": "eng.fa",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401878758",
       "date": "2026-11-07",
       "time": "12:30",
@@ -15432,28 +15454,6 @@
       "venue": "Napoli / Stadio Diego Armando Maradona",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
-      "id": "401931079",
-      "date": "2026-11-08",
-      "time": "12:00",
-      "home": "Stafford Rangers",
-      "away": "Grimsby Town",
-      "home_team_id": "2589",
-      "away_team_id": "386",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2589.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png",
-      "stage": "FA Cup",
-      "venue": "Stafford / The Stan Robinson Stadium",
-      "tbd": false,
-      "source": "eng.fa",
       "score_home": 0,
       "score_away": 0,
       "status": {
