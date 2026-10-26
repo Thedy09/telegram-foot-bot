@@ -501,10 +501,14 @@ def mark_digest_posted(tip_id: str, channel: str) -> None:
         _save_tips(tips)
 
 
-def _cta_block(campaign: str) -> list[str]:
-    """Lignes CTA partenaires + code promo (communes aux posts)."""
+def _cta_block(campaign: str, source: str = "telegram") -> list[str]:
+    """Lignes CTA partenaires + code promo (communes aux posts).
+
+    ``source`` alimente le tracking (telegram/facebook) ; les liens d'inscription
+    passent par ``links.format_tokens`` (jamais un bwredir nu sans s1-s4).
+    """
     tokens = (
-        affiliate_links.format_tokens(source="telegram", campaign=campaign)
+        affiliate_links.format_tokens(source=source, campaign=campaign)
         if affiliate_links is not None
         else {
             "cta_line_1": f"1xBet : {_cfg().get('registration_link', '')}",
@@ -607,7 +611,7 @@ def build_championship_matches_post(group: dict) -> str:
         kick = match.get("time") or "À confirmer"
         lines.append(f"{kick} GMT · {match['home']} vs {match['away']}")
     lines += ["", "Pronos du jour sur le canal à 09:00.", ""]
-    lines += _cta_block("programme")
+    lines += _cta_block("programme", source="telegram")
     return "\n".join(lines)
 
 

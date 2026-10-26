@@ -441,6 +441,9 @@ class DailyMatchesPostTests(unittest.TestCase):
         self.assertIn("La Liga", text)
         self.assertIn("19:00 GMT · Rayo Vallecano vs Alavés", text)
         self.assertIn("18:00 GMT · Arsenal vs Chelsea", text)
+        self.assertEqual(len(groups), 2)
+        self.assertEqual(groups[0]["key"], "eng.1")
+        self.assertEqual(groups[1]["key"], "esp.1")
         self.assertNotIn("heure de Lomé", text)
         self.assertNotIn("Un marché par match", text)
         self.assertNotIn("PSG", text)  # match de demain
@@ -454,6 +457,43 @@ class DailyMatchesPostTests(unittest.TestCase):
             patch.object(pred, "_load_fixtures", return_value=[]),
         ):
             self.assertEqual(pred.build_daily_matches_post(), "")
+            self.assertEqual(pred.slate_by_championship(), [])
+
+    def test_skips_competitions_with_no_match_today(self) -> None:
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
+        ):
+            groups = pred.slate_by_championship()
+        sources = [g["source"] for g in groups]
+        self.assertIn("eng.1", sources)
+        self.assertIn("esp.1", sources)
+        self.assertNotIn("fra.1", sources)  # demain
+        self.assertNotIn("ned.1", sources)  # réserve
+        self.assertEqual(pred.build_championship_matches_post({"matches": []}), "")
+
+    def test_one_post_per_competition_stays_in_that_league(self) -> None:
+        with (
+            patch.object(pred, "_now", return_value=_NOW),
+            patch.object(pred, "_load_fixtures", return_value=_FIXTURES),
+        ):
+            groups = pred.slate_by_championship()
+            pl = pred.build_championship_matches_post(groups[0])
+            liga = pred.build_championship_matches_post(groups[1])
+        self.assertIn("Premier League", pl)
+        self.assertIn("Arsenal vs Chelsea", pl)
+        self.assertNotIn("Rayo Vallecano", pl)
+        self.assertNotIn("La Liga", pl)
+        self.assertIn("La Liga", liga)
+        self.assertIn("Rayo Vallecano vs Alavés", liga)
+        self.assertNotIn("Arsenal", liga)
+        self.assertIn("Pronos du jour sur le canal à 09:00.", pl)
+        # Inscription : pas de lien BetWinner nu (sans s1-s4).
+        if "bwredir.com/1HZQ" in pl:
+            self.assertIn("s1=", pl)
+            self.assertIn("s2=", pl)
+        self.assertNotIn("bwredir.com/1HZQ\n", pl)
+        self.assertNotIn("bwredir.com/1HZQ ", pl)
 
 
 class SlateAfficheTests(unittest.TestCase):
