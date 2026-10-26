@@ -1,124 +1,6 @@
 {
-  "updated_at": "2026-10-25T22:28:27Z",
+  "updated_at": "2026-10-26T21:55:47Z",
   "posts": [
-    {
-      "id": "stats-401908123",
-      "event_id": "401908123",
-      "date": "2026-08-26",
-      "home": "Preston North End",
-      "away": "Everton",
-      "source": "eng.league_cup",
-      "competition": "EFL Cup",
-      "score_label": "Preston North End 0-4 Everton",
-      "has_boxscore": true,
-      "match_stats": {
-        "home": {
-          "shots": 5,
-          "shots_on_target": 1,
-          "corners": 3,
-          "fouls": 3,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "offsides": 1,
-          "saves": 6,
-          "possession": 32.4
-        },
-        "away": {
-          "shots": 29,
-          "shots_on_target": 10,
-          "corners": 5,
-          "fouls": 6,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "offsides": 4,
-          "saves": 1,
-          "possession": 67.6
-        },
-        "totals": {
-          "shots": 34,
-          "shots_on_target": 11,
-          "corners": 8,
-          "fouls": 9,
-          "yellow_cards": 0,
-          "red_cards": 0,
-          "offsides": 5,
-          "saves": 7,
-          "possession": null
-        },
-        "rows": [
-          {
-            "key": "shots",
-            "label": "Tirs",
-            "home": 5,
-            "away": 29,
-            "total": 34
-          },
-          {
-            "key": "shots_on_target",
-            "label": "Tirs cadrés",
-            "home": 1,
-            "away": 10,
-            "total": 11
-          },
-          {
-            "key": "corners",
-            "label": "Corners",
-            "home": 3,
-            "away": 5,
-            "total": 8
-          },
-          {
-            "key": "fouls",
-            "label": "Fautes",
-            "home": 3,
-            "away": 6,
-            "total": 9
-          },
-          {
-            "key": "yellow_cards",
-            "label": "Cartons jaunes",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "red_cards",
-            "label": "Cartons rouges",
-            "home": 0,
-            "away": 0,
-            "total": 0
-          },
-          {
-            "key": "offsides",
-            "label": "Hors-jeu",
-            "home": 1,
-            "away": 4,
-            "total": 5
-          },
-          {
-            "key": "saves",
-            "label": "Arrêts",
-            "home": 6,
-            "away": 1,
-            "total": 7
-          },
-          {
-            "key": "possession",
-            "label": "Possession %",
-            "home": 32.4,
-            "away": 67.6,
-            "total": null
-          }
-        ]
-      },
-      "score_home": 0,
-      "score_away": 4,
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "time": "19:00",
-      "telegram_posted_at": "2026-08-26 22:27",
-      "facebook_posted_at": "2026-08-26 22:27"
-    },
     {
       "id": "stats-401876476",
       "event_id": "401876476",
@@ -96569,6 +96451,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3610.png",
       "time": "18:15",
       "facebook_posted_at": "2026-10-25 22:28"
+    },
+    {
+      "id": "stats-401888265",
+      "event_id": "401888265",
+      "date": "2026-10-26",
+      "home": "Galatasaray",
+      "away": "Fenerbahce",
+      "source": "tur.1",
+      "competition": "Super Lig",
+      "score_label": "Galatasaray 2-1 Fenerbahce",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 23,
+          "shots_on_target": 8,
+          "corners": 10,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 1,
+          "possession": 61.7
+        },
+        "away": {
+          "shots": 4,
+          "shots_on_target": 3,
+          "corners": 4,
+          "fouls": 18,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": 38.3
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 11,
+          "corners": 14,
+          "fouls": 28,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 23,
+            "away": 4,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 3,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 4,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 18,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 61.7,
+            "away": 38.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
+      "time": "18:30",
+      "facebook_posted_at": "2026-10-26 21:55"
     }
   ]
 }
