@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-26T05:22:29Z",
+  "last_updated": "2026-10-26T10:45:42Z",
   "last_daily_scan": "2026-10-26",
   "current_phase": "Liga Profesional Argentina — Barracas Central vs Estudiantes de Río Cuarto",
   "matches_confirmed": 750,
@@ -3530,12 +3530,12 @@
       "venue": "Buenos Aires / Estadio Claudio Chiqui Tapia",
       "tbd": false,
       "source": "arg.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3553,11 +3553,11 @@
       "tbd": false,
       "source": "arg.1",
       "score_home": 0,
-      "score_away": 4,
+      "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3577,9 +3577,9 @@
       "score_home": 1,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3596,12 +3596,12 @@
       "venue": "Los Angeles, California / BMO Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3618,12 +3618,12 @@
       "venue": "Mexico City / Estadio Banorte",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -3640,12 +3640,12 @@
       "venue": "Tijuana / Estadio Caliente",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
