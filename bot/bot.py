@@ -16,6 +16,7 @@ import logging
 import argparse
 from datetime import datetime
 from pathlib import Path
+from typing import Callable
 from zoneinfo import ZoneInfo
 
 import requests
@@ -480,6 +481,65 @@ def send_facebook_community() -> bool:
     return send_match_slate(telegram=False, facebook=True)
 
 
+def bot_timezone_name(config: dict | None = None) -> str:
+    """Fuseau du bot (heure de Lomé par défaut)."""
+    cfg = CONFIG if config is None else config
+    return str(cfg.get("timezone") or "Africa/Lome")
+
+
+def matchs_du_jour_slot(config: dict | None = None) -> dict | None:
+    """Créneau quotidien du programme des matchs (08:00 Africa/Lome)."""
+    cfg = CONFIG if config is None else config
+    for slot in cfg.get("schedule") or []:
+        if slot.get("category") == "matchs_du_jour":
+            return dict(slot)
+    return None
+
+
+def programme_spacing_minutes(config: dict | None = None) -> float:
+    """Écart en minutes entre deux championnats. Défaut : 3 min (comme Facebook)."""
+    cfg = CONFIG if config is None else config
+    mdj = cfg.get("matchs_du_jour") or {}
+    if mdj.get("minutes_between_competitions") is not None:
+        return max(0.0, float(mdj["minutes_between_competitions"]))
+    fb = cfg.get("facebook") or {}
+    return max(0.0, float(fb.get("min_minutes_between_posts", 3) or 3))
+
+
+def programme_max_competitions_per_run(config: dict | None = None) -> int:
+    """Combien de championnats partir au plus sur un tick (timeout Actions / FB)."""
+    cfg = CONFIG if config is None else config
+    mdj = cfg.get("matchs_du_jour") or {}
+    if mdj.get("max_competitions_per_run") is not None:
+        return max(1, int(mdj["max_competitions_per_run"]))
+    fb = cfg.get("facebook") or {}
+    return max(1, int(fb.get("max_posts_per_run", 4) or 4))
+
+
+def slot_is_due(
+    slot: dict,
+    now: datetime,
+    rec_state: dict,
+    *,
+    grace_hours: float | None = None,
+) -> bool:
+    """True si le créneau récurrent doit partir maintenant (heure locale du bot)."""
+    hours = GRACE_HOURS if grace_hours is None else grace_hours
+    key = f"{slot.get('time')}|{slot.get('category')}"
+    today = now.strftime("%Y-%m-%d")
+    if rec_state.get(key) == today:
+        return False
+    try:
+        slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
+    except (KeyError, TypeError, ValueError):
+        return False
+    if now < slot_dt:
+        return False
+    if (now - slot_dt).total_seconds() > float(hours) * 3600:
+        return False
+    return True
+
+
 def _programme_state(day: str) -> dict[str, list[str]]:
     """Championnats déjà publiés ce jour-là, par canal."""
     empty = {"telegram": [], "facebook": []}
@@ -524,6 +584,8 @@ def _programme_has_remaining(
     tg_done = _programme_done(day, "telegram") if telegram else set()
     fb_done = _programme_done(day, "facebook") if facebook else set()
     for group in groups:
+        if not (group.get("matches") or []):
+            continue
         key = str(group.get("key") or group.get("stage") or "football")
         if telegram and key not in tg_done:
             return True
@@ -532,8 +594,19 @@ def _programme_has_remaining(
     return False
 
 
-def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
-    """Programme du jour : un championnat par passage, pas toute la journée d'un coup."""
+def send_match_slate(
+    *,
+    telegram: bool = True,
+    facebook: bool = True,
+    sleep: Callable[[float], None] | None = None,
+) -> bool:
+    """Programme du jour : un post par compétition, espacés de quelques minutes.
+
+    Les championnats sans match aujourd'hui sont ignorés (pas de post vide).
+    Un tick envoie au plus ``max_competitions_per_run`` posts ; la suite part
+    au passage suivant. ``sleep`` est injectable pour les tests.
+    """
+    pause = time.sleep if sleep is None else sleep
     if affiche_mod is None or predictions_engine is None:
         log.warning("Affiche programme indisponible — publication annulée.")
         return False
@@ -542,10 +615,18 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
         log.info("Aucun match aujourd'hui — programme non publié.")
         return True
     meta = _slate_meta()
-    day = groups[0]["matches"][0].get("date") or _now_local().strftime("%Y-%m-%d")
+    day = _now_local().strftime("%Y-%m-%d")
+    for group in groups:
+        first = (group.get("matches") or [None])[0] or {}
+        if first.get("date"):
+            day = str(first["date"])
+            break
     tg_done = _programme_done(day, "telegram") if telegram else set()
     fb_done = _programme_done(day, "facebook") if facebook else set()
     failed = False
+    posted_this_run = 0
+    max_per_run = programme_max_competitions_per_run()
+    gap_minutes = programme_spacing_minutes()
     for group in groups:
         key = str(group.get("key") or group.get("stage") or "football")
         stage = str(group.get("stage") or "Football")
@@ -557,6 +638,13 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
         text = predictions_engine.build_championship_matches_post(group)
         if not text or not matches:
             continue
+        if posted_this_run and gap_minutes > 0:
+            log.info(
+                "Pause de %s min avant le prochain championnat (%s).",
+                gap_minutes,
+                stage,
+            )
+            pause(gap_minutes * 60.0)
         slate_id = f"programme-{day}-{key}"
         try:
             image_path = None
@@ -597,27 +685,39 @@ def send_match_slate(*, telegram: bool = True, facebook: bool = True) -> bool:
             failed = True
             if not need_tg:
                 continue
-        tg_ok, fb_ok = _publish_channels(
-            text,
-            image_path=image_path,
-            facebook_image=fb_image,
-            telegram=need_tg,
-            facebook=need_fb and fb_image is not None,
-            log_label=f"matchs_du_jour:{key}",
-        )
+        try:
+            tg_ok, fb_ok = _publish_channels(
+                text,
+                image_path=image_path,
+                facebook_image=fb_image,
+                telegram=need_tg,
+                facebook=need_fb and fb_image is not None,
+                log_label=f"matchs_du_jour:{key}",
+            )
+        except FacebookDeferred as e:
+            log.info("Programme Facebook reporté (%s).", e)
+            return False
         if need_tg and not tg_ok:
             return False
         if need_tg and tg_ok:
             _mark_programme_done(day, key, "telegram")
+            tg_done.add(key)
         if need_fb and fb_image is not None and fb_ok:
             _mark_programme_done(day, key, "facebook")
+            fb_done.add(key)
         elif need_fb and not fb_ok:
             return False
         log.info("Programme publié : %s (%s matchs).", stage, len(matches))
-        if _programme_has_remaining(groups, day, telegram=telegram, facebook=facebook):
+        posted_this_run += 1
+        if (
+            posted_this_run >= max_per_run
+            and _programme_has_remaining(
+                groups, day, telegram=telegram, facebook=facebook
+            )
+        ):
             log.info(
-                "Programme : un championnat sur ce passage (%s). La suite au prochain tick.",
-                stage,
+                "Programme : %s championnat(s) sur ce passage. La suite au prochain tick.",
+                posted_this_run,
             )
             return False
     return not failed
@@ -879,8 +979,7 @@ def _item_id(index: int, item: dict) -> str:
 
 
 def _now_local():
-    tz = CONFIG.get("timezone", "UTC")
-    return datetime.now(ZoneInfo(tz)).replace(tzinfo=None)
+    return datetime.now(ZoneInfo(bot_timezone_name())).replace(tzinfo=None)
 
 
 def _send_campaign_item(item: dict) -> bool:
@@ -951,9 +1050,10 @@ def run_recurring_tick(rec_state: dict) -> None:
         key = f"{slot['time']}|{slot['category']}"
         if rec_state.get(key) == today:
             continue  # déjà publié aujourd'hui
-        slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
-        if now < slot_dt:
-            continue  # pas encore l'heure
+        try:
+            slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
+        except (KeyError, TypeError, ValueError):
+            continue
         use_tg = bool(slot.get("telegram", True))
         use_fb = bool(slot.get("facebook", True))
         if not use_tg and not use_fb:
@@ -961,10 +1061,12 @@ def run_recurring_tick(rec_state: dict) -> None:
             _save_recurring_state(rec_state)
             continue
         # Trop en retard (cron sauté/serveur éteint) : on marque sans publier.
-        if (now - slot_dt).total_seconds() > GRACE_HOURS * 3600:
+        if now >= slot_dt and (now - slot_dt).total_seconds() > GRACE_HOURS * 3600:
             log.info("Récurrent %s ignoré (périmé de plus de %sh)", key, GRACE_HOURS)
             rec_state[key] = today
             _save_recurring_state(rec_state)
+            continue
+        if not slot_is_due(slot, now, rec_state):
             continue
         posted_before = facebook.posts_this_run() if facebook is not None else 0
         if send(slot["category"], telegram=use_tg, facebook=use_fb):

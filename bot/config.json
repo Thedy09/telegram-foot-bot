@@ -448,6 +448,10 @@
     "espn": true,
     "odds_api": true
   },
+  "matchs_du_jour": {
+    "minutes_between_competitions": 3,
+    "max_competitions_per_run": 4
+  },
   "schedule": [
     {
       "time": "08:00",
