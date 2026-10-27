@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-27T18:22:06Z",
+  "last_updated": "2026-10-27T21:31:51Z",
   "last_daily_scan": "2026-10-27",
   "current_phase": "Liga Profesional Argentina — Instituto (Córdoba) vs Deportivo Riestra",
   "matches_confirmed": 649,
@@ -1638,12 +1638,12 @@
       "venue": "Hamburg Norderstedt / Volksparkstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1661,18 +1661,18 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
       "id": "401917028",
       "date": "2026-10-27",
       "time": "17:00",
-      "home": "SG Sonnenhof Großaspach",
+      "home": "SG Sonnenhof Großaspch",
       "away": "FC Augsburg",
       "home_team_id": "6631",
       "away_team_id": "3841",
@@ -1683,11 +1683,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 2,
-      "score_away": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1704,12 +1704,12 @@
       "venue": "Bochum / Vonovia Ruhrstadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1727,11 +1727,11 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 2,
-      "score_away": 4,
+      "score_away": 6,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1749,11 +1749,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Halftime"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1770,12 +1770,12 @@
       "venue": "Rijssen / Sportpark De Koerbelt",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1793,11 +1793,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1815,11 +1815,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1836,12 +1836,12 @@
       "venue": "Sestao / Las Llanas",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 4,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -1858,12 +1858,12 @@
       "venue": "Castellón / Campe de Fútbol Eliseo Pla Ramírez",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -1880,12 +1880,12 @@
       "venue": "Alcalá de Henares / Virgen del Val",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Extra Time"
       }
     },
     {
@@ -1902,12 +1902,12 @@
       "venue": "Madrid / Las Salinas",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Overtime"
       }
     },
     {
@@ -1925,11 +1925,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1947,11 +1947,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1968,12 +1968,12 @@
       "venue": "Asturias / Hermanos Antuña",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "End of Extra Time"
       }
     },
     {
@@ -1990,12 +1990,12 @@
       "venue": "Barendrecht / Sportpark De Bongerd",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "End of Extra Time"
       }
     },
     {
@@ -2012,12 +2012,12 @@
       "venue": "Eindhoven / Jan Louwers Stadion",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 5,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2034,12 +2034,12 @@
       "venue": "Helmond / GS Staalwerken Stadion",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2057,11 +2057,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2078,12 +2078,12 @@
       "venue": "Rijnsburg / Sportpark Middelmors",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 5,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2100,12 +2100,12 @@
       "venue": "Kerkrade / Parkstad Limburg Stadion",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2123,11 +2123,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2144,12 +2144,12 @@
       "venue": "Don Benito / Estadio Vicente Sanz",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "End of Regulation"
       }
     },
     {
@@ -2169,9 +2169,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Overtime"
       }
     },
     {
@@ -2188,12 +2188,12 @@
       "venue": "Roma / Olimpico",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2210,12 +2210,12 @@
       "venue": "Torino / Stadio Olimpico Grande Torino",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2232,12 +2232,12 @@
       "venue": "Bradford / Valley Parade",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2254,12 +2254,12 @@
       "venue": "Aue / Signal Iduna Park",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2276,12 +2276,12 @@
       "venue": "Mönchengladbach / BORUSSIA-PARK",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2298,12 +2298,12 @@
       "venue": "Cologne / RheinEnergieStadion",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2321,11 +2321,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2342,12 +2342,12 @@
       "venue": "Penicuik / Montgomery Park",
       "tbd": false,
       "source": "sco.tennents",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2364,12 +2364,12 @@
       "venue": "Fleetwood / Highbury Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2386,12 +2386,12 @@
       "venue": "Villagarcía de Arosa / Estadio de A Lomba",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2408,12 +2408,12 @@
       "venue": "El Paso / Campo Municipal de El Paso",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2431,11 +2431,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 4,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2453,11 +2453,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 5,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2474,12 +2474,12 @@
       "venue": "Huelva / Estadio Nuevo Colombino",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2497,11 +2497,11 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -2519,11 +2519,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "Second Half"
       }
     },
     {
@@ -7565,28 +7565,6 @@
       }
     },
     {
-      "id": "401896736",
-      "date": "2026-11-01",
-      "time": "17:00",
-      "home": "Panathinaikos",
-      "away": "AEK Athens",
-      "home_team_id": "443",
-      "away_team_id": "887",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-      "stage": "Super League Grèce",
-      "venue": "Athens / Athens Olympic Stadium",
-      "tbd": false,
-      "source": "gre.1",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401896734",
       "date": "2026-11-01",
       "time": "17:00",
@@ -7644,6 +7622,28 @@
       "venue": "Lommel / Soeverein Stadion",
       "tbd": false,
       "source": "bel.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401896736",
+      "date": "2026-11-01",
+      "time": "17:30",
+      "home": "Panathinaikos",
+      "away": "AEK Athens",
+      "home_team_id": "443",
+      "away_team_id": "887",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+      "stage": "Super League Grèce",
+      "venue": "Athens / Athens Olympic Stadium",
+      "tbd": false,
+      "source": "gre.1",
       "score_home": 0,
       "score_away": 0,
       "status": {
