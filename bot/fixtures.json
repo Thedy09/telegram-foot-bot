@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-27T10:11:58Z",
+  "last_updated": "2026-10-27T11:10:13Z",
   "last_daily_scan": "2026-10-27",
   "current_phase": "Liga Profesional Argentina — Instituto (Córdoba) vs Deportivo Riestra",
   "matches_confirmed": 649,
@@ -10425,28 +10425,6 @@
       }
     },
     {
-      "id": "401931079",
-      "date": "2026-11-07",
-      "time": "12:00",
-      "home": "Stafford Rangers",
-      "away": "Grimsby Town",
-      "home_team_id": "2589",
-      "away_team_id": "386",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2589.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png",
-      "stage": "FA Cup",
-      "venue": "Stafford / The Stan Robinson Stadium",
-      "tbd": false,
-      "source": "eng.fa",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
-      }
-    },
-    {
       "id": "401878758",
       "date": "2026-11-07",
       "time": "12:30",
@@ -12792,6 +12770,28 @@
       "venue": "Napoli / Stadio Diego Armando Maradona",
       "tbd": false,
       "source": "ita.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401931079",
+      "date": "2026-11-08",
+      "time": "12:00",
+      "home": "Stafford Rangers",
+      "away": "Grimsby Town",
+      "home_team_id": "2589",
+      "away_team_id": "386",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2589.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png",
+      "stage": "FA Cup",
+      "venue": "Stafford / The Stan Robinson Stadium",
+      "tbd": false,
+      "source": "eng.fa",
       "score_home": 0,
       "score_away": 0,
       "status": {
