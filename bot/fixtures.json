@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-28T20:17:10Z",
+  "last_updated": "2026-10-28T21:56:44Z",
   "last_daily_scan": "2026-10-28",
   "current_phase": "DFB-Pokal — Dynamo Dresden vs Schalke 04",
-  "matches_confirmed": 588,
-  "matches_today": 65,
+  "matches_confirmed": 586,
+  "matches_today": 41,
   "window_start": "2026-10-26",
   "window_end": "2026-11-11",
   "sources": [
@@ -1377,361 +1377,9 @@
       "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "End of Extra Time"
-      }
-    },
-    {
-      "id": "401928514",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "Anaitasuna",
-      "away": "Alavés",
-      "home_team_id": "20776",
-      "away_team_id": "96",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20776.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
-      "stage": "Copa del Rey",
-      "venue": "Azkoitia / Txerloia",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
         "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928516",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "CD Pamplona",
-      "away": "Eibar",
-      "home_team_id": "133835",
-      "away_team_id": "3752",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133835.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
-      "stage": "Copa del Rey",
-      "venue": "Valle de Aranguren / Polideportivo Valle Aranguren",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928527",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "CD Tarancon",
-      "away": "Levante",
-      "home_team_id": "133837",
-      "away_team_id": "1538",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133837.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-      "stage": "Copa del Rey",
-      "venue": "Cuenca / Polideportivo Estadio Municipal Tarancón",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928494",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "Coruxo",
-      "away": "Zamora CF",
-      "home_team_id": "8961",
-      "away_team_id": "17565",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8961.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17565.png",
-      "stage": "Copa del Rey",
-      "venue": "Galicia / Campo do Vao",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928515",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "Peña Sport",
-      "away": "Huesca",
-      "home_team_id": "7041",
-      "away_team_id": "5413",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7041.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5413.png",
-      "stage": "Copa del Rey",
-      "venue": "Tafalia / Estadio de San Francisco",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928525",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "Poblense",
-      "away": "Ceuta",
-      "home_team_id": "9414",
-      "away_team_id": "5404",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9414.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
-      "stage": "Copa del Rey",
-      "venue": "Sa Pobla / Camp Nou de Sa Pobla",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928518",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "Portugalete",
-      "away": "Real Unión Irun",
-      "home_team_id": "5464",
-      "away_team_id": "8678",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5464.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8678.png",
-      "stage": "Copa del Rey",
-      "venue": "Portugalete / La Florida",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928497",
-      "date": "2026-10-28",
-      "time": "18:00",
-      "home": "Utebo",
-      "away": "CD Sabadell",
-      "home_team_id": "21723",
-      "away_team_id": "11487",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21723.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png",
-      "stage": "Copa del Rey",
-      "venue": "Utebo / Campo de Fútbol Municipal Santa Ana",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928505",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Alcoyano",
-      "away": "Mallorca",
-      "home_team_id": "6827",
-      "away_team_id": "84",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6827.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
-      "stage": "Copa del Rey",
-      "venue": "Manises / El Collao",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928519",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Amorebieta",
-      "away": "UD Logroñés",
-      "home_team_id": "12587",
-      "away_team_id": "7206",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12587.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7206.png",
-      "stage": "Copa del Rey",
-      "venue": "Amorebieta / Urritxe",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928532",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Badajoz",
-      "away": "Tenerife",
-      "home_team_id": "5535",
-      "away_team_id": "245",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5535.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
-      "stage": "Copa del Rey",
-      "venue": "Badajoz / Estadio Municipal Nuevo Vivero",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928506",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Calvo Sotelo",
-      "away": "Albacete",
-      "home_team_id": "21291",
-      "away_team_id": "2737",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21291.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png",
-      "stage": "Copa del Rey",
-      "venue": "Ciudad Real / Estadio Ciudad de Puertollano",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928511",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Covadonga",
-      "away": "Real Valladolid",
-      "home_team_id": "22084",
-      "away_team_id": "95",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22084.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/95.png",
-      "stage": "Copa del Rey",
-      "venue": "Pola de Siero / Estadio El Bayu",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928528",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Mijas Las Lagunas",
-      "away": "Real Jaen CF",
-      "home_team_id": "22043",
-      "away_team_id": "5401",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22043.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5401.png",
-      "stage": "Copa del Rey",
-      "venue": "Estepona / Francisco Muñoz Pérez",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928490",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Numancia",
-      "away": "Real Oviedo",
-      "home_team_id": "100",
-      "away_team_id": "92",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/100.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
-      "stage": "Copa del Rey",
-      "venue": "Soria / Los Pajaritos",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928550",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "home": "Trival Valderas",
-      "away": "Leganés",
-      "home_team_id": "17573",
-      "away_team_id": "17534",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17573.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
-      "stage": "Copa del Rey",
-      "venue": "Leganés, Madrid / Estadio Municipal de Butarque",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1749,11 +1397,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 1,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1771,11 +1419,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1795,9 +1443,9 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1814,12 +1462,12 @@
       "venue": "Katwijk / Sportpark Nioeuw Zuid",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 2,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1836,12 +1484,12 @@
       "venue": "Genemuiden / Sportpark de Wetering",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1858,12 +1506,12 @@
       "venue": "Noordwijkerhout / Sportpark De Boekhorst",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1883,9 +1531,9 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1902,100 +1550,12 @@
       "venue": "Manchester / Etihad Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
-      }
-    },
-    {
-      "id": "401928524",
-      "date": "2026-10-28",
-      "time": "19:30",
-      "home": "CD Minera",
-      "away": "FC Cartagena",
-      "home_team_id": "22437",
-      "away_team_id": "5419",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22437.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5419.png",
-      "stage": "Copa del Rey",
-      "venue": "Murcia / Estadio Municipal Ángel Celdrán",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
         "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928530",
-      "date": "2026-10-28",
-      "time": "19:30",
-      "home": "Cieza",
-      "away": "Granada",
-      "home_team_id": "131466",
-      "away_team_id": "3747",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131466.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
-      "stage": "Copa del Rey",
-      "venue": "Murcia / Estadio Municipal La Arboleja",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928517",
-      "date": "2026-10-28",
-      "time": "19:30",
-      "home": "Gimnástica Torrelavega",
-      "away": "UD Ourense",
-      "home_team_id": "17570",
-      "away_team_id": "131474",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17570.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131474.png",
-      "stage": "Copa del Rey",
-      "venue": "Torrelavega / El Malecon",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928500",
-      "date": "2026-10-28",
-      "time": "19:30",
-      "home": "Reus FC Reddis",
-      "away": "Barakaldo",
-      "home_team_id": "131470",
-      "away_team_id": "5421",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131470.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5421.png",
-      "stage": "Copa del Rey",
-      "venue": "Reus / Camp Nou Municipal",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -2015,9 +1575,9 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2034,12 +1594,12 @@
       "venue": "Monza / U-Power Stadium",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2057,11 +1617,11 @@
       "tbd": false,
       "source": "sco.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2078,12 +1638,12 @@
       "venue": "Glasgow / Celtic Park",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2100,12 +1660,12 @@
       "venue": "Dundee / The Scot Foam Stadium at Dens Park",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2122,12 +1682,12 @@
       "venue": "Perth / McDiarmid Park",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2144,12 +1704,12 @@
       "venue": "Paisley / The SMISA Stadium",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2166,12 +1726,12 @@
       "venue": "Bournemouth / Vitality Stadium",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 1,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2189,11 +1749,11 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2210,12 +1770,12 @@
       "venue": "Sunderland / Stadium of Light",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 2,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2232,12 +1792,12 @@
       "venue": "Leverkusen / BayArena",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 0,
+      "score_home": 5,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2254,12 +1814,12 @@
       "venue": "München / Allianz Arena",
       "tbd": false,
       "source": "ger.dfb_pokal",
-      "score_home": 2,
+      "score_home": 6,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2277,11 +1837,11 @@
       "tbd": false,
       "source": "ger.dfb_pokal",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "In Progress"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2303,7 +1863,7 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Overtime"
       }
     },
     {
@@ -2320,12 +1880,12 @@
       "venue": "Edinburgh / Tynecastle Park",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "First Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2342,100 +1902,12 @@
       "venue": "Liverpool / Anfield",
       "tbd": false,
       "source": "eng.league_cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
-      }
-    },
-    {
-      "id": "401928551",
-      "date": "2026-10-28",
-      "time": "20:00",
-      "home": "CD Artistico Navalcarnero",
-      "away": "Real Betis",
-      "home_team_id": "19288",
-      "away_team_id": "244",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19288.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-      "stage": "Copa del Rey",
-      "venue": "Madrid / Municipal de Santo Domingo",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928487",
-      "date": "2026-10-28",
-      "time": "20:00",
-      "home": "Salamanca UDS",
-      "away": "Celta Vigo",
-      "home_team_id": "22440",
-      "away_team_id": "85",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22440.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-      "stage": "Copa del Rey",
-      "venue": "Villares de la Reina / Estadio Helmántico",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928504",
-      "date": "2026-10-28",
-      "time": "20:00",
-      "home": "Tavernes de la Valldigna",
-      "away": "Valencia",
-      "home_team_id": "133846",
-      "away_team_id": "94",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133846.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
-      "stage": "Copa del Rey",
-      "venue": "Manises / Mestalla Stadium",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
-      }
-    },
-    {
-      "id": "401928548",
-      "date": "2026-10-28",
-      "time": "20:00",
-      "home": "Xerez",
-      "away": "Cádiz",
-      "home_team_id": "3835",
-      "away_team_id": "3842",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3835.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
-      "stage": "Copa del Rey",
-      "venue": "Jerez De La Frontera / Estadio Municipal de Chapín",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": false,
-        "detail": "Postponed"
+        "detail": "Shootout"
       }
     },
     {
@@ -2453,11 +1925,11 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "First Half"
+        "detail": "Second Half"
       }
     },
     {
@@ -2901,6 +2373,50 @@
       }
     },
     {
+      "id": "401928490",
+      "date": "2026-10-29",
+      "time": "17:00",
+      "home": "Numancia",
+      "away": "Real Oviedo",
+      "home_team_id": "100",
+      "away_team_id": "92",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/100.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
+      "stage": "Copa del Rey",
+      "venue": "Soria / Los Pajaritos",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928515",
+      "date": "2026-10-29",
+      "time": "17:00",
+      "home": "Peña Sport",
+      "away": "Huesca",
+      "home_team_id": "7041",
+      "away_team_id": "5413",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7041.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5413.png",
+      "stage": "Copa del Rey",
+      "venue": "Tafalia / Estadio de San Francisco",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401874976",
       "date": "2026-10-29",
       "time": "17:30",
@@ -2989,6 +2505,50 @@
       }
     },
     {
+      "id": "401928494",
+      "date": "2026-10-29",
+      "time": "18:00",
+      "home": "Coruxo",
+      "away": "Zamora CF",
+      "home_team_id": "8961",
+      "away_team_id": "17565",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8961.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17565.png",
+      "stage": "Copa del Rey",
+      "venue": "Galicia / Campo do Vao",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928525",
+      "date": "2026-10-29",
+      "time": "18:00",
+      "home": "Poblense",
+      "away": "Ceuta",
+      "home_team_id": "9414",
+      "away_team_id": "5404",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9414.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5404.png",
+      "stage": "Copa del Rey",
+      "venue": "Sa Pobla / Camp Nou de Sa Pobla",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401928535",
       "date": "2026-10-29",
       "time": "18:00",
@@ -3022,6 +2582,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
       "stage": "Copa del Rey",
       "venue": "Lebrija / Estadio Municipal de Lebrija",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928530",
+      "date": "2026-10-29",
+      "time": "18:30",
+      "home": "Cieza",
+      "away": "Granada",
+      "home_team_id": "131466",
+      "away_team_id": "3747",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131466.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3747.png",
+      "stage": "Copa del Rey",
+      "venue": "Murcia / Estadio Municipal La Arboleja",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -3121,6 +2703,28 @@
       }
     },
     {
+      "id": "401928511",
+      "date": "2026-10-29",
+      "time": "19:00",
+      "home": "Covadonga",
+      "away": "Real Valladolid",
+      "home_team_id": "22084",
+      "away_team_id": "95",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22084.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/95.png",
+      "stage": "Copa del Rey",
+      "venue": "Pola de Siero / Estadio El Bayu",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401928492",
       "date": "2026-10-29",
       "time": "19:00",
@@ -3132,6 +2736,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
       "stage": "Copa del Rey",
       "venue": "Guijuelo / Estadio Municipal Luis Ramos",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928528",
+      "date": "2026-10-29",
+      "time": "19:00",
+      "home": "Mijas Las Lagunas",
+      "away": "Real Jaen CF",
+      "home_team_id": "22043",
+      "away_team_id": "5401",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22043.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5401.png",
+      "stage": "Copa del Rey",
+      "venue": "Estepona / Francisco Muñoz Pérez",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -3297,6 +2923,28 @@
       }
     },
     {
+      "id": "401928517",
+      "date": "2026-10-29",
+      "time": "19:30",
+      "home": "Gimnástica Torrelavega",
+      "away": "UD Ourense",
+      "home_team_id": "17570",
+      "away_team_id": "131474",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17570.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131474.png",
+      "stage": "Copa del Rey",
+      "venue": "Torrelavega / El Malecon",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401874969",
       "date": "2026-10-29",
       "time": "19:45",
@@ -3418,6 +3066,28 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
       "stage": "Copa del Rey",
       "venue": "Alcalá de Henares / Virgen del Val",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928548",
+      "date": "2026-10-29",
+      "time": "20:00",
+      "home": "Xerez",
+      "away": "Cádiz",
+      "home_team_id": "3835",
+      "away_team_id": "3842",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3835.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+      "stage": "Copa del Rey",
+      "venue": "Jerez De La Frontera / Estadio Municipal de Chapín",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
@@ -7103,6 +6773,50 @@
       }
     },
     {
+      "id": "401928514",
+      "date": "2026-11-03",
+      "time": "18:00",
+      "home": "Anaitasuna",
+      "away": "Alavés",
+      "home_team_id": "20776",
+      "away_team_id": "96",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20776.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+      "stage": "Copa del Rey",
+      "venue": "Azkoitia / Txerloia",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928516",
+      "date": "2026-11-03",
+      "time": "18:00",
+      "home": "CD Pamplona",
+      "away": "Eibar",
+      "home_team_id": "133835",
+      "away_team_id": "3752",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133835.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3752.png",
+      "stage": "Copa del Rey",
+      "venue": "Valle de Aranguren / Polideportivo Valle Aranguren",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401880183",
       "date": "2026-11-03",
       "time": "19:45",
@@ -7565,6 +7279,50 @@
       }
     },
     {
+      "id": "401928518",
+      "date": "2026-11-04",
+      "time": "18:00",
+      "home": "Portugalete",
+      "away": "Real Unión Irun",
+      "home_team_id": "5464",
+      "away_team_id": "8678",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5464.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8678.png",
+      "stage": "Copa del Rey",
+      "venue": "Portugalete / La Florida",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928519",
+      "date": "2026-11-04",
+      "time": "19:00",
+      "home": "Amorebieta",
+      "away": "UD Logroñés",
+      "home_team_id": "12587",
+      "away_team_id": "7206",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12587.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7206.png",
+      "stage": "Copa del Rey",
+      "venue": "Amorebieta / Urritxe",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401878967",
       "date": "2026-11-04",
       "time": "19:30",
@@ -7578,6 +7336,72 @@
       "venue": "Kortrijk / Guldensporenstadion",
       "tbd": false,
       "source": "bel.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928524",
+      "date": "2026-11-04",
+      "time": "19:30",
+      "home": "CD Minera",
+      "away": "FC Cartagena",
+      "home_team_id": "22437",
+      "away_team_id": "5419",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22437.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5419.png",
+      "stage": "Copa del Rey",
+      "venue": "Murcia / Estadio Municipal Ángel Celdrán",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928500",
+      "date": "2026-11-04",
+      "time": "19:30",
+      "home": "Reus FC Reddis",
+      "away": "Barakaldo",
+      "home_team_id": "131470",
+      "away_team_id": "5421",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131470.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5421.png",
+      "stage": "Copa del Rey",
+      "venue": "Reus / Camp Nou Municipal",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928497",
+      "date": "2026-11-04",
+      "time": "19:30",
+      "home": "Utebo",
+      "away": "CD Sabadell",
+      "home_team_id": "21723",
+      "away_team_id": "11487",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21723.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11487.png",
+      "stage": "Copa del Rey",
+      "venue": "Utebo / Campo de Fútbol Municipal Santa Ana",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -7622,6 +7446,28 @@
       "venue": "Wrexham / STōK Cae Ras",
       "tbd": false,
       "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928506",
+      "date": "2026-11-04",
+      "time": "19:45",
+      "home": "Calvo Sotelo",
+      "away": "Albacete",
+      "home_team_id": "21291",
+      "away_team_id": "2737",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21291.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2737.png",
+      "stage": "Copa del Rey",
+      "venue": "Ciudad Real / Estadio Ciudad de Puertollano",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -7798,6 +7644,28 @@
       "venue": "Stavanger / Viking Stadion",
       "tbd": false,
       "source": "uefa.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928532",
+      "date": "2026-11-04",
+      "time": "20:00",
+      "home": "Badajoz",
+      "away": "Tenerife",
+      "home_team_id": "5535",
+      "away_team_id": "245",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5535.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
+      "stage": "Copa del Rey",
+      "venue": "Badajoz / Estadio Municipal Nuevo Vivero",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -8269,6 +8137,28 @@
       }
     },
     {
+      "id": "401928527",
+      "date": "2026-11-05",
+      "time": "18:00",
+      "home": "CD Tarancon",
+      "away": "Levante",
+      "home_team_id": "133837",
+      "away_team_id": "1538",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133837.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+      "stage": "Copa del Rey",
+      "venue": "Cuenca / Polideportivo Estadio Municipal Tarancón",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
       "id": "401915529",
       "date": "2026-11-05",
       "time": "20:00",
@@ -8656,6 +8546,28 @@
       "venue": "Sint-Truiden / Daio Wasabi Stayen Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928505",
+      "date": "2026-11-05",
+      "time": "20:00",
+      "home": "Alcoyano",
+      "away": "Mallorca",
+      "home_team_id": "6827",
+      "away_team_id": "84",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6827.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/84.png",
+      "stage": "Copa del Rey",
+      "venue": "Manises / El Collao",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -12990,6 +12902,50 @@
       "venue": "Plymouth / Manadon Sports Hub",
       "tbd": false,
       "source": "eng.fa",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928550",
+      "date": "2026-11-10",
+      "time": "19:00",
+      "home": "Trival Valderas",
+      "away": "Leganés",
+      "home_team_id": "17573",
+      "away_team_id": "17534",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17573.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
+      "stage": "Copa del Rey",
+      "venue": "Leganés, Madrid / Estadio Municipal de Butarque",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928504",
+      "date": "2026-11-10",
+      "time": "20:00",
+      "home": "Tavernes de la Valldigna",
+      "away": "Valencia",
+      "home_team_id": "133846",
+      "away_team_id": "94",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133846.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+      "stage": "Copa del Rey",
+      "venue": "Manises / Mestalla Stadium",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
       "score_home": 0,
       "score_away": 0,
       "status": {
