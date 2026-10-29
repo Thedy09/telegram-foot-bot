@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-29T00:14:33Z",
-  "last_daily_scan": "2026-10-28",
-  "current_phase": "DFB-Pokal — Dynamo Dresden vs Schalke 04",
-  "matches_confirmed": 586,
+  "last_updated": "2026-10-29T03:03:06Z",
+  "last_daily_scan": "2026-10-29",
+  "current_phase": "Brasileirão — Bahia vs São Paulo",
+  "matches_confirmed": 591,
   "matches_today": 48,
-  "window_start": "2026-10-26",
-  "window_end": "2026-11-11",
+  "window_start": "2026-10-27",
+  "window_end": "2026-11-12",
   "sources": [
     "eng.1",
     "esp.1",
@@ -62,226 +62,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401888264",
-      "date": "2026-10-26",
-      "time": "16:00",
-      "home": "Besiktas",
-      "away": "Istanbul Basaksehir",
-      "home_team_id": "1895",
-      "away_team_id": "7914",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7914.png",
-      "stage": "Super Lig",
-      "venue": "Istanbul / Vodafone Park",
-      "tbd": false,
-      "source": "tur.1",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401888267",
-      "date": "2026-10-26",
-      "time": "16:00",
-      "home": "Caykur Rizespor",
-      "away": "Trabzonspor",
-      "home_team_id": "7656",
-      "away_team_id": "997",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7656.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-      "stage": "Super Lig",
-      "venue": "Rize / Estadio Caykur Didi",
-      "tbd": false,
-      "source": "tur.1",
-      "score_home": 3,
-      "score_away": 4,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401888265",
-      "date": "2026-10-26",
-      "time": "18:30",
-      "home": "Galatasaray",
-      "away": "Fenerbahce",
-      "home_team_id": "432",
-      "away_team_id": "436",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
-      "stage": "Super Lig",
-      "venue": "Istanbul / RAMS Park",
-      "tbd": false,
-      "source": "tur.1",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401885414",
-      "date": "2026-10-26",
-      "time": "18:45",
-      "home": "Santa Clara",
-      "away": "Benfica",
-      "home_team_id": "12215",
-      "away_team_id": "1929",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12215.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-      "stage": "Primeira Liga",
-      "venue": "Ponta Delgada / Estádio de São Miguel",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401876422",
-      "date": "2026-10-26",
-      "time": "19:30",
-      "home": "Paris Saint-Germain",
-      "away": "Lyon",
-      "home_team_id": "160",
-      "away_team_id": "167",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
-      "stage": "Ligue 1",
-      "venue": "Paris / Parc des Princes",
-      "tbd": false,
-      "source": "fra.1",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401882828",
-      "date": "2026-10-26",
-      "time": "20:00",
-      "home": "Sevilla",
-      "away": "Osasuna",
-      "home_team_id": "243",
-      "away_team_id": "97",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
-      "stage": "La Liga",
-      "venue": "Sevilla / Ramón Sánchez Pizjuán Stadium",
-      "tbd": false,
-      "source": "esp.1",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401841630",
-      "date": "2026-10-26",
-      "time": "22:00",
-      "home": "Unión (Santa Fe)",
-      "away": "Estudiantes de La Plata",
-      "home_team_id": "20",
-      "away_team_id": "8",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8.png",
-      "stage": "Liga Profesional Argentina",
-      "venue": "Rosario, Santa Fe / 15 de Abril",
-      "tbd": false,
-      "source": "arg.1",
-      "score_home": 3,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401841279",
-      "date": "2026-10-26",
-      "time": "22:30",
-      "home": "Coritiba",
-      "away": "Grêmio",
-      "home_team_id": "3456",
-      "away_team_id": "6273",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3456.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6273.png",
-      "stage": "Brasileirão",
-      "venue": "Curitiba / Couto Pereira",
-      "tbd": false,
-      "source": "bra.1",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401841286",
-      "date": "2026-10-26",
-      "time": "23:00",
-      "home": "Flamengo",
-      "away": "Atlético-MG",
-      "home_team_id": "819",
-      "away_team_id": "7632",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7632.png",
-      "stage": "Brasileirão",
-      "venue": "Rio de Janeiro / Estadio do Maracana",
-      "tbd": false,
-      "source": "bra.1",
-      "score_home": 3,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
-    {
-      "id": "401841635",
-      "date": "2026-10-27",
-      "time": "00:15",
-      "home": "Instituto (Córdoba)",
-      "away": "Deportivo Riestra",
-      "home_team_id": "2975",
-      "away_team_id": "17702",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2975.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17702.png",
-      "stage": "Liga Profesional Argentina",
-      "venue": "Córdoba / Monumental Presidente Perón",
-      "tbd": false,
-      "source": "arg.1",
-      "score_home": 1,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "Full Time"
-      }
-    },
     {
       "id": "401916920",
       "date": "2026-10-27",
@@ -1861,9 +1641,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Overtime"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1905,9 +1685,9 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Shootout"
+        "state": "post",
+        "completed": true,
+        "detail": "Final Score - After Penalties"
       }
     },
     {
@@ -1927,9 +1707,9 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "Second Half"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1946,12 +1726,12 @@
       "venue": "Rio de Janeiro / Estadio do Maracana",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1968,12 +1748,12 @@
       "venue": "Bragança Paulista / Estádio Municipal Cicero de Souza Marques",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -1993,9 +1773,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2012,12 +1792,12 @@
       "venue": "Charlotte, North Carolina / Bank of America Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2034,12 +1814,12 @@
       "venue": "Miami, Florida / Nu Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2056,12 +1836,12 @@
       "venue": "Foxborough, Massachusetts / Gillette Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2078,12 +1858,12 @@
       "venue": "New York, New York / Citi Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2100,12 +1880,12 @@
       "venue": "Toronto / BMO Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2122,12 +1902,12 @@
       "venue": "Salvador / Arena Fonte Nova",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2144,12 +1924,12 @@
       "venue": "Belém / Mangueirão",
       "tbd": false,
       "source": "bra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2166,12 +1946,12 @@
       "venue": "Austin, Texas / Q2 Stadium",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2188,12 +1968,12 @@
       "venue": "Chicago, Illinois / Soldier Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2211,11 +1991,11 @@
       "tbd": false,
       "source": "usa.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2232,12 +2012,12 @@
       "venue": "Saint Paul, Minnesota / Allianz Field",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2257,9 +2037,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2276,12 +2056,12 @@
       "venue": "St. Louis, Missouri / Energizer Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "Full Time"
       }
     },
     {
@@ -2298,12 +2078,12 @@
       "venue": "San Jose, California / PayPal Park",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2323,9 +2103,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2345,9 +2125,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -2367,9 +2147,9 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Scheduled"
+        "detail": "First Half"
       }
     },
     {
@@ -12946,6 +12726,336 @@
       "venue": "Manises / Mestalla Stadium",
       "tbd": false,
       "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861146",
+      "date": "2026-11-12",
+      "time": "17:00",
+      "home": "Armenia",
+      "away": "Cyprus",
+      "home_team_id": "579",
+      "away_team_id": "445",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/fifa.armenia.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cyp.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Yerevan / Vazgen Sargsyan Republican Stadium",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861145",
+      "date": "2026-11-12",
+      "time": "17:00",
+      "home": "Turquie",
+      "away": "Belgique",
+      "home_team_id": "465",
+      "away_team_id": "459",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/tur.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/bel.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Izmir / Göztepe Gürsel Aksel Stadi",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401928551",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "home": "CD Artistico Navalcarnero",
+      "away": "Real Betis",
+      "home_team_id": "19288",
+      "away_team_id": "244",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19288.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+      "stage": "Copa del Rey",
+      "venue": "Madrid / Municipal de Santo Domingo",
+      "tbd": false,
+      "source": "esp.copa_del_rey",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929779",
+      "date": "2026-11-12",
+      "time": "19:00",
+      "home": "Aruba",
+      "away": "Martinique",
+      "home_team_id": "2642",
+      "away_team_id": "2728",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/aru.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/marq.png",
+      "stage": "Ligue des Nations CONCACAF",
+      "venue": "Oranjestad / Guillermo Prospero Trinidad Stadium",
+      "tbd": false,
+      "source": "concacaf.nations.league",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929778",
+      "date": "2026-11-12",
+      "time": "19:00",
+      "home": "Barbados",
+      "away": "Guadeloupe",
+      "home_team_id": "2637",
+      "away_team_id": "7657",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/brb.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/gdl.png",
+      "stage": "Ligue des Nations CONCACAF",
+      "venue": "Stade Roger Zami / Stade Roger Zami",
+      "tbd": false,
+      "source": "concacaf.nations.league",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929797",
+      "date": "2026-11-12",
+      "time": "19:00",
+      "home": "Cayman Islands",
+      "away": "Guyana",
+      "home_team_id": "2646",
+      "away_team_id": "2653",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cay.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/guy.png",
+      "stage": "Ligue des Nations CONCACAF",
+      "venue": "Leonora / Leonora National Track and Field Facility",
+      "tbd": false,
+      "source": "concacaf.nations.league",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861147",
+      "date": "2026-11-12",
+      "time": "19:45",
+      "home": "Albania",
+      "away": "Finlande",
+      "home_team_id": "585",
+      "away_team_id": "458",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/alb.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/fin.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Tirana / Air Albania Stadium",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861148",
+      "date": "2026-11-12",
+      "time": "19:45",
+      "home": "Tchéquie",
+      "away": "Espagne",
+      "home_team_id": "450",
+      "away_team_id": "164",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cze.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/esp.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Prague / Generali Arena",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861150",
+      "date": "2026-11-12",
+      "time": "19:45",
+      "home": "Angleterre",
+      "away": "Croatie",
+      "home_team_id": "448",
+      "away_team_id": "477",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/eng.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cro.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "London / Wembley Stadium",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861151",
+      "date": "2026-11-12",
+      "time": "19:45",
+      "home": "Italy",
+      "away": "France",
+      "home_team_id": "162",
+      "away_team_id": "478",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/fra.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Milano / San Siro",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861152",
+      "date": "2026-11-12",
+      "time": "19:45",
+      "home": "Montenegro",
+      "away": "Latvia",
+      "home_team_id": "6775",
+      "away_team_id": "456",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/mtg.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/lva.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Podgorica / Podgorica City Stadium",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401861149",
+      "date": "2026-11-12",
+      "time": "19:45",
+      "home": "San Marino",
+      "away": "Belarus",
+      "home_team_id": "588",
+      "away_team_id": "583",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/smr.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/blr.png",
+      "stage": "Ligue des Nations UEFA",
+      "venue": "Serravalle / San Marino Stadium",
+      "tbd": false,
+      "source": "uefa.nations",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929777",
+      "date": "2026-11-12",
+      "time": "20:00",
+      "home": "Bonaire",
+      "away": "Cuba",
+      "home_team_id": "19314",
+      "away_team_id": "2647",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/boe.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/cub.png",
+      "stage": "Ligue des Nations CONCACAF",
+      "venue": "Havana / Estadio La Polar",
+      "tbd": false,
+      "source": "concacaf.nations.league",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929796",
+      "date": "2026-11-12",
+      "time": "23:00",
+      "home": "Antigua and Barbuda",
+      "away": "Trinité-et-Tobago",
+      "home_team_id": "2638",
+      "away_team_id": "2627",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/atg.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/tri.png",
+      "stage": "Ligue des Nations CONCACAF",
+      "venue": "North Sound / Sir Vivian Richards Stadium",
+      "tbd": false,
+      "source": "concacaf.nations.league",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Scheduled"
+      }
+    },
+    {
+      "id": "401929776",
+      "date": "2026-11-13",
+      "time": "00:00",
+      "home": "Curaçao",
+      "away": "Panama",
+      "home_team_id": "11678",
+      "away_team_id": "2659",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11678.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/pan.png",
+      "stage": "Ligue des Nations CONCACAF",
+      "venue": "Willemstad / Stadion Ergilio Hato",
+      "tbd": false,
+      "source": "concacaf.nations.league",
       "score_home": 0,
       "score_away": 0,
       "status": {
