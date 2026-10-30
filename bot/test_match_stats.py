@@ -243,6 +243,35 @@ class EligibleTests(unittest.TestCase):
         cands = ms.eligible_matches([m], tips=[], posts=[], now=late, cfg=cfg)
         self.assertEqual(len(cands), 1)
 
+    def test_default_does_not_hold_results_until_23h(self) -> None:
+        """Un match fini l'après-midi part au tick suivant, pas dans la soirée."""
+        m = _match(
+            time="16:00",
+            status={"state": "in", "completed": False, "detail": "FT"},
+        )
+        afternoon = datetime(2026, 8, 14, 17, 50)
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=afternoon, cfg=self.cfg)
+        self.assertEqual(len(cands), 1)
+
+    def test_espn_ft_detail_is_final_even_if_description_says_second_half(self) -> None:
+        st = {
+            "state": "in",
+            "completed": False,
+            "description": "Second Half",
+            "detail": "FT",
+            "name": "STATUS_SECOND_HALF",
+        }
+        self.assertTrue(ms.status_is_final(st))
+
+    def test_extra_time_is_not_eligible_before_aet(self) -> None:
+        m = _match(
+            time="20:00",
+            status={"state": "in", "completed": False, "detail": "105'"},
+        )
+        now = datetime(2026, 8, 14, 21, 50)
+        cands = ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=self.cfg)
+        self.assertEqual(cands, [])
+
     def test_late_tick_today_still_eligible(self) -> None:
         m = _match(date="2026-08-14", time="20:00")
         now = datetime(2026, 8, 14, 23, 50)
@@ -359,7 +388,13 @@ class EligibleTests(unittest.TestCase):
 
 
 class SummaryFallbackTests(unittest.TestCase):
-    def _fetch(self, match: dict, summary: dict) -> dict | None:
+    def _fetch(
+        self,
+        match: dict,
+        summary: dict,
+        *,
+        now: datetime | None = None,
+    ) -> dict | None:
         tmp = Path(tempfile.mkdtemp())
         old = ms.FIXTURES_PATH
         ms.FIXTURES_PATH = tmp / "fixtures.json"
@@ -371,7 +406,11 @@ class SummaryFallbackTests(unittest.TestCase):
             with patch("match_stats.requests.get") as get:
                 get.return_value.raise_for_status.return_value = None
                 get.return_value.json.return_value = summary
-                return ms.fetch_espn_summary(match)
+                return ms.fetch_espn_summary(
+                    match,
+                    now=now or datetime(2026, 8, 14, 21, 20),
+                    minutes_after=95,
+                )
         finally:
             ms.FIXTURES_PATH = old
 
@@ -458,6 +497,71 @@ class SummaryFallbackTests(unittest.TestCase):
             score_away=0,
         )
         self.assertIsNone(self._fetch(match, summary))
+
+    def test_stale_in_play_after_window_uses_fixture_score(self) -> None:
+        """ESPN reste sur « Second Half » : on publie dès la fin théorique, pas à 23h."""
+        summary = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {
+                            "type": {
+                                "state": "in",
+                                "completed": False,
+                                "description": "Second Half",
+                                "detail": "90'+3'",
+                            }
+                        },
+                        "competitors": [
+                            {"homeAway": "home", "score": "0"},
+                            {"homeAway": "away", "score": "0"},
+                        ],
+                    }
+                ]
+            }
+        }
+        match = _match(
+            time="20:00",
+            status={
+                "state": "in",
+                "completed": False,
+                "description": "Second Half",
+                "detail": "90'+3'",
+            },
+            score_home=2,
+            score_away=1,
+        )
+        result = self._fetch(match, summary, now=datetime(2026, 8, 14, 21, 40))
+        assert result is not None
+        self.assertEqual((result["score_home"], result["score_away"]), (2, 1))
+
+    def test_extra_time_clock_is_not_published_early(self) -> None:
+        summary = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {
+                            "type": {
+                                "state": "in",
+                                "completed": False,
+                                "detail": "105'",
+                            }
+                        },
+                        "competitors": [
+                            {"homeAway": "home", "score": "1"},
+                            {"homeAway": "away", "score": "1"},
+                        ],
+                    }
+                ]
+            }
+        }
+        match = _match(
+            time="20:00",
+            status={"state": "in", "completed": False, "detail": "105'"},
+            score_home=1,
+            score_away=1,
+        )
+        self.assertIsNone(self._fetch(match, summary, now=datetime(2026, 8, 14, 21, 50)))
 
 
 class BoxscoreGateTests(unittest.TestCase):
@@ -892,6 +996,44 @@ class ScraperWindowTests(unittest.TestCase):
         sat = datetime(2026, 8, 15, 23, 0)
         self.assertEqual(ms.tick_post_budget(cfg, now=fri), 8)
         self.assertEqual(ms.tick_post_budget(cfg, now=sat), 12)
+
+    def test_espn_status_keeps_ft_detail(self) -> None:
+        event = {
+            "id": "401000001",
+            "date": "2026-08-14T20:00:00Z",
+            "competitions": [
+                {
+                    "status": {
+                        "type": {
+                            "state": "in",
+                            "completed": False,
+                            "name": "STATUS_SECOND_HALF",
+                            "description": "Second Half",
+                            "detail": "FT",
+                            "shortDetail": "FT",
+                        }
+                    },
+                    "venue": {},
+                    "competitors": [
+                        {
+                            "homeAway": "home",
+                            "score": "2",
+                            "team": {"id": "359", "displayName": "Arsenal"},
+                        },
+                        {
+                            "homeAway": "away",
+                            "score": "1",
+                            "team": {"id": "363", "displayName": "Chelsea"},
+                        },
+                    ],
+                }
+            ],
+        }
+        parsed = uf._parse_espn_event(event, "Africa/Lome", "Premier League")
+        assert parsed is not None
+        self.assertEqual(parsed["status"]["detail"], "FT")
+        self.assertTrue(ms.status_is_final(parsed["status"]))
+        self.assertFalse(ms.status_is_final({"state": "in", "detail": "67'"}))
 
 
 class ImportSmokeTests(unittest.TestCase):
