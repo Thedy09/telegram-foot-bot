@@ -237,6 +237,26 @@ def _load_previous_matches() -> list[dict]:
         return []
 
 
+def espn_status_fields(status_obj: dict | None) -> dict:
+    """Statut ESPN exploitable : le FT est dans `detail`, pas toujours dans `description`."""
+    st = status_obj or {}
+    detail = (
+        st.get("detail")
+        or st.get("shortDetail")
+        or st.get("description")
+        or st.get("name")
+        or ""
+    )
+    return {
+        "state": st.get("state") or "pre",
+        "completed": bool(st.get("completed")),
+        "detail": str(detail),
+        "name": str(st.get("name") or ""),
+        "description": str(st.get("description") or ""),
+        "shortDetail": str(st.get("shortDetail") or ""),
+    }
+
+
 def _to_french(team_en: str) -> str:
     return TEAM_FR.get(team_en, team_en)
 
@@ -315,12 +335,13 @@ def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | Non
         else:
             score_away = sc
 
-    status_obj = (event.get("status") or {}).get("type") or {}
-    status = {
-        "state": status_obj.get("state", "pre"),  # pre | in | post
-        "completed": bool(status_obj.get("completed")),
-        "detail": status_obj.get("description") or status_obj.get("name") or "",
-    }
+    # ESPN met souvent le vrai « FT » dans competition.status.type.detail
+    # alors que event.status.description reste « Second Half » et state « in ».
+    merged_status = dict((event.get("status") or {}).get("type") or {})
+    for key, value in ((comp.get("status") or {}).get("type") or {}).items():
+        if value not in (None, ""):
+            merged_status[key] = value
+    status = espn_status_fields(merged_status)
 
     parsed = {
         "id": str(event.get("id") or ""),
