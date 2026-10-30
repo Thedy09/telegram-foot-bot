@@ -88,6 +88,20 @@ _FINAL_RE = re.compile(
     r"(?i)(?:\bft\b|full[\s_-]?time|\baet\b|\bfinal\b|"
     r"après\s+prolongation|after\s+extra\s+time|penalt\w*|tirs?\s+au\s+but|termin[ée]e?)"
 )
+# Prolongations / tirs au but encore en cours : on n'utilise pas le repli « 95 min ».
+_ET_IN_PLAY_RE = re.compile(
+    r"(?i)(?:\bet\b|\bextra\s*time\b|\bprolongation\b|"
+    r"\b(?:9[1-9]|1[01]\d|120)(?:\+\d+)?'|"
+    r"\bpen(?:alty|alt))"
+)
+
+
+def _status_blob(status: dict | None) -> str:
+    st = status or {}
+    return " ".join(
+        str(st.get(key) or "")
+        for key in ("name", "description", "detail", "shortDetail")
+    )
 
 
 def status_is_final(status: dict | None) -> bool:
@@ -96,11 +110,48 @@ def status_is_final(status: dict | None) -> bool:
     state = str(st.get("state") or "").lower()
     if state == "post" or bool(st.get("completed")):
         return True
-    blob = " ".join(
-        str(st.get(key) or "")
-        for key in ("name", "description", "detail", "shortDetail")
+    return bool(_FINAL_RE.search(_status_blob(st)))
+
+
+def still_in_extra_time(status: dict | None) -> bool:
+    """True si le match est encore en prolongation / tirs au but."""
+    if status_is_final(status):
+        return False
+    return bool(_ET_IN_PLAY_RE.search(_status_blob(status)))
+
+
+def kickoff_window_elapsed(
+    match: dict,
+    now: datetime | None = None,
+    minutes_after: int | None = None,
+) -> bool:
+    """True une fois le délai post-coup d'envoi atteint (fin théorique du match)."""
+    dt = _match_dt(match)
+    if dt is None:
+        return False
+    wait = int(
+        minutes_after
+        if minutes_after is not None
+        else _ms_cfg().get("minutes_after_kickoff", 95)
     )
-    return bool(_FINAL_RE.search(blob))
+    return (now or _now()) >= dt + timedelta(minutes=wait)
+
+
+def scores_ready_to_publish(
+    match: dict,
+    *,
+    now: datetime | None = None,
+    minutes_after: int | None = None,
+) -> bool:
+    """True dès que le score est publiable : FT ESPN, ou fin théorique sans ET."""
+    if match.get("score_home") is None or match.get("score_away") is None:
+        return False
+    st = match.get("status") or {}
+    if status_is_final(st):
+        return True
+    if still_in_extra_time(st):
+        return False
+    return kickoff_window_elapsed(match, now, minutes_after)
 
 
 def _cfg() -> dict:
@@ -304,7 +355,12 @@ def format_stats_block(home: str, away: str, match_stats: dict) -> list[str]:
     return lines
 
 
-def _score_from_fixtures(match: dict) -> tuple[int, int] | None:
+def _score_from_fixtures(
+    match: dict,
+    *,
+    now: datetime | None = None,
+    minutes_after: int | None = None,
+) -> tuple[int, int] | None:
     event_id = str(match.get("event_id") or match.get("id") or "").strip()
     key = (match.get("date"), match.get("home"), match.get("away"))
     for m in _load_fixtures():
@@ -316,11 +372,8 @@ def _score_from_fixtures(match: dict) -> tuple[int, int] | None:
         )
         if not (same_id or same_teams):
             continue
-        st = m.get("status") or {}
-        if not status_is_final(st):
+        if not scores_ready_to_publish(m, now=now, minutes_after=minutes_after):
             return None
-        if m.get("score_home") is None or m.get("score_away") is None:
-            continue
         return int(m["score_home"]), int(m["score_away"])
     return None
 
@@ -356,7 +409,12 @@ def _espn_scores(data: dict) -> tuple[int | None, int | None]:
     return score_home, score_away
 
 
-def fetch_espn_summary(match: dict) -> dict[str, Any] | None:
+def fetch_espn_summary(
+    match: dict,
+    *,
+    now: datetime | None = None,
+    minutes_after: int | None = None,
+) -> dict[str, Any] | None:
     """Score final + stats boxscore. None si match pas terminé / introuvable."""
     event_id = str(match.get("event_id") or match.get("id") or "").strip()
     slug = (match.get("source") or "").strip()
@@ -376,19 +434,34 @@ def fetch_espn_summary(match: dict) -> dict[str, Any] | None:
 
     score_home = score_away = None
     stats = None
+    summary_status = _summary_status(data) if data else {}
     if data and _summary_is_final(data):
         score_home, score_away = _espn_scores(data)
         stats = parse_match_stats(data)
 
-    # Summary encore « en cours » alors que le scoreboard du tick a déjà FT :
-    # on publie le score tout de suite, avec les stats si le summary les a.
+    # Scoreboard du tick déjà FT / fin théorique : on ne reste pas bloqué si
+    # le summary ESPN dit encore « Second Half ».
     if score_home is None or score_away is None:
-        fx = _score_from_fixtures(match)
-        if fx is None:
-            return None
-        score_home, score_away = fx
-        if stats is None and data:
-            stats = parse_match_stats(data)
+        fx = _score_from_fixtures(match, now=now, minutes_after=minutes_after)
+        if fx is not None:
+            score_home, score_away = fx
+            if stats is None and data:
+                stats = parse_match_stats(data)
+
+    if (score_home is None or score_away is None) and data:
+        sh, sa = _espn_scores(data)
+        if (
+            sh is not None
+            and sa is not None
+            and not still_in_extra_time(summary_status)
+            and kickoff_window_elapsed(match, now, minutes_after)
+        ):
+            score_home, score_away = sh, sa
+            if stats is None:
+                stats = parse_match_stats(data)
+
+    if score_home is None or score_away is None:
+        return None
 
     return {
         "score_home": int(score_home),
@@ -605,9 +678,12 @@ def eligible_matches(
         dt = _match_dt(m)
         if dt and now < dt:
             continue
-        # FT / post : on ne garde pas le match jusqu'au soir. Sinon, après la
-        # fin théorique, un statut « in » périmé est revérifié chez ESPN.
+        # FT / post : publication immédiate. Sinon, après la fin théorique,
+        # un statut « in » périmé (sans FT) est revérifié chez ESPN — sauf
+        # si le match est encore en prolongation.
         if not status_is_final(st):
+            if still_in_extra_time(st):
+                continue
             if dt is None or now < dt + timedelta(minutes=minutes_after):
                 continue
         share_tg = ms.get("share_telegram", True)
