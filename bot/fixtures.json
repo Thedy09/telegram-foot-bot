@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-31T20:44:58Z",
+  "last_updated": "2026-10-31T21:23:12Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -2856,10 +2856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "75'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "75'"
       }
     },
     {
@@ -2876,15 +2876,15 @@
       "venue": "Paris / Stade de l'Aube",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "80'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "80'"
       }
     },
     {
@@ -2901,15 +2901,15 @@
       "venue": "Brussels / Lotto Park",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "72'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "72'"
       }
     },
     {
@@ -2926,15 +2926,15 @@
       "venue": "Beveren / Freethielstadion",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "80'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "80'"
       }
     },
     {
@@ -2956,10 +2956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "42'"
+        "detail": "62'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "62'"
       }
     },
     {
@@ -2976,15 +2976,15 @@
       "venue": "Barcelona / Spotify Camp Nou",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 2,
+      "score_home": 4,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "40'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "40'"
+        "detail": "57'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "57'"
       }
     },
     {
@@ -3006,10 +3006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "42'"
+        "detail": "62'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "62'"
       }
     },
     {
@@ -3031,10 +3031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "42'"
+        "detail": "66'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "66'"
       }
     },
     {
@@ -3081,10 +3081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "10'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "10'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
