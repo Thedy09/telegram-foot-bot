@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-31T05:46:05Z",
+  "last_updated": "2026-10-31T10:44:38Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -1379,12 +1379,12 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "89'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "89'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1404,12 +1404,12 @@
       "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1426,15 +1426,15 @@
       "venue": "Puebla / Estadio Cuauhtémoc",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Fri, October 30th at 11:00 PM EDT",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1454,12 +1454,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, October 31st at 6:30 AM EDT",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "13'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "13'"
       }
     },
     {
