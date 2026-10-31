@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-10-31T21:43:29Z",
+  "last_updated": "2026-10-31T21:47:29Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -2854,12 +2854,12 @@
       "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2904,12 +2904,12 @@
       "score_home": 4,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2956,10 +2956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "86'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "86'"
       }
     },
     {
@@ -2976,15 +2976,15 @@
       "venue": "Barcelona / Spotify Camp Nou",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 5,
+      "score_home": 6,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "78'",
+        "detail": "82'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "78'"
+        "shortDetail": "82'"
       }
     },
     {
@@ -3006,10 +3006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "82'"
+        "detail": "86'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "86'"
       }
     },
     {
@@ -3081,10 +3081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "55'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "55'"
       }
     },
     {
