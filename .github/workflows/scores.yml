@@ -1,0 +1,106 @@
+name: Scores dès la fin
+
+# Job léger, décalé du workflow principal. GitHub n'honore souvent qu'un
+# cron toutes les ~6 h par workflow : un second fichier double les chances
+# qu'un passage tombe pendant les matchs de midi (12:30 → score ~14:30,
+# pas un dump à 17 h).
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+    - cron: "5 12 * * *"
+    - cron: "20 12 * * *"
+    - cron: "35 12 * * *"
+    - cron: "50 12 * * *"
+    - cron: "5 13 * * *"
+    - cron: "20 13 * * *"
+    - cron: "35 13 * * *"
+    - cron: "50 13 * * *"
+    - cron: "5 14 * * *"
+    - cron: "20 14 * * *"
+    - cron: "35 14 * * *"
+    - cron: "50 14 * * *"
+    - cron: "5 15 * * *"
+    - cron: "20 15 * * *"
+    - cron: "35 15 * * *"
+    - cron: "50 15 * * *"
+    - cron: "5 16 * * *"
+    - cron: "20 16 * * *"
+    - cron: "35 16 * * *"
+    - cron: "50 16 * * *"
+    - cron: "5 17 * * *"
+    - cron: "20 18 * * *"
+    - cron: "5 19 * * *"
+    - cron: "20 20 * * *"
+    - cron: "5 21 * * *"
+    - cron: "20 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Même groupe que le bot : un seul publisher à la fois, pas de doublon.
+concurrency:
+  group: foot-bot-tick
+  cancel-in-progress: true
+
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Configurer git
+        run: |
+          git config user.name "foot-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Publier les scores terminés
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          AFFILIATE_1XBET_URL: ${{ secrets.AFFILIATE_1XBET_URL }}
+          AFFILIATE_BETWINNER_URL: ${{ secrets.AFFILIATE_BETWINNER_URL }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          PRIMARY_PARTNER: 1xbet
+          USE_TRACKED_LINKS: ${{ secrets.USE_TRACKED_LINKS }}
+          TICK_LOOP: ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          end=$((SECONDS + 20700))
+          while true; do
+            iter_start=$SECONDS
+            echo "=== Scores $(date -u +%H:%M:%S) UTC ==="
+            python bot/update_fixtures.py --today || echo "Scores ESPN indisponibles — on publie avec fixtures.json local."
+            python bot/bot.py --match-stats
+            git add bot/state/ bot/fixtures.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: état bot + pronos + calendrier [skip ci]"
+              git pull --rebase origin main || true
+              git push || { git pull --rebase origin main && git push; }
+            else
+              echo "Aucun changement — rien à committer."
+            fi
+            if [ "$TICK_LOOP" != "1" ]; then
+              break
+            fi
+            if [ "$SECONDS" -ge "$end" ]; then
+              echo "Fin de la boucle scores (5 h 45)."
+              break
+            fi
+            elapsed=$((SECONDS - iter_start))
+            remain=$((300 - elapsed))
+            if [ "$remain" -gt 0 ]; then
+              echo "Prochain scan scores dans ${remain}s."
+              sleep "$remain"
+            fi
+          done

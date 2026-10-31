@@ -1,25 +1,32 @@
 name: Foot Bot (Telegram + Facebook)
 
-# GitHub retarde le cron */15 (~1 lancement / 6 h). Sans ça, les scores de
-# midi (coup d'envoi 12:30) partent en bloc vers 17 h.
-#
-# 1) Une fois lancé, le job boucle (5 min de 12 h à 22 h, sinon 15 min)
-#    pendant ~5 h 45.
-# 2) Quand le job se termine, workflow_run en relance un autre tout de suite
-#    (chaîne 24/7). Le token Actions a le droit de déclencher workflow_run,
-#    contrairement à workflow_dispatch.
-# 3) Cron extra le matin (08:00 / 09:00) et toutes les 30 min de 12 h à 22 h
-#    pour rattraper si la chaîne s'est coupée.
+# GitHub retarde le cron */15 (~1 lancement / 6 h). Une fois lancé, le job
+# boucle (5 min de 12 h à 22 h, sinon 15 min) pendant ~5 h 45.
+# Cron extra le matin (08:00 / 09:00) et toutes les 30 min de 12 h à 22 h.
+# Les scores ont aussi `.github/workflows/scores.yml` (décalage des minutes).
 # Fuseau bot = Africa/Lome (UTC+0).
 on:
   schedule:
     - cron: "*/15 * * * *"
     - cron: "0,10,20 8 * * *"
     - cron: "0,10 9 * * *"
-    - cron: "0,30 12-22 * * *"
-  workflow_run:
-    workflows: ["Foot Bot (Telegram + Facebook)"]
-    types: [completed]
+    - cron: "0 12 * * *"
+    - cron: "30 12 * * *"
+    - cron: "0 13 * * *"
+    - cron: "30 13 * * *"
+    - cron: "0 14 * * *"
+    - cron: "30 14 * * *"
+    - cron: "0 15 * * *"
+    - cron: "30 15 * * *"
+    - cron: "0 16 * * *"
+    - cron: "30 16 * * *"
+    - cron: "0 17 * * *"
+    - cron: "30 17 * * *"
+    - cron: "0 18 * * *"
+    - cron: "30 18 * * *"
+    - cron: "0 20 * * *"
+    - cron: "0 21 * * *"
+    - cron: "0 22 * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -77,13 +84,13 @@ jobs:
           USE_TRACKED_LINKS: ${{ secrets.USE_TRACKED_LINKS }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ACTION: ${{ github.event.inputs.action || 'tick' }}
-          TICK_LOOP: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && '1' || '0' }}
+          TICK_LOOP: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
           set -euo pipefail
           end=$((SECONDS + 20700))
           while true; do
             iter_start=$SECONDS
-            echo "=== Tick $(date -u +%H:%M:%S) UTC action=$ACTION event=${{ github.event_name }} ==="
+            echo "=== Tick $(date -u +%H:%M:%S) UTC action=$ACTION ==="
             python bot/update_fixtures.py --today || echo "Scores ESPN indisponibles — on publie avec fixtures.json local."
             python bot/bot.py --"$ACTION"
             git add bot/state/ bot/fixtures.json
@@ -114,8 +121,3 @@ jobs:
               sleep "$remain"
             fi
           done
-          # Évite une relance workflow_run en boucle si le job a planté tout de suite.
-          if [ "$SECONDS" -lt 180 ]; then
-            echo "Job court — pause avant une éventuelle relance."
-            sleep $((180 - SECONDS))
-          fi
