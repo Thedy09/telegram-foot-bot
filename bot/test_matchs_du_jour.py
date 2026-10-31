@@ -107,6 +107,28 @@ class SlotDueTests(unittest.TestCase):
             self.assertTrue(bot_mod.slot_is_due(_SLOT, now, {}))
 
 
+class TickOrderTests(unittest.TestCase):
+    def test_finished_scores_are_published_before_pronos(self) -> None:
+        """Un match de midi ne doit pas attendre la veille ni un dump à 17 h."""
+        order: list[str] = []
+        with (
+            patch.object(bot_mod, "_run_match_stats_pipeline", lambda **_k: order.append("stats")),
+            patch.object(bot_mod, "_run_predictions_pipeline", lambda: order.append("pred")),
+            patch.object(bot_mod, "_run_odds_pipeline", lambda: None),
+            patch.object(bot_mod, "_run_weekly_recap", lambda **_k: None),
+            patch.object(bot_mod, "_load_state", return_value=set()),
+            patch.object(bot_mod, "run_campaign_tick", lambda *_a, **_k: None),
+            patch.object(bot_mod, "_campaign_end", return_value=None),
+            patch.object(bot_mod, "_load_recurring_state", return_value={}),
+            patch.object(bot_mod, "run_recurring_tick", lambda *_a, **_k: None),
+            patch.object(bot_mod, "process_incoming", lambda *_a, **_k: None),
+            patch.object(bot_mod, "_load_updates_state", return_value={}),
+            patch.object(bot_mod, "facebook", None),
+        ):
+            bot_mod.run_once()
+        self.assertEqual(order[:2], ["stats", "pred"])
+
+
 class RecurringTickTests(unittest.TestCase):
     def test_fires_matchs_du_jour_at_08_00(self) -> None:
         sent: list[tuple[str, bool, bool]] = []

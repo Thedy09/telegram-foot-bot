@@ -1581,11 +1581,12 @@ def run_once() -> None:
     if facebook is not None:
         facebook.reset_run_pace()
 
-    # 0) Pipeline prioritaire : veille matchs + pronos + validation Facebook
-    _run_predictions_pipeline()
-
-    # 0a) Stats de CHAQUE match terminé (dédup vs pronos déjà postés)
+    # Scores d'abord : un match de midi ne doit pas attendre la veille pronos
+    # ni un dump à 17 h. Les créneaux 08:00 / 09:00 viennent après.
     _run_match_stats_pipeline()
+
+    # Veille matchs + pronos + validation Facebook
+    _run_predictions_pipeline()
 
     # 0a2) Cotes ESPN / Odds API → site /matchs
     _run_odds_pipeline()
@@ -1656,8 +1657,8 @@ def main() -> None:
         if now_ts - last_pred >= 900:
             if facebook is not None:
                 facebook.reset_run_pace()
-            _run_predictions_pipeline()
             _run_match_stats_pipeline()
+            _run_predictions_pipeline()
             _run_odds_pipeline()
             last_pred = now_ts
         # 1) La campagne datée a la priorité tant qu'elle n'est pas terminée.
