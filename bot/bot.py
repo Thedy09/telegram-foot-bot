@@ -524,7 +524,7 @@ def slot_is_due(
     grace_hours: float | None = None,
 ) -> bool:
     """True si le créneau récurrent doit partir maintenant (heure locale du bot)."""
-    hours = GRACE_HOURS if grace_hours is None else grace_hours
+    hours = slot_grace_hours(slot) if grace_hours is None else grace_hours
     key = f"{slot.get('time')}|{slot.get('category')}"
     today = now.strftime("%Y-%m-%d")
     if rec_state.get(key) == today:
@@ -536,8 +536,16 @@ def slot_is_due(
     if now < slot_dt:
         return False
     if (now - slot_dt).total_seconds() > float(hours) * 3600:
+        # Le programme a déjà commencé : on termine les ligues restantes.
+        if slot.get("category") == "matchs_du_jour" and _programme_started_today(today):
+            return True
         return False
     return True
+
+
+def _programme_started_today(day: str) -> bool:
+    state = _programme_state(day)
+    return bool(state.get("telegram") or state.get("facebook"))
 
 
 def _programme_state(day: str) -> dict[str, list[str]]:
@@ -932,6 +940,15 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
 # Au-delà de ce délai, un élément manqué (bot éteint) est marqué comme envoyé
 # sans être posté, pour éviter un déversement de posts périmés au redémarrage.
 GRACE_HOURS = 6
+# Programme 08:00 / pronos 09:00 : pas de rattrapage à 11h si le cron a sauté.
+MORNING_GRACE_HOURS = 1.5
+
+
+def slot_grace_hours(slot: dict) -> float:
+    """Fenêtre de rattrapage du créneau (heures après l'horaire prévu)."""
+    if slot.get("category") in {"matchs_du_jour", "prono_du_jour"}:
+        return MORNING_GRACE_HOURS
+    return float(GRACE_HOURS)
 
 
 def _load_state() -> set:
@@ -1060,13 +1077,16 @@ def run_recurring_tick(rec_state: dict) -> None:
             rec_state[key] = today
             _save_recurring_state(rec_state)
             continue
-        # Trop en retard (cron sauté/serveur éteint) : on marque sans publier.
-        if now >= slot_dt and (now - slot_dt).total_seconds() > GRACE_HOURS * 3600:
-            log.info("Récurrent %s ignoré (périmé de plus de %sh)", key, GRACE_HOURS)
+        # Trop en retard (cron sauté) : on marque sans publier, sauf si le
+        # programme du jour a déjà commencé (il reste des ligues à envoyer).
+        grace = slot_grace_hours(slot)
+        expired = now >= slot_dt and (now - slot_dt).total_seconds() > grace * 3600
+        if expired and not slot_is_due(slot, now, rec_state, grace_hours=grace):
+            log.info("Récurrent %s ignoré (périmé de plus de %sh)", key, grace)
             rec_state[key] = today
             _save_recurring_state(rec_state)
             continue
-        if not slot_is_due(slot, now, rec_state):
+        if not slot_is_due(slot, now, rec_state, grace_hours=grace):
             continue
         posted_before = facebook.posts_this_run() if facebook is not None else 0
         if send(slot["category"], telegram=use_tg, facebook=use_fb):
