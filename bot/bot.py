@@ -940,8 +940,9 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
 # Au-delà de ce délai, un élément manqué (bot éteint) est marqué comme envoyé
 # sans être posté, pour éviter un déversement de posts périmés au redémarrage.
 GRACE_HOURS = 6
-# Programme 08:00 / pronos 09:00 : pas de rattrapage à 11h si le cron a sauté.
-MORNING_GRACE_HOURS = 1.5
+# Programme 08:00 / pronos 09:00 : on publie dès que le cron passe, même en
+# retard (mieux qu'un dimanche sans aucun post). Plus de skip après 18:00.
+MORNING_GRACE_HOURS = 10.0
 
 
 def slot_grace_hours(slot: dict) -> float:
