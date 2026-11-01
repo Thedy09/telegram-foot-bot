@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T16:44:44Z",
+  "last_updated": "2026-11-01T16:49:14Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3731,10 +3731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "86'",
+        "detail": "90'+1'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "86'"
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -3751,15 +3751,15 @@
       "venue": "Levadia / Levadia Municipal Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
+        "detail": "88'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "84'"
+        "shortDetail": "88'"
       }
     },
     {
@@ -3781,10 +3781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "86'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "86'"
       }
     },
     {
@@ -3806,10 +3806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -3831,10 +3831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "56'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "56'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -3881,10 +3881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "44'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "44'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3906,10 +3906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3931,10 +3931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3956,10 +3956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "29'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "29'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -3981,10 +3981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "30'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "30'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -4002,14 +4002,14 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "14'",
+        "detail": "18'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "14'"
+        "shortDetail": "18'"
       }
     },
     {
@@ -4027,14 +4027,14 @@
       "tbd": false,
       "source": "ger.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "14'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "14'"
+        "shortDetail": "19'"
       }
     },
     {
