@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T15:54:15Z",
+  "last_updated": "2026-11-01T15:59:15Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3626,15 +3626,15 @@
       "venue": "Frosinone / Stadio Benito Stirpe",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3654,12 +3654,12 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3679,12 +3679,12 @@
       "score_home": 5,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3706,10 +3706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "65'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "65'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -3802,14 +3802,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "41'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "41'"
       }
     },
     {
@@ -3831,10 +3831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "22'",
+        "detail": "27'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "22'"
+        "shortDetail": "27'"
       }
     },
     {
@@ -3856,10 +3856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "8'",
+        "detail": "12'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "8'"
+        "shortDetail": "12'"
       }
     },
     {
