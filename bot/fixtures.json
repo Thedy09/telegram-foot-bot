@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T18:09:55Z",
+  "last_updated": "2026-11-01T18:14:15Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3979,12 +3979,12 @@
       "score_home": 3,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -4006,10 +4006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "80'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "80'"
+        "detail": "85'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "85'"
       }
     },
     {
@@ -4031,10 +4031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "79'",
+        "detail": "84'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "79'"
+        "shortDetail": "84'"
       }
     },
     {
@@ -4056,10 +4056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "47'",
+        "detail": "52'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "47'"
+        "shortDetail": "52'"
       }
     },
     {
@@ -4081,10 +4081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "53'",
+        "detail": "57'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "53'"
+        "shortDetail": "57'"
       }
     },
     {
@@ -4106,10 +4106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "37'",
+        "detail": "41'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "37'"
+        "shortDetail": "41'"
       }
     },
     {
@@ -4131,10 +4131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "39'",
+        "detail": "44'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "39'"
+        "shortDetail": "44'"
       }
     },
     {
@@ -4156,10 +4156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "38'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "38'"
+        "shortDetail": "42'"
       }
     },
     {
@@ -4181,10 +4181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "8'",
+        "detail": "12'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "8'"
+        "shortDetail": "12'"
       }
     },
     {
@@ -4206,10 +4206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "10'",
+        "detail": "14'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "10'"
+        "shortDetail": "14'"
       }
     },
     {
