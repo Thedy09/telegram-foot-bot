@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T14:18:51Z",
+  "last_updated": "2026-11-01T14:23:51Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3406,10 +3406,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -3431,10 +3431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "55'",
+        "detail": "60'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "55'"
+        "shortDetail": "60'"
       }
     },
     {
@@ -3456,10 +3456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "66'"
       }
     },
     {
@@ -3476,15 +3476,15 @@
       "venue": "Trabzon / Papara Park",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "61'"
+        "detail": "66'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "66'"
       }
     },
     {
@@ -3506,10 +3506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "66'"
       }
     },
     {
@@ -3531,10 +3531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3631,10 +3631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "16'",
+        "detail": "21'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "16'"
+        "shortDetail": "21'"
       }
     },
     {
@@ -3652,14 +3652,14 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "17'",
+        "detail": "22'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "17'"
+        "shortDetail": "22'"
       }
     },
     {
@@ -3681,10 +3681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "19'",
+        "detail": "24'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "19'"
+        "shortDetail": "24'"
       }
     },
     {
