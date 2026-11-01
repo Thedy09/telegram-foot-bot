@@ -82,9 +82,11 @@ class SlotDueTests(unittest.TestCase):
         self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 11, 0), {}))
         self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 13, 0), {}))
         self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 17, 59), {}))
+        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 21, 30), {}))
 
-    def test_expired_after_evening_not_dumped_at_night(self) -> None:
-        self.assertFalse(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 18, 1), {}))
+    def test_expired_after_midnight_not_dumped_next_day(self) -> None:
+        """Après 00:00 le créneau 08:00 du jour suivant n'est pas encore dû."""
+        self.assertFalse(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 27, 0, 1), {}))
 
     def test_promo_keeps_six_hour_grace(self) -> None:
         slot = {"time": "16:00", "category": "promo_joueur"}
@@ -94,7 +96,18 @@ class SlotDueTests(unittest.TestCase):
     def test_already_sent_today_is_not_due(self) -> None:
         now = _lome(2026, 10, 26, 8, 5)
         state = {"08:00|matchs_du_jour": "2026-10-26"}
-        self.assertFalse(bot_mod.slot_is_due(_SLOT, now, state))
+        with (
+            patch.object(bot_mod, "_programme_started_today", return_value=True),
+            patch.object(bot_mod, "_programme_still_has_work", return_value=False),
+        ):
+            self.assertFalse(bot_mod.slot_is_due(_SLOT, now, state))
+
+    def test_ghost_mark_without_todays_programme_is_still_due(self) -> None:
+        """Marqué envoyé à 09:42 sans aucun post : on republie."""
+        now = _lome(2026, 10, 26, 13, 0)
+        state = {"08:00|matchs_du_jour": "2026-10-26"}
+        with patch.object(bot_mod, "_programme_started_today", return_value=False):
+            self.assertTrue(bot_mod.slot_is_due(_SLOT, now, state))
 
     def test_yesterday_state_is_due_again(self) -> None:
         now = _lome(2026, 10, 26, 8, 0)
@@ -105,6 +118,15 @@ class SlotDueTests(unittest.TestCase):
         now = _lome(2026, 10, 26, 11, 0)
         with patch.object(bot_mod, "_programme_started_today", return_value=True):
             self.assertTrue(bot_mod.slot_is_due(_SLOT, now, {}))
+
+    def test_started_but_incomplete_stays_due_even_if_marked(self) -> None:
+        now = _lome(2026, 10, 26, 16, 0)
+        state = {"08:00|matchs_du_jour": "2026-10-26"}
+        with (
+            patch.object(bot_mod, "_programme_started_today", return_value=True),
+            patch.object(bot_mod, "_programme_still_has_work", return_value=True),
+        ):
+            self.assertTrue(bot_mod.slot_is_due(_SLOT, now, state))
 
 
 class TickOrderTests(unittest.TestCase):
@@ -187,18 +209,34 @@ class RecurringTickTests(unittest.TestCase):
         self.assertIn("matchs_du_jour", sent)
         self.assertEqual(rec.get("08:00|matchs_du_jour"), "2026-10-26")
 
-    def test_evening_skips_unsent_morning_programme(self) -> None:
+    def test_ghost_mark_still_publishes_the_programme(self) -> None:
+        """État 'envoyé' sans programme_state du jour : on poste quand même."""
         sent: list[str] = []
-        rec: dict = {}
+        rec = {"08:00|matchs_du_jour": "2026-10-26"}
         with (
-            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 18, 5)),
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 13, 5)),
             patch.object(bot_mod, "send", side_effect=lambda cat, **k: sent.append(cat) or True),
             patch.object(bot_mod, "_save_recurring_state"),
             patch.object(bot_mod, "_programme_started_today", return_value=False),
             patch.object(bot_mod, "facebook", None),
         ):
             bot_mod.run_recurring_tick(rec)
-        self.assertNotIn("matchs_du_jour", sent)
+        self.assertIn("matchs_du_jour", sent)
+        self.assertEqual(rec.get("08:00|matchs_du_jour"), "2026-10-26")
+
+    def test_late_evening_still_publishes_if_never_sent(self) -> None:
+        """Un dimanche sans 08:00 : on poste encore à 21:30 plutôt que rien."""
+        sent: list[str] = []
+        rec: dict = {}
+        with (
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 21, 30)),
+            patch.object(bot_mod, "send", side_effect=lambda cat, **k: sent.append(cat) or True),
+            patch.object(bot_mod, "_save_recurring_state"),
+            patch.object(bot_mod, "_programme_started_today", return_value=False),
+            patch.object(bot_mod, "facebook", None),
+        ):
+            bot_mod.run_recurring_tick(rec)
+        self.assertIn("matchs_du_jour", sent)
         self.assertEqual(rec.get("08:00|matchs_du_jour"), "2026-10-26")
 
 

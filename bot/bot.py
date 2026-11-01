@@ -527,7 +527,7 @@ def slot_is_due(
     hours = slot_grace_hours(slot) if grace_hours is None else grace_hours
     key = f"{slot.get('time')}|{slot.get('category')}"
     today = now.strftime("%Y-%m-%d")
-    if rec_state.get(key) == today:
+    if _recurring_already_done(slot, rec_state, today):
         return False
     try:
         slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
@@ -940,16 +940,51 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
 # Au-delà de ce délai, un élément manqué (bot éteint) est marqué comme envoyé
 # sans être posté, pour éviter un déversement de posts périmés au redémarrage.
 GRACE_HOURS = 6
-# Programme 08:00 / pronos 09:00 : on publie dès que le cron passe, même en
-# retard (mieux qu'un dimanche sans aucun post). Plus de skip après 18:00.
+# Pronos 09:00 : un cron en retard (jusqu'à ~19:00) vaut mieux qu'une journée
+# sans tips. Le programme 08:00 reste dû toute la journée Lomé : GitHub peut
+# ne lancer le bot qu'en fin d'après-midi.
 MORNING_GRACE_HOURS = 10.0
+PROGRAMME_GRACE_HOURS = 16.0
 
 
 def slot_grace_hours(slot: dict) -> float:
     """Fenêtre de rattrapage du créneau (heures après l'horaire prévu)."""
-    if slot.get("category") in {"matchs_du_jour", "prono_du_jour"}:
+    if slot.get("category") == "matchs_du_jour":
+        return PROGRAMME_GRACE_HOURS
+    if slot.get("category") == "prono_du_jour":
         return MORNING_GRACE_HOURS
     return float(GRACE_HOURS)
+
+
+def _recurring_already_done(slot: dict, rec_state: dict, today: str) -> bool:
+    """True si le créneau est réellement clos aujourd'hui.
+
+    Une marque récurrente seule ne suffit pas pour le programme : le cron a
+    déjà tagué 08:00 comme envoyé sans aucun championnat (grâce trop courte
+    ou job annulé). ``programme_state`` est la source de vérité.
+    """
+    key = f"{slot.get('time')}|{slot.get('category')}"
+    marked = rec_state.get(key) == today
+    if slot.get("category") != "matchs_du_jour":
+        return marked
+    if not _programme_started_today(today):
+        return False
+    if not marked:
+        return False
+    return not _programme_still_has_work(today)
+
+
+def _programme_still_has_work(today: str) -> bool:
+    """True s'il reste au moins un championnat du jour à publier."""
+    if predictions_engine is None:
+        return False
+    try:
+        groups = predictions_engine.slate_by_championship()
+    except Exception:
+        return False
+    if not groups:
+        return False
+    return _programme_has_remaining(groups, today, telegram=True, facebook=True)
 
 
 def _load_state() -> set:
@@ -1066,7 +1101,7 @@ def run_recurring_tick(rec_state: dict) -> None:
     today = now.strftime("%Y-%m-%d")
     for slot in CONFIG.get("schedule", []):
         key = f"{slot['time']}|{slot['category']}"
-        if rec_state.get(key) == today:
+        if _recurring_already_done(slot, rec_state, today):
             continue  # déjà publié aujourd'hui
         try:
             slot_dt = datetime.strptime(f"{today} {slot['time']}", "%Y-%m-%d %H:%M")
