@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T18:43:53Z",
+  "last_updated": "2026-11-01T18:44:14Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -4156,10 +4156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "52'"
+        "detail": "53'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "53'"
       }
     },
     {
@@ -4181,10 +4181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "41'"
+        "shortDetail": "42'"
       }
     },
     {
