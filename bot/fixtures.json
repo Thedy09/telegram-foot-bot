@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T14:53:51Z",
+  "last_updated": "2026-11-01T14:58:51Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3426,15 +3426,15 @@
       "venue": "Getafe / Estadio Coliseum",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -3479,12 +3479,12 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3531,10 +3531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "63'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "63'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -3556,10 +3556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "72'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "72'"
       }
     },
     {
@@ -3576,15 +3576,15 @@
       "venue": "Salzburg / Red Bull Arena Salzburg",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "72'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "72'"
       }
     },
     {
@@ -3606,10 +3606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -3706,10 +3706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "23'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "23'"
+        "detail": "29'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "29'"
       }
     },
     {
