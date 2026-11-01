@@ -536,9 +536,6 @@ def slot_is_due(
     if now < slot_dt:
         return False
     if (now - slot_dt).total_seconds() > float(hours) * 3600:
-        # Le programme a déjà commencé : on termine les ligues restantes.
-        if slot.get("category") == "matchs_du_jour" and _programme_started_today(today):
-            return True
         return False
     return True
 
@@ -940,11 +937,10 @@ def send_poster(*, telegram: bool = True, facebook: bool = True) -> bool:
 # Au-delà de ce délai, un élément manqué (bot éteint) est marqué comme envoyé
 # sans être posté, pour éviter un déversement de posts périmés au redémarrage.
 GRACE_HOURS = 6
-# Pronos 09:00 : un cron en retard (jusqu'à ~19:00) vaut mieux qu'une journée
-# sans tips. Le programme 08:00 reste dû toute la journée Lomé : GitHub peut
-# ne lancer le bot qu'en fin d'après-midi.
+# Pronos 09:00 : un cron un peu en retard vaut mieux qu'une journée sans tips.
+# Programme 08:00 : publication uniquement entre 08:00 et 10:00 (Lomé).
 MORNING_GRACE_HOURS = 10.0
-PROGRAMME_GRACE_HOURS = 16.0
+PROGRAMME_GRACE_HOURS = 2.0
 
 
 def slot_grace_hours(slot: dict) -> float:
@@ -954,6 +950,13 @@ def slot_grace_hours(slot: dict) -> float:
     if slot.get("category") == "prono_du_jour":
         return MORNING_GRACE_HOURS
     return float(GRACE_HOURS)
+
+
+def in_programme_window(now: datetime | None = None) -> bool:
+    """True entre 08:00 et 10:00 Africa/Lome (fenêtre max du programme)."""
+    current = _now_local() if now is None else now
+    minutes = current.hour * 60 + current.minute
+    return 8 * 60 <= minutes <= 10 * 60
 
 
 def _recurring_already_done(slot: dict, rec_state: dict, today: str) -> bool:
@@ -1113,8 +1116,8 @@ def run_recurring_tick(rec_state: dict) -> None:
             rec_state[key] = today
             _save_recurring_state(rec_state)
             continue
-        # Trop en retard (cron sauté) : on marque sans publier, sauf si le
-        # programme du jour a déjà commencé (il reste des ligues à envoyer).
+        # Trop en retard (cron sauté) : on marque sans publier.
+        # Le programme 08:00 n'est plus dû après 10:00.
         grace = slot_grace_hours(slot)
         expired = now >= slot_dt and (now - slot_dt).total_seconds() > grace * 3600
         if expired and not slot_is_due(slot, now, rec_state, grace_hours=grace):
@@ -1609,6 +1612,22 @@ def _seed_demo_wins() -> None:
     log.info("Demo wins injectés (%d tips au total) → %s", len(existing), tips_path)
 
 
+def run_programme_once() -> None:
+    """Uniquement le programme par championnat (08:00–10:00), sans scores."""
+    log.info("=== Programme du jour (mode --programme) ===")
+    log.info(
+        "Fuseau : %s | Heure : %s",
+        CONFIG.get("timezone", "UTC"),
+        _now_local().strftime("%Y-%m-%d %H:%M"),
+    )
+    if facebook is not None:
+        facebook.reset_run_pace()
+    if not in_programme_window():
+        log.info("Hors fenêtre 08:00–10:00 — aucun programme publié.")
+        return
+    _run_recurring_if_idle()
+
+
 def run_once() -> None:
     """Exécute UN tick du planificateur puis rend la main (mode cron/one-shot)."""
     log.info("=== Tick unique (mode --tick) ===")
@@ -1617,34 +1636,43 @@ def run_once() -> None:
     if facebook is not None:
         facebook.reset_run_pace()
 
-    # Scores d'abord : un match de midi ne doit pas attendre la veille pronos
-    # ni un dump à 17 h. Les créneaux 08:00 / 09:00 viennent après.
-    _run_match_stats_pipeline()
+    morning = in_programme_window()
+    if morning:
+        # 08:00–10:00 : le programme part avant les scores, sinon un dump
+        # ESPN mange la fenêtre et les posts arrivent après 10 h.
+        _run_recurring_if_idle()
+    else:
+        # Scores d'abord hors fenêtre matin : un match de midi ne doit pas
+        # attendre la veille pronos ni un dump à 17 h.
+        _run_match_stats_pipeline()
+        _run_predictions_pipeline()
+        _run_odds_pipeline()
+        _run_weekly_recap(force=False)
+        _run_recurring_if_idle()
 
-    # Veille matchs + pronos + validation Facebook
-    _run_predictions_pipeline()
+    if morning:
+        _run_match_stats_pipeline()
+        _run_predictions_pipeline()
+        _run_odds_pipeline()
+        _run_weekly_recap(force=False)
 
-    # 0a2) Cotes ESPN / Odds API → site /matchs
-    _run_odds_pipeline()
+    # Photos envoyées au bot depuis le dernier tick (toujours traité).
+    process_incoming(_load_updates_state())
 
-    # 0b) Dimanche soir : récap wins + vidéo TikTok
-    _run_weekly_recap(force=False)
 
+def _run_recurring_if_idle() -> None:
+    """Campagne datée d'abord, puis créneaux 08:00 / 09:00 / 16:00."""
     sent = _load_state()
     run_campaign_tick(sent)
-
-    # Le planning récurrent ne prend le relais qu'APRÈS la fin de la campagne,
-    # pour ne pas doubler les publications pendant le compte à rebours.
     campaign_end = _campaign_end()
     if campaign_end is None or _now_local() > campaign_end:
         rec_state = _load_recurring_state()
         run_recurring_tick(rec_state)
     else:
-        log.info("Campagne encore active (jusqu'au %s) — planning récurrent en pause.",
-                 campaign_end.strftime("%Y-%m-%d %H:%M"))
-
-    # Photos envoyées au bot depuis le dernier tick (toujours traité).
-    process_incoming(_load_updates_state())
+        log.info(
+            "Campagne encore active (jusqu'au %s) — planning récurrent en pause.",
+            campaign_end.strftime("%Y-%m-%d %H:%M"),
+        )
 
 
 def _campaign_end() -> "datetime | None":
@@ -1714,6 +1742,11 @@ if __name__ == "__main__":
         "--tick",
         action="store_true",
         help="Exécute un seul tick puis quitte (pour cron / GitHub Actions).",
+    )
+    parser.add_argument(
+        "--programme",
+        action="store_true",
+        help="Publie uniquement le programme 08:00–10:00 (pas de scores).",
     )
     parser.add_argument(
         "--test-fb",
@@ -1878,6 +1911,8 @@ if __name__ == "__main__":
         diag_facebook()
     elif args.test_fb:
         test_facebook()
+    elif args.programme:
+        run_programme_once()
     elif args.tick:
         run_once()
     else:

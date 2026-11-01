@@ -1,0 +1,94 @@
+name: Programme du jour
+
+# Job dédié 07:50–10:00 Africa/Lome. GitHub retarde souvent */15 ; un
+# second fichier a sa propre file et n'est pas annulé par scores / Foot Bot.
+# Une fois lancé, on boucle toutes les 3 min jusqu'à 10:05.
+on:
+  schedule:
+    - cron: "50 7 * * *"
+    - cron: "*/5 8-9 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foot-bot-programme
+  cancel-in-progress: false
+
+jobs:
+  programme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Configurer git
+        run: |
+          git config user.name "foot-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Publier le programme 08:00–10:00
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ADMIN_USER_IDS: ${{ secrets.ADMIN_USER_IDS }}
+          AFFILIATE_1XBET_URL: ${{ secrets.AFFILIATE_1XBET_URL }}
+          AFFILIATE_BETWINNER_URL: ${{ secrets.AFFILIATE_BETWINNER_URL }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
+          PRIMARY_PARTNER: 1xbet
+          USE_TRACKED_LINKS: ${{ secrets.USE_TRACKED_LINKS }}
+          TICK_LOOP: ${{ github.event_name == 'schedule' && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          # 07:50 → 10:05 Lomé (UTC+0). Au-delà on s'arrête.
+          end_hm=1005
+          while true; do
+            now_hm=$(date -u +%H%M)
+            if [ "$now_hm" -lt 0750 ]; then
+              echo "Trop tôt ($now_hm UTC) — on attend 07:50."
+              sleep 60
+              continue
+            fi
+            if [ "$now_hm" -gt "$end_hm" ]; then
+              echo "Fenêtre 08:00–10:00 close ($now_hm UTC) — fin du job."
+              break
+            fi
+            iter_start=$SECONDS
+            echo "=== Programme $(date -u +%H:%M:%S) UTC ==="
+            python bot/update_fixtures.py --today || echo "Calendrier ESPN indisponible — fixtures.json local."
+            python bot/bot.py --programme
+            git add bot/state/ bot/fixtures.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: état bot + pronos + calendrier [skip ci]"
+              git pull --rebase origin main || true
+              git push || { git pull --rebase origin main && git push; }
+            else
+              echo "Aucun changement — rien à committer."
+            fi
+            if [ "$TICK_LOOP" != "1" ]; then
+              break
+            fi
+            now_hm=$(date -u +%H%M)
+            if [ "$now_hm" -gt "$end_hm" ]; then
+              echo "Fenêtre close après ce passage."
+              break
+            fi
+            elapsed=$((SECONDS - iter_start))
+            remain=$((180 - elapsed))
+            if [ "$remain" -gt 0 ]; then
+              echo "Prochain championnat dans ${remain}s."
+              sleep "$remain"
+            fi
+          done
