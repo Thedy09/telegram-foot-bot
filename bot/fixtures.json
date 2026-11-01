@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T16:55:05Z",
+  "last_updated": "2026-11-01T16:59:15Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3729,12 +3729,12 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3754,12 +3754,12 @@
       "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3779,12 +3779,12 @@
       "score_home": 1,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3806,10 +3806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "76'",
+        "detail": "80'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "76'"
+        "shortDetail": "80'"
       }
     },
     {
@@ -3831,10 +3831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -3856,10 +3856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "55'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "55'"
       }
     },
     {
@@ -3956,10 +3956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "40'",
+        "detail": "44'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "40'"
+        "shortDetail": "44'"
       }
     },
     {
@@ -3981,10 +3981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "40'",
+        "detail": "44'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "40'"
+        "shortDetail": "44'"
       }
     },
     {
@@ -4006,10 +4006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "24'",
+        "detail": "29'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "24'"
+        "shortDetail": "29'"
       }
     },
     {
@@ -4031,10 +4031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "25'",
+        "detail": "29'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "25'"
+        "shortDetail": "29'"
       }
     },
     {
