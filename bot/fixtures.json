@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T17:59:36Z",
+  "last_updated": "2026-11-01T18:04:15Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3951,15 +3951,15 @@
       "venue": "Lyon / Groupama Stadium",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "86'",
+        "detail": "90'+1'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "86'"
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -3981,10 +3981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -4006,10 +4006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "74'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "74'"
       }
     },
     {
@@ -4026,15 +4026,15 @@
       "venue": "Frankfurt / Deutsche Bank Park",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "69'",
+        "detail": "73'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "69'"
+        "shortDetail": "73'"
       }
     },
     {
@@ -4081,10 +4081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "47'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "47'"
       }
     },
     {
@@ -4106,10 +4106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "27'",
+        "detail": "31'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "27'"
+        "shortDetail": "31'"
       }
     },
     {
@@ -4131,10 +4131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "29'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "29'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -4156,10 +4156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "28'",
+        "detail": "32'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "28'"
+        "shortDetail": "32'"
       }
     },
     {
@@ -4179,12 +4179,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, November 1st at 1:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "2'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "2'"
       }
     },
     {
@@ -4204,12 +4204,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, November 1st at 1:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
