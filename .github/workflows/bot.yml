@@ -46,9 +46,10 @@ on:
 permissions:
   contents: write
 
+# Groupe dédié : le job scores ne doit pas annuler le programme 08:00.
 concurrency:
   group: foot-bot-tick
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   post:

@@ -38,9 +38,10 @@ on:
 permissions:
   contents: write
 
-# Même groupe que le bot : un seul publisher à la fois, pas de doublon.
+# Groupe séparé : ne pas annuler le programme 08:00 / 09:00.
+# Les scores se dédupliquent via state/match_stats.json.
 concurrency:
-  group: foot-bot-tick
+  group: foot-bot-scores
   cancel-in-progress: true
 
 jobs:
