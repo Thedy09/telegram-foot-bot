@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-01T16:09:21Z",
+  "updated_at": "2026-11-01T16:54:44Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -48514,18 +48514,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 3,
+      "score_label": "Racing Santander 0-3 Real Madrid",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882819-2026-11-01-Racing-Santander-Real-Madrid-1x2_win.png",
       "telegram_posted_at": "2026-11-01 09:42",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-11-01 16:54",
       "created_at": "2026-11-01 00:48",
       "digest_telegram_at": "2026-11-01 09:42",
-      "digest_facebook_at": "2026-11-01 09:42"
+      "digest_facebook_at": "2026-11-01 09:42",
+      "validated_at": "2026-11-01 16:54",
+      "match_stats": {
+        "home": {
+          "shots": 7,
+          "shots_on_target": 1,
+          "corners": 2,
+          "fouls": 10,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 47.2
+        },
+        "away": {
+          "shots": 18,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 52.8
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 8,
+          "corners": 8,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 7,
+            "away": 18,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 8,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.2,
+            "away": 52.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401882819-2026-11-01-Racing-Santander-Real-Madrid-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401882819-2026-11-01-Racing-Santander-Real-Madrid-1x2_win.mp4"
     },
     {
       "id": "401875002-2026-11-01-Como-Venezia-1x2",
