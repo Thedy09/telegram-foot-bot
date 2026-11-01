@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T19:49:16Z",
+  "last_updated": "2026-11-01T19:53:45Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -4181,10 +4181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "86'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "86'"
+        "detail": "90'+1'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -4206,10 +4206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -4252,14 +4252,14 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 4,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "74'",
+        "detail": "78'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "74'"
+        "shortDetail": "78'"
       }
     },
     {
@@ -4281,10 +4281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "8'"
       }
     },
     {
@@ -4306,10 +4306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "8'"
       }
     },
     {
