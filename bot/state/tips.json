@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-01T15:34:39Z",
+  "updated_at": "2026-11-01T15:40:18Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -48711,18 +48711,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Lazio 1-1 Cagliari",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874983-2026-11-01-Lazio-Cagliari-double_chance_win.png",
       "telegram_posted_at": "2026-11-01 09:42",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-11-01 15:39",
       "created_at": "2026-11-01 00:48",
       "digest_telegram_at": "2026-11-01 09:42",
-      "digest_facebook_at": "2026-11-01 09:42"
+      "digest_facebook_at": "2026-11-01 09:42",
+      "validated_at": "2026-11-01 15:39",
+      "match_stats": {
+        "home": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 1,
+          "fouls": 6,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 73.7
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 26.3
+        },
+        "totals": {
+          "shots": 16,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 22,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 8,
+            "away": 8,
+            "total": 16
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 16,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 73.7,
+            "away": 26.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874983-2026-11-01-Lazio-Cagliari-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874983-2026-11-01-Lazio-Cagliari-double_chance_win.mp4"
     },
     {
       "id": "401884750-2026-11-01-1-FC-Union-Berlin-FC-Cologne-over_25",
@@ -48805,18 +48908,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 4,
+      "score_away": 1,
+      "score_label": "Strasbourg 4-1 AJ Auxerre",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401876414-2026-11-01-Strasbourg-AJ-Auxerre-double_chance_win.png",
       "telegram_posted_at": "2026-11-01 09:42",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-11-01 15:40",
       "created_at": "2026-11-01 00:48",
       "digest_telegram_at": "2026-11-01 09:42",
-      "digest_facebook_at": "2026-11-01 09:42"
+      "digest_facebook_at": "2026-11-01 09:42",
+      "validated_at": "2026-11-01 15:39",
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 5,
+          "corners": 3,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 59.9
+        },
+        "away": {
+          "shots": 4,
+          "shots_on_target": 1,
+          "corners": 0,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 40.1
+        },
+        "totals": {
+          "shots": 19,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 23,
+          "yellow_cards": 3,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 1,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 4,
+            "total": 19
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 15,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 59.9,
+            "away": 40.1,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401876414-2026-11-01-Strasbourg-AJ-Auxerre-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401876414-2026-11-01-Strasbourg-AJ-Auxerre-double_chance_win.mp4"
     }
   ]
 }
