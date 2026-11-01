@@ -76,17 +76,20 @@ class SlotDueTests(unittest.TestCase):
         now = _lome(2026, 10, 26, 8, 0)
         self.assertTrue(bot_mod.slot_is_due(_SLOT, now, {}))
 
-    def test_due_after_08_00_until_evening(self) -> None:
-        """Si le cron arrive à 09:42 ou 13:00, le programme part quand même."""
+    def test_due_from_08_00_until_10_00(self) -> None:
+        """Le programme part à 08:00, 09:42, 10:00 — pas après."""
+        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 8, 0), {}))
         self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 9, 42), {}))
-        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 11, 0), {}))
-        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 13, 0), {}))
-        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 17, 59), {}))
-        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 21, 30), {}))
+        self.assertTrue(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 10, 0), {}))
+        self.assertFalse(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 10, 1), {}))
+        self.assertFalse(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 11, 0), {}))
+        self.assertFalse(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 26, 13, 0), {}))
 
-    def test_expired_after_midnight_not_dumped_next_day(self) -> None:
-        """Après 00:00 le créneau 08:00 du jour suivant n'est pas encore dû."""
-        self.assertFalse(bot_mod.slot_is_due(_SLOT, _lome(2026, 10, 27, 0, 1), {}))
+    def test_programme_window_is_08_to_10(self) -> None:
+        self.assertFalse(bot_mod.in_programme_window(_lome(2026, 10, 26, 7, 59)))
+        self.assertTrue(bot_mod.in_programme_window(_lome(2026, 10, 26, 8, 0)))
+        self.assertTrue(bot_mod.in_programme_window(_lome(2026, 10, 26, 10, 0)))
+        self.assertFalse(bot_mod.in_programme_window(_lome(2026, 10, 26, 10, 1)))
 
     def test_promo_keeps_six_hour_grace(self) -> None:
         slot = {"time": "16:00", "category": "promo_joueur"}
@@ -103,24 +106,30 @@ class SlotDueTests(unittest.TestCase):
             self.assertFalse(bot_mod.slot_is_due(_SLOT, now, state))
 
     def test_ghost_mark_without_todays_programme_is_still_due(self) -> None:
-        """Marqué envoyé à 09:42 sans aucun post : on republie."""
-        now = _lome(2026, 10, 26, 13, 0)
+        """Marqué envoyé trop tôt sans aucun post : on republie avant 10:00."""
+        now = _lome(2026, 10, 26, 9, 42)
         state = {"08:00|matchs_du_jour": "2026-10-26"}
         with patch.object(bot_mod, "_programme_started_today", return_value=False):
             self.assertTrue(bot_mod.slot_is_due(_SLOT, now, state))
+
+    def test_ghost_mark_after_10_00_is_not_due(self) -> None:
+        now = _lome(2026, 10, 26, 10, 1)
+        state = {"08:00|matchs_du_jour": "2026-10-26"}
+        with patch.object(bot_mod, "_programme_started_today", return_value=False):
+            self.assertFalse(bot_mod.slot_is_due(_SLOT, now, state))
 
     def test_yesterday_state_is_due_again(self) -> None:
         now = _lome(2026, 10, 26, 8, 0)
         state = {"08:00|matchs_du_jour": "2026-10-25"}
         self.assertTrue(bot_mod.slot_is_due(_SLOT, now, state))
 
-    def test_unfinished_programme_stays_due_after_morning_grace(self) -> None:
-        now = _lome(2026, 10, 26, 11, 0)
+    def test_unfinished_programme_stops_after_10_00(self) -> None:
+        now = _lome(2026, 10, 26, 10, 1)
         with patch.object(bot_mod, "_programme_started_today", return_value=True):
-            self.assertTrue(bot_mod.slot_is_due(_SLOT, now, {}))
+            self.assertFalse(bot_mod.slot_is_due(_SLOT, now, {}))
 
-    def test_started_but_incomplete_stays_due_even_if_marked(self) -> None:
-        now = _lome(2026, 10, 26, 16, 0)
+    def test_started_but_incomplete_stays_due_before_10_00(self) -> None:
+        now = _lome(2026, 10, 26, 9, 50)
         state = {"08:00|matchs_du_jour": "2026-10-26"}
         with (
             patch.object(bot_mod, "_programme_started_today", return_value=True),
@@ -134,6 +143,7 @@ class TickOrderTests(unittest.TestCase):
         """Un match de midi ne doit pas attendre la veille ni un dump à 17 h."""
         order: list[str] = []
         with (
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 13, 0)),
             patch.object(bot_mod, "_run_match_stats_pipeline", lambda **_k: order.append("stats")),
             patch.object(bot_mod, "_run_predictions_pipeline", lambda: order.append("pred")),
             patch.object(bot_mod, "_run_odds_pipeline", lambda: None),
@@ -149,6 +159,23 @@ class TickOrderTests(unittest.TestCase):
         ):
             bot_mod.run_once()
         self.assertEqual(order[:2], ["stats", "pred"])
+
+    def test_morning_programme_runs_before_scores(self) -> None:
+        """Entre 08:00 et 10:00 le programme part avant le pipeline ESPN."""
+        order: list[str] = []
+        with (
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 8, 0)),
+            patch.object(bot_mod, "_run_recurring_if_idle", lambda: order.append("programme")),
+            patch.object(bot_mod, "_run_match_stats_pipeline", lambda **_k: order.append("stats")),
+            patch.object(bot_mod, "_run_predictions_pipeline", lambda: order.append("pred")),
+            patch.object(bot_mod, "_run_odds_pipeline", lambda: None),
+            patch.object(bot_mod, "_run_weekly_recap", lambda **_k: None),
+            patch.object(bot_mod, "process_incoming", lambda *_a, **_k: None),
+            patch.object(bot_mod, "_load_updates_state", return_value={}),
+            patch.object(bot_mod, "facebook", None),
+        ):
+            bot_mod.run_once()
+        self.assertEqual(order[:2], ["programme", "stats"])
 
 
 class RecurringTickTests(unittest.TestCase):
@@ -194,12 +221,12 @@ class RecurringTickTests(unittest.TestCase):
             bot_mod.run_recurring_tick(rec)
         self.assertNotIn("08:00|matchs_du_jour", rec)
 
-    def test_late_morning_still_publishes_the_08_00_programme(self) -> None:
-        """Un cron à 09:42 / 13:00 doit encore envoyer le programme, pas l'abandonner."""
+    def test_late_morning_before_10_00_still_publishes(self) -> None:
+        """Un cron à 09:42 doit encore envoyer le programme."""
         sent: list[str] = []
         rec: dict = {}
         with (
-            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 13, 0)),
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 9, 42)),
             patch.object(bot_mod, "send", side_effect=lambda cat, **k: sent.append(cat) or True),
             patch.object(bot_mod, "_save_recurring_state"),
             patch.object(bot_mod, "_programme_started_today", return_value=False),
@@ -209,12 +236,12 @@ class RecurringTickTests(unittest.TestCase):
         self.assertIn("matchs_du_jour", sent)
         self.assertEqual(rec.get("08:00|matchs_du_jour"), "2026-10-26")
 
-    def test_ghost_mark_still_publishes_the_programme(self) -> None:
-        """État 'envoyé' sans programme_state du jour : on poste quand même."""
+    def test_ghost_mark_still_publishes_before_10_00(self) -> None:
+        """État 'envoyé' sans programme_state du jour : on poste avant 10:00."""
         sent: list[str] = []
         rec = {"08:00|matchs_du_jour": "2026-10-26"}
         with (
-            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 13, 5)),
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 9, 15)),
             patch.object(bot_mod, "send", side_effect=lambda cat, **k: sent.append(cat) or True),
             patch.object(bot_mod, "_save_recurring_state"),
             patch.object(bot_mod, "_programme_started_today", return_value=False),
@@ -224,20 +251,40 @@ class RecurringTickTests(unittest.TestCase):
         self.assertIn("matchs_du_jour", sent)
         self.assertEqual(rec.get("08:00|matchs_du_jour"), "2026-10-26")
 
-    def test_late_evening_still_publishes_if_never_sent(self) -> None:
-        """Un dimanche sans 08:00 : on poste encore à 21:30 plutôt que rien."""
+    def test_after_10_00_skips_unsent_programme(self) -> None:
+        """Après 10:00 on n'envoie plus le programme du jour."""
         sent: list[str] = []
         rec: dict = {}
         with (
-            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 21, 30)),
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 10, 1)),
             patch.object(bot_mod, "send", side_effect=lambda cat, **k: sent.append(cat) or True),
             patch.object(bot_mod, "_save_recurring_state"),
             patch.object(bot_mod, "_programme_started_today", return_value=False),
             patch.object(bot_mod, "facebook", None),
         ):
             bot_mod.run_recurring_tick(rec)
-        self.assertIn("matchs_du_jour", sent)
+        self.assertNotIn("matchs_du_jour", sent)
         self.assertEqual(rec.get("08:00|matchs_du_jour"), "2026-10-26")
+
+    def test_programme_once_is_noop_after_10_00(self) -> None:
+        sent: list[str] = []
+        with (
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 13, 0)),
+            patch.object(bot_mod, "_run_recurring_if_idle", lambda: sent.append("x")),
+            patch.object(bot_mod, "facebook", None),
+        ):
+            bot_mod.run_programme_once()
+        self.assertEqual(sent, [])
+
+    def test_programme_once_runs_inside_window(self) -> None:
+        sent: list[str] = []
+        with (
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 8, 5)),
+            patch.object(bot_mod, "_run_recurring_if_idle", lambda: sent.append("ok")),
+            patch.object(bot_mod, "facebook", None),
+        ):
+            bot_mod.run_programme_once()
+        self.assertEqual(sent, ["ok"])
 
 
 class SendMatchSlateTests(unittest.TestCase):

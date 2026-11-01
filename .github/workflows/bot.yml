@@ -1,8 +1,8 @@
 name: Foot Bot (Telegram + Facebook)
 
 # GitHub retarde le cron */15 (~1 lancement / 6 h). Une fois lancé, le job
-# boucle (5 min de 12 h à 22 h, sinon 15 min) pendant ~5 h 45.
-# Cron extra le matin (08:00 / 09:00) et toutes les 30 min de 12 h à 22 h.
+# boucle (3 min de 08 h à 10 h, 5 min de 12 h à 22 h, sinon 15 min) ~5 h 45.
+# Le programme 08:00–10:00 a aussi `.github/workflows/programme.yml`.
 # Les scores ont aussi `.github/workflows/scores.yml` (décalage des minutes).
 # Fuseau bot = Africa/Lome (UTC+0).
 on:
@@ -35,6 +35,7 @@ on:
         default: tick
         options:
           - tick
+          - programme
           - test-fb
           - diag-fb
           - intake
@@ -110,7 +111,9 @@ jobs:
               break
             fi
             hour=$(date -u +%H)
-            if [ "$hour" -ge 12 ] && [ "$hour" -le 22 ]; then
+            if [ "$hour" -ge 8 ] && [ "$hour" -le 9 ]; then
+              interval=180
+            elif [ "$hour" -ge 12 ] && [ "$hour" -le 22 ]; then
               interval=300
             else
               interval=900
