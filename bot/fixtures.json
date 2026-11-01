@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T21:36:12Z",
+  "last_updated": "2026-11-01T21:39:49Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -4279,12 +4279,12 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -4306,10 +4306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+1'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+1'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -4331,10 +4331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "71'",
+        "detail": "74'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "71'"
+        "shortDetail": "74'"
       }
     },
     {
@@ -4356,10 +4356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "53'"
       }
     },
     {
