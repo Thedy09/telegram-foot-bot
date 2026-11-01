@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T16:14:16Z",
+  "last_updated": "2026-11-01T16:19:14Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3706,10 +3706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -3731,10 +3731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "56'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "56'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -3756,10 +3756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "53'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "53'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -3781,10 +3781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "56'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "56'"
       }
     },
     {
@@ -3831,10 +3831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "42'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3851,15 +3851,15 @@
       "venue": "Groningen / Euroborg",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "28'",
+        "detail": "33'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "28'"
+        "shortDetail": "33'"
       }
     },
     {
@@ -3881,10 +3881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "13'",
+        "detail": "18'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "13'"
+        "shortDetail": "18'"
       }
     },
     {
@@ -3906,10 +3906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "14'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "14'"
+        "shortDetail": "19'"
       }
     },
     {
@@ -3931,10 +3931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "14'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "14'"
+        "shortDetail": "19'"
       }
     },
     {
@@ -3954,12 +3954,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, November 1st at 11:15 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
@@ -3979,12 +3979,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, November 1st at 11:15 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
