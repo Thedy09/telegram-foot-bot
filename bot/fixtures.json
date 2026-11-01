@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-11-01T13:03:50Z",
+  "last_updated": "2026-11-01T13:08:50Z",
   "last_daily_scan": "2026-10-31",
   "current_phase": "Liga Profesional Argentina — Racing Club vs Aldosivi",
   "matches_confirmed": 527,
@@ -3356,10 +3356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -3381,10 +3381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "73'",
+        "detail": "78'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "73'"
+        "shortDetail": "78'"
       }
     },
     {
@@ -3406,10 +3406,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "38'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "38'"
       }
     },
     {
@@ -3429,12 +3429,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, November 1st at 8:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
@@ -3456,10 +3456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "4'"
+        "detail": "10'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "10'"
       }
     },
     {
@@ -3481,10 +3481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "9'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "9'"
       }
     },
     {
@@ -3501,15 +3501,15 @@
       "venue": "Falkirk / Falkirk Stadium",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
+        "detail": "8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "3'"
+        "shortDetail": "8'"
       }
     },
     {
