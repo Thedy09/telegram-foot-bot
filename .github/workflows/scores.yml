@@ -38,8 +38,10 @@ on:
 permissions:
   contents: write
 
-# Groupe séparé : ne pas annuler le programme 08:00 / 09:00.
-# Les scores se dédupliquent via state/match_stats.json.
+# File séparée : ne pas annuler le programme 08:00. Dans cette file,
+# un nouveau départ remplace une boucle scores déjà lancée.
+# Pendant le passage, scripts/ci_publish_lock.sh empêche le tick de
+# publier les mêmes stats.
 concurrency:
   group: foot-bot-scores
   cancel-in-progress: true
@@ -51,6 +53,9 @@ jobs:
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -77,20 +82,15 @@ jobs:
           TICK_LOOP: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
           set -euo pipefail
+          # shellcheck source=scripts/ci_publish_lock.sh
+          source scripts/ci_publish_lock.sh
+          trap ci_release_lock EXIT
+          trap 'ci_release_lock; exit 143' INT TERM
           end=$((SECONDS + 20700))
           while true; do
             iter_start=$SECONDS
             echo "=== Scores $(date -u +%H:%M:%S) UTC ==="
-            python bot/update_fixtures.py --today || echo "Scores ESPN indisponibles — on publie avec fixtures.json local."
-            python bot/bot.py --match-stats
-            git add bot/state/ bot/fixtures.json
-            if ! git diff --cached --quiet; then
-              git commit -m "chore: état bot + pronos + calendrier [skip ci]"
-              git pull --rebase origin main || true
-              git push || { git pull --rebase origin main && git push; }
-            else
-              echo "Aucun changement — rien à committer."
-            fi
+            ci_with_lock bash scripts/ci_locked_publish.sh match-stats
             if [ "$TICK_LOOP" != "1" ]; then
               break
             fi

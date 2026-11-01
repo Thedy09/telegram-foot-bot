@@ -362,6 +362,64 @@ class SendMatchSlateTests(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(self.published, ["matchs_du_jour:fra.1"])
 
+    def test_facebook_deferred_marks_telegram_only(self) -> None:
+        """Telegram est déjà parti : on le marque, Facebook reste à refaire."""
+
+        def _publish(text, **kw):
+            del text
+            self.published.append(kw.get("log_label") or "")
+            raise bot_mod.FacebookDeferred("budget du passage atteint")
+
+        image = self.tmp / "affiche.png"
+        image.write_bytes(b"png")
+        with (
+            patch.object(bot_mod, "PROGRAMME_STATE_PATH", self.state),
+            patch.object(bot_mod.predictions_engine, "slate_by_championship", return_value=self.groups),
+            patch.object(
+                bot_mod.predictions_engine,
+                "build_championship_matches_post",
+                side_effect=lambda g: (
+                    f"{g.get('stage')} — lundi 26/10\n\n18:00 GMT · "
+                    f"{g['matches'][0]['home']} vs {g['matches'][0]['away']}"
+                    if g.get("matches")
+                    else ""
+                ),
+            ),
+            patch.object(bot_mod.affiche_mod, "render_slate_affiche", return_value=image),
+            patch.object(bot_mod, "_publish_channels", side_effect=_publish),
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 8, 0)),
+            patch.object(bot_mod, "programme_max_competitions_per_run", return_value=4),
+            patch.object(bot_mod, "programme_spacing_minutes", return_value=0),
+        ):
+            ok = bot_mod.send_match_slate(telegram=True, facebook=True, sleep=self.slept.append)
+        self.assertFalse(ok)
+        self.assertEqual(self.published, ["matchs_du_jour:eng.1"])
+        state = json.loads(self.state.read_text(encoding="utf-8"))
+        self.assertEqual(state["telegram"], ["eng.1"])
+        self.assertEqual(state["facebook"], [])
+
+    def test_tips_facebook_deferred_marks_telegram(self) -> None:
+        tips = [{"id": "t1"}]
+        marked: list[tuple[str, str]] = []
+        image = self.tmp / "pronos.png"
+        image.write_bytes(b"png")
+
+        def _publish(text, **kw):
+            del text, kw
+            raise bot_mod.FacebookDeferred("budget du passage atteint")
+
+        with (
+            patch.object(bot_mod.predictions_engine, "public_tips_today", return_value=tips),
+            patch.object(bot_mod.predictions_engine, "build_daily_digest", return_value="digest"),
+            patch.object(bot_mod.predictions_engine, "mark_digest_posted", side_effect=lambda tip_id, channel: marked.append((tip_id, channel))),
+            patch.object(bot_mod.affiche_mod, "render_slate_affiche", return_value=image),
+            patch.object(bot_mod, "_publish_channels", side_effect=_publish),
+            patch.object(bot_mod, "_now_local", return_value=_lome(2026, 10, 26, 9, 0)),
+        ):
+            ok = bot_mod.send_tips_slate(telegram=True, facebook=True)
+        self.assertFalse(ok)
+        self.assertEqual(marked, [("t1", "telegram")])
+
     def test_no_post_when_no_match_today(self) -> None:
         self.groups = []
         ok = self._run()

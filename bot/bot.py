@@ -700,7 +700,12 @@ def send_match_slate(
                 log_label=f"matchs_du_jour:{key}",
             )
         except FacebookDeferred as e:
+            # Telegram est déjà parti dans _publish_channels. Sans cette
+            # marque, le tick suivant renverrait le même championnat.
             log.info("Programme Facebook reporté (%s).", e)
+            if need_tg:
+                _mark_programme_done(day, key, "telegram")
+                tg_done.add(key)
             return False
         if need_tg and not tg_ok:
             return False
@@ -801,14 +806,21 @@ def send_tips_slate(
         log.warning("Affiche Facebook pronos vide.")
         if not need_tg:
             return False
-    tg_ok, fb_ok = _publish_channels(
-        text,
-        image_path=image_path,
-        facebook_image=fb_image,
-        telegram=need_tg,
-        facebook=need_fb and fb_image is not None,
-        log_label=category,
-    )
+    try:
+        tg_ok, fb_ok = _publish_channels(
+            text,
+            image_path=image_path,
+            facebook_image=fb_image,
+            telegram=need_tg,
+            facebook=need_fb and fb_image is not None,
+            log_label=category,
+        )
+    except FacebookDeferred as e:
+        log.info("Pronos Facebook reportés (%s).", e)
+        if need_tg and predictions_engine is not None:
+            for tip in tips:
+                predictions_engine.mark_digest_posted(str(tip.get("id") or ""), "telegram")
+        return False
     if need_tg and not tg_ok:
         return False
     for tip in tips:
@@ -953,7 +965,11 @@ def slot_grace_hours(slot: dict) -> float:
 
 
 def in_programme_window(now: datetime | None = None) -> bool:
-    """True entre 08:00 et 10:00 Africa/Lome (fenêtre max du programme)."""
+    """True entre 08:00 et 10:00 Africa/Lome (fenêtre max du programme).
+
+    ``programme.yml`` s'arrête à la même minute : après 10:00 le job ne
+    tourne plus à vide.
+    """
     current = _now_local() if now is None else now
     minutes = current.hour * 60 + current.minute
     return 8 * 60 <= minutes <= 10 * 60

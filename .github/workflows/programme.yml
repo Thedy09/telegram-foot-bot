@@ -2,7 +2,8 @@ name: Programme du jour
 
 # Job dédié 07:50–10:00 Africa/Lome. GitHub retarde souvent */15 ; un
 # second fichier a sa propre file et n'est pas annulé par scores / Foot Bot.
-# Une fois lancé, on boucle toutes les 3 min jusqu'à 10:05.
+# Une fois lancé, on boucle toutes les 3 min jusqu'à 10:00 inclus,
+# la même borne que in_programme_window() dans bot/bot.py.
 on:
   schedule:
     - cron: "50 7 * * *"
@@ -13,6 +14,9 @@ on:
 permissions:
   contents: write
 
+# File séparée du tick et des scores (une boucle de 6 h ne doit pas
+# avaler ce créneau). Un second passage de ce fichier attend.
+# L'exclusion avec les autres workflows est scripts/ci_publish_lock.sh.
 concurrency:
   group: foot-bot-programme
   cancel-in-progress: false
@@ -24,6 +28,9 @@ jobs:
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
 
       - name: Installer Python
         uses: actions/setup-python@v5
@@ -52,8 +59,12 @@ jobs:
           TICK_LOOP: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
           set -euo pipefail
-          # 07:50 → 10:05 Lomé (UTC+0). Au-delà on s'arrête.
-          end_hm=1005
+          # shellcheck source=scripts/ci_publish_lock.sh
+          source scripts/ci_publish_lock.sh
+          trap ci_release_lock EXIT
+          trap 'ci_release_lock; exit 143' INT TERM
+          # 07:50 → 10:00 Lomé (UTC+0). 10:00 est encore dans la fenêtre.
+          end_hm=1000
           while true; do
             now_hm=$(date -u +%H%M)
             if [ "$now_hm" -lt 0750 ]; then
@@ -67,16 +78,7 @@ jobs:
             fi
             iter_start=$SECONDS
             echo "=== Programme $(date -u +%H:%M:%S) UTC ==="
-            python bot/update_fixtures.py --today || echo "Calendrier ESPN indisponible — fixtures.json local."
-            python bot/bot.py --programme
-            git add bot/state/ bot/fixtures.json
-            if ! git diff --cached --quiet; then
-              git commit -m "chore: état bot + pronos + calendrier [skip ci]"
-              git pull --rebase origin main || true
-              git push || { git pull --rebase origin main && git push; }
-            else
-              echo "Aucun changement — rien à committer."
-            fi
+            ci_with_lock bash scripts/ci_locked_publish.sh programme
             if [ "$TICK_LOOP" != "1" ]; then
               break
             fi
