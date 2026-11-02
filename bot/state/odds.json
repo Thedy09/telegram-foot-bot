@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-01T23:49:58Z",
+  "updated_at": "2026-11-02T00:19:58Z",
   "sources": [
     "espn",
     "odds_api"
@@ -10,54 +10,6 @@
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
   "matches": {
-    "401921833": {
-      "event_id": "401921833",
-      "home": "Bradford City",
-      "away": "Peterborough United",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.65,
-          "draw": 3.85,
-          "away": 4.7,
-          "over_25": 1.61,
-          "under_25": 2.3,
-          "totals_line": 2.5,
-          "over": 1.61,
-          "under": 2.3,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "eng.league_cup"
-    },
-    "401921835": {
-      "event_id": "401921835",
-      "home": "Fleetwood Town",
-      "away": "Arsenal",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 23.0,
-          "draw": 10.0,
-          "away": 1.06,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.83,
-          "under": 1.95,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "eng.league_cup"
-    },
     "401921834": {
       "event_id": "401921834",
       "home": "Manchester City",
@@ -225,78 +177,6 @@
       ],
       "date": "2026-10-29",
       "source": "eng.league_cup"
-    },
-    "401874980": {
-      "event_id": "401874980",
-      "home": "Sassuolo",
-      "away": "Lazio",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.55,
-          "draw": 3.45,
-          "away": 1.95,
-          "over_25": 1.62,
-          "under_25": 2.3,
-          "totals_line": 2.5,
-          "over": 1.62,
-          "under": 2.3,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ita.1"
-    },
-    "401874780": {
-      "event_id": "401874780",
-      "home": "AS Roma",
-      "away": "Cagliari",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.39,
-          "draw": 4.4,
-          "away": 7.5,
-          "over_25": 1.87,
-          "under_25": 1.91,
-          "totals_line": 2.5,
-          "over": 1.87,
-          "under": 1.91,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ita.1"
-    },
-    "401874786": {
-      "event_id": "401874786",
-      "home": "Torino",
-      "away": "Como",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.7,
-          "draw": 3.7,
-          "away": 1.69,
-          "over_25": 1.69,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.15,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ita.1"
     },
     "401874993": {
       "event_id": "401874993",
@@ -973,7 +853,7 @@
           "home": 2.56,
           "draw": 3.39,
           "away": 3.03,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-02",
@@ -1366,59 +1246,11 @@
           "home": 2.38,
           "draw": 3.74,
           "away": 3.05,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-02",
       "source": "eng.1"
-    },
-    "401841635": {
-      "event_id": "401841635",
-      "home": "Instituto (Córdoba)",
-      "away": "Deportivo Riestra",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.83,
-          "draw": 3.2,
-          "away": 5.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 1.5,
-          "over": 1.57,
-          "under": 2.3,
-          "updated_at": "2026-10-26T22:00:10Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "arg.1"
-    },
-    "401841642": {
-      "event_id": "401841642",
-      "home": "Argentinos Juniors",
-      "away": "Independiente Rivadavia",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.1,
-          "draw": 3.1,
-          "away": 3.9,
-          "over_25": 2.3,
-          "under_25": 1.57,
-          "totals_line": 2.5,
-          "over": 2.3,
-          "under": 1.57,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "arg.1"
     },
     "401915311": {
       "event_id": "401915311",
@@ -1447,7 +1279,7 @@
           "home": 2.24,
           "draw": 4.21,
           "away": 3.02,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-03",
@@ -1504,7 +1336,7 @@
           "home": 2.76,
           "draw": 4.05,
           "away": 2.46,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-03",
@@ -1537,7 +1369,7 @@
           "home": 1.27,
           "draw": 6.92,
           "away": 11.5,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-03",
@@ -1642,7 +1474,7 @@
           "home": 2.44,
           "draw": 4.05,
           "away": 2.79,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-03",
@@ -1675,7 +1507,7 @@
           "home": 4.98,
           "draw": 4.77,
           "away": 1.65,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-03",
@@ -1708,7 +1540,7 @@
           "home": 10.1,
           "draw": 6.86,
           "away": 1.3,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1741,7 +1573,7 @@
           "home": 5.23,
           "draw": 4.57,
           "away": 1.65,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1774,7 +1606,7 @@
           "home": 1.8,
           "draw": 4.16,
           "away": 4.57,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1807,7 +1639,7 @@
           "home": 2.14,
           "draw": 3.8,
           "away": 3.52,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1840,7 +1672,7 @@
           "home": 3.07,
           "draw": 4.0,
           "away": 2.27,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1873,7 +1705,7 @@
           "home": 2.13,
           "draw": 4.37,
           "away": 3.16,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1906,7 +1738,7 @@
           "home": 5.54,
           "draw": 4.93,
           "away": 1.58,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -1963,7 +1795,7 @@
           "home": 1.53,
           "draw": 4.98,
           "away": 6.21,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-04",
@@ -2404,7 +2236,7 @@
           "home": 1.36,
           "draw": 5.27,
           "away": 9.4,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2437,7 +2269,7 @@
           "home": 1.93,
           "draw": 4.0,
           "away": 3.81,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2470,7 +2302,7 @@
           "home": 1.95,
           "draw": 4.0,
           "away": 3.73,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2527,7 +2359,7 @@
           "home": 2.8,
           "draw": 3.85,
           "away": 2.41,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2584,7 +2416,7 @@
           "home": 1.91,
           "draw": 3.96,
           "away": 3.94,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2617,7 +2449,7 @@
           "home": 5.73,
           "draw": 4.62,
           "away": 1.56,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2674,7 +2506,7 @@
           "home": 3.85,
           "draw": 3.83,
           "away": 1.96,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2707,7 +2539,7 @@
           "home": 1.45,
           "draw": 5.12,
           "away": 6.84,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2740,7 +2572,7 @@
           "home": 1.24,
           "draw": 6.59,
           "away": 13.9,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2773,7 +2605,7 @@
           "home": 2.11,
           "draw": 3.81,
           "away": 3.38,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2806,7 +2638,7 @@
           "home": 2.98,
           "draw": 3.79,
           "away": 2.31,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2839,7 +2671,7 @@
           "home": 2.18,
           "draw": 3.65,
           "away": 3.35,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2872,7 +2704,7 @@
           "home": 1.58,
           "draw": 4.56,
           "away": 5.57,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2905,7 +2737,7 @@
           "home": 1.47,
           "draw": 4.82,
           "away": 6.95,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -2938,7 +2770,7 @@
           "home": 1.76,
           "draw": 4.0,
           "away": 4.67,
-          "updated_at": "2026-11-01T23:49:04Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-05",
@@ -4666,7 +4498,7 @@
           "home": 1.75,
           "draw": 4.16,
           "away": 4.93,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-06",
@@ -4699,7 +4531,7 @@
           "home": 2.57,
           "draw": 3.62,
           "away": 2.86,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-07",
@@ -4732,7 +4564,7 @@
           "home": 1.32,
           "draw": 6.58,
           "away": 9.5,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-07",
@@ -4762,10 +4594,10 @@
           "book": "onexbet",
           "label": "1xBet",
           "partner": true,
-          "home": 6.32,
-          "draw": 5.8,
-          "away": 1.46,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "home": 6.26,
+          "draw": 5.7,
+          "away": 1.47,
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-07",
@@ -4798,7 +4630,7 @@
           "home": 1.5,
           "draw": 5.49,
           "away": 6.0,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-07",
@@ -4831,7 +4663,7 @@
           "home": 3.02,
           "draw": 4.16,
           "away": 2.25,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-07",
@@ -4864,7 +4696,7 @@
           "home": 1.17,
           "draw": 8.95,
           "away": 21.0,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-07",
@@ -4897,7 +4729,7 @@
           "home": 2.25,
           "draw": 3.84,
           "away": 3.22,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-07",
@@ -4930,7 +4762,7 @@
           "home": 4.83,
           "draw": 4.37,
           "away": 1.73,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-07",
@@ -4963,7 +4795,7 @@
           "home": 1.54,
           "draw": 5.23,
           "away": 5.7,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-07",
@@ -4996,7 +4828,7 @@
           "home": 1.98,
           "draw": 4.05,
           "away": 3.78,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-08",
@@ -5029,7 +4861,7 @@
           "home": 4.88,
           "draw": 4.46,
           "away": 1.71,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-08",
@@ -5062,7 +4894,7 @@
           "home": 3.72,
           "draw": 3.96,
           "away": 2.02,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-08",
@@ -5095,7 +4927,7 @@
           "home": 3.54,
           "draw": 3.75,
           "away": 2.15,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-08",
@@ -5128,7 +4960,7 @@
           "home": 2.32,
           "draw": 3.94,
           "away": 3.02,
-          "updated_at": "2026-11-01T23:49:24Z"
+          "updated_at": "2026-11-02T00:16:53Z"
         }
       ],
       "date": "2026-11-08",
@@ -5161,7 +4993,7 @@
           "home": 1.56,
           "draw": 4.72,
           "away": 6.11,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-08",
@@ -5194,7 +5026,7 @@
           "home": 1.65,
           "draw": 4.67,
           "away": 5.08,
-          "updated_at": "2026-11-01T23:49:02Z"
+          "updated_at": "2026-11-02T00:19:57Z"
         }
       ],
       "date": "2026-11-08",
@@ -5343,438 +5175,6 @@
       ],
       "date": "2026-10-31",
       "source": "mex.1"
-    },
-    "401928493": {
-      "event_id": "401928493",
-      "home": "CD Cuarte",
-      "away": "Girona",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 13.0,
-          "draw": 7.0,
-          "away": 1.21,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.3,
-          "under": 1.61,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401925175": {
-      "event_id": "401925175",
-      "home": "Excelsior '31",
-      "away": "ADO Den Haag",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 10.5,
-          "draw": 7.0,
-          "away": 1.18,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.69,
-          "under": 2.05,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401928521": {
-      "event_id": "401928521",
-      "home": "UD Castellonense",
-      "away": "Almería",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 7.0,
-          "draw": 4.6,
-          "away": 1.47,
-          "over_25": 1.77,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.0,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401928549": {
-      "event_id": "401928549",
-      "home": "Alcalá",
-      "away": "Las Palmas",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.5,
-          "draw": 4.5,
-          "away": 1.56,
-          "over_25": 1.74,
-          "under_25": 2.05,
-          "totals_line": 2.5,
-          "over": 1.74,
-          "under": 2.05,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401928509": {
-      "event_id": "401928509",
-      "home": "Atlético Tordesillas",
-      "away": "Mirandés",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.5,
-          "draw": 3.55,
-          "away": 1.83,
-          "over_25": 1.95,
-          "under_25": 1.83,
-          "totals_line": 2.5,
-          "over": 1.95,
-          "under": 1.83,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401928508": {
-      "event_id": "401928508",
-      "home": "Gimnastica Segoviana",
-      "away": "Cultural Leonesa",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.15,
-          "draw": 3.5,
-          "away": 2.25,
-          "over_25": 1.8,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.8,
-          "under": 2.0,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401928510": {
-      "event_id": "401928510",
-      "home": "Llanera",
-      "away": "Ponferradina",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.9,
-          "draw": 3.85,
-          "away": 1.71,
-          "over_25": 1.83,
-          "under_25": 1.91,
-          "totals_line": 2.5,
-          "over": 1.83,
-          "under": 1.91,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401925226": {
-      "event_id": "401925226",
-      "home": "BVV Barendrecht",
-      "away": "RKC Waalwijk",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.9,
-          "draw": 4.3,
-          "away": 1.56,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.59,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401925236": {
-      "event_id": "401925236",
-      "home": "FC Eindhoven",
-      "away": "FC Volendam",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.55,
-          "draw": 3.5,
-          "away": 2.45,
-          "over_25": 1.54,
-          "under_25": 2.3,
-          "totals_line": 2.5,
-          "over": 1.54,
-          "under": 2.3,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401925235": {
-      "event_id": "401925235",
-      "home": "Helmond Sport",
-      "away": "Willem II",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.35,
-          "draw": 3.8,
-          "away": 1.91,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.61,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401925230": {
-      "event_id": "401925230",
-      "home": "Kloetinge",
-      "away": "SC Cambuur",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 11.0,
-          "draw": 7.5,
-          "away": 1.15,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.62,
-          "under": 2.15,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401925180": {
-      "event_id": "401925180",
-      "home": "Rijnsburgse Boys",
-      "away": "FC Den Bosch",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.0,
-          "draw": 4.6,
-          "away": 1.62,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.95,
-          "under": 1.74,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401925241": {
-      "event_id": "401925241",
-      "home": "Roda JC Kerkrade",
-      "away": "De Graafschap",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.1,
-          "draw": 3.55,
-          "away": 3.05,
-          "over_25": 1.67,
-          "under_25": 2.1,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.1,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401925225": {
-      "event_id": "401925225",
-      "home": "Telstar",
-      "away": "Almere City",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 2.05,
-          "draw": 3.85,
-          "away": 3.05,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.05,
-          "under": 1.69,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
-    },
-    "401928553": {
-      "event_id": "401928553",
-      "home": "Don Benito",
-      "away": "CD Extremadura",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.9,
-          "draw": 3.65,
-          "away": 1.95,
-          "over_25": 1.77,
-          "under_25": 2.0,
-          "totals_line": 2.5,
-          "over": 1.77,
-          "under": 2.0,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401928503": {
-      "event_id": "401928503",
-      "home": "CD Tudelano",
-      "away": "Real Zaragoza",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.5,
-          "draw": 4.0,
-          "away": 1.62,
-          "over_25": 2.0,
-          "under_25": 1.8,
-          "totals_line": 2.5,
-          "over": 2.0,
-          "under": 1.8,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401928533": {
-      "event_id": "401928533",
-      "home": "Recreativo Huelva",
-      "away": "Rayo Vallecano",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.25,
-          "draw": 4.5,
-          "away": 1.59,
-          "over_25": 1.69,
-          "under_25": 2.15,
-          "totals_line": 2.5,
-          "over": 1.69,
-          "under": 2.15,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "esp.copa_del_rey"
-    },
-    "401925181": {
-      "event_id": "401925181",
-      "home": "Koninklijke HFC",
-      "away": "Go Ahead Eagles",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 10.5,
-          "draw": 7.0,
-          "away": 1.19,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.74,
-          "under": 2.0,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ned.cup"
     },
     "401885408": {
       "event_id": "401885408",
@@ -5947,7 +5347,7 @@
           "home": 2.94,
           "draw": 3.79,
           "away": 2.43,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-02",
@@ -5980,7 +5380,7 @@
           "home": 1.56,
           "draw": 4.67,
           "away": 6.3,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-02",
@@ -6013,7 +5413,7 @@
           "home": 2.27,
           "draw": 3.45,
           "away": 3.49,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-02",
@@ -6046,7 +5446,7 @@
           "home": 2.08,
           "draw": 3.98,
           "away": 3.51,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-06",
@@ -6079,7 +5479,7 @@
           "home": 2.05,
           "draw": 3.48,
           "away": 4.15,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-06",
@@ -6112,7 +5512,7 @@
           "home": 2.48,
           "draw": 3.72,
           "away": 2.92,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-07",
@@ -6145,7 +5545,7 @@
           "home": 2.3,
           "draw": 3.52,
           "away": 3.37,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-07",
@@ -6178,7 +5578,7 @@
           "home": 4.0,
           "draw": 3.98,
           "away": 1.94,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-07",
@@ -6235,7 +5635,7 @@
           "home": 1.16,
           "draw": 9.85,
           "away": 18.5,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-07",
@@ -6268,7 +5668,7 @@
           "home": 9.0,
           "draw": 5.85,
           "away": 1.36,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-07",
@@ -6301,7 +5701,7 @@
           "home": 3.39,
           "draw": 3.8,
           "away": 2.19,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-08",
@@ -6358,7 +5758,7 @@
           "home": 1.75,
           "draw": 4.16,
           "away": 4.88,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-08",
@@ -6391,7 +5791,7 @@
           "home": 3.54,
           "draw": 3.84,
           "away": 2.12,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-08",
@@ -6424,7 +5824,7 @@
           "home": 3.04,
           "draw": 3.8,
           "away": 2.36,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-08",
@@ -6457,7 +5857,7 @@
           "home": 2.83,
           "draw": 3.52,
           "away": 2.65,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-08",
@@ -6490,7 +5890,7 @@
           "home": 4.41,
           "draw": 4.31,
           "away": 1.8,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-08",
@@ -6523,7 +5923,7 @@
           "home": 1.86,
           "draw": 3.9,
           "away": 4.52,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-08",
@@ -6556,7 +5956,7 @@
           "home": 1.53,
           "draw": 4.57,
           "away": 6.98,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-08",
@@ -6589,7 +5989,7 @@
           "home": 2.12,
           "draw": 4.16,
           "away": 3.31,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:20:00Z"
         }
       ],
       "date": "2026-11-08",
@@ -6622,7 +6022,7 @@
           "home": 3.85,
           "draw": 4.36,
           "away": 1.9,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:38Z"
         }
       ],
       "date": "2026-11-08",
@@ -6699,174 +6099,6 @@
       ],
       "date": "2026-10-30",
       "source": "bra.1"
-    },
-    "401917027": {
-      "event_id": "401917027",
-      "home": "Rot-Weiss Essen",
-      "away": "RB Leipzig",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 13.0,
-          "draw": 7.5,
-          "away": 1.17,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.67,
-          "under": 2.15,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
-    },
-    "401917028": {
-      "event_id": "401917028",
-      "home": "SG Sonnenhof Großaspach",
-      "away": "FC Augsburg",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 9.0,
-          "draw": 6.5,
-          "away": 1.26,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.8,
-          "under": 1.95,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
-    },
-    "401917029": {
-      "event_id": "401917029",
-      "home": "VfL Bochum",
-      "away": "Mainz",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 4.0,
-          "draw": 3.95,
-          "away": 1.8,
-          "over_25": 1.56,
-          "under_25": 2.35,
-          "totals_line": 2.5,
-          "over": 1.56,
-          "under": 2.35,
-          "updated_at": "2026-10-27T17:04:35Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
-    },
-    "401917030": {
-      "event_id": "401917030",
-      "home": "Borussia Dortmund",
-      "away": "Werder Bremen",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.32,
-          "draw": 5.75,
-          "away": 8.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.83,
-          "under": 1.91,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
-    },
-    "401917031": {
-      "event_id": "401917031",
-      "home": "Borussia Mönchengladbach",
-      "away": "Karlsruher SC",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.5,
-          "draw": 4.8,
-          "away": 5.5,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.95,
-          "under": 1.8,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
-    },
-    "401917026": {
-      "event_id": "401917026",
-      "home": "FC Cologne",
-      "away": "1. FC Union Berlin",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.77,
-          "draw": 3.95,
-          "away": 4.2,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.3,
-          "under": 1.59,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
-    },
-    "401916923": {
-      "event_id": "401916923",
-      "home": "SV Elversberg",
-      "away": "SV Darmstadt 98",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.5,
-          "draw": 4.7,
-          "away": 5.75,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.1,
-          "under": 1.69,
-          "updated_at": "2026-10-27T21:31:51Z"
-        }
-      ],
-      "date": "2026-10-27",
-      "source": "ger.dfb_pokal"
     },
     "401916921": {
       "event_id": "401916921",
@@ -7585,7 +6817,7 @@
           "home": 1.84,
           "draw": 3.55,
           "away": 4.08,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-02",
@@ -7618,7 +6850,7 @@
           "home": 2.78,
           "draw": 3.42,
           "away": 2.64,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-02",
@@ -7651,7 +6883,7 @@
           "home": 2.28,
           "draw": 3.12,
           "away": 3.21,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-02",
@@ -9694,7 +8926,7 @@
           "home": 2.52,
           "draw": 3.32,
           "away": 2.7,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9727,7 +8959,7 @@
           "home": 2.2,
           "draw": 3.48,
           "away": 3.05,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9760,7 +8992,7 @@
           "home": 3.25,
           "draw": 3.58,
           "away": 2.07,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9793,7 +9025,7 @@
           "home": 2.58,
           "draw": 3.24,
           "away": 2.64,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9826,7 +9058,7 @@
           "home": 3.13,
           "draw": 3.62,
           "away": 2.11,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9859,7 +9091,7 @@
           "home": 1.99,
           "draw": 3.64,
           "away": 3.42,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9892,7 +9124,7 @@
           "home": 2.4,
           "draw": 3.34,
           "away": 2.79,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9925,7 +9157,7 @@
           "home": 1.98,
           "draw": 3.6,
           "away": 3.48,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9958,7 +9190,7 @@
           "home": 2.44,
           "draw": 3.52,
           "away": 2.62,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-03",
@@ -9991,7 +9223,7 @@
           "home": 2.52,
           "draw": 3.53,
           "away": 2.73,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-04",
@@ -10024,7 +9256,7 @@
           "home": 3.4,
           "draw": 4.1,
           "away": 1.88,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-04",
@@ -10057,7 +9289,7 @@
           "home": 4.12,
           "draw": 3.9,
           "away": 1.75,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-04",
@@ -10090,7 +9322,7 @@
           "home": 3.42,
           "draw": 3.44,
           "away": 2.05,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-04",
@@ -10219,7 +9451,7 @@
           "home": 2.03,
           "draw": 3.72,
           "away": 3.24,
-          "updated_at": "2026-11-01T23:49:30Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -10252,7 +9484,7 @@
           "home": 2.23,
           "draw": 3.48,
           "away": 3.0,
-          "updated_at": "2026-11-01T23:49:30Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -10693,7 +9925,7 @@
           "home": 2.41,
           "draw": 3.4,
           "away": 2.73,
-          "updated_at": "2026-11-01T23:49:30Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -10750,7 +9982,7 @@
           "home": 6.55,
           "draw": 4.8,
           "away": 1.41,
-          "updated_at": "2026-11-01T23:49:30Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -10768,7 +10000,7 @@
           "home": 2.8,
           "draw": 3.69,
           "away": 2.42,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-06",
@@ -10786,7 +10018,7 @@
           "home": 2.08,
           "draw": 3.66,
           "away": 3.46,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-07",
@@ -10804,7 +10036,7 @@
           "home": 2.51,
           "draw": 3.65,
           "away": 2.71,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-07",
@@ -10822,7 +10054,7 @@
           "home": 2.75,
           "draw": 3.77,
           "away": 2.43,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-07",
@@ -10840,7 +10072,7 @@
           "home": 4.38,
           "draw": 4.33,
           "away": 1.71,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-08",
@@ -10858,7 +10090,7 @@
           "home": 1.56,
           "draw": 4.69,
           "away": 5.36,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-08",
@@ -10876,7 +10108,7 @@
           "home": 7.24,
           "draw": 5.88,
           "away": 1.36,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-08",
@@ -10894,7 +10126,7 @@
           "home": 2.37,
           "draw": 3.88,
           "away": 2.76,
-          "updated_at": "2026-11-01T23:49:26Z"
+          "updated_at": "2026-11-02T00:19:12Z"
         }
       ],
       "date": "2026-11-08",
@@ -10912,7 +10144,7 @@
           "home": 1.81,
           "draw": 4.0,
           "away": 4.11,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-06",
@@ -10948,7 +10180,7 @@
           "home": 2.61,
           "draw": 3.46,
           "away": 2.79,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-06",
@@ -10966,7 +10198,7 @@
           "home": 3.81,
           "draw": 3.46,
           "away": 2.09,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-07",
@@ -10984,7 +10216,7 @@
           "home": 2.33,
           "draw": 3.48,
           "away": 3.18,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-07",
@@ -11002,7 +10234,7 @@
           "home": 2.09,
           "draw": 3.77,
           "away": 3.48,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-07",
@@ -11020,7 +10252,7 @@
           "home": 2.23,
           "draw": 3.55,
           "away": 2.94,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-06",
@@ -11038,7 +10270,7 @@
           "home": 2.52,
           "draw": 3.54,
           "away": 2.53,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11056,7 +10288,7 @@
           "home": 2.41,
           "draw": 3.25,
           "away": 2.88,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11074,7 +10306,7 @@
           "home": 2.94,
           "draw": 3.42,
           "away": 2.29,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11092,7 +10324,7 @@
           "home": 1.98,
           "draw": 3.54,
           "away": 3.54,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11110,7 +10342,7 @@
           "home": 4.7,
           "draw": 4.1,
           "away": 1.63,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11128,7 +10360,7 @@
           "home": 2.21,
           "draw": 3.8,
           "away": 2.82,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11146,7 +10378,7 @@
           "home": 2.95,
           "draw": 3.42,
           "away": 2.28,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11164,7 +10396,7 @@
           "home": 1.81,
           "draw": 3.72,
           "away": 4.03,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11182,7 +10414,7 @@
           "home": 5.16,
           "draw": 4.4,
           "away": 1.54,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11200,7 +10432,7 @@
           "home": 2.07,
           "draw": 3.58,
           "away": 3.25,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11218,7 +10450,7 @@
           "home": 5.16,
           "draw": 4.4,
           "away": 1.54,
-          "updated_at": "2026-11-01T23:49:50Z"
+          "updated_at": "2026-11-02T00:19:59Z"
         }
       ],
       "date": "2026-11-07",
@@ -11236,7 +10468,7 @@
           "home": 2.53,
           "draw": 3.18,
           "away": 2.74,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-07",
@@ -11254,7 +10486,7 @@
           "home": 1.14,
           "draw": 7.3,
           "away": 16.0,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-08",
@@ -11272,7 +10504,7 @@
           "home": 1.99,
           "draw": 3.46,
           "away": 3.6,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-08",
@@ -11290,7 +10522,7 @@
           "home": 7.12,
           "draw": 4.25,
           "away": 1.44,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-08",
@@ -11308,7 +10540,7 @@
           "home": 2.27,
           "draw": 3.28,
           "away": 3.09,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-08",
@@ -11326,7 +10558,7 @@
           "home": 2.8,
           "draw": 3.48,
           "away": 2.35,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-07",
@@ -11344,7 +10576,7 @@
           "home": 2.52,
           "draw": 3.44,
           "away": 2.58,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-08",
@@ -11362,7 +10594,7 @@
           "home": 2.22,
           "draw": 3.79,
           "away": 3.31,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-06",
@@ -11380,7 +10612,7 @@
           "home": 2.82,
           "draw": 3.83,
           "away": 2.5,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -11398,7 +10630,7 @@
           "home": 1.88,
           "draw": 3.79,
           "away": 4.53,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -11416,7 +10648,7 @@
           "home": 4.63,
           "draw": 3.69,
           "away": 1.89,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -11434,7 +10666,7 @@
           "home": 1.37,
           "draw": 5.77,
           "away": 8.7,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-07",
@@ -11452,7 +10684,7 @@
           "home": 2.08,
           "draw": 3.89,
           "away": 3.6,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-08",
@@ -11470,7 +10702,7 @@
           "home": 4.83,
           "draw": 3.73,
           "away": 1.85,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-08",
@@ -11488,7 +10720,7 @@
           "home": 3.44,
           "draw": 4.01,
           "away": 2.1,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-08",
@@ -11506,7 +10738,7 @@
           "home": 3.96,
           "draw": 3.96,
           "away": 1.96,
-          "updated_at": "2026-11-01T23:49:52Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-08",
@@ -11524,7 +10756,7 @@
           "home": 1.52,
           "draw": 4.83,
           "away": 5.49,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-08",
@@ -11542,7 +10774,7 @@
           "home": 2.01,
           "draw": 3.71,
           "away": 3.77,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-08",
@@ -11560,7 +10792,7 @@
           "home": 4.22,
           "draw": 4.11,
           "away": 1.81,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-08",
@@ -11578,7 +10810,7 @@
           "home": 1.15,
           "draw": 7.7,
           "away": 13.5,
-          "updated_at": "2026-11-01T23:49:30Z"
+          "updated_at": "2026-11-02T00:19:39Z"
         }
       ],
       "date": "2026-11-08",
@@ -11596,7 +10828,7 @@
           "home": 3.06,
           "draw": 3.92,
           "away": 2.05,
-          "updated_at": "2026-11-01T23:49:59Z"
+          "updated_at": "2026-11-02T00:19:01Z"
         }
       ],
       "date": "2026-11-08",
@@ -11614,7 +10846,7 @@
           "home": 3.96,
           "draw": 3.92,
           "away": 1.91,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-08",
@@ -11632,7 +10864,7 @@
           "home": 1.88,
           "draw": 3.94,
           "away": 3.82,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-07",
@@ -11650,7 +10882,7 @@
           "home": 2.92,
           "draw": 3.71,
           "away": 2.3,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-07",
@@ -11668,7 +10900,7 @@
           "home": 2.69,
           "draw": 3.51,
           "away": 2.56,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-07",
@@ -11686,7 +10918,7 @@
           "home": 1.77,
           "draw": 4.11,
           "away": 4.21,
-          "updated_at": "2026-11-01T23:47:57Z"
+          "updated_at": "2026-11-02T00:19:13Z"
         }
       ],
       "date": "2026-11-08",
@@ -11704,7 +10936,7 @@
           "home": 1.32,
           "draw": 5.82,
           "away": 9.85,
-          "updated_at": "2026-11-01T23:49:06Z"
+          "updated_at": "2026-11-02T00:19:19Z"
         }
       ],
       "date": "2026-11-08",
