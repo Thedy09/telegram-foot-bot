@@ -1,0 +1,32 @@
+--- seo_base.orig.html	2026-10-31 17:33:35.477522628 +0000
++++ seo_base.html	2026-10-31 17:33:35.477522628 +0000
+@@ -13,11 +13,13 @@
+   <meta property="og:description" content="{{ meta_description }}" />
+   <meta property="og:url" content="{{ canonical }}" />
+   <meta property="og:locale" content="{{ og_locale|default('fr_FR') }}" />
++  {% block og_image %}{% endblock %}
+   <meta name="twitter:card" content="summary_large_image" />
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="/static/styles.css" />
++  {% block head_extra %}{% endblock %}
+   {% if json_ld %}
+   <script type="application/ld+json">{{ json_ld | safe }}</script>
+   {% endif %}
+@@ -73,6 +75,7 @@
+   <div id="contenu">
+   {% block content %}{% endblock %}
+   </div>
++  {% block footer %}
+   <footer class="footer footer--pro">
+     <div class="footer__row">
+       <strong>{{ brand }}</strong>
+@@ -85,6 +88,7 @@
+       18+ · Jouer responsable.
+     </p>
+   </footer>
++  {% endblock %}
+ </body>
+ </html>
+ 
