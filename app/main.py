@@ -6,6 +6,7 @@ import secrets
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 import markdown
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -218,7 +219,7 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
     
     # Filter out banned countries from markets display
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "ouzbekistan"]
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
     markets = [m for m in all_markets() if m.slug not in banned_countries]
     
     meta_title = f"{brand} — 1xBet & BetWinner | Pronos et inscription sécurisée"
@@ -327,6 +328,16 @@ def dashboard(
 @app.get("/pays", response_class=HTMLResponse)
 def seo_countries(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
+    
+    # Filter banned countries from regions
+    by_region_raw = markets_by_region()
+    by_region_filtered = {}
+    for region, markets_list in by_region_raw.items():
+        filtered = [m for m in markets_list if m.slug not in banned_countries]
+        if filtered:
+            by_region_filtered[region] = filtered
+    
     return templates.TemplateResponse(
         "seo_countries.html",
         _seo_ctx(
@@ -338,7 +349,7 @@ def seo_countries(request: Request, settings: Settings = Depends(get_settings)):
                 "via mon lien affilié : Afrique, Asie, Amérique latine…"
             ),
             canonical=f"{base}/pays",
-            by_region=markets_by_region(),
+            by_region=by_region_filtered,
         ),
     )
 
@@ -349,8 +360,8 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
     if not market:
         return HTMLResponse("Pays introuvable", status_code=404)
     
-    # Banned countries - return noindex
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "ouzbekistan"]
+    # Banned countries - return 404
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
     if slug in banned_countries:
         return HTMLResponse("Page non disponible", status_code=404)
     
@@ -399,7 +410,11 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
         },
         ensure_ascii=False,
     )
-    related = [m for m in all_markets() if m.region == market.region and m.slug != market.slug][:8]
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
+    related = [
+        m for m in all_markets() 
+        if m.region == market.region and m.slug != market.slug and m.slug not in banned_countries
+    ][:8]
     return templates.TemplateResponse(
         "seo_country.html",
         _seo_ctx(
@@ -944,7 +959,7 @@ def sitemap(settings: Settings = Depends(get_settings)):
         urls.append((f"/guides/{g.slug}", "0.85", "2026-10-31"))
     
     # Banned countries - exclude from sitemap
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "ouzbekistan"]
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
     for m in all_markets():
         if m.slug not in banned_countries:
             urls.append((f"/pays/{m.slug}", "0.8", "2026-10-31"))
@@ -1006,12 +1021,26 @@ def redirect_partner(
             row.clicks = int(row.clicks or 0) + 1
     db.commit()
 
-    sep = "&" if "?" in dest else "?"
-    dest = f"{dest}{sep}utm_source={src}&utm_campaign={c}&utm_medium=affiliate&bw_click={click_id}"
+    # Parse the destination URL to handle query params correctly
+    parsed = urlparse(dest)
+    params = parse_qs(parsed.query, keep_blank_values=True)
     
-    # Add per-page attribution for BetWinner
+    # Add/update standard params (override if they exist)
+    params["utm_source"] = [src]
+    params["utm_campaign"] = [c]
+    params["utm_medium"] = ["affiliate"]
+    params["bw_click"] = [click_id]
+    
+    # For BetWinner: override s1-s4 params for per-page attribution
     if partner.lower() == "betwinner":
-        dest += f"&s1=website&s2={c[:128]}&s3=registration&s4=thd09"
+        params["s1"] = ["website"]
+        params["s2"] = [c[:128]]
+        params["s3"] = ["registration"]
+        params["s4"] = ["thd09"]
+    
+    # Rebuild query string
+    new_query = urlencode(params, doseq=True)
+    dest = urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_query, parsed.fragment))
     
     response = RedirectResponse(dest, status_code=302)
     response.set_cookie(

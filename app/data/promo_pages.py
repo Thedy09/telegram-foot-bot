@@ -198,6 +198,10 @@ def _faq_common_fr(name: str, cur: str) -> list:
             f"Le code est {CODE}. Tu peux l’entrer dans le champ « Code promo » du formulaire d’inscription, ou simplement passer par le bouton de cette page, "
             "dont le lien partenaire associe ton inscription au code.",
         ),
+        (
+            "Le code THD09 fonctionne-t-il aussi sur 1xBet ?",
+            f"Oui, le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, qui est le partenaire principal, mais tu peux utiliser le même code sur 1xBet si tu préfères.",
+        ),
     ]
 
 
@@ -220,8 +224,10 @@ def _pillar() -> Page:
                 "un bonus de 100 % chaque jeudi, un bonus de 50 % chaque lundi, un bonus sur tes paris de chaque jour et un bonus d’anniversaire.",
                 "Le bonus de 200 % est celui qui compte le plus à l’inscription : il s’applique à ton premier dépôt, dans la devise de ton compte. Le plafond et le dépôt "
                 "minimum dépendent de ta devise et sont affichés par BetWinner au moment de l’inscription ; je ne les recopie pas ici parce qu’ils changent d’un pays à l’autre.",
+                f"À noter : le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, mais tu peux utiliser le même code sur 1xBet si c'est ta préférence.",
                 "Les promotions hebdomadaires du jeudi (100 %) et du lundi (50 %) s’appliquent selon les conditions de la promotion en cours : consulte la rubrique « Promotions » de ton compte pour connaître le plafond, le dépôt minimum et les dates.",
                 TERMS_FR,
+                f"À noter : le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, mais tu peux utiliser le même code sur 1xBet si c'est ta préférence.",
             ]},
             {"h2": "Comment utiliser le code promo THD09", "p": [
                 "Un code promo se saisit pendant l’inscription, avant de valider le formulaire. Sur un compte déjà créé, il n’est en général plus possible d’en ajouter un après coup, "
@@ -255,6 +261,7 @@ def _pillar() -> Page:
         ],
         steps=STEPS_FR,
         faq=[
+            ("Le code THD09 fonctionne-t-il aussi sur 1xBet ?", f"Oui, le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, qui est le partenaire principal, mais tu peux utiliser le même code sur 1xBet si tu préfères."),
             ("Quel est le code promo BetWinner ?", f"Le code promo du canal BetandWin est {CODE}. Saisis-le dans le champ « Code promo » à l’inscription ou passe par le bouton de cette page."),
             ("Que donne le code THD09 ?", "Le visuel partenaire annonce un bonus de 200 % au premier dépôt, 100 % chaque jeudi, 50 % chaque lundi, un bonus sur les paris de chaque jour et un bonus d’anniversaire. Les plafonds et conditions sont affichés par BetWinner dans ta devise."),
             ("Puis-je mettre le code après l’inscription ?", "Non : un code promo se saisit pendant l’inscription. Sur un compte déjà créé, il n’est en général plus possible d’en ajouter un."),
