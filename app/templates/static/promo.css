@@ -1,0 +1,18 @@
+/* Styles additionnels pour les pages « code promo BetWinner » — compatible avec /static/styles.css */
+.promo .crumbs { font-size: .9rem; margin: 0 0 1rem; }
+.promo .small { font-size: .85rem; }
+.promo-hero { display: grid; gap: 1.5rem; align-items: center; margin: 0 0 2rem; }
+.promo-hero__img { margin: 0; justify-self: center; }
+.promo-hero__img img { width: 100%; max-width: 420px; height: auto; border-radius: var(--radius); box-shadow: 0 8px 28px rgba(18,21,28,.25); }
+.code-badge { display: inline-flex; align-items: baseline; gap: .6rem; margin: .5rem 0 1rem; padding: .6rem 1.1rem; border: 2px dashed var(--gold); border-radius: var(--radius); background: #fff8dc; }
+.code-badge__label { font-weight: 600; color: var(--ink); }
+.code-badge__code { font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.2rem); letter-spacing: .08em; color: var(--ink); }
+.btn-xl { font-size: 1.1rem; padding: .95rem 1.5rem; }
+.bonus-table { width: 100%; border-collapse: collapse; }
+.bonus-table th, .bonus-table td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--mist); }
+.bonus-table th { width: 40%; font-weight: 600; }
+.steps li { margin-bottom: .6rem; }
+.faq-item { border-bottom: 1px solid var(--mist); padding: .6rem 0; }
+.faq-item summary { cursor: pointer; font-weight: 600; }
+.faq-item p { margin: .5rem 0 0; color: var(--muted); }
+@media (min-width: 820px) { .promo-hero { grid-template-columns: 1.3fr 1fr; } }

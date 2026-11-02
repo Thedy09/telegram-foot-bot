@@ -13,11 +13,16 @@
   <meta property="og:description" content="{{ meta_description }}" />
   <meta property="og:url" content="{{ canonical }}" />
   <meta property="og:locale" content="{{ og_locale|default('fr_FR') }}" />
+  {% block og_image %}
+  <meta property="og:image" content="{{ request.base_url.scheme }}://{{ request.base_url.netloc }}/static/img/og-fr.jpg" />
+  <meta name="twitter:image" content="{{ request.base_url.scheme }}://{{ request.base_url.netloc }}/static/img/og-fr.jpg" />
+  {% endblock %}
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
+  {% block head_extra %}{% endblock %}
   {% if json_ld %}
   <script type="application/ld+json">{{ json_ld | safe }}</script>
   {% endif %}
@@ -66,6 +71,7 @@
       <a href="/resultats">Résultats</a>
       <a href="/guides">Guides</a>
       <a href="/pays">Pays</a>
+      <a href="/code-promo-betwinner">Code THD09</a>
       <a href="/bonus-betwinner">BetWinner</a>
       <a href="{{ telegram|default('https://t.me/betandwin91') }}">Telegram</a>
     </div>
@@ -73,6 +79,7 @@
   <div id="contenu">
   {% block content %}{% endblock %}
   </div>
+  {% block footer %}
   <footer class="footer footer--pro">
     <div class="footer__row">
       <strong>{{ brand }}</strong>
@@ -85,5 +92,6 @@
       18+ · Jouer responsable.
     </p>
   </footer>
+  {% endblock %}
 </body>
 </html>

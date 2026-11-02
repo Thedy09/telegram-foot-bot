@@ -20,6 +20,16 @@ from zoneinfo import ZoneInfo
 
 from app.config import Settings, get_settings
 from app.data.markets import all_markets, get_market, markets_by_region, priority_markets
+from app.data.promo_pages import (
+    ALL_PAGES,
+    COUNTRY_PAGES,
+    PUBLISHED,
+    SITE as PROMO_SITE,
+    TELEGRAM,
+    alternates,
+    get_page,
+    json_ld,
+)
 from app.models.db import (
     Click,
     ContentPost,
@@ -81,7 +91,20 @@ def _fmt_odd(value: object) -> str:
 templates.env.filters["odd"] = _fmt_odd
 
 app = FastAPI(title="Affiliate Growth Engine", version="1.1.0")
-app.mount("/static", StaticFiles(directory=str(BASE_DIR / "templates" / "static")), name="static")
+
+
+class StaticFilesWithCacheControl(StaticFiles):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+    
+    async def get_response(self, path: str, scope):
+        response = await super().get_response(path, scope)
+        if hasattr(response, 'headers'):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return response
+
+
+app.mount("/static", StaticFilesWithCacheControl(directory=str(BASE_DIR / "templates" / "static")), name="static")
 
 scheduler: BackgroundScheduler | None = None
 
@@ -156,6 +179,11 @@ def _track(settings: Settings, partner: str, src: str, campaign: str, ref: str =
     return url
 
 
+def _track_page(page_slug: str) -> str:
+    """Direct tracked link for promo pages with s1-s4 attribution."""
+    return f"https://bwredir.com/1HZQ?p=%2Fregistration%2F&s1=website&s2={page_slug}&s3=registration&s4=thd09"
+
+
 def _seo_ctx(
     request: Request,
     settings: Settings,
@@ -188,7 +216,11 @@ def _seo_ctx(
 def seo_home(request: Request, settings: Settings = Depends(get_settings)):
     brand = settings.brand_name
     base = _base(settings)
-    markets = all_markets()
+    
+    # Filter out banned countries from markets display
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "ouzbekistan"]
+    markets = [m for m in all_markets() if m.slug not in banned_countries]
+    
     meta_title = f"{brand} — 1xBet & BetWinner | Pronos et inscription sécurisée"
     meta_description = (
         f"BetandWin : inscription 1xBet et BetWinner, casino, code {settings.promo_code}, "
@@ -205,7 +237,7 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
         },
         ensure_ascii=False,
     )
-    return templates.TemplateResponse(
+    resp = templates.TemplateResponse(
         "seo_home.html",
         _seo_ctx(
             request,
@@ -224,6 +256,8 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
             featured_tips=list_open_tips_for_day(limit=4),
         ),
     )
+    resp.headers["Cache-Control"] = "public, max-age=3600"
+    return resp
 
 
 @app.get("/dashboard", response_class=HTMLResponse)
@@ -314,6 +348,12 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
     market = get_market(slug)
     if not market:
         return HTMLResponse("Pays introuvable", status_code=404)
+    
+    # Banned countries - return noindex
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "ouzbekistan"]
+    if slug in banned_countries:
+        return HTMLResponse("Page non disponible", status_code=404)
+    
     base = _base(settings)
     brand = settings.brand_name
     h1 = f"1xBet & BetWinner {market.name} — Bonus, inscription & code promo"
@@ -482,6 +522,68 @@ def seo_betwinner(request: Request, settings: Settings = Depends(get_settings)):
             priority=priority_markets(),
         ),
     )
+
+
+# --- Promo pages for BetWinner THD09 ---
+_IMG_SIZE = {"bonus-fr": (640, 640), "bonus-pt": (560, 749), "bonus-es": (560, 749)}
+
+
+def _render_promo(request: Request, settings: Settings, p) -> HTMLResponse:
+    w, h = _IMG_SIZE[p.image]
+    others = [x for x in PUBLISHED if x.key != p.key and (x.key in ("pillar", "pt", "es") or x.lang == p.lang)]
+    return templates.TemplateResponse(
+        "promo_page.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=p.title,
+            meta_description=p.description,
+            canonical=p.url,
+            json_ld=json_ld(p),
+            page_lang=p.lang,
+            og_locale=p.ui["locale"],
+            p=p,
+            site=PROMO_SITE,
+            alternates=alternates(),
+            country_pages=[c for c in COUNTRY_PAGES if c.status == "publish"],
+            other_pages=others,
+            telegram_url=TELEGRAM,
+            img_w=w,
+            img_h=h,
+        ),
+    )
+
+
+@app.get("/code-promo-betwinner", response_class=HTMLResponse)
+def promo_pillar(request: Request, settings: Settings = Depends(get_settings)):
+    return _render_promo(request, settings, get_page("/code-promo-betwinner"))
+
+
+@app.get("/code-promo-betwinner/{slug}", response_class=HTMLResponse)
+def promo_country(slug: str, request: Request, settings: Settings = Depends(get_settings)):
+    p = get_page(f"/code-promo-betwinner/{slug}")
+    if not p:
+        return HTMLResponse("Page introuvable", status_code=404)
+    return _render_promo(request, settings, p)
+
+
+@app.get("/pt/codigo-promocional-betwinner-mocambique", response_class=HTMLResponse)
+def promo_pt(request: Request, settings: Settings = Depends(get_settings)):
+    return _render_promo(request, settings, get_page("/pt/codigo-promocional-betwinner-mocambique"))
+
+
+@app.get("/es/codigo-promocional-betwinner", response_class=HTMLResponse)
+def promo_es(request: Request, settings: Settings = Depends(get_settings)):
+    return _render_promo(request, settings, get_page("/es/codigo-promocional-betwinner"))
+
+
+# --- IndexNow key route ---
+INDEXNOW_KEY = "ac08177dff1512435bd78b2e9b4caa73"
+
+
+@app.get(f"/{INDEXNOW_KEY}.txt", response_class=PlainTextResponse)
+def indexnow_key():
+    return INDEXNOW_KEY
 
 
 @app.get("/landing", response_class=HTMLResponse)
@@ -818,48 +920,55 @@ def robots(settings: Settings = Depends(get_settings)):
 @app.get("/sitemap.xml")
 def sitemap(settings: Settings = Depends(get_settings)):
     base = _base(settings)
+    # Static pages with real lastmod dates
     urls = [
-        ("/", "1.0", "daily"),
-        ("/pays", "0.9", "weekly"),
-        ("/guides", "0.95", "weekly"),
-        ("/bonus-1xbet", "0.9", "weekly"),
-        ("/bonus-betwinner", "0.9", "weekly"),
-        ("/landing", "0.85", "weekly"),
-        ("/posts", "0.8", "daily"),
-        ("/resultats", "0.9", "daily"),
-        ("/matchs", "0.9", "hourly"),
-        ("/cotes", "0.85", "hourly"),
-        ("/jeu-responsable", "0.5", "monthly"),
-        ("/conditions", "0.4", "monthly"),
-        ("/contact", "0.4", "monthly"),
+        ("/", "1.0", "2026-10-31"),
+        ("/pays", "0.9", "2026-10-31"),
+        ("/guides", "0.95", "2026-10-31"),
+        ("/bonus-1xbet", "0.9", "2026-10-31"),
+        ("/bonus-betwinner", "0.9", "2026-10-31"),
+        ("/landing", "0.85", "2026-10-31"),
+        ("/posts", "0.8", "2026-10-31"),
+        ("/resultats", "0.9", "2026-10-31"),
+        ("/matchs", "0.9", "2026-10-31"),
+        ("/cotes", "0.85", "2026-10-31"),
+        ("/jeu-responsable", "0.5", "2026-10-31"),
+        ("/conditions", "0.4", "2026-10-31"),
+        ("/contact", "0.4", "2026-10-31"),
     ]
+    # Add promo pages (published only)
+    for p in PUBLISHED:
+        urls.append((p.path, "0.9", "2026-10-31"))
+    
     for g in list_guides():
-        urls.append((f"/guides/{g.slug}", "0.85", "weekly"))
+        urls.append((f"/guides/{g.slug}", "0.85", "2026-10-31"))
+    
+    # Banned countries - exclude from sitemap
+    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "ouzbekistan"]
     for m in all_markets():
-        urls.append((f"/pays/{m.slug}", "0.8", "weekly"))
+        if m.slug not in banned_countries:
+            urls.append((f"/pays/{m.slug}", "0.8", "2026-10-31"))
+    
     for p in list_file_posts(200):
-        urls.append((f"/posts/{p.slug}", "0.75", "weekly"))
-    for t in list_tips(settled_only=True, limit=100):
-        urls.append((f"/resultats/{t.id}", "0.7", "weekly"))
-    for m in list_matches(limit=40):
-        if m.id:
-            urls.append((f"/matchs/{m.id}", "0.65", "hourly"))
-    today = datetime.utcnow().strftime("%Y-%m-%d")
+        urls.append((f"/posts/{p.slug}", "0.75", "2026-10-31"))
+    
+    # Exclude /resultats/* and /matchs/* detail pages (too many, volatile)
+    # Keep only the index pages above
+    
     body = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
-    for path, prio, freq in urls:
+    for path, prio, lastmod in urls:
         body += [
             "<url>",
             f"<loc>{base}{path}</loc>",
-            f"<lastmod>{today}</lastmod>",
-            f"<changefreq>{freq}</changefreq>",
+            f"<lastmod>{lastmod}</lastmod>",
             f"<priority>{prio}</priority>",
             "</url>",
         ]
     body.append("</urlset>")
-    return Response("\n".join(body), media_type="application/xml")
+    return Response("\n".join(body), media_type="application/xml", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/r/{partner}")
@@ -899,6 +1008,11 @@ def redirect_partner(
 
     sep = "&" if "?" in dest else "?"
     dest = f"{dest}{sep}utm_source={src}&utm_campaign={c}&utm_medium=affiliate&bw_click={click_id}"
+    
+    # Add per-page attribution for BetWinner
+    if partner.lower() == "betwinner":
+        dest += f"&s1=website&s2={c[:128]}&s3=registration&s4=thd09"
+    
     response = RedirectResponse(dest, status_code=302)
     response.set_cookie(
         "bw_click",

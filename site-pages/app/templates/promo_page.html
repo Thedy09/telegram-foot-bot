@@ -1,0 +1,104 @@
+{% extends "seo_base.html" %}
+{# Page SEO « code promo BetWinner THD09 » — s'appuie sur seo_base.html (voir seo_base.html.patch pour les blocs og_image / head_extra / footer). #}
+{% block og_image %}
+  <meta property="og:image" content="{{ site }}/static/img/{{ p.og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ p.image_alt }}" />
+  <meta name="twitter:image" content="{{ site }}/static/img/{{ p.og_image }}" />
+{% endblock %}
+{% block head_extra %}
+  {% for hl, href in alternates %}<link rel="alternate" hreflang="{{ hl }}" href="{{ href }}" />
+  {% endfor %}<link rel="stylesheet" href="/static/promo.css" />
+  <link rel="preload" as="image" href="/static/img/{{ p.image }}.webp" type="image/webp" />
+{% endblock %}
+{% block content %}
+<main class="wrap promo">
+  <nav class="crumbs muted" aria-label="Fil d’Ariane">
+    <a href="/">{{ p.ui.home }}</a>
+    {% if p.key != 'pillar' and p.lang == 'fr' %} › <a href="/code-promo-betwinner">Code promo BetWinner</a>{% endif %}
+    › <span>{{ p.breadcrumb }}</span>
+  </nav>
+
+  <header class="promo-hero">
+    <div class="promo-hero__text">
+      <h1>{{ p.h1 }}</h1>
+      <p class="lead">{{ p.lead }}</p>
+      <p class="code-badge" aria-label="{{ p.ui.code_label }}">
+        <span class="code-badge__label">{{ p.ui.code_label }} :</span>
+        <strong class="code-badge__code">THD09</strong>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold btn-xl" href="{{ p.link }}" rel="sponsored nofollow noopener" target="_blank">{{ p.ui.cta }}</a>
+        <a class="btn btn-dark" href="{{ telegram_url }}" rel="noopener" target="_blank">{{ p.ui.tg }}</a>
+      </div>
+      <p class="muted small">{{ p.ui.cta_note }}</p>
+    </div>
+    <figure class="promo-hero__img">
+      <picture>
+        <source srcset="/static/img/{{ p.image }}.webp" type="image/webp" />
+        <img src="/static/img/{{ p.image }}.jpg" alt="{{ p.image_alt }}" width="{{ img_w }}" height="{{ img_h }}" fetchpriority="high" decoding="async" />
+      </picture>
+    </figure>
+  </header>
+
+  <section class="panel">
+    <h2>{{ p.ui.bonus_title }}</h2>
+    <table class="bonus-table">
+      <tbody>
+        {% for label, value in p.bonus_rows %}
+        <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% for s in p.sections %}
+  <section class="panel">
+    <h2>{{ s.h2 }}</h2>
+    {% for para in s.p %}<p>{{ para }}</p>{% endfor %}
+    {% if s.ul %}<ul>{% for li in s.ul %}<li>{{ li }}</li>{% endfor %}</ul>{% endif %}
+    {% if s.links == 'countries' %}
+    <div class="country-grid">
+      {% for c in country_pages %}<a class="country-chip" href="{{ c.path }}">{{ c.extra.flag }} {{ c.nav_label }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <section class="panel">
+    <h2>{{ p.ui.steps }}</h2>
+    <ol class="steps">{% for st in p.steps %}<li>{{ st }}</li>{% endfor %}</ol>
+    <p><a class="btn btn-gold" href="{{ p.link }}" rel="sponsored nofollow noopener" target="_blank">{{ p.ui.cta }}</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>{{ p.ui.faq }}</h2>
+    {% for q, a in p.faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ q }}</summary>
+      <p>{{ a }}</p>
+    </details>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>{{ p.ui.other }}</h2>
+    <div class="country-grid">
+      {% for o in other_pages %}<a class="country-chip" href="{{ o.path }}" hreflang="{{ o.hreflang }}">{{ o.extra.flag or '' }} {{ o.nav_label }}</a>{% endfor %}
+    </div>
+  </section>
+
+  <p class="muted small">{{ p.ui.updated }}</p>
+</main>
+{% endblock %}
+{% block footer %}
+  <footer class="footer footer--pro">
+    <div class="footer__row">
+      <strong>{{ brand }}</strong>
+      <span>{{ p.ui.partners }} · <a href="{{ telegram_url }}" rel="noopener">Telegram</a></span>
+    </div>
+    <p class="muted small">{{ p.ui.disclaimer }}</p>
+    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/pays">{{ p.ui.foot_links }}</a></p>
+  </footer>
+{% endblock %}
