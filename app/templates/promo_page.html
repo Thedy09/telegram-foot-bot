@@ -1,5 +1,5 @@
 {% extends "seo_base.html" %}
-{# Page SEO « code promo BetWinner THD09 » — s'appuie sur seo_base.html (voir seo_base.html.patch pour les blocs og_image / head_extra / footer). #}
+{# Page SEO « code promo BetWinner THD09 » #}
 {% block og_image %}
   <meta property="og:image" content="{{ site }}/static/img/{{ p.og_image }}" />
   <meta property="og:image:width" content="1200" />
@@ -9,7 +9,7 @@
 {% endblock %}
 {% block head_extra %}
   {% for hl, href in alternates %}<link rel="alternate" hreflang="{{ hl }}" href="{{ href }}" />
-  {% endfor %}<link rel="stylesheet" href="/static/promo.css" />
+  {% endfor %}<link rel="stylesheet" href="/static/promo.css?v=20261113b" />
   <link rel="preload" as="image" href="/static/img/{{ p.image }}.webp" type="image/webp" />
 {% endblock %}
 {% block content %}
@@ -45,32 +45,36 @@
   {% if p.comparison_table %}
   <section class="panel">
     <h2>{{ p.ui.comparison_title }}</h2>
-    <table class="bonus-table">
-      <thead>
-        <tr>
-          <th>Avantage</th>
-          <th>Sans code</th>
-          <th>Avec THD09</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for feature, sans, avec in p.comparison_table %}
-        <tr><th scope="row">{{ feature }}</th><td>{{ sans }}</td><td class="highlight">{{ avec }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="bonus-table">
+        <thead>
+          <tr>
+            <th>{{ p.ui.th_feature }}</th>
+            <th>{{ p.ui.th_without }}</th>
+            <th>{{ p.ui.th_with }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for feature, sans, avec in p.comparison_table %}
+          <tr><th scope="row">{{ feature }}</th><td>{{ sans }}</td><td class="highlight">{{ avec }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
   {% endif %}
 
   <section class="panel">
     <h2>{{ p.ui.bonus_title }}</h2>
-    <table class="bonus-table">
-      <tbody>
-        {% for label, value in p.bonus_rows %}
-        <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="bonus-table">
+        <tbody>
+          {% for label, value in p.bonus_rows %}
+          <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
 
   {% for s in p.sections %}
@@ -106,6 +110,8 @@
     <h2>{{ p.ui.other }}</h2>
     <div class="country-grid">
       {% for o in other_pages %}<a class="country-chip" href="{{ o.path }}" hreflang="{{ o.hreflang }}">{{ o.extra.flag or '' }} {{ o.nav_label }}</a>{% endfor %}
+      <a class="country-chip" href="/apk-betwinner">APK BetWinner</a>
+      <a class="country-chip" href="/code-promo-1xbet">Code 1xBet THD09</a>
     </div>
   </section>
 
@@ -119,6 +125,6 @@
       <span>{{ p.ui.partners }} · <a href="{{ telegram_url }}" rel="noopener">Telegram</a></span>
     </div>
     <p class="muted small">{{ p.ui.disclaimer }}</p>
-    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/pays">{{ p.ui.foot_links }}</a></p>
+    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/pays">{{ p.ui.foot_links }}</a> · <a href="/apk-betwinner">APK</a></p>
   </footer>
 {% endblock %}

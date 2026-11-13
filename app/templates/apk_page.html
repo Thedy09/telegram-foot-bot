@@ -1,24 +1,34 @@
 {% extends "seo_base.html" %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/promo.css?v=20261113b" />
+{% endblock %}
 {% block content %}
-<main class="wrap">
+<main class="wrap promo">
   <nav class="crumbs muted" aria-label="Fil d'Ariane">
     <a href="/">Accueil</a> › <span>APK {{ brand_name }}</span>
   </nav>
 
-  <header style="margin: 2rem 0;">
-    <h1>APK {{ brand_name }} 2026 : télécharger l'application mobile</h1>
-    <p class="lead">Guide complet pour télécharger l'APK {{ brand_name }} officiel (Android) et installer l'app iOS. Code promo {{ promo_code }}, Mobile Money Afrique, et inscription pas à pas.</p>
+  <header class="promo-hero">
+    <div class="promo-hero__text">
+      <h1>APK {{ brand_name }} 2026 : télécharger l'application mobile</h1>
+      <p class="lead">Guide complet pour télécharger l'APK {{ brand_name }} officiel (Android) et installer l'app iOS. Code promo {{ promo_code }}, Mobile Money Afrique, et inscription pas à pas.</p>
+      <p class="code-badge" aria-label="Code promo">
+        <span class="code-badge__label">Code promo :</span>
+        <strong class="code-badge__code">{{ promo_code }}</strong>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold btn-xl" href="{{ apk_url }}" rel="sponsored nofollow noopener" target="_blank">Accéder au site officiel {{ brand_name }}</a>
+      </div>
+    </div>
   </header>
 
   <section class="panel">
     <h2>Téléchargement officiel {{ brand_name }}</h2>
-    <p><strong>⚠️ Important :</strong> Télécharge l'APK {{ brand_name }} uniquement depuis le site officiel. Évite les sites tiers et les mirrors APK non officiels qui peuvent contenir des versions modifiées ou dangereuses.</p>
-    <p>Pour télécharger :</p>
+    <p><strong>Important :</strong> Télécharge l'APK {{ brand_name }} uniquement depuis le site officiel. Évite les sites tiers et les mirrors APK non officiels qui peuvent contenir des versions modifiées.</p>
     <ul>
       <li><strong>Android :</strong> Va sur le site officiel {{ brand_name }} depuis ton navigateur mobile, clique sur le bouton de téléchargement Android, et installe l'APK.</li>
       <li><strong>iOS :</strong> Va sur le site officiel {{ brand_name }} depuis Safari, clique sur le bouton iOS, et suis les instructions d'installation du profil.</li>
     </ul>
-    <p><a class="btn btn-gold" href="{{ apk_url }}" rel="sponsored nofollow noopener" target="_blank">Accéder au site officiel {{ brand_name }}</a></p>
   </section>
 
   <section class="panel">
@@ -55,40 +65,43 @@
       <li>Dans le champ <strong>« Code promo »</strong>, saisis {{ promo_code }}.</li>
       <li>Valide l'inscription. Le code est maintenant associé à ton compte.</li>
     </ol>
-    <p><strong>⚠️ Attention :</strong> Sur un compte déjà créé, il n'est généralement plus possible d'ajouter un code promo après coup. Saisis-le dès l'inscription.</p>
+    <p><strong>Attention :</strong> Sur un compte déjà créé, il n'est généralement plus possible d'ajouter un code promo après coup. Saisis-le dès l'inscription.</p>
   </section>
 
-  {% if brand_name == "BetWinner" %}
   <section class="panel">
     <h2>App mobile vs site mobile {{ brand_name }}</h2>
-    <table class="bonus-table">
-      <thead>
-        <tr><th>Critère</th><th>App mobile (APK/iOS)</th><th>Site mobile</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Installation</th><td>Téléchargement + installation APK/profil</td><td>Aucune installation</td></tr>
-        <tr><th scope="row">Vitesse</th><td>Plus rapide (ressources locales)</td><td>Dépend de la connexion</td></tr>
-        <tr><th scope="row">Notifications</th><td>Push activables</td><td>Limitées</td></tr>
-        <tr><th scope="row">Mises à jour</th><td>Manuelles (nouveau téléchargement APK)</td><td>Automatiques</td></tr>
-        <tr><th scope="row">Bonus</th><td>Identiques (code {{ promo_code }})</td><td>Identiques</td></tr>
-        <tr><th scope="row">Mobile Money</th><td>✓ Disponible</td><td>✓ Disponible</td></tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="bonus-table">
+        <thead>
+          <tr><th>Critère</th><th>App mobile (APK/iOS)</th><th>Site mobile</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Installation</th><td>Téléchargement + installation APK/profil</td><td>Aucune installation</td></tr>
+          <tr><th scope="row">Vitesse</th><td>Plus rapide (ressources locales)</td><td>Dépend de la connexion</td></tr>
+          <tr><th scope="row">Notifications</th><td>Push activables</td><td>Limitées</td></tr>
+          <tr><th scope="row">Mises à jour</th><td>Manuelles (nouveau téléchargement APK)</td><td>Automatiques</td></tr>
+          <tr><th scope="row">Bonus</th><td class="highlight">Identiques (code {{ promo_code }})</td><td>Identiques</td></tr>
+          <tr><th scope="row">Mobile Money</th><td>✓ Disponible</td><td>✓ Disponible</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="panel">
     <h2>Mobile Money dans l'app {{ brand_name }} : Afrique de l'Ouest et Centrale</h2>
     <p>Les portefeuilles mobiles (Orange Money, MTN, Wave, M-Pesa...) sont disponibles dans la caisse de l'app {{ brand_name }}, selon ton pays et ta devise. Voici les principaux :</p>
-    <table class="bonus-table">
-      <thead>
-        <tr><th>Pays</th><th>Portefeuilles disponibles</th></tr>
-      </thead>
-      <tbody>
-        {% for pays, wallets in mobile_money_table %}
-        <tr><th scope="row">{{ pays }}</th><td>{{ wallets }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="bonus-table">
+        <thead>
+          <tr><th>Pays</th><th>Portefeuilles disponibles</th></tr>
+        </thead>
+        <tbody>
+          {% for pays, wallets in mobile_money_table %}
+          <tr><th scope="row">{{ pays }}</th><td>{{ wallets }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
     <p class="muted small">Les montants minimum et maximum varient selon le moyen et sont affichés dans l'onglet « Dépôt » de ton compte. Aucun chiffre inventé ici : vérifie toujours dans la caisse avant de confirmer.</p>
   </section>
 
@@ -125,7 +138,6 @@
     </ul>
     <p>Si le problème persiste, contacte le support {{ brand_name }} depuis l'app (chat en direct ou email).</p>
   </section>
-  {% endif %}
 
   <section class="panel">
     <h2>Questions fréquentes</h2>
@@ -139,6 +151,16 @@
 
   <p><a class="btn btn-gold" href="{{ apk_url }}" rel="sponsored nofollow noopener" target="_blank">Télécharger {{ brand_name }} (site officiel)</a></p>
 
-  <p class="muted small">{{ p.ui.updated if p and p.ui else "Vérifié en novembre 2026" }}</p>
+  <p class="muted small">Vérifié en novembre 2026</p>
 </main>
+{% endblock %}
+{% block footer %}
+  <footer class="footer footer--pro">
+    <div class="footer__row">
+      <strong>{{ brand }}</strong>
+      <span>Lien partenaire {{ brand_name }} · <a href="{{ telegram }}" rel="noopener">Telegram</a></span>
+    </div>
+    <p class="muted small">BetandWin est un site d'affilié indépendant. Les offres et conditions peuvent changer : seules les informations affichées sur {{ brand_name }} au moment de l'inscription font foi.</p>
+    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/pays">Pays</a> · <a href="/code-promo-betwinner">Code THD09</a></p>
+  </footer>
 {% endblock %}

@@ -21,7 +21,17 @@
   <section class="panel">
     <h2>Code promo</h2>
     <p>Utilise le code <strong>{{ promo_code }}</strong> à l'inscription quand le champ est proposé.</p>
-    <p><a href="/code-promo-betwinner">→ Guide complet du code promo {{ promo_code }}</a></p>
+  </section>
+  {% endif %}
+
+  {% if extra_links %}
+  <section class="panel">
+    <h2>Guides associés</h2>
+    <ul>
+      {% for link in extra_links %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
   </section>
   {% endif %}
 </main>

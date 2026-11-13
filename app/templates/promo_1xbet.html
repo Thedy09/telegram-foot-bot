@@ -1,17 +1,26 @@
 {% extends "seo_base.html" %}
+{% block head_extra %}
+  <link rel="stylesheet" href="/static/promo.css?v=20261113b" />
+{% endblock %}
 {% block content %}
-<main class="wrap">
+<main class="wrap promo">
   <nav class="crumbs muted" aria-label="Fil d'Ariane">
     <a href="/">Accueil</a> › <span>Code promo 1xBet THD09</span>
   </nav>
 
-  <header style="margin: 2rem 0;">
-    <h1>Code promo 1xBet THD09 2026</h1>
-    <p class="lead">Le code promo 1xBet {{ promo_code }} est valable sur 1xBet ET sur BetWinner. Cette page explique comment l'utiliser sur 1xBet, quelles offres il débloque, et comment t'inscrire pas à pas.</p>
-    <p class="code-badge" aria-label="Code promo">
-      <span class="code-badge__label">Code promo 1xBet :</span>
-      <strong class="code-badge__code">{{ promo_code }}</strong>
-    </p>
+  <header class="promo-hero">
+    <div class="promo-hero__text">
+      <h1>Code promo 1xBet THD09 2026</h1>
+      <p class="lead">Le code promo 1xBet {{ promo_code }} est valable sur 1xBet ET sur BetWinner. Cette page explique comment l'utiliser sur 1xBet, quelles offres il débloque, et comment t'inscrire pas à pas.</p>
+      <p class="code-badge" aria-label="Code promo">
+        <span class="code-badge__label">Code promo 1xBet :</span>
+        <strong class="code-badge__code">{{ promo_code }}</strong>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-gold btn-xl" href="{{ url_1x }}" rel="sponsored nofollow noopener" target="_blank">S'inscrire sur 1xBet avec {{ promo_code }}</a>
+        <a class="btn btn-dark" href="{{ url_bw }}" rel="sponsored nofollow noopener" target="_blank">BetWinner (partenaire principal)</a>
+      </div>
+    </div>
   </header>
 
   <section class="panel">
@@ -39,11 +48,10 @@
     <h2>1xBet ou BetWinner : lequel choisir ?</h2>
     <p>1xBet et BetWinner sont deux bookmakers distincts avec des offres très similaires. Le code {{ promo_code }} fonctionne sur les deux. Voici les principales différences :</p>
     <ul>
-      <li><strong>BetWinner :</strong> Partenaire principal de BetandWin. Offre Binance Pay sans frais dans certains pays. Guide complet disponible sur <a href="/code-promo-betwinner">la page code promo BetWinner</a>.</li>
+      <li><strong>BetWinner :</strong> Partenaire principal de BetandWin. Offre Binance Pay sans frais dans certains pays. Guide complet sur <a href="/code-promo-betwinner">la page code promo BetWinner</a>.</li>
       <li><strong>1xBet :</strong> Partenaire secondaire. Interface et offres similaires à BetWinner. Le code {{ promo_code }} y fonctionne aussi.</li>
     </ul>
     <p>Tu peux choisir l'un ou l'autre selon tes préférences. Si tu hésites, BetWinner est le partenaire recommandé par ce site.</p>
-    <p><a class="btn btn-dark" href="{{ url_bw }}" rel="sponsored nofollow noopener" target="_blank">Ou s'inscrire sur BetWinner avec {{ promo_code }}</a></p>
   </section>
 
   <section class="panel">
@@ -86,4 +94,14 @@
 
   <p class="muted small">Vérifié en novembre 2026</p>
 </main>
+{% endblock %}
+{% block footer %}
+  <footer class="footer footer--pro">
+    <div class="footer__row">
+      <strong>{{ brand }}</strong>
+      <span>Lien partenaire 1xBet · BetWinner partenaire principal · <a href="{{ telegram }}" rel="noopener">Telegram</a></span>
+    </div>
+    <p class="muted small">BetandWin est un site d'affilié indépendant. Les offres et conditions peuvent changer : seules les informations affichées sur 1xBet / BetWinner au moment de l'inscription font foi.</p>
+    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/pays">Pays</a> · <a href="/apk-1xbet">APK 1xBet</a></p>
+  </footer>
 {% endblock %}
