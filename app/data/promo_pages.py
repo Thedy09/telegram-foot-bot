@@ -582,6 +582,7 @@ WALLETS = {
     "burkina-faso": "Wave ou Moov Money",
     "rd-congo": "Airtel Money ou Vodacom M-Pesa",
     "mali": "Orange Money ou Moov Money",
+    "niger": "Orange Money, Moov Money ou Airtel Money",
     "togo": "Flooz ou T-Money (si proposés)",
     "benin": "MTN MoMo ou Moov Money (si proposés)",
     "guinee": "Orange Money ou MTN MoMo (si proposés)",
