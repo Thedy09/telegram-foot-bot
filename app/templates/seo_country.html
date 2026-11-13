@@ -5,27 +5,35 @@
   <h1>{{ h1 }}</h1>
   <p class="lead">{{ intro }}</p>
 
+  {% if promo_page %}
+  <p class="muted" style="margin: 1rem 0;">
+    <strong>Guide complet :</strong> <a href="{{ promo_page.path }}">Code promo BetWinner {{ market.name }} THD09</a> — Offre de bienvenue, Mobile Money, FAQ détaillée.
+  </p>
+  {% endif %}
+
   <div class="cta-row" style="margin:1.5rem 0 2rem">
-    <a class="btn btn-primary" href="{{ url_1x }}">S’inscrire 1xBet — {{ market.name }}</a>
-    <a class="btn btn-primary" href="{{ url_bw }}">S’inscrire BetWinner — {{ market.name }}</a>
+    <a class="btn btn-gold" href="{{ url_bw }}">S'inscrire BetWinner — {{ market.name }}</a>
+    <a class="btn btn-primary" href="{{ url_1x }}">S'inscrire 1xBet — {{ market.name }}</a>
   </div>
 
   <section class="panel">
     <h2>Bonus &amp; inscription {{ market.name }}</h2>
     <ul>
+      <li><strong>BetWinner {{ market.name }}</strong> — lien partenaire + code promo <strong>{{ promo_code }}</strong> (partenaire principal)</li>
       <li><strong>1xBet {{ market.name }}</strong> — inscription via mon lien partenaire, devise {{ market.currency }}</li>
-      <li><strong>BetWinner {{ market.name }}</strong> — lien partenaire + code promo <strong>{{ promo_code }}</strong></li>
       <li>Pronos gratuits chaque jour sur Telegram</li>
-      <li>18+ uniquement · jouer responsable</li>
+      {% if promo_page %}
+      <li><a href="{{ promo_page.path }}">Guide complet BetWinner {{ market.name }}</a> — Offre de bienvenue, Mobile Money, dépôt/retrait</li>
+      {% endif %}
     </ul>
   </section>
 
   <section class="panel">
     <h2>Étapes rapides</h2>
     <ol>
-      <li>Clique sur 1xBet ou BetWinner (même importance)</li>
+      <li>Clique sur <strong>BetWinner</strong> (partenaire principal) ou 1xBet</li>
       <li>Choisis <strong>{{ market.name }}</strong> / devise <strong>{{ market.currency }}</strong></li>
-      <li>Si BetWinner : entre le code <strong>{{ promo_code }}</strong></li>
+      <li>Entre le code <strong>{{ promo_code }}</strong> (valable sur les deux)</li>
       <li>Dépose et active ton bonus bienvenue</li>
     </ol>
   </section>

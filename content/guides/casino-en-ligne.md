@@ -37,7 +37,7 @@ Tu n’es pas seulement fan de football ? 1xBet et BetWinner proposent aussi un 
 2. Sur BetWinner, ajoute le code **THD09**
 3. Vérifie si le bonus est **sport**, **casino**, ou les deux
 4. Fixe un budget **avant** de lancer une session
-5. Ne chase jamais une perte — **18+ · jouer responsable**
+5. Ne chase jamais une perte — fixe un budget avant chaque session
 
 ## Sport le jour, casino le soir
 

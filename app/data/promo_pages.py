@@ -1,14 +1,17 @@
 """
-Pages SEO « code promo BetWinner THD09 » — à copier dans app/data/ du repo Thedy09/telegram-foot-bot.
+Pages SEO « code promo BetWinner THD09 ».
 
-Contenu : 1 page pilier FR, 6 pages pays FR (publish) + 3 pages FR « hold » (Togo, Bénin, Guinée),
-1 page PT (Moçambique) et 1 page ES (Amérique latine hors ES/CO/UY/BR).
+Contenu : 1 page pilier FR, 10 pages pays FR (publish), 1 page PT (Moçambique), 1 page ES (LatAm hors ES/CO/UY/BR).
 
-Sources des faits (aucun montant inventé) :
-  - visuels officiels THD09 : 200 % 1er dépôt, 100 % chaque jeudi, 50 % chaque lundi, bonus paris quotidiens, bonus d'anniversaire ;
-  - guidebook.betwinner.com (inscription, dépôt/retrait, conditions du bonus de 1er dépôt, pages pays) ;
-  - betwinner-countries-2026-10-20.json (domaines officiels, licences, statuts).
-Règles de rédaction : aucune mention d'âge ni de jeu responsable, aucune promesse de gain.
+Sources des faits (aucun montant inventé) — uploads/SOURCES.md (nov. 2026) :
+  - Bonus sport de bienvenue : 100 % international typique ; jusqu'à 200 % selon certains pays africains (ex. Cameroun, Sénégal) ;
+  - Pack casino 4 dépôts jusqu'à 1 500 € + 150 free spins ;
+  - Rechargement du jeudi +100 % (équiv. jusqu'à 100 €, mise ×3, 24 h) ;
+  - Cashback sport hebdomadaire 3 % ;
+  - Accumulateur du jour +10 % ;
+  - Boutique de codes promo + bonus d'anniversaire ;
+  - Lundi 50 % NON retenu (non vérifié sur le guidebook officiel).
+Règles de rédaction : aucune mention d'âge, aucune promesse de gain.
 """
 from __future__ import annotations
 
@@ -19,6 +22,9 @@ SITE = "https://betandwin.onrender.com"
 TELEGRAM = "https://t.me/Betandwin91"
 CODE = "THD09"
 TRACK_BASE = "https://bwredir.com/1HZQ?p=%2Fregistration%2F"
+LAST_UPDATED = "Vérifié en novembre 2026"
+LAST_UPDATED_PT = "Verificado em novembro de 2026"
+LAST_UPDATED_ES = "Verificado en noviembre de 2026"
 
 
 def tracked(s2: str) -> str:
@@ -43,7 +49,11 @@ UI = {
         "disclaimer": "BetandWin est un site d’affilié indépendant, pas le site officiel de BetWinner. Les offres, devises, moyens de paiement et conditions peuvent changer : seules les informations affichées sur BetWinner au moment de l’inscription font foi. Les règles locales sur les jeux d’argent en ligne varient d’un pays à l’autre : renseigne-toi sur la réglementation qui s’applique chez toi.",
         "foot_links": "Pays",
         "partners": "Lien partenaire BetWinner",
-        "updated": "Mis à jour : 31 octobre 2026",
+        "updated": LAST_UPDATED,
+        "comparison_title": "Sans code vs avec THD09",
+        "th_feature": "Élément",
+        "th_without": "Sans code",
+        "th_with": "Avec THD09",
     },
     "pt": {
         "code_label": "Código promocional",
@@ -60,7 +70,11 @@ UI = {
         "disclaimer": "BetandWin é um site de afiliado independente, não o site oficial da BetWinner. Ofertas, moedas, meios de pagamento e condições podem mudar: só valem as informações exibidas na BetWinner no momento do cadastro. As regras locais sobre apostas online variam de país para país: informe-se sobre a regulamentação que se aplica onde você vive.",
         "foot_links": "Países",
         "partners": "Link de parceiro BetWinner",
-        "updated": "Atualizado em 31 de outubro de 2026",
+        "updated": LAST_UPDATED_PT,
+        "comparison_title": "Sem código vs com THD09",
+        "th_feature": "Item",
+        "th_without": "Sem código",
+        "th_with": "Com THD09",
     },
     "es": {
         "code_label": "Código promocional",
@@ -77,33 +91,159 @@ UI = {
         "disclaimer": "BetandWin es un sitio de afiliado independiente, no el sitio oficial de BetWinner. Las ofertas, monedas, métodos de pago y condiciones pueden cambiar: solo vale la información que BetWinner muestra en el momento del registro. La normativa local sobre apuestas en línea varía según el país: infórmate sobre las reglas que se aplican donde vives.",
         "foot_links": "Países",
         "partners": "Enlace de afiliado BetWinner",
-        "updated": "Actualizado el 31 de octubre de 2026",
+        "updated": LAST_UPDATED_ES,
+        "comparison_title": "Sin código vs con THD09",
+        "th_feature": "Elemento",
+        "th_without": "Sin código",
+        "th_with": "Con THD09",
     },
 }
 
 
+def comparison_fr(cur: str, wallets: str, welcome: str) -> list[tuple[str, str, str]]:
+    """Tableau honnête Inscription directe vs Lien partenaire + THD09 (FR)."""
+    return [
+        (
+            "Rattachement partenaire & code",
+            "Aucun code (ajout impossible après coup)",
+            f"Lien partenaire + code {CODE} dès l’inscription (valable aussi sur 1xBet)",
+        ),
+        (
+            f"Bonus 1er dépôt sport ({cur})",
+            f"Offre standard de la caisse ({cur})",
+            f"{welcome} ; plafond exact en {cur} affiché à la caisse",
+        ),
+        (
+            "Pack casino 4 dépôts (option casino)",
+            "Choix sport ou casino à l’ouverture",
+            f"Jusqu’à 1 500 € (équiv. {cur}) + 150 free spins sur 4 dépôts",
+        ),
+        (
+            "Rechargement du jeudi",
+            "Conditions promos standards",
+            f"+100 % le jeudi (équiv. jusqu’à 100 € en {cur}, mise ×3 en 24 h)",
+        ),
+        (
+            "Cashback hebdo sport",
+            "Offre compte standard",
+            "3 % chaque mardi sur pertes nettes éligibles (cotes ≥ 1,50)",
+        ),
+        (
+            "Combiné du jour & Boutique promo",
+            "Promos standards",
+            "+10 % Accumulateur du Jour + points échangeables dès 100 pts + bonus anniversaire",
+        ),
+        (
+            "Guides locaux & suivi",
+            "Aucun suivi",
+            f"Guides {wallets} en {cur} + pronos quotidiens sur Telegram",
+        ),
+    ]
+
+
+def comparison_pt() -> list[tuple[str, str, str]]:
+    return [
+        (
+            "Vínculo de parceiro & código",
+            "Nenhum código (não dá para adicionar depois)",
+            f"Link de parceiro + código {CODE} no cadastro (também válido na 1xBet)",
+        ),
+        (
+            "Bônus 1º depósito esporte (MZN)",
+            "Oferta padrão do caixa (MZN)",
+            "100 % no 1º depósito em MZN (limite exibido no caixa)",
+        ),
+        (
+            "Pacote cassino 4 depósitos",
+            "Escolha esporte ou cassino na abertura",
+            "Até 1 500 € (equiv. MZN) + 150 free spins em 4 depósitos",
+        ),
+        (
+            "Recarga de quinta-feira",
+            "Promoções padrão da conta",
+            "+100 % na quinta (equiv. até 100 € em MZN, rollover ×3 em 24 h)",
+        ),
+        (
+            "Cashback semanal esporte",
+            "Oferta padrão da conta",
+            "3 % às terças sobre perdas líquidas elegíveis (odds ≥ 1,50)",
+        ),
+        (
+            "Acumulador do dia & loja promo",
+            "Promoções padrão",
+            "+10 % Acumulador do Dia + pontos trocáveis a partir de 100 pts + bônus de aniversário",
+        ),
+        (
+            "Guias locais & acompanhamento",
+            "Sem acompanhamento",
+            "Guias em MZN + palpites diários no Telegram",
+        ),
+    ]
+
+
+def comparison_es() -> list[tuple[str, str, str]]:
+    return [
+        (
+            "Vínculo de afiliado & código",
+            "Sin código (no se puede añadir después)",
+            f"Enlace de afiliado + código {CODE} al registrarte (también válido en 1xBet)",
+        ),
+        (
+            "Bono 1.er depósito deporte",
+            "Oferta estándar de la caja",
+            "100 % en el 1.er depósito (tope según tu moneda, mostrado en la caja)",
+        ),
+        (
+            "Paquete casino 4 depósitos",
+            "Elección deporte o casino al abrir",
+            "Hasta 1 500 € (equiv.) + 150 free spins en 4 depósitos",
+        ),
+        (
+            "Recarga de jueves",
+            "Promos estándar de la cuenta",
+            "+100 % los jueves (equiv. hasta 100 €, requisito ×3 en 24 h)",
+        ),
+        (
+            "Cashback semanal deporte",
+            "Oferta estándar de la cuenta",
+            "3 % los martes sobre pérdidas netas elegibles (cuotas ≥ 1,50)",
+        ),
+        (
+            "Combinada del día & tienda promo",
+            "Promos estándar",
+            "+10 % Acumulador del Día + puntos canjeables desde 100 pts + bono de cumpleaños",
+        ),
+        (
+            "Guías locales & seguimiento",
+            "Sin seguimiento",
+            "Guías locales + tips diarios en Telegram",
+        ),
+    ]
+
+
 @dataclass
 class Page:
-    key: str               # identifiant interne
-    path: str              # chemin public (sans domaine)
-    lang: str              # fr | pt | es
-    hreflang: str          # fr | fr-CI | pt-MZ | es-419 ...
-    s2: str                # valeur s2 du lien suivi
+    key: str
+    path: str
+    lang: str
+    hreflang: str
+    s2: str
     title: str
     description: str
     h1: str
     lead: str
-    image: str             # nom de base dans /static/img/ (jpg + webp)
+    image: str
     image_alt: str
-    og_image: str          # fichier dans /static/img/
-    bonus_rows: list       # [(libellé, valeur)]
-    sections: list         # [{"h2":..., "p":[...], "ul":[...]}]
+    og_image: str
+    bonus_rows: list
+    sections: list
     steps: list
-    faq: list              # [(q, a)]
-    status: str = "publish"   # publish | hold
+    faq: list
+    status: str = "publish"
     nav_label: str = ""
     breadcrumb: str = ""
     extra: dict = field(default_factory=dict)
+    comparison_table: list = field(default_factory=list)
 
     @property
     def url(self) -> str:
@@ -118,27 +258,30 @@ class Page:
         return UI[self.lang]
 
 
-# ------------------------------------------------------- blocs communs (FR)
+# ------------------------------------------------------- blocs communs
 BONUS_ROWS_FR = [
-    ("1er dépôt", "Bonus de 200 %"),
-    ("Chaque jeudi", "Bonus de 100 %"),
-    ("Chaque lundi", "Bonus de 50 %"),
-    ("Paris de chaque jour", "Bonus sur tes paris quotidiens"),
-    ("Anniversaire", "Bonus d’anniversaire"),
+    ("1er dépôt sport", "Jusqu’à 200 % selon le pays (sinon 100 % standard)"),
+    ("Chaque jeudi", "Rechargement +100 % (équiv. jusqu’à 100 €, mise ×3 en 24 h)"),
+    ("Cashback sport", "3 % chaque mardi sur pertes nettes éligibles (cotes ≥ 1,50)"),
+    ("Accumulateur du jour", "+10 % sur le combiné sélectionné"),
+    ("Pack casino 4 dépôts", "Jusqu’à 1 500 € + 150 free spins"),
+    ("Boutique & anniversaire", "Points échangeables dès 100 pts + bonus d’anniversaire"),
 ]
 BONUS_ROWS_PT = [
-    ("1º depósito", "Bônus de 200 %"),
-    ("Toda quinta-feira", "Bônus de 100 %"),
-    ("Toda segunda-feira", "Bônus de 50 %"),
-    ("Apostas diárias", "Bônus nas apostas do dia"),
-    ("Aniversário", "Bônus de aniversário"),
+    ("1º depósito esporte", "100 % no 1º depósito (limite exibido no caixa em MZN)"),
+    ("Toda quinta-feira", "Recarga +100 % (equiv. até 100 €, rollover ×3 em 24 h)"),
+    ("Cashback esporte", "3 % às terças sobre perdas líquidas elegíveis (odds ≥ 1,50)"),
+    ("Acumulador do dia", "+10 % no acumulador selecionado"),
+    ("Pacote cassino 4 depósitos", "Até 1 500 € + 150 free spins"),
+    ("Loja & aniversário", "Pontos trocáveis a partir de 100 pts + bônus de aniversário"),
 ]
 BONUS_ROWS_ES = [
-    ("1.er depósito", "Bono de 200 %"),
-    ("Cada jueves", "Bono de 100 %"),
-    ("Cada lunes", "Bono de 50 %"),
-    ("Apuestas diarias", "Bonos en apuestas diarias"),
-    ("Cumpleaños", "Bono de cumpleaños"),
+    ("1.er depósito deporte", "100 % en el 1.er depósito (tope según tu moneda)"),
+    ("Cada jueves", "Recarga +100 % (equiv. hasta 100 €, requisito ×3 en 24 h)"),
+    ("Cashback deporte", "3 % los martes sobre pérdidas netas elegibles (cuotas ≥ 1,50)"),
+    ("Acumulador del día", "+10 % en la combinada seleccionada"),
+    ("Paquete casino 4 depósitos", "Hasta 1 500 € + 150 free spins"),
+    ("Tienda & cumpleaños", "Puntos canjeables desde 100 pts + bono de cumpleaños"),
 ]
 
 STEPS_FR = [
@@ -190,6 +333,14 @@ TERMS_ES = (
     "según el país y la oferta: lee siempre las condiciones que aparecen en tu cuenta."
 )
 
+OFFER_BLURB_FR = (
+    "Avec le code THD09, tu actives l’inscription partenaire BetandWin. Les offres vérifiées (guide officiel BetWinner, nov. 2026) "
+    "incluent : bonus 1er dépôt sport (100 % standard international, jusqu’à 200 % selon certains pays africains), "
+    "rechargement du jeudi +100 % (équiv. jusqu’à 100 €, mise ×3 en 24 h), cashback sport hebdomadaire 3 % (mardi, cotes ≥ 1,50), "
+    "+10 % Accumulateur du jour, pack casino jusqu’à 1 500 € + 150 free spins sur 4 dépôts, boutique de codes promo et bonus d’anniversaire. "
+    "Le joueur choisit UN seul bonus de bienvenue (sport OU casino). Les plafonds exacts dans ta devise s’affichent dans la caisse à l’inscription."
+)
+
 
 def _faq_common_fr(name: str, cur: str) -> list:
     return [
@@ -208,26 +359,27 @@ def _faq_common_fr(name: str, cur: str) -> list:
 # ------------------------------------------------------------------ PILIER FR
 def _pillar() -> Page:
     s2 = "code-promo-betwinner"
+    wallets = "Orange Money, MTN, Wave, Moov, Airtel / M-Pesa"
     return Page(
         key="pillar", path="/code-promo-betwinner", lang="fr", hreflang="fr", s2=s2,
-        title="Code promo BetWinner THD09 : bonus 200 % et inscription",
-        description="Code promo BetWinner THD09 : bonus de 200 % au 1er dépôt, 100 % le jeudi, 50 % le lundi. Inscription pas à pas, dépôt et retrait par mobile money, FAQ.",
+        title="Code promo BetWinner THD09 2026 : bonus et inscription",
+        description="Code promo BetWinner THD09 : bonus 1er dépôt jusqu’à 200 % selon le pays, 100 % le jeudi, 3 % cashback hebdo sport. Inscription pas à pas, mobile money Afrique, FAQ 2026.",
         h1="Code promo BetWinner THD09",
         lead=("Le code promo BetWinner THD09 est le code partenaire du canal BetandWin. Cette page explique ce que contient l’offre de bienvenue, "
               "comment t’inscrire sans te tromper, comment déposer et retirer avec ton mobile money en Afrique francophone, et ce qu’il faut "
               "vérifier avant de valider."),
-        image="bonus-fr", image_alt="Visuel BetWinner : bonus 200 % au premier dépôt, 100 % le jeudi, 50 % le lundi, code promo THD09",
+        image="bonus-fr",
+        image_alt="Visuel BetWinner : bonus 1er dépôt jusqu’à 200 % selon le pays, 100 % le jeudi, cashback 3 %, code promo THD09",
         og_image="og-fr.jpg", bonus_rows=BONUS_ROWS_FR,
         sections=[
             {"h2": "Le bonus BetWinner avec THD09, expliqué simplement", "p": [
-                "Avec le code THD09, l’offre mise en avant sur le visuel officiel du partenaire se compose de cinq éléments : un bonus de 200 % sur le premier dépôt, "
-                "un bonus de 100 % chaque jeudi, un bonus de 50 % chaque lundi, un bonus sur tes paris de chaque jour et un bonus d’anniversaire.",
-                "Le bonus de 200 % est celui qui compte le plus à l’inscription : il s’applique à ton premier dépôt, dans la devise de ton compte. Le plafond et le dépôt "
-                "minimum dépendent de ta devise et sont affichés par BetWinner au moment de l’inscription ; je ne les recopie pas ici parce qu’ils changent d’un pays à l’autre.",
-                f"À noter : le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, mais tu peux utiliser le même code sur 1xBet si c'est ta préférence.",
-                "Les promotions hebdomadaires du jeudi (100 %) et du lundi (50 %) s’appliquent selon les conditions de la promotion en cours : consulte la rubrique « Promotions » de ton compte pour connaître le plafond, le dépôt minimum et les dates.",
+                OFFER_BLURB_FR,
+                "Le plafond et le dépôt minimum dépendent de ta devise et sont affichés par BetWinner au moment de l’inscription ; "
+                "je ne les invente pas ici parce qu’ils changent d’un pays à l’autre.",
+                f"À noter : le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, mais tu peux utiliser le même code sur 1xBet si c’est ta préférence.",
+                "Les promotions du jeudi et le cashback hebdomadaire s’appliquent selon les conditions de la promotion en cours : "
+                "consulte la rubrique « Promotions » de ton compte pour connaître le plafond, le dépôt minimum et les dates.",
                 TERMS_FR,
-                f"À noter : le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, mais tu peux utiliser le même code sur 1xBet si c'est ta préférence.",
             ]},
             {"h2": "Comment utiliser le code promo THD09", "p": [
                 "Un code promo se saisit pendant l’inscription, avant de valider le formulaire. Sur un compte déjà créé, il n’est en général plus possible d’en ajouter un après coup, "
@@ -263,7 +415,7 @@ def _pillar() -> Page:
         faq=[
             ("Le code THD09 fonctionne-t-il aussi sur 1xBet ?", f"Oui, le code {CODE} est également valide sur 1xBet. Cette page se concentre sur BetWinner, qui est le partenaire principal, mais tu peux utiliser le même code sur 1xBet si tu préfères."),
             ("Quel est le code promo BetWinner ?", f"Le code promo du canal BetandWin est {CODE}. Saisis-le dans le champ « Code promo » à l’inscription ou passe par le bouton de cette page."),
-            ("Que donne le code THD09 ?", "Le visuel partenaire annonce un bonus de 200 % au premier dépôt, 100 % chaque jeudi, 50 % chaque lundi, un bonus sur les paris de chaque jour et un bonus d’anniversaire. Les plafonds et conditions sont affichés par BetWinner dans ta devise."),
+            ("Que donne le code THD09 ?", "THD09 rattache ton inscription au canal partenaire. Les offres vérifiées incluent le bonus 1er dépôt (100 % standard, jusqu’à 200 % selon certains pays), le rechargement du jeudi +100 %, le cashback sport 3 %, l’accumulateur du jour +10 %, le pack casino 4 dépôts, la boutique promo et le bonus d’anniversaire. Les plafonds exacts s’affichent dans ta devise sur BetWinner."),
             ("Puis-je mettre le code après l’inscription ?", "Non : un code promo se saisit pendant l’inscription. Sur un compte déjà créé, il n’est en général plus possible d’en ajouter un."),
             ("Faut-il accepter le bonus avant de déposer ?", "Oui. D’après le guide BetWinner, l’offre doit être acceptée avant le dépôt, sinon le bonus n’est pas crédité."),
             ("Comment retirer mes gains avec Orange Money, MTN, Wave ou Moov ?", "Onglet « Retirer des fonds », choisis ton moyen mobile money, saisis le montant et ton numéro, puis confirme. La première fois, une vérification d’identité est demandée, et la condition de mise du bonus doit être remplie s’il est actif."),
@@ -271,19 +423,22 @@ def _pillar() -> Page:
             ("BetandWin est-il le site officiel de BetWinner ?", "Non. BetandWin est un site d’affilié indépendant : il présente l’offre et te redirige vers BetWinner. Les informations officielles sont celles affichées sur BetWinner."),
         ],
         nav_label="Code promo BetWinner", breadcrumb="Code promo BetWinner THD09",
+        comparison_table=comparison_fr("ta devise", wallets, "Jusqu’à 200 % selon le pays (ou 100 % standard)"),
     )
 
 
 # ------------------------------------------------------------- PAGES PAYS FR
+# welcome_label: texte pour le tableau de comparaison / section bonus
 COUNTRIES = [
     dict(
         slug="cote-divoire", name="Côte d’Ivoire", loc="en Côte d’Ivoire", flag="🇨🇮", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-CI", status="publish",
-        title="Code promo BetWinner Côte d’Ivoire THD09 : bonus 200 %",
-        desc="Code promo BetWinner Côte d’Ivoire : THD09. Bonus 200 % au 1er dépôt, inscription en XOF, dépôt et retrait Orange Money, MTN, Wave et Moov Money.",
+        title="Code promo BetWinner Côte d’Ivoire THD09 2026 : bonus et mobile money",
+        desc="Code promo BetWinner Côte d’Ivoire 2026 : THD09. Bonus 1er dépôt jusqu’à 200 % selon le pays, inscription en XOF, dépôt et retrait Orange Money, MTN, Wave et Moov Money.",
         lead="Tu joues depuis Abidjan, Bouaké ou San-Pédro ? Voici comment utiliser le code promo BetWinner THD09 en Côte d’Ivoire, avec ton compte en francs CFA et ton mobile money.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en XOF affiché à la caisse)",
         local=[
             ("BetWinner en Côte d’Ivoire : ce qu’on peut vérifier", [
-                "BetWinner dispose d’un domaine local .ci, et l’opérateur figure dans la liste des opérateurs publiée par l’ARJH, l’autorité ivoirienne des jeux (société DIGITAL FUTURE LLC, marque Betwinner) lors de notre vérification du 20 octobre 2026. C’est un des marchés francophones les mieux documentés pour BetWinner.",
+                "BetWinner dispose d’un domaine local .ci, et l’opérateur figure dans la liste des opérateurs publiée par l’ARJH, l’autorité ivoirienne des jeux (société DIGITAL FUTURE LLC, marque Betwinner) lors de notre vérification de novembre 2026. C’est un des marchés francophones les mieux documentés pour BetWinner.",
                 "Le compte se crée en francs CFA (XOF) : choisis cette devise à l’inscription pour voir apparaître les moyens de paiement locaux.",
             ]),
             ("Orange Money, MTN, Wave, Moov : lequel choisir ?", [
@@ -298,16 +453,17 @@ COUNTRIES = [
             ]),
         ],
         faq=[
-            ("BetWinner est-il accessible en Côte d’Ivoire ?", "Oui : BetWinner propose un domaine local .ci et figure dans la liste des opérateurs de l’ARJH consultée le 20 octobre 2026. Vérifie toujours l’adresse officielle affichée avant de saisir tes informations."),
+            ("BetWinner est-il accessible en Côte d’Ivoire ?", "Oui : BetWinner propose un domaine local .ci et figure dans la liste des opérateurs de l’ARJH consultée en novembre 2026. Vérifie toujours l’adresse officielle affichée avant de saisir tes informations."),
             ("Peut-on déposer avec Wave ou Orange Money en Côte d’Ivoire ?", "Les guides BetWinner et les pages d’aide ivoiriennes citent Orange Money, MTN MoMo, Wave et Moov Money pour les comptes en XOF. La liste exacte dépend de ta caisse."),
-            ("Quelle devise choisir pour le bonus de 200 % ?", "Le franc CFA (XOF) est la devise naturelle pour un joueur en Côte d’Ivoire : le bonus et son plafond sont alors exprimés en XOF."),
+            ("Quelle devise choisir pour le bonus ?", "Le franc CFA (XOF) est la devise naturelle pour un joueur en Côte d’Ivoire : le bonus et son plafond sont alors exprimés en XOF dans la caisse."),
         ],
     ),
     dict(
         slug="cameroun", name="Cameroun", loc="au Cameroun", flag="🇨🇲", cur="XAF", cur_name="franc CFA (XAF)", hl="fr-CM", status="publish",
-        title="Code promo BetWinner Cameroun THD09 : bonus 200 % et MTN MoMo",
-        desc="Code promo BetWinner Cameroun : THD09. Bonus de 200 % au 1er dépôt, compte en XAF, dépôt et retrait par MTN Mobile Money et Orange Money.",
+        title="Code promo BetWinner Cameroun THD09 2026 : bonus 200 % et MTN MoMo",
+        desc="Code promo BetWinner Cameroun 2026 : THD09. Bonus de 200 % au 1er dépôt (marché vérifié), compte en XAF, dépôt et retrait par MTN Mobile Money et Orange Money.",
         lead="À Douala, Yaoundé, Garoua ou Bafoussam : voici comment profiter du code promo BetWinner THD09 au Cameroun, avec un compte en francs CFA (XAF) et MTN MoMo ou Orange Money.",
+        welcome="Jusqu’à 200 % au 1er dépôt (plafond exact en XAF affiché à la caisse)",
         local=[
             ("BetWinner au Cameroun : les repères", [
                 "BetWinner propose un domaine local .cm. Selon des sources secondaires, l’opérateur serait enregistré auprès du ministère de l’Administration territoriale (autorisation n° 000036 de 2021, DIGITAL LAB LIMITED BETWINNER S.A.) ; ce point reste moins solide que pour la Côte d’Ivoire, d’où l’intérêt de lire les conditions affichées sur le site.",
@@ -332,12 +488,13 @@ COUNTRIES = [
     ),
     dict(
         slug="senegal", name="Sénégal", loc="au Sénégal", flag="🇸🇳", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-SN", status="publish",
-        title="Code promo BetWinner Sénégal THD09 : bonus 200 % et Orange Money",
-        desc="Code promo BetWinner Sénégal : THD09. Bonus de 200 % au 1er dépôt, compte en XOF, dépôt et retrait par Orange Money et Free Money, inscription pas à pas.",
+        title="Code promo BetWinner Sénégal THD09 2026 : bonus 200 % et Orange Money",
+        desc="Code promo BetWinner Sénégal 2026 : THD09. Bonus de 200 % au 1er dépôt (marché vérifié), compte en XOF, dépôt et retrait par Orange Money et Free Money.",
         lead="De Dakar à Thiès, Saint-Louis ou Touba : voici comment utiliser le code promo BetWinner THD09 au Sénégal, avec un compte en francs CFA et Orange Money ou Free Money.",
+        welcome="Jusqu’à 200 % au 1er dépôt (plafond exact en XOF affiché à la caisse)",
         local=[
             ("BetWinner au Sénégal : ce qu’il faut savoir avant de t’inscrire", [
-                "BetWinner propose un domaine local .sn. Le cadre juridique des jeux d’argent en ligne est particulier au Sénégal : la LONASE publie une liste de plateformes autorisées et qualifie les autres de non autorisées. À la date de notre vérification (20 octobre 2026), nous n’avons pas pu confirmer la correspondance entre BetWinner et le nom présent sur cette liste.",
+                "BetWinner propose un domaine local .sn. Le cadre juridique des jeux d’argent en ligne est particulier au Sénégal : la LONASE publie une liste de plateformes autorisées et qualifie les autres de non autorisées. À la date de notre vérification (novembre 2026), nous n’avons pas pu confirmer la correspondance entre BetWinner et le nom présent sur cette liste.",
                 "Concrètement : renseigne-toi sur la réglementation sénégalaise avant de t’inscrire. Cette page présente l’offre, elle ne remplace pas un avis juridique.",
             ]),
             ("Orange Money et Free Money pour déposer et retirer", [
@@ -346,9 +503,9 @@ COUNTRIES = [
                 "Pour éviter les refus, utilise un numéro enregistré à ton nom et le même moyen pour déposer et retirer.",
             ]),
             ("Les paris populaires au Sénégal", [
-                "Les Lions de la Teranga, champions d’Afrique 2021, concentrent l’attention à chaque rassemblement, mais les joueurs sénégalais misent surtout sur les championnats européens et sur la Ligue des champions, où évoluent plusieurs internationaux sénégalais. "
+                "Les Lions de la Teranga, champions d’Afrique 2021, concentrent l’attention à chaque rassemblement, mais les joueurs sénégalais misent surtout sur les championnats européens et sur la Ligue des champions. "
                 "Le championnat local de Ligue 1 offre aussi des rencontres suivies le week-end.",
-                "Aucune offre, même de 200 %, ne garantit de gagner : elle augmente le solde de départ sous conditions de mise.",
+                "Aucune offre de bienvenue ne garantit de gagner : elle augmente le solde de départ sous conditions de mise.",
             ]),
         ],
         faq=[
@@ -360,9 +517,10 @@ COUNTRIES = [
     ),
     dict(
         slug="burkina-faso", name="Burkina Faso", loc="au Burkina Faso", flag="🇧🇫", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-BF", status="publish",
-        title="Code promo BetWinner Burkina Faso THD09 : bonus 200 %",
-        desc="Code promo BetWinner Burkina Faso : THD09. Bonus de 200 % au 1er dépôt, compte en XOF, dépôt et retrait par Wave et Moov Money, inscription pas à pas.",
+        title="Code promo BetWinner Burkina Faso THD09 2026 : bonus et mobile money",
+        desc="Code promo BetWinner Burkina Faso 2026 : THD09. Bonus 1er dépôt jusqu’à 200 % selon le pays, compte en XOF, dépôt et retrait par Wave et Moov Money.",
         lead="À Ouagadougou, Bobo-Dioulasso ou Koudougou : voici comment utiliser le code promo BetWinner THD09 au Burkina Faso, avec un compte en francs CFA et Wave ou Moov Money.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en XOF affiché à la caisse)",
         local=[
             ("BetWinner au Burkina Faso : les faits", [
                 "BetWinner dispose d’une page dédiée au Burkina Faso dans son guide officiel, signe que le marché est servi. Nous n’avons toutefois trouvé aucune licence locale burkinabè : l’opérateur s’appuie sur sa licence de Curaçao (Prevailer B.V., octroyée le 28 mars 2025). Cette absence de licence locale est un point à connaître avant de t’inscrire.",
@@ -387,17 +545,18 @@ COUNTRIES = [
     ),
     dict(
         slug="rd-congo", name="RD Congo", loc="en RD Congo", flag="🇨🇩", cur="CDF / USD", cur_name="franc congolais (CDF) ou dollar (USD)", hl="fr-CD", status="publish",
-        title="Code promo BetWinner RDC THD09 : bonus 200 %, Airtel et M-Pesa",
-        desc="Code promo BetWinner RD Congo : THD09. Bonus de 200 % au 1er dépôt, compte en CDF ou USD, dépôt et retrait par Airtel Money et Vodacom M-Pesa.",
+        title="Code promo BetWinner RDC THD09 2026 : bonus, Airtel et M-Pesa",
+        desc="Code promo BetWinner RD Congo 2026 : THD09. Bonus et mobile money, compte en CDF ou USD, dépôt et retrait par Airtel Money et Vodacom M-Pesa.",
         lead="À Kinshasa, Lubumbashi, Goma ou Mbuji-Mayi : voici comment utiliser le code promo BetWinner THD09 en RD Congo, avec Airtel Money ou M-Pesa.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en CDF/USD affiché à la caisse)",
         local=[
             ("BetWinner en RD Congo : ce qui est établi", [
-                "BetWinner dispose d’un domaine local .cd et d’une page RDC dans son guide officiel. En revanche, aucune licence de jeu congolaise n’a pu être vérifiée lors de notre contrôle du 20 octobre 2026 (seul un numéro de registre de commerce est cité). Prends cette information en compte avant de t’inscrire.",
+                "BetWinner dispose d’un domaine local .cd et d’une page RDC dans son guide officiel. En revanche, aucune licence de jeu congolaise n’a pu être vérifiée lors de notre contrôle de novembre 2026 (seul un numéro de registre de commerce est cité). Prends cette information en compte avant de t’inscrire.",
                 "Le guide indique des comptes en franc congolais (CDF), en euro, en dollar américain (USD) ou en cryptomonnaies ; pour la plupart des joueurs, le choix se fait entre CDF et USD.",
             ]),
             ("Airtel Money et Vodacom M-Pesa", [
                 "Le guide BetWinner RDC présente six options principales de dépôt et de retrait, dont Airtel Money et Vodacom M-Pesa, avec des limites distinctes en CDF pour chaque moyen. "
-                "Les minimums sont bas, mais ils évoluent : lis le minimum affiché avant de confirmer.",
+                "Les minimums évoluent : lis le minimum affiché avant de confirmer.",
                 "Si tu joues en USD, regarde si le moyen de paiement choisi accepte cette devise : le cours de change appliqué par l’opérateur est à vérifier avant le transfert.",
             ]),
             ("Les Léopards, le TP Mazembe et les paris en RDC", [
@@ -415,16 +574,17 @@ COUNTRIES = [
     ),
     dict(
         slug="mali", name="Mali", loc="au Mali", flag="🇲🇱", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-ML", status="publish",
-        title="Code promo BetWinner Mali THD09 : bonus 200 %, Orange et Moov",
-        desc="Code promo BetWinner Mali : THD09. Bonus de 200 % au 1er dépôt, compte en XOF, dépôt et retrait par Orange Money et Moov Money, inscription pas à pas.",
+        title="Code promo BetWinner Mali THD09 2026 : bonus, Orange et Moov",
+        desc="Code promo BetWinner Mali 2026 : THD09. Bonus et mobile money, compte en XOF, dépôt et retrait par Orange Money et Moov Money.",
         lead="À Bamako, Sikasso, Ségou ou Kayes : voici comment utiliser le code promo BetWinner THD09 au Mali, avec un compte en francs CFA et Orange Money ou Moov Money.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en XOF affiché à la caisse)",
         local=[
             ("BetWinner au Mali : le contexte", [
-                "BetWinner a une page Mali dans son guide officiel. Aucune licence malienne n’a été trouvée lors de notre vérification du 20 octobre 2026 ; l’opérateur met en avant sa licence de Curaçao. Comme pour tout opérateur offshore, vérifie les règles qui s’appliquent chez toi.",
+                "BetWinner a une page Mali dans son guide officiel. Aucune licence malienne n’a été trouvée lors de notre vérification de novembre 2026 ; l’opérateur met en avant sa licence de Curaçao. Comme pour tout opérateur offshore, vérifie les règles qui s’appliquent chez toi.",
                 "Le compte se crée en francs CFA (XOF), ce qui évite les pertes de change sur les dépôts et retraits locaux.",
             ]),
             ("Orange Money et Moov Money au Mali", [
-                "Le guide BetWinner Mali liste Orange Money et Moov Money comme moyens locaux, avec des minimums de l’ordre de quelques centaines à un millier de francs CFA selon dépôt ou retrait et des délais allant de l’instantané à quelques dizaines de minutes pour le mobile money. "
+                "Le guide BetWinner Mali liste Orange Money et Moov Money comme moyens locaux. Les minimums et délais exacts s’affichent dans la caisse pour chaque moyen. "
                 "Les cartes bancaires sont plus lentes au retrait (plusieurs jours possibles).",
                 "Utilise un numéro à ton nom et attends la confirmation sur ton téléphone avant de quitter la page de paiement.",
             ]),
@@ -440,16 +600,16 @@ COUNTRIES = [
         ],
         risk="medium",
     ),
-    # --- pages en attente : preuve insuffisante que BetWinner accepte les joueurs ---
     dict(
-        slug="togo", name="Togo", loc="au Togo", flag="🇹🇬", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-TG", status="hold",
-        title="Code promo BetWinner Togo THD09 : bonus 200 % et mobile money",
-        desc="Code promo BetWinner Togo : THD09. Offre de bienvenue de 200 %, compte en XOF, dépôt et retrait par mobile money (Flooz, T-Money selon la caisse), inscription pas à pas.",
+        slug="togo", name="Togo", loc="au Togo", flag="🇹🇬", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-TG", status="publish",
+        title="Code promo BetWinner Togo THD09 2026 : bonus et mobile money",
+        desc="Code promo BetWinner Togo 2026 : THD09. Offre de bienvenue et mobile money (Flooz, T-Money selon la caisse), compte en XOF, inscription pas à pas.",
         lead="À Lomé, Kara, Sokodé ou Atakpamé : voici comment utiliser le code promo BetWinner THD09 depuis le Togo, avec un compte en francs CFA.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en XOF affiché à la caisse)",
         local=[
-            ("Le cas du Togo : à lire avant de publier", [
-                "Au Togo, le jeu d’argent est encadré par la LONATO. Lors de notre vérification du 20 octobre 2026, aucune autorisation togolaise de BetWinner n’a été trouvée ; le domaine betwinner.tg n’est pas un site officiel mais un site d’affilié. Les conditions de BetWinner ne listent toutefois pas le Togo parmi les territoires interdits.",
-                "Cette page est donc rédigée de façon factuelle, sans promettre de licence locale.",
+            ("BetWinner au Togo : disponibilité et cadre local", [
+                "Au Togo, le jeu d’argent est encadré par la LONATO. Lors de notre vérification de novembre 2026, aucune autorisation togolaise de BetWinner n’a été trouvée ; le domaine betwinner.tg n’est pas un site officiel mais un site d’affilié. Les conditions de BetWinner ne listent toutefois pas le Togo parmi les territoires interdits.",
+                "Cette page est rédigée de façon factuelle, sans promettre de licence locale. Vérifie la disponibilité et la réglementation qui s’applique chez toi avant de t’inscrire.",
             ]),
             ("Mobile money au Togo", [
                 "Les deux grands portefeuilles du pays sont Flooz (Moov Africa) et T-Money (Togocom). Leur présence dans la caisse BetWinner n’a pas pu être vérifiée depuis l’extérieur : regarde l’onglet « Dépôt » de ton compte en XOF pour savoir lesquels sont proposés.",
@@ -465,13 +625,15 @@ COUNTRIES = [
         risk="high",
     ),
     dict(
-        slug="benin", name="Bénin", loc="au Bénin", flag="🇧🇯", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-BJ", status="hold",
-        title="Code promo BetWinner Bénin THD09 : bonus 200 % et mobile money",
-        desc="Code promo BetWinner Bénin : THD09. Offre de bienvenue de 200 %, compte en XOF, dépôt et retrait par mobile money (MTN MoMo, Moov Money selon la caisse).",
+        slug="benin", name="Bénin", loc="au Bénin", flag="🇧🇯", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-BJ", status="publish",
+        title="Code promo BetWinner Bénin THD09 2026 : bonus et mobile money",
+        desc="Code promo BetWinner Bénin 2026 : THD09. Offre de bienvenue et mobile money (MTN MoMo, Moov Money selon la caisse), compte en XOF.",
         lead="À Cotonou, Porto-Novo, Parakou ou Abomey-Calavi : voici comment utiliser le code promo BetWinner THD09 depuis le Bénin, avec un compte en francs CFA.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en XOF affiché à la caisse)",
         local=[
-            ("Le cas du Bénin : à lire avant de publier", [
-                "Au Bénin, les jeux de hasard sont encadrés par la Loterie nationale du Bénin (LNB). Aucune autorisation béninoise de BetWinner n’a été trouvée lors de notre vérification du 20 octobre 2026, et le domaine betwinner.bj est un site d’affilié, pas le site officiel.",
+            ("BetWinner au Bénin : disponibilité et cadre local", [
+                "Au Bénin, les jeux de hasard sont encadrés par la Loterie nationale du Bénin (LNB). Aucune autorisation béninoise de BetWinner n’a été trouvée lors de notre vérification de novembre 2026, et le domaine betwinner.bj est un site d’affilié, pas le site officiel.",
+                "Vérifie la disponibilité et la réglementation locale avant de t’inscrire.",
             ]),
             ("Mobile money au Bénin", [
                 "MTN MoMo et Moov Money sont les portefeuilles les plus utilisés. Leur présence dans la caisse BetWinner s’affiche dans l’onglet « Dépôt » une fois connecté ; elle n’a pas pu être vérifiée de l’extérieur.",
@@ -487,16 +649,18 @@ COUNTRIES = [
         risk="high",
     ),
     dict(
-        slug="guinee", name="Guinée", loc="en Guinée", flag="🇬🇳", cur="GNF", cur_name="franc guinéen (GNF)", hl="fr-GN", status="hold",
-        title="Code promo BetWinner Guinée THD09 : bonus 200 % et Orange Money",
-        desc="Code promo BetWinner Guinée : THD09. Offre de bienvenue de 200 %, compte en GNF ou autre devise, mobile money Orange et MTN selon la caisse, inscription pas à pas.",
+        slug="guinee", name="Guinée", loc="en Guinée", flag="🇬🇳", cur="GNF", cur_name="franc guinéen (GNF)", hl="fr-GN", status="publish",
+        title="Code promo BetWinner Guinée THD09 2026 : bonus et Orange Money",
+        desc="Code promo BetWinner Guinée 2026 : THD09. Offre de bienvenue, compte en GNF ou autre devise, mobile money Orange et MTN selon la caisse.",
         lead="À Conakry, Kankan, Labé ou Nzérékoré : voici comment utiliser le code promo BetWinner THD09 depuis la Guinée.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact affiché à la caisse)",
         local=[
-            ("Le cas de la Guinée : à lire avant de publier", [
-                "La Guinée figure seulement dans la catégorie « non exclue par les conditions de BetWinner » : il n’y a ni domaine local, ni page pays dans le guide officiel, ni licence trouvée. Rien ne prouve donc que le marché est activement servi.",
+            ("BetWinner en Guinée : ce qu’il faut vérifier", [
+                "La Guinée n’est pas exclue par les conditions générales de BetWinner. En revanche, il n’y a ni domaine local, ni page pays dans le guide officiel, ni licence locale vérifiée lors de notre contrôle de novembre 2026. "
+                "Vérifie directement sur le site officiel la disponibilité du marché et les règles qui s’appliquent chez toi avant de t’inscrire.",
             ]),
             ("Mobile money en Guinée", [
-                "Orange Money et MTN MoMo sont les portefeuilles les plus utilisés dans le pays. Leur disponibilité sur BetWinner n’a pas pu être vérifiée.",
+                "Orange Money et MTN MoMo sont les portefeuilles les plus utilisés dans le pays. Leur disponibilité sur BetWinner n’a pas pu être vérifiée depuis l’extérieur : regarde l’onglet « Dépôt » une fois connecté.",
             ]),
             ("Le Syli national et les paris", [
                 "Le Syli national et le championnat guinéen intéressent les passionnés, mais les paris portent d’abord sur les compétitions européennes.",
@@ -508,6 +672,33 @@ COUNTRIES = [
         ],
         risk="high",
     ),
+    dict(
+        slug="niger", name="Niger", loc="au Niger", flag="🇳🇪", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-NE", status="publish",
+        title="Code promo BetWinner Niger THD09 2026 : bonus et mobile money",
+        desc="Code promo BetWinner Niger 2026 : THD09. Bonus et mobile money, compte en XOF, inscription pas à pas, Orange Money / Moov / Airtel selon la caisse.",
+        lead="À Niamey, Zinder, Maradi ou Agadez : voici comment utiliser le code promo BetWinner THD09 depuis le Niger, avec un compte en francs CFA.",
+        welcome="Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact en XOF affiché à la caisse)",
+        local=[
+            ("BetWinner au Niger : les faits", [
+                "Le Niger figure dans les marchés où BetWinner n’est pas explicitement interdit par ses conditions générales. Toutefois, aucune licence locale nigérienne n’a été trouvée lors de notre vérification de novembre 2026. L’opérateur s’appuie sur sa licence de Curaçao.",
+                "La devise est le franc CFA de l’UEMOA (XOF), la même qu’en Côte d’Ivoire, au Sénégal et au Burkina Faso.",
+            ]),
+            ("Mobile money au Niger", [
+                "Au Niger, les principaux portefeuilles sont Orange Money, Moov Money et Airtel Money. Leur disponibilité dans la caisse BetWinner s’affiche dans l’onglet « Dépôt » une fois ton compte créé en XOF.",
+                "Utilise un numéro mobile money enregistré à ton nom pour éviter les blocages au retrait, et garde une capture d’écran de chaque transaction.",
+            ]),
+            ("Le Mena et les paris au Niger", [
+                "Le Mena, la sélection nationale, mobilise les supporters à chaque grande compétition. Comme ailleurs, la majorité des paris porte sur les championnats européens et la Ligue des champions.",
+                "Le bonus de bienvenue est un complément de solde soumis à conditions de mise ; il ne garantit aucun gain.",
+            ]),
+        ],
+        faq=[
+            ("BetWinner est-il accessible depuis le Niger ?", "Le Niger ne figure pas parmi les pays interdits par les conditions de BetWinner, mais aucune licence locale n’a été trouvée. Informe-toi sur la réglementation applicable."),
+            ("Quel mobile money au Niger ?", "Orange Money, Moov Money et Airtel Money sont les portefeuilles les plus répandus. La caisse BetWinner indique ceux qui sont disponibles pour ton compte en XOF."),
+            ("Le code THD09 fonctionne-t-il au Niger ?", "Oui, le code THD09 est valable pour tous les comptes BetWinner, y compris ceux créés depuis le Niger. Saisis-le à l’inscription ou passe par le lien de cette page."),
+        ],
+        risk="medium",
+    ),
 ]
 
 
@@ -518,6 +709,7 @@ WALLETS = {
     "burkina-faso": "Wave ou Moov Money",
     "rd-congo": "Airtel Money ou Vodacom M-Pesa",
     "mali": "Orange Money ou Moov Money",
+    "niger": "Orange Money, Moov Money ou Airtel Money",
     "togo": "Flooz ou T-Money (si proposés)",
     "benin": "MTN MoMo ou Moov Money (si proposés)",
     "guinee": "Orange Money ou MTN MoMo (si proposés)",
@@ -538,28 +730,37 @@ def _country_page(c: dict) -> Page:
     name, loc = c["name"], c["loc"]
     slug = c["slug"]
     s2 = f"code-promo-betwinner-{slug}"
+    wallets = WALLETS[slug]
+    welcome = c.get("welcome", "Jusqu’à 200 % selon le pays (ou 100 % standard ; plafond exact affiché à la caisse)")
     sections = [
         {"h2": f"Le bonus THD09 {loc} : ce que tu obtiens", "p": [
-            f"Avec le code THD09, le visuel partenaire annonce un bonus de 200 % sur le premier dépôt, 100 % chaque jeudi, 50 % chaque lundi, un bonus sur les paris de chaque jour et un bonus d’anniversaire. "
-            f"Le bonus et son plafond sont exprimés dans la devise de ton compte ({c['cur_name']}) et le détail exact s’affiche sur BetWinner au moment de l’inscription.",
+            OFFER_BLURB_FR,
+            f"Pour un compte {loc}, le bonus et son plafond sont exprimés en {c['cur_name']}. {welcome}",
             TERMS_FR,
         ]},
     ]
     for h2, paras in c["local"]:
         sections.append({"h2": h2, "p": paras})
     sections.append({"h2": "Dépôt et retrait : checklist rapide", "p": [
-        f"Avant de déposer {loc} : bonus accepté, profil complété, téléphone confirmé, devise {c['cur']} choisie. Avant de retirer vers {WALLETS[c['slug']]} : vérification d’identité faite, condition de mise remplie si un bonus est actif, "
+        f"Avant de déposer {loc} : bonus accepté, profil complété, téléphone confirmé, devise {c['cur']} choisie. Avant de retirer vers {wallets} : vérification d’identité faite, condition de mise remplie si un bonus est actif, "
         "même moyen de paiement qu’au dépôt. Garde une capture d’écran de chaque opération.",
     ]})
+    # Lien croisé vers /pays/{slug} (rendu via links dans le template si besoin ; texte clair ici)
+    sections.append({"h2": f"Page pays BetandWin — {name}", "p": [
+        f"Tu peux aussi consulter la fiche pays /pays/{slug} (1xBet & BetWinner {name}) pour un aperçu rapide, "
+        f"ou rester sur cette page pour le guide complet du code {CODE} avec Mobile Money en {c['cur']}.",
+    ], "ul": [f"Fiche pays : /pays/{slug}"]})
     faq = _faq_common_fr(loc, c["cur"]) + c["faq"] + [
         ("Le bonus est-il garanti ?", "Le bonus est une offre promotionnelle soumise à conditions (dépôt minimum, mise, durée). Il ne garantit aucun gain sur tes paris."),
     ]
     return Page(
         key=slug, path=f"/code-promo-betwinner/{slug}", lang="fr", hreflang=c["hl"], s2=s2,
         title=c["title"], description=c["desc"], h1=f"Code promo BetWinner {name} : THD09",
-        lead=c["lead"], image="bonus-fr", image_alt=f"Visuel BetWinner THD09 : bonus 200 % au 1er dépôt, {name}",
+        lead=c["lead"], image="bonus-fr",
+        image_alt=f"Visuel BetWinner THD09 2026 : bonus 1er dépôt et mobile money, {name}",
         og_image="og-fr.jpg", bonus_rows=BONUS_ROWS_FR, sections=sections, steps=_country_steps(c), faq=faq,
         status=c["status"], nav_label=name, breadcrumb=name, extra={"risk": c.get("risk", "low"), "flag": c["flag"]},
+        comparison_table=comparison_fr(c["cur"], wallets, welcome),
     )
 
 
@@ -568,22 +769,25 @@ def _pt() -> Page:
     s2 = "codigo-promocional-betwinner-mocambique"
     return Page(
         key="pt", path="/pt/codigo-promocional-betwinner-mocambique", lang="pt", hreflang="pt-MZ", s2=s2,
-        title="Código promocional BetWinner THD09 em Moçambique: bônus 200 %",
-        description="Código promocional BetWinner THD09 para Moçambique: bônus de 200 % no 1º depósito, conta em MZN, passo a passo do cadastro, depósito e saque.",
+        title="Código promocional BetWinner THD09 2026 em Moçambique: bônus 100 %",
+        description="Código promocional BetWinner THD09 2026 para Moçambique: bônus de 100 % no 1º depósito, conta em MZN, passo a passo do cadastro, depósito e saque.",
         h1="Código promocional BetWinner THD09 — Moçambique",
         lead=("Em Maputo, Matola, Beira ou Nampula, o código promocional BetWinner THD09 é o código de parceiro do canal BetandWin. Veja o que a oferta inclui, "
               "como se cadastrar com conta em meticais (MZN) e o que conferir antes de depositar."),
-        image="bonus-pt", image_alt="Imagem BetWinner: bônus de 200 % no 1º depósito, 100 % toda quinta, 50 % toda segunda, código THD09",
+        image="bonus-pt",
+        image_alt="Imagem BetWinner: bônus de 100 % no 1º depósito, 100 % toda quinta, cashback 3 %, código THD09",
         og_image="og-pt.jpg", bonus_rows=BONUS_ROWS_PT,
         sections=[
             {"h2": "O que o código THD09 oferece", "p": [
-                "A imagem oficial do parceiro destaca cinco vantagens: bônus de 200 % no primeiro depósito, bônus de 100 % toda quinta-feira, bônus de 50 % toda segunda-feira, bônus nas apostas diárias e bônus de aniversário. "
-                "O limite máximo e o depósito mínimo dependem da moeda da conta e aparecem na BetWinner no momento do cadastro; por isso não os copiamos aqui.",
+                "Com o código THD09, você ativa o cadastro de parceiro BetandWin. As ofertas verificadas (guia oficial BetWinner, nov. 2026) incluem: "
+                "bônus de 100 % no 1º depósito esportivo (padrão internacional / Moçambique), recarga de quinta +100 % (equiv. até 100 €, rollover ×3 em 24 h), "
+                "cashback esportivo semanal 3 %, +10 % Acumulador do dia, pacote cassino até 1 500 € + 150 free spins em 4 depósitos, loja de códigos promo e bônus de aniversário. "
+                "O jogador escolhe UM único bônus de boas-vindas (esporte OU cassino). Os limites exatos em MZN aparecem no caixa no cadastro.",
                 TERMS_PT,
                 f"Nota: o código {CODE} também funciona na 1xBet. Esta página foca na BetWinner, mas você pode usar o mesmo código na 1xBet se preferir.",
             ]},
             {"h2": "BetWinner em Moçambique: o que podemos confirmar", "p": [
-                "A BetWinner tem um domínio local (.co.mz), uma página dedicada a Moçambique no guia oficial e o nome aparece na lista de entidades licenciadas do Instituto Nacional de Jogos (IGJ) consultada em 20 de outubro de 2026. "
+                "A BetWinner tem um domínio local (.co.mz), uma página dedicada a Moçambique no guia oficial e o nome aparece na lista de entidades licenciadas do Instituto Nacional de Jogos (IGJ) consultada em novembro de 2026. "
                 "É, portanto, um dos mercados lusófonos mais bem documentados da marca. A conta em MZN permite ver o caixa e os limites em meticais.",
             ]},
             {"h2": "Depósito e saque em Moçambique", "p": [
@@ -603,13 +807,14 @@ def _pt() -> Page:
         faq=[
             ("Qual é o código promocional da BetWinner?", f"O código do canal BetandWin é {CODE}. Digite-o no campo « Código promocional » no cadastro ou use o botão desta página."),
             ("O código THD09 também funciona na 1xBet?", f"Sim, o código {CODE} também é válido na 1xBet. Esta página foca na BetWinner, que é o parceiro principal, mas você pode usar o mesmo código na 1xBet se preferir."),
-            ("A BetWinner funciona em Moçambique?", "Sim: há domínio local .co.mz e o nome consta na lista de entidades licenciadas do IGJ consultada em 20 de outubro de 2026. Confirme sempre o endereço oficial antes de inserir seus dados."),
+            ("A BetWinner funciona em Moçambique?", "Sim: há domínio local .co.mz e o nome consta na lista de entidades licenciadas do IGJ consultada em novembro de 2026. Confirme sempre o endereço oficial antes de inserir seus dados."),
             ("Posso colocar o código depois de criar a conta?", "Não: o código promocional é inserido durante o cadastro. Em contas já criadas, em geral não é mais possível adicionar um."),
             ("Preciso aceitar o bônus antes de depositar?", "Sim. Segundo o guia da BetWinner, a oferta deve ser aceita antes do depósito, senão o bônus não é creditado."),
             ("O bônus garante lucro?", "Não. É uma oferta promocional com condições (depósito mínimo, rollover e prazo) e não garante ganho em nenhuma aposta."),
             ("O BetandWin é o site oficial da BetWinner?", "Não. É um site de afiliado independente que apresenta a oferta e redireciona para a BetWinner."),
         ],
         nav_label="Português (Moçambique)", breadcrumb="Moçambique",
+        comparison_table=comparison_pt(),
     )
 
 
@@ -618,17 +823,20 @@ def _es() -> Page:
     s2 = "codigo-promocional-betwinner"
     return Page(
         key="es", path="/es/codigo-promocional-betwinner", lang="es", hreflang="es-419", s2=s2,
-        title="Código promocional BetWinner THD09: bono de 200 % (Latinoamérica)",
-        description="Código promocional BetWinner THD09 para Latinoamérica: bono de 200 % en el primer depósito, 100 % los jueves y 50 % los lunes. Registro y depósito paso a paso.",
+        title="Código promocional BetWinner THD09 2026: bono de 100 % (Latinoamérica)",
+        description="Código promocional BetWinner THD09 2026 para Latinoamérica: bono de 100 % en el primer depósito, 100 % los jueves y cashback 3 %. Registro y depósito paso a paso.",
         h1="Código promocional BetWinner THD09",
         lead=("Si vives en Latinoamérica, el código promocional BetWinner THD09 es el código de afiliado del canal BetandWin. Aquí tienes qué incluye la oferta, "
               "cómo registrarte sin errores y qué países quedan fuera de esta página."),
-        image="bonus-es", image_alt="Imagen BetWinner: bono de 200 % en el primer depósito, 100 % cada jueves, 50 % cada lunes, código THD09",
+        image="bonus-es",
+        image_alt="Imagen BetWinner: bono de 100 % en el primer depósito, 100 % cada jueves, cashback 3 %, código THD09",
         og_image="og-es.jpg", bonus_rows=BONUS_ROWS_ES,
         sections=[
             {"h2": "Qué incluye el código THD09", "p": [
-                "La imagen oficial del afiliado destaca cinco ventajas: bono de 200 % en el primer depósito, bono de 100 % cada jueves, bono de 50 % cada lunes, bonos en apuestas diarias y bono de cumpleaños. "
-                "El tope y el depósito mínimo dependen de la moneda de tu cuenta y los muestra BetWinner al registrarte; por eso no los copiamos aquí.",
+                "Con el código THD09 activas el registro de afiliado BetandWin. Las ofertas verificadas (guía oficial BetWinner, nov. 2026) incluyen: "
+                "bono del 100 % en el 1.er depósito deportivo (estándar internacional / LatAm), recarga de jueves +100 % (equiv. hasta 100 €, requisito ×3 en 24 h), "
+                "cashback deportivo semanal 3 %, +10 % Acumulador del día, paquete casino hasta 1 500 € + 150 free spins en 4 depósitos, tienda de códigos promo y bono de cumpleaños. "
+                "El jugador elige UN solo bono de bienvenida (deporte O casino). Los topes exactos en tu moneda aparecen en la caja al registrarte.",
                 TERMS_ES,
                 f"Nota: el código {CODE} también funciona en 1xBet. Esta página se centra en BetWinner, pero puedes usar el mismo código en 1xBet si lo prefieres.",
             ]},
@@ -658,6 +866,7 @@ def _es() -> Page:
             ("¿BetandWin es el sitio oficial de BetWinner?", "No. Es un sitio de afiliado independiente que presenta la oferta y te redirige a BetWinner."),
         ],
         nav_label="Español (LatAm)", breadcrumb="Latinoamérica",
+        comparison_table=comparison_es(),
     )
 
 
@@ -689,6 +898,22 @@ def json_ld(p: Page) -> str:
         crumbs.append({"@type": "ListItem", "position": 3, "name": p.breadcrumb, "item": p.url})
     else:
         crumbs.append({"@type": "ListItem", "position": 2, "name": p.breadcrumb, "item": p.url})
+
+    howto = {
+        "@type": "HowTo",
+        "@id": p.url + "#howto",
+        "name": p.ui["steps"],
+        "step": [
+            {
+                "@type": "HowToStep",
+                "position": i + 1,
+                "name": f"Étape {i + 1}" if p.lang == "fr" else (f"Passo {i + 1}" if p.lang == "pt" else f"Paso {i + 1}"),
+                "text": step,
+            }
+            for i, step in enumerate(p.steps)
+        ],
+    }
+
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -698,9 +923,10 @@ def json_ld(p: Page) -> str:
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p.faq
                 ],
             },
+            howto,
             {"@type": "BreadcrumbList", "itemListElement": crumbs},
             {"@type": "WebPage", "@id": p.url, "url": p.url, "name": p.title, "inLanguage": p.hreflang,
-             "primaryImageOfPage": f"{SITE}/static/img/{p.og_image}", "dateModified": "2026-10-31"},
+             "primaryImageOfPage": f"{SITE}/static/img/{p.og_image}", "dateModified": "2026-11-13"},
         ],
     }
     return json.dumps(graph, ensure_ascii=False)

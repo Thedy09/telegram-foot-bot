@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261113b" />
   {% block head_extra %}{% endblock %}
   {% if json_ld %}
   <script type="application/ld+json">{{ json_ld | safe }}</script>
@@ -69,10 +69,10 @@
       <a href="/matchs">Matchs</a>
       <a href="/cotes">Cotes</a>
       <a href="/resultats">Résultats</a>
+      <a href="/code-promo-betwinner">Code THD09</a>
+      <a href="/apk-betwinner">APK</a>
       <a href="/guides">Guides</a>
       <a href="/pays">Pays</a>
-      <a href="/code-promo-betwinner">Code THD09</a>
-      <a href="/bonus-betwinner">BetWinner</a>
       <a href="{{ telegram|default('https://t.me/betandwin91') }}">Telegram</a>
     </div>
   </nav>
@@ -86,10 +86,10 @@
       <span>1xBet &amp; BetWinner · partenaires officiels</span>
     </div>
     <p class="muted">
-      <a href="/jeu-responsable">Jeu responsable</a> ·
       <a href="/conditions">Conditions</a> ·
       <a href="/contact">Contact</a> ·
-      18+ · Jouer responsable.
+      <a href="/code-promo-betwinner">Code THD09</a> ·
+      <a href="/apk-betwinner">APK</a>
     </p>
   </footer>
   {% endblock %}

@@ -376,7 +376,7 @@ def _telegram_block(
         f"Mise : {editorial['stake']}\n\n"
         f"1xBet : {track_1x}\n"
         f"BetWinner : {track_bw} · code {code}\n\n"
-        "18+ · Jouer responsable. Ne mise que ce que tu peux perdre."
+        "Fixe un budget avant de miser."
     )
 
 
@@ -431,7 +431,7 @@ Code promo BetWinner : **{code}**
 {_telegram_block(fx, editorial, kickoff, primary, track_1x, track_bw, code)}
 
 ---
-*{brand} · contenu éducatif / divertissement. 18+.*
+*{brand} · contenu éducatif / divertissement.*
 """
 
 
@@ -529,7 +529,7 @@ def telegram_caption(post: GeneratedPost, settings: Settings) -> str:
     return (
         f"{post.title}\n\n"
         f"1xBet / BetWinner : {url}\n\n"
-        f"18+ · Jouer responsable"
+        f"Fixe un budget avant de miser."
     )
 
 

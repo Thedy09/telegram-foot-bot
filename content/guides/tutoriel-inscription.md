@@ -47,4 +47,4 @@ Tu veux un compte prêt en quelques minutes, avec le bon bonus et sans te trompe
 - S’inscrire sans lien partenaire (tu perds le suivi / certains bonus liés)
 - Oublier le code **THD09** sur BetWinner
 - Déposer avant d’avoir lu les conditions de mise du bonus
-- Jouer plus que ton budget — **18+ · jouer responsable**
+- Jouer plus que ton budget — fixe une limite avant de déposer

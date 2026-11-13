@@ -3,12 +3,12 @@
 <section class="home-hero">
   <div class="home-hero__veil" aria-hidden="true"></div>
   <div class="home-hero__inner">
-    <p class="home-kicker">Pronos · Bonus · Afrique &amp; monde</p>
-    <h1 class="home-brand">{{ brand }}</h1>
-    <p class="home-tagline">Pronos, cotes et stats des grands championnats — inscription 1xBet ou BetWinner, code BetWinner, audience Afrique francophone.</p>
+    <p class="home-kicker">{{ brand }} · Pronos · Afrique &amp; monde</p>
+    <h1 class="home-brand">Code promo BetWinner {{ promo_code }}</h1>
+    <p class="home-tagline">Bonus jusqu'à 200 % selon le pays, Mobile Money Afrique, inscription BetWinner (partenaire principal) et 1xBet — code {{ promo_code }} valable sur les deux.</p>
     <div class="home-cta">
-      <a class="btn btn-gold" href="{{ url_1x }}">Ouvrir 1xBet</a>
-      <a class="btn btn-gold-outline" href="{{ url_bw }}">Ouvrir BetWinner</a>
+      <a class="btn btn-gold" href="{{ url_bw }}">Ouvrir BetWinner (code {{ promo_code }})</a>
+      <a class="btn btn-gold-outline" href="{{ url_1x }}">Ouvrir 1xBet</a>
     </div>
     <p class="home-sub">
       Code BetWinner <span class="home-code">{{ promo_code }}</span>
@@ -32,7 +32,7 @@
       </article>
       <article>
         <h3>Ton bookmaker</h3>
-        <p>1xBet et BetWinner sont mes deux partenaires — même importance, tu choisis.</p>
+        <p>BetWinner est notre partenaire principal, avec 1xBet en option — le code {{ promo_code }} fonctionne sur les deux.</p>
       </article>
       <article>
         <h3>Tes pronos</h3>
@@ -63,13 +63,15 @@
   <section class="home-section">
     <header class="home-section__head">
       <h2>Guides pour démarrer</h2>
-      <p>Tutoriel, avantages de chaque bookmaker, casino, Binance Pay.</p>
+      <p>Code promo, APK, tutoriel, avantages BetWinner.</p>
     </header>
     <div class="home-guides">
+      <a href="/code-promo-betwinner"><strong>Code promo BetWinner THD09</strong><span>Guide complet 2026</span></a>
+      <a href="/apk-betwinner"><strong>APK BetWinner</strong><span>Télécharger l'app mobile</span></a>
+      <a href="/code-promo-1xbet"><strong>Code promo 1xBet THD09</strong><span>1xBet en option secondaire</span></a>
+      <a href="/apk-1xbet"><strong>APK 1xBet</strong><span>App Android &amp; iOS</span></a>
       <a href="/guides/tutoriel-inscription"><strong>Tutoriel inscription</strong><span>Compte prêt en 5 minutes</span></a>
-      <a href="/guides/avantages-1xbet"><strong>Avantages 1xBet</strong><span>Sport + casino</span></a>
       <a href="/guides/avantages-betwinner"><strong>Avantages BetWinner</strong><span>THD09 · Binance Pay 0 frais</span></a>
-      <a href="/guides/casino-en-ligne"><strong>Casino en ligne</strong><span>Slots &amp; live</span></a>
     </div>
     <p class="home-more"><a href="/guides">Tous les guides →</a></p>
   </section>
@@ -96,7 +98,7 @@
   <section class="home-section">
     <header class="home-section__head">
       <h2>Matchs du jour</h2>
-      <p>Stats après match, cotes collectées (jamais inventées), liens 1xBet &amp; BetWinner.</p>
+      <p>Stats après match, cotes collectées (jamais inventées), liens BetWinner &amp; 1xBet.</p>
     </header>
     <div class="home-guides">
       {% for m in featured_matches %}
@@ -112,11 +114,11 @@
 
   <section class="home-section home-section--split">
     <div>
-      <h2>Deux bookmakers. Une même exigence.</h2>
-      <p class="lead">Je ne pousse pas l’un au détriment de l’autre. Tu t’inscris via mon lien partenaire, tu joues responsable, tu suis les tips sur le canal.</p>
+      <h2>BetWinner d’abord. 1xBet en option.</h2>
+      <p class="lead">BetWinner est mon partenaire principal ; 1xBet reste disponible. Tu t’inscris via mon lien, tu utilises le code {{ promo_code }}, tu suis les tips sur le canal.</p>
       <div class="home-cta home-cta--tight">
-        <a class="btn btn-dark" href="/bonus-1xbet">Guide 1xBet</a>
         <a class="btn btn-dark" href="/bonus-betwinner">Guide BetWinner</a>
+        <a class="btn btn-dark" href="/bonus-1xbet">Guide 1xBet</a>
       </div>
     </div>
     <aside class="home-aside">
