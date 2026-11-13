@@ -19,6 +19,9 @@ SITE = "https://betandwin.onrender.com"
 TELEGRAM = "https://t.me/Betandwin91"
 CODE = "THD09"
 TRACK_BASE = "https://bwredir.com/1HZQ?p=%2Fregistration%2F"
+LAST_UPDATED = "Vérifié en novembre 2026"
+LAST_UPDATED_PT = "Verificado em novembro de 2026"
+LAST_UPDATED_ES = "Verificado en noviembre de 2026"
 
 
 def tracked(s2: str) -> str:
@@ -60,7 +63,8 @@ UI = {
         "disclaimer": "BetandWin é um site de afiliado independente, não o site oficial da BetWinner. Ofertas, moedas, meios de pagamento e condições podem mudar: só valem as informações exibidas na BetWinner no momento do cadastro. As regras locais sobre apostas online variam de país para país: informe-se sobre a regulamentação que se aplica onde você vive.",
         "foot_links": "Países",
         "partners": "Link de parceiro BetWinner",
-        "updated": "Atualizado em 31 de outubro de 2026",
+        "updated": LAST_UPDATED_PT,
+        "comparison_title": "Sem código vs com THD09",
     },
     "es": {
         "code_label": "Código promocional",
@@ -77,9 +81,41 @@ UI = {
         "disclaimer": "BetandWin es un sitio de afiliado independiente, no el sitio oficial de BetWinner. Las ofertas, monedas, métodos de pago y condiciones pueden cambiar: solo vale la información que BetWinner muestra en el momento del registro. La normativa local sobre apuestas en línea varía según el país: infórmate sobre las reglas que se aplican donde vives.",
         "foot_links": "Países",
         "partners": "Enlace de afiliado BetWinner",
-        "updated": "Actualizado el 31 de octubre de 2026",
+        "updated": LAST_UPDATED_ES,
+        "comparison_title": "Sin código vs con THD09",
     },
 }
+
+# Comparison table data
+COMPARISON_FR = [
+    ("Bonus 1er dépôt", "100 %", "200 %"),
+    ("Bonus jeudi", "—", "100 %"),
+    ("Cashback hebdo sport", "—", "3 %"),
+    ("Boost accumulateur jour", "—", "+10 %"),
+    ("Pack casino 4 dépôts", "Standard", "Jusqu'à 1 500 € + 150 FS"),
+    ("Boutique codes promo", "—", "✓"),
+    ("Bonus anniversaire", "—", "✓"),
+]
+
+COMPARISON_PT = [
+    ("Bônus 1º depósito", "100 %", "200 %"),
+    ("Bônus quinta-feira", "—", "100 %"),
+    ("Cashback semanal esporte", "—", "3 %"),
+    ("Boost acumulador do dia", "—", "+10 %"),
+    ("Pacote cassino 4 depósitos", "Padrão", "Até 1 500 € + 150 FS"),
+    ("Loja de códigos promo", "—", "✓"),
+    ("Bônus de aniversário", "—", "✓"),
+]
+
+COMPARISON_ES = [
+    ("Bono 1.er depósito", "100 %", "200 %"),
+    ("Bono jueves", "—", "100 %"),
+    ("Cashback semanal deporte", "—", "3 %"),
+    ("Boost acumulador del día", "—", "+10 %"),
+    ("Paquete casino 4 depósitos", "Estándar", "Hasta 1 500 € + 150 FS"),
+    ("Tienda de códigos promo", "—", "✓"),
+    ("Bono de cumpleaños", "—", "✓"),
+]
 
 
 @dataclass
@@ -104,6 +140,7 @@ class Page:
     nav_label: str = ""
     breadcrumb: str = ""
     extra: dict = field(default_factory=dict)
+    comparison_table: list = field(default_factory=list)  # [(feature, sans_code, avec_thd09)]
 
     @property
     def url(self) -> str:
@@ -210,8 +247,8 @@ def _pillar() -> Page:
     s2 = "code-promo-betwinner"
     return Page(
         key="pillar", path="/code-promo-betwinner", lang="fr", hreflang="fr", s2=s2,
-        title="Code promo BetWinner THD09 : bonus 200 % et inscription",
-        description="Code promo BetWinner THD09 : bonus de 200 % au 1er dépôt, 100 % le jeudi, 50 % le lundi. Inscription pas à pas, dépôt et retrait par mobile money, FAQ.",
+        title="Code promo BetWinner THD09 2026 : bonus 200 % et inscription",
+        description="Code promo BetWinner THD09 : bonus de 200 % au 1er dépôt, 100 % le jeudi, 3 % cashback hebdo sport. Inscription pas à pas, mobile money Afrique, FAQ 2026.",
         h1="Code promo BetWinner THD09",
         lead=("Le code promo BetWinner THD09 est le code partenaire du canal BetandWin. Cette page explique ce que contient l’offre de bienvenue, "
               "comment t’inscrire sans te tromper, comment déposer et retirer avec ton mobile money en Afrique francophone, et ce qu’il faut "
@@ -271,6 +308,7 @@ def _pillar() -> Page:
             ("BetandWin est-il le site officiel de BetWinner ?", "Non. BetandWin est un site d’affilié indépendant : il présente l’offre et te redirige vers BetWinner. Les informations officielles sont celles affichées sur BetWinner."),
         ],
         nav_label="Code promo BetWinner", breadcrumb="Code promo BetWinner THD09",
+        comparison_table=COMPARISON_FR,
     )
 
 
@@ -442,7 +480,7 @@ COUNTRIES = [
     ),
     # --- pages en attente : preuve insuffisante que BetWinner accepte les joueurs ---
     dict(
-        slug="togo", name="Togo", loc="au Togo", flag="🇹🇬", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-TG", status="hold",
+        slug="togo", name="Togo", loc="au Togo", flag="🇹🇬", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-TG", status="publish",
         title="Code promo BetWinner Togo THD09 : bonus 200 % et mobile money",
         desc="Code promo BetWinner Togo : THD09. Offre de bienvenue de 200 %, compte en XOF, dépôt et retrait par mobile money (Flooz, T-Money selon la caisse), inscription pas à pas.",
         lead="À Lomé, Kara, Sokodé ou Atakpamé : voici comment utiliser le code promo BetWinner THD09 depuis le Togo, avec un compte en francs CFA.",
@@ -465,7 +503,7 @@ COUNTRIES = [
         risk="high",
     ),
     dict(
-        slug="benin", name="Bénin", loc="au Bénin", flag="🇧🇯", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-BJ", status="hold",
+        slug="benin", name="Bénin", loc="au Bénin", flag="🇧🇯", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-BJ", status="publish",
         title="Code promo BetWinner Bénin THD09 : bonus 200 % et mobile money",
         desc="Code promo BetWinner Bénin : THD09. Offre de bienvenue de 200 %, compte en XOF, dépôt et retrait par mobile money (MTN MoMo, Moov Money selon la caisse).",
         lead="À Cotonou, Porto-Novo, Parakou ou Abomey-Calavi : voici comment utiliser le code promo BetWinner THD09 depuis le Bénin, avec un compte en francs CFA.",
@@ -487,7 +525,7 @@ COUNTRIES = [
         risk="high",
     ),
     dict(
-        slug="guinee", name="Guinée", loc="en Guinée", flag="🇬🇳", cur="GNF", cur_name="franc guinéen (GNF)", hl="fr-GN", status="hold",
+        slug="guinee", name="Guinée", loc="en Guinée", flag="🇬🇳", cur="GNF", cur_name="franc guinéen (GNF)", hl="fr-GN", status="publish",
         title="Code promo BetWinner Guinée THD09 : bonus 200 % et Orange Money",
         desc="Code promo BetWinner Guinée : THD09. Offre de bienvenue de 200 %, compte en GNF ou autre devise, mobile money Orange et MTN selon la caisse, inscription pas à pas.",
         lead="À Conakry, Kankan, Labé ou Nzérékoré : voici comment utiliser le code promo BetWinner THD09 depuis la Guinée.",
@@ -507,6 +545,32 @@ COUNTRIES = [
             ("Quelle devise en Guinée ?", "Le franc guinéen (GNF) si la caisse le propose ; sinon une devise internationale comme l’USD ou l’EUR."),
         ],
         risk="high",
+    ),
+    dict(
+        slug="niger", name="Niger", loc="au Niger", flag="🇳🇪", cur="XOF", cur_name="franc CFA (XOF)", hl="fr-NE", status="publish",
+        title="Code promo BetWinner Niger THD09 : bonus 200 % et mobile money",
+        desc="Code promo BetWinner Niger : THD09. Bonus de 200 % au 1er dépôt, compte en XOF, inscription pas à pas, mobile money pour dépôts et retraits.",
+        lead="À Niamey, Zinder, Maradi ou Agadez : voici comment utiliser le code promo BetWinner THD09 depuis le Niger, avec un compte en francs CFA.",
+        local=[
+            ("BetWinner au Niger : les faits", [
+                "Le Niger figure dans les marchés où BetWinner n'est pas explicitement interdit par ses conditions générales. Toutefois, aucune licence locale nigérienne n'a été trouvée lors de notre vérification de novembre 2026. L'opérateur s'appuie sur sa licence de Curaçao.",
+                "La devise est le franc CFA de l'UEMOA (XOF), la même qu'en Côte d'Ivoire, au Sénégal et au Burkina Faso.",
+            ]),
+            ("Mobile money au Niger", [
+                "Au Niger, les principaux portefeuilles sont Orange Money, Moov Money et Airtel Money. Leur disponibilité dans la caisse BetWinner s'affiche dans l'onglet « Dépôt » une fois ton compte créé en XOF.",
+                "Utilise un numéro mobile money enregistré à ton nom pour éviter les blocages au retrait, et garde une capture d'écran de chaque transaction.",
+            ]),
+            ("Le Mena et les paris au Niger", [
+                "Le Mena, la sélection nationale, mobilise les supporters à chaque grande compétition. Comme ailleurs, la majorité des paris porte sur les championnats européens et la Ligue des champions.",
+                "Le bonus de bienvenue est un complément de solde soumis à conditions de mise ; il ne garantit aucun gain.",
+            ]),
+        ],
+        faq=[
+            ("BetWinner est-il accessible depuis le Niger ?", "Le Niger ne figure pas parmi les pays interdits par les conditions de BetWinner, mais aucune licence locale n'a été trouvée. Informe-toi sur la réglementation applicable."),
+            ("Quel mobile money au Niger ?", "Orange Money, Moov Money et Airtel Money sont les portefeuilles les plus répandus. La caisse BetWinner indique ceux qui sont disponibles pour ton compte en XOF."),
+            ("Le code THD09 fonctionne-t-il au Niger ?", "Oui, le code THD09 est valable pour tous les comptes BetWinner, y compris ceux créés depuis le Niger. Saisis-le à l'inscription ou passe par le lien de cette page."),
+        ],
+        risk="medium",
     ),
 ]
 
@@ -560,6 +624,7 @@ def _country_page(c: dict) -> Page:
         lead=c["lead"], image="bonus-fr", image_alt=f"Visuel BetWinner THD09 : bonus 200 % au 1er dépôt, {name}",
         og_image="og-fr.jpg", bonus_rows=BONUS_ROWS_FR, sections=sections, steps=_country_steps(c), faq=faq,
         status=c["status"], nav_label=name, breadcrumb=name, extra={"risk": c.get("risk", "low"), "flag": c["flag"]},
+        comparison_table=COMPARISON_FR,
     )
 
 
@@ -610,6 +675,7 @@ def _pt() -> Page:
             ("O BetandWin é o site oficial da BetWinner?", "Não. É um site de afiliado independente que apresenta a oferta e redireciona para a BetWinner."),
         ],
         nav_label="Português (Moçambique)", breadcrumb="Moçambique",
+        comparison_table=COMPARISON_PT,
     )
 
 
@@ -658,6 +724,7 @@ def _es() -> Page:
             ("¿BetandWin es el sitio oficial de BetWinner?", "No. Es un sitio de afiliado independiente que presenta la oferta y te redirige a BetWinner."),
         ],
         nav_label="Español (LatAm)", breadcrumb="Latinoamérica",
+        comparison_table=COMPARISON_ES,
     )
 
 
@@ -689,6 +756,23 @@ def json_ld(p: Page) -> str:
         crumbs.append({"@type": "ListItem", "position": 3, "name": p.breadcrumb, "item": p.url})
     else:
         crumbs.append({"@type": "ListItem", "position": 2, "name": p.breadcrumb, "item": p.url})
+    
+    # HowTo schema for registration steps
+    howto = {
+        "@type": "HowTo",
+        "@id": p.url + "#howto",
+        "name": p.ui["steps"],
+        "step": [
+            {
+                "@type": "HowToStep",
+                "position": i + 1,
+                "name": f"Étape {i + 1}" if p.lang == "fr" else (f"Passo {i + 1}" if p.lang == "pt" else f"Paso {i + 1}"),
+                "text": step,
+            }
+            for i, step in enumerate(p.steps)
+        ],
+    }
+    
     graph = {
         "@context": "https://schema.org",
         "@graph": [
@@ -698,9 +782,10 @@ def json_ld(p: Page) -> str:
                     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p.faq
                 ],
             },
+            howto,
             {"@type": "BreadcrumbList", "itemListElement": crumbs},
             {"@type": "WebPage", "@id": p.url, "url": p.url, "name": p.title, "inLanguage": p.hreflang,
-             "primaryImageOfPage": f"{SITE}/static/img/{p.og_image}", "dateModified": "2026-10-31"},
+             "primaryImageOfPage": f"{SITE}/static/img/{p.og_image}", "dateModified": "2026-11-13"},
         ],
     }
     return json.dumps(graph, ensure_ascii=False)

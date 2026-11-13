@@ -42,6 +42,26 @@
     </figure>
   </header>
 
+  {% if p.comparison_table %}
+  <section class="panel">
+    <h2>{{ p.ui.comparison_title }}</h2>
+    <table class="bonus-table">
+      <thead>
+        <tr>
+          <th>Avantage</th>
+          <th>Sans code</th>
+          <th>Avec THD09</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for feature, sans, avec in p.comparison_table %}
+        <tr><th scope="row">{{ feature }}</th><td>{{ sans }}</td><td class="highlight">{{ avec }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
   <section class="panel">
     <h2>{{ p.ui.bonus_title }}</h2>
     <table class="bonus-table">

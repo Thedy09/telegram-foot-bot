@@ -1,0 +1,144 @@
+{% extends "seo_base.html" %}
+{% block content %}
+<main class="wrap">
+  <nav class="crumbs muted" aria-label="Fil d'Ariane">
+    <a href="/">Accueil</a> › <span>APK {{ brand_name }}</span>
+  </nav>
+
+  <header style="margin: 2rem 0;">
+    <h1>APK {{ brand_name }} 2026 : télécharger l'application mobile</h1>
+    <p class="lead">Guide complet pour télécharger l'APK {{ brand_name }} officiel (Android) et installer l'app iOS. Code promo {{ promo_code }}, Mobile Money Afrique, et inscription pas à pas.</p>
+  </header>
+
+  <section class="panel">
+    <h2>Téléchargement officiel {{ brand_name }}</h2>
+    <p><strong>⚠️ Important :</strong> Télécharge l'APK {{ brand_name }} uniquement depuis le site officiel. Évite les sites tiers et les mirrors APK non officiels qui peuvent contenir des versions modifiées ou dangereuses.</p>
+    <p>Pour télécharger :</p>
+    <ul>
+      <li><strong>Android :</strong> Va sur le site officiel {{ brand_name }} depuis ton navigateur mobile, clique sur le bouton de téléchargement Android, et installe l'APK.</li>
+      <li><strong>iOS :</strong> Va sur le site officiel {{ brand_name }} depuis Safari, clique sur le bouton iOS, et suis les instructions d'installation du profil.</li>
+    </ul>
+    <p><a class="btn btn-gold" href="{{ apk_url }}" rel="sponsored nofollow noopener" target="_blank">Accéder au site officiel {{ brand_name }}</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>Installation APK Android pas à pas</h2>
+    <ol class="steps">
+      <li>Ouvre le navigateur de ton téléphone Android et va sur le site officiel {{ brand_name }}.</li>
+      <li>Clique sur le bouton de téléchargement de l'application Android.</li>
+      <li>Si Android te demande d'autoriser l'installation depuis des sources inconnues, va dans Paramètres → Sécurité → Sources inconnues et active l'option pour ton navigateur.</li>
+      <li>Une fois le fichier APK téléchargé, ouvre-le depuis tes notifications ou ton dossier Téléchargements.</li>
+      <li>Appuie sur « Installer » et attends la fin de l'installation.</li>
+      <li>Lance l'app {{ brand_name }} et inscris-toi en saisissant le code <strong>{{ promo_code }}</strong> dans le champ « Code promo ».</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Installation iOS pas à pas</h2>
+    <ol class="steps">
+      <li>Ouvre Safari sur ton iPhone ou iPad et va sur le site officiel {{ brand_name }}.</li>
+      <li>Clique sur le bouton de téléchargement iOS.</li>
+      <li>Autorise le téléchargement du profil de configuration si iOS te le demande.</li>
+      <li>Va dans Réglages → Profil téléchargé et installe le profil {{ brand_name }}.</li>
+      <li>Retourne sur l'écran d'accueil : l'icône de l'app {{ brand_name }} apparaît.</li>
+      <li>Lance l'app, inscris-toi et saisis le code <strong>{{ promo_code }}</strong> dans le champ « Code promo ».</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Entrer le code {{ promo_code }} dans l'application</h2>
+    <p>Le code promo se saisit pendant l'inscription, avant de valider ton compte :</p>
+    <ol class="steps">
+      <li>Lance l'app {{ brand_name }} et clique sur « S'inscrire » (ou « Inscription »).</li>
+      <li>Choisis ta méthode d'inscription : téléphone, email, ou réseaux sociaux.</li>
+      <li>Remplis le formulaire : pays, devise, téléphone ou email.</li>
+      <li>Dans le champ <strong>« Code promo »</strong>, saisis {{ promo_code }}.</li>
+      <li>Valide l'inscription. Le code est maintenant associé à ton compte.</li>
+    </ol>
+    <p><strong>⚠️ Attention :</strong> Sur un compte déjà créé, il n'est généralement plus possible d'ajouter un code promo après coup. Saisis-le dès l'inscription.</p>
+  </section>
+
+  {% if brand_name == "BetWinner" %}
+  <section class="panel">
+    <h2>App mobile vs site mobile {{ brand_name }}</h2>
+    <table class="bonus-table">
+      <thead>
+        <tr><th>Critère</th><th>App mobile (APK/iOS)</th><th>Site mobile</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Installation</th><td>Téléchargement + installation APK/profil</td><td>Aucune installation</td></tr>
+        <tr><th scope="row">Vitesse</th><td>Plus rapide (ressources locales)</td><td>Dépend de la connexion</td></tr>
+        <tr><th scope="row">Notifications</th><td>Push activables</td><td>Limitées</td></tr>
+        <tr><th scope="row">Mises à jour</th><td>Manuelles (nouveau téléchargement APK)</td><td>Automatiques</td></tr>
+        <tr><th scope="row">Bonus</th><td>Identiques (code {{ promo_code }})</td><td>Identiques</td></tr>
+        <tr><th scope="row">Mobile Money</th><td>✓ Disponible</td><td>✓ Disponible</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Mobile Money dans l'app {{ brand_name }} : Afrique de l'Ouest et Centrale</h2>
+    <p>Les portefeuilles mobiles (Orange Money, MTN, Wave, M-Pesa...) sont disponibles dans la caisse de l'app {{ brand_name }}, selon ton pays et ta devise. Voici les principaux :</p>
+    <table class="bonus-table">
+      <thead>
+        <tr><th>Pays</th><th>Portefeuilles disponibles</th></tr>
+      </thead>
+      <tbody>
+        {% for pays, wallets in mobile_money_table %}
+        <tr><th scope="row">{{ pays }}</th><td>{{ wallets }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted small">Les montants minimum et maximum varient selon le moyen et sont affichés dans l'onglet « Dépôt » de ton compte. Aucun chiffre inventé ici : vérifie toujours dans la caisse avant de confirmer.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Dépôt et retrait par Mobile Money dans l'app</h2>
+    <p><strong>Pour déposer :</strong></p>
+    <ol class="steps">
+      <li>Ouvre l'app {{ brand_name }} et connecte-toi.</li>
+      <li>Va dans l'onglet « Dépôt » (ou « Caisse »).</li>
+      <li>Choisis ton portefeuille mobile (Orange Money, MTN, Wave, etc.).</li>
+      <li>Saisis le montant (respecte le minimum affiché) et ton numéro.</li>
+      <li>Confirme sur ton téléphone avec ton code secret mobile money.</li>
+      <li>Le crédit est généralement instantané.</li>
+    </ol>
+    <p><strong>Pour retirer :</strong></p>
+    <ol class="steps">
+      <li>Va dans l'onglet « Retirer des fonds ».</li>
+      <li>Choisis le même moyen que celui utilisé pour déposer.</li>
+      <li>Saisis le montant et confirme.</li>
+      <li>Le premier retrait exige une vérification d'identité (pièce d'identité valide).</li>
+      <li>Les retraits vers mobile money sont plus rapides que vers carte bancaire (quelques minutes à quelques heures selon l'opérateur).</li>
+    </ol>
+    <p class="muted small">Astuce : utilise un numéro mobile money enregistré à ton nom pour éviter les blocages, et garde une capture d'écran de chaque transaction.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Troubleshooting : « Code {{ promo_code }} non pris en compte »</h2>
+    <p>Si le code {{ promo_code }} ne fonctionne pas ou n'apparaît pas dans ton compte après inscription :</p>
+    <ul>
+      <li><strong>Tu as créé le compte sans code :</strong> Le code promo se saisit à l'inscription. Sur un compte déjà validé, il n'est généralement plus possible d'en ajouter un.</li>
+      <li><strong>Le champ code promo n'apparaissait pas :</strong> Passe par le lien de cette page avant de t'inscrire : il associe automatiquement le code à ton inscription.</li>
+      <li><strong>Tu as saisi un autre code :</strong> Un seul code promo par compte. Si tu as déjà utilisé un autre code, {{ promo_code }} ne peut pas être ajouté.</li>
+      <li><strong>Le bonus n'est pas crédité :</strong> Vérifie dans « Mon compte » → « Promotions » que l'offre est bien acceptée AVANT le premier dépôt. Le bonus se crédite automatiquement après le dépôt si les conditions sont remplies.</li>
+    </ul>
+    <p>Si le problème persiste, contacte le support {{ brand_name }} depuis l'app (chat en direct ou email).</p>
+  </section>
+  {% endif %}
+
+  <section class="panel">
+    <h2>Questions fréquentes</h2>
+    {% for q, a in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ q }}</summary>
+      <p>{{ a }}</p>
+    </details>
+    {% endfor %}
+  </section>
+
+  <p><a class="btn btn-gold" href="{{ apk_url }}" rel="sponsored nofollow noopener" target="_blank">Télécharger {{ brand_name }} (site officiel)</a></p>
+
+  <p class="muted small">{{ p.ui.updated if p and p.ui else "Vérifié en novembre 2026" }}</p>
+</main>
+{% endblock %}

@@ -219,13 +219,13 @@ def seo_home(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
     
     # Filter out banned countries from markets display
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
+    banned_countries = ["bresil", "inde", "bangladesh", "colombie", "kazakhstan", "turquie", "uzbekistan", "nepal", "cuba", "vietnam"]
     markets = [m for m in all_markets() if m.slug not in banned_countries]
     
-    meta_title = f"{brand} — 1xBet & BetWinner | Pronos et inscription sécurisée"
+    meta_title = f"Code promo BetWinner {settings.promo_code} 2026 | {brand} — Pronos et inscription"
     meta_description = (
-        f"BetandWin : inscription 1xBet et BetWinner, casino, code {settings.promo_code}, "
-        "Binance Pay sans frais sur BetWinner, et pronos pour l'Afrique et +40 pays."
+        f"Code promo BetWinner {settings.promo_code} : bonus 200 %, 3 % cashback hebdo, Mobile Money Afrique. "
+        f"Inscription BetWinner et 1xBet, pronos gratuits Telegram."
     )
     stats = results_stats()
     json_ld = json.dumps(
@@ -328,7 +328,7 @@ def dashboard(
 @app.get("/pays", response_class=HTMLResponse)
 def seo_countries(request: Request, settings: Settings = Depends(get_settings)):
     base = _base(settings)
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
+    banned_countries = ["bresil", "inde", "bangladesh", "colombie", "kazakhstan", "turquie", "uzbekistan", "nepal", "cuba", "vietnam"]
     
     # Filter banned countries from regions
     by_region_raw = markets_by_region()
@@ -356,14 +356,14 @@ def seo_countries(request: Request, settings: Settings = Depends(get_settings)):
 
 @app.get("/pays/{slug}", response_class=HTMLResponse)
 def seo_country(slug: str, request: Request, settings: Settings = Depends(get_settings)):
+    # Banned countries - return 404 immediately
+    banned_countries = ["bresil", "inde", "bangladesh", "colombie", "kazakhstan", "turquie", "uzbekistan", "nepal", "cuba", "vietnam"]
+    if slug in banned_countries:
+        return HTMLResponse("Page non disponible", status_code=404)
+    
     market = get_market(slug)
     if not market:
         return HTMLResponse("Pays introuvable", status_code=404)
-    
-    # Banned countries - return 404
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
-    if slug in banned_countries:
-        return HTMLResponse("Page non disponible", status_code=404)
     
     base = _base(settings)
     brand = settings.brand_name
@@ -410,11 +410,16 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
         },
         ensure_ascii=False,
     )
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
+    banned_countries = ["bresil", "inde", "bangladesh", "colombie", "kazakhstan", "turquie", "uzbekistan", "nepal", "cuba", "vietnam"]
     related = [
         m for m in all_markets() 
         if m.region == market.region and m.slug != market.slug and m.slug not in banned_countries
     ][:8]
+    
+    # Check if a promo page exists for this country
+    promo_page_path = f"/code-promo-betwinner/{market.slug}"
+    promo_page = get_page(promo_page_path) if market.lang == "fr" else None
+    
     return templates.TemplateResponse(
         "seo_country.html",
         _seo_ctx(
@@ -433,6 +438,7 @@ def seo_country(slug: str, request: Request, settings: Settings = Depends(get_se
             faq=faq,
             related=related,
             og_locale="fr_FR" if market.lang == "fr" else "en_US",
+            promo_page=promo_page,
         ),
     )
 
@@ -539,6 +545,69 @@ def seo_betwinner(request: Request, settings: Settings = Depends(get_settings)):
     )
 
 
+@app.get("/code-promo-1xbet", response_class=HTMLResponse)
+def promo_1xbet_page(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    meta_title = "Code promo 1xBet THD09 2026 : bonus et inscription"
+    meta_desc = f"Code promo 1xBet {settings.promo_code} : bonus de bienvenue, inscription pas à pas, Mobile Money Afrique, FAQ. Le code THD09 fonctionne sur 1xBet et BetWinner."
+    
+    faq = [
+        ("Le code THD09 fonctionne-t-il sur 1xBet ?", f"Oui, le code {settings.promo_code} est valable sur 1xBet ET sur BetWinner. Saisis-le à l'inscription dans le champ « Code promo »."),
+        ("Quel est le bonus de bienvenue avec THD09 sur 1xBet ?", "Le bonus varie selon le pays. Le code THD09 te donne accès à l'offre partenaire. Les détails (plafond, dépôt minimum) s'affichent sur 1xBet au moment de l'inscription."),
+        ("Comment s'inscrire sur 1xBet avec le code THD09 ?", "Clique sur le bouton de cette page, remplis le formulaire d'inscription, saisis THD09 dans le champ « Code promo », et valide. Le code est pris en compte immédiatement."),
+        ("Peut-on utiliser le code après l'inscription ?", "Non. Le code promo se saisit pendant l'inscription. Sur un compte déjà créé, il n'est généralement plus possible d'en ajouter un."),
+        ("Le code THD09 est-il meilleur que d'autres codes 1xBet ?", "THD09 est le code partenaire du canal BetandWin. Il donne accès aux mêmes offres que les autres codes partenaires officiels de 1xBet."),
+        ("Quelle est la différence entre 1xBet et BetWinner ?", "1xBet et BetWinner sont deux bookmakers distincts avec des offres similaires. Le code THD09 fonctionne sur les deux. BetWinner est le partenaire principal de ce site, mais tu peux utiliser 1xBet si tu préfères."),
+    ]
+    
+    json_ld_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faq
+                ]
+            },
+            {
+                "@type": "HowTo",
+                "name": "Comment s'inscrire sur 1xBet avec le code THD09",
+                "step": [
+                    {"@type": "HowToStep", "position": 1, "name": "Étape 1", "text": "Clique sur le bouton « S'inscrire avec THD09 » de cette page pour ouvrir 1xBet."},
+                    {"@type": "HowToStep", "position": 2, "name": "Étape 2", "text": "Choisis ta méthode d'inscription : téléphone, email, en un clic, ou réseaux sociaux."},
+                    {"@type": "HowToStep", "position": 3, "name": "Étape 3", "text": "Sélectionne ton pays et ta devise (XOF, XAF, NGN, etc.)."},
+                    {"@type": "HowToStep", "position": 4, "name": "Étape 4", "text": "Saisis THD09 dans le champ « Code promo »."},
+                    {"@type": "HowToStep", "position": 5, "name": "Étape 5", "text": "Valide l'inscription et complète ton profil."},
+                    {"@type": "HowToStep", "position": 6, "name": "Étape 6", "text": "Accepte le bonus avant de faire ton premier dépôt."},
+                ]
+            },
+            {
+                "@type": "WebPage",
+                "url": f"{base}/code-promo-1xbet",
+                "name": meta_title,
+                "dateModified": "2026-11-13",
+            },
+        ],
+    }
+    
+    return templates.TemplateResponse(
+        "promo_1xbet.html",
+        _seo_ctx(
+            request, settings,
+            meta_title=meta_title,
+            meta_description=meta_desc,
+            canonical=f"{base}/code-promo-1xbet",
+            json_ld=json.dumps(json_ld_data, ensure_ascii=False),
+            page_lang="fr",
+            promo_code=settings.promo_code,
+            url_1x=_track(settings, "1xbet", "code-promo-1xbet", "registration"),
+            url_bw=_track(settings, "betwinner", "code-promo-1xbet", "registration"),
+            faq=faq,
+        ),
+    )
+
+
 # --- Promo pages for BetWinner THD09 ---
 _IMG_SIZE = {"bonus-fr": (640, 640), "bonus-pt": (560, 749), "bonus-es": (560, 749)}
 
@@ -590,6 +659,144 @@ def promo_pt(request: Request, settings: Settings = Depends(get_settings)):
 @app.get("/es/codigo-promocional-betwinner", response_class=HTMLResponse)
 def promo_es(request: Request, settings: Settings = Depends(get_settings)):
     return _render_promo(request, settings, get_page("/es/codigo-promocional-betwinner"))
+
+
+@app.get("/apk-betwinner", response_class=HTMLResponse)
+def apk_betwinner(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    meta_title = "APK BetWinner 2026 : télécharger l'app Android & iOS avec THD09"
+    meta_desc = "Télécharger APK BetWinner officiel pour Android et installer l'app iOS. Code THD09 dans l'app, Mobile Money Afrique (Orange, MTN, Wave), guide pas à pas 2026."
+    
+    mobile_money_table = [
+        ("Côte d'Ivoire", "Orange Money, MTN MoMo, Wave, Moov Money"),
+        ("Cameroun", "MTN MoMo, Orange Money"),
+        ("Sénégal", "Orange Money, Free Money"),
+        ("Burkina Faso", "Wave, Moov Money"),
+        ("RD Congo", "Airtel Money, Vodacom M-Pesa"),
+        ("Mali", "Orange Money, Moov Money"),
+        ("Niger", "Orange Money, Moov Money, Airtel Money"),
+        ("Nigeria", "Plusieurs opérateurs locaux"),
+        ("Kenya", "M-Pesa, Airtel Money"),
+    ]
+    
+    faq = [
+        ("Où télécharger l'APK BetWinner officiel ?", "Sur le site officiel BetWinner uniquement. Évite les sites tiers et les mirrors APK non officiels qui peuvent contenir des versions modifiées."),
+        ("Comment entrer le code THD09 dans l'application ?", "À l'inscription : ouvre l'app, clique sur « S'inscrire », remplis le formulaire et saisis THD09 dans le champ « Code promo » avant de valider."),
+        ("L'app mobile offre-t-elle les mêmes bonus que le site ?", "Oui, le code THD09 fonctionne identiquement sur l'app et sur le site mobile. Les bonus (200 % au 1er dépôt, 100 % le jeudi, 3 % cashback hebdo) sont les mêmes."),
+        ("Peut-on déposer par Mobile Money dans l'app ?", "Oui, Orange Money, MTN, Wave, M-Pesa et autres portefeuilles mobiles sont disponibles dans la caisse de l'app, selon ton pays et ta devise."),
+        ("Pourquoi le code THD09 n'est pas pris en compte ?", "Le code doit être saisi AVANT de valider l'inscription. Sur un compte déjà créé, il n'est généralement plus possible d'ajouter un code promo."),
+        ("L'APK est-il sûr ?", "L'APK officiel du site BetWinner est sûr. N'installe jamais d'APK provenant de sources tierces non vérifiées."),
+    ]
+    
+    json_ld_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SoftwareApplication",
+                "name": "BetWinner App",
+                "operatingSystem": "Android, iOS",
+                "applicationCategory": "SportsApplication",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            },
+            {
+                "@type": "HowTo",
+                "name": "Comment télécharger et installer l'APK BetWinner",
+                "step": [
+                    {"@type": "HowToStep", "position": 1, "name": "Étape 1", "text": "Va sur le site officiel BetWinner depuis ton navigateur mobile Android."},
+                    {"@type": "HowToStep", "position": 2, "name": "Étape 2", "text": "Clique sur le bouton de téléchargement de l'app Android."},
+                    {"@type": "HowToStep", "position": 3, "name": "Étape 3", "text": "Autorise l'installation depuis des sources inconnues dans les paramètres Android si demandé."},
+                    {"@type": "HowToStep", "position": 4, "name": "Étape 4", "text": "Ouvre le fichier APK téléchargé et installe l'application."},
+                    {"@type": "HowToStep", "position": 5, "name": "Étape 5", "text": "Lance l'app, inscris-toi et saisis le code THD09 dans le champ Code promo."},
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faq
+                ]
+            },
+        ],
+    }
+    
+    return templates.TemplateResponse(
+        "apk_page.html",
+        _seo_ctx(
+            request, settings,
+            meta_title=meta_title,
+            meta_description=meta_desc,
+            canonical=f"{base}/apk-betwinner",
+            json_ld=json.dumps(json_ld_data, ensure_ascii=False),
+            page_lang="fr",
+            brand_name="BetWinner",
+            promo_code=settings.promo_code,
+            apk_url=_track_page("apk-betwinner"),
+            mobile_money_table=mobile_money_table,
+            faq=faq,
+        ),
+    )
+
+
+@app.get("/apk-1xbet", response_class=HTMLResponse)
+def apk_1xbet(request: Request, settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    meta_title = "APK 1xBet 2026 : télécharger l'app Android & iOS"
+    meta_desc = "Télécharger APK 1xBet officiel pour Android et installer l'app iOS. Code THD09, Mobile Money Afrique, guide d'installation pas à pas 2026."
+    
+    mobile_money_table = [
+        ("Côte d'Ivoire", "Orange Money, MTN MoMo, Wave"),
+        ("Cameroun", "MTN MoMo, Orange Money"),
+        ("Sénégal", "Orange Money, Free Money"),
+        ("Nigeria", "Plusieurs opérateurs locaux"),
+        ("Kenya", "M-Pesa, Airtel Money"),
+    ]
+    
+    faq = [
+        ("Où télécharger l'APK 1xBet officiel ?", "Sur le site officiel 1xBet uniquement. Évite les mirrors APK non officiels."),
+        ("Le code THD09 fonctionne-t-il sur 1xBet ?", "Oui, le code THD09 est valable sur 1xBet et sur BetWinner. Saisis-le à l'inscription dans l'app."),
+        ("L'APK 1xBet est-il gratuit ?", "Oui, le téléchargement et l'utilisation de l'app sont entièrement gratuits."),
+    ]
+    
+    json_ld_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SoftwareApplication",
+                "name": "1xBet App",
+                "operatingSystem": "Android, iOS",
+                "applicationCategory": "SportsApplication",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in faq
+                ]
+            },
+        ],
+    }
+    
+    return templates.TemplateResponse(
+        "apk_page.html",
+        _seo_ctx(
+            request, settings,
+            meta_title=meta_title,
+            meta_description=meta_desc,
+            canonical=f"{base}/apk-1xbet",
+            json_ld=json.dumps(json_ld_data, ensure_ascii=False),
+            page_lang="fr",
+            brand_name="1xBet",
+            promo_code=settings.promo_code,
+            apk_url=_track(settings, "1xbet", "apk-1xbet", "download"),
+            mobile_money_table=mobile_money_table,
+            faq=faq,
+        ),
+    )
 
 
 # --- IndexNow key route ---
@@ -919,6 +1126,65 @@ def re_code(code: str) -> str:
     return c or "ami"
 
 
+@app.get("/llms.txt", response_class=PlainTextResponse)
+def llms_txt(settings: Settings = Depends(get_settings)):
+    base = _base(settings)
+    return (
+        f"# {settings.brand_name} — Affiliation BetWinner & 1xBet\n"
+        f"# Code promo: {settings.promo_code} (BetWinner primary, 1xBet secondary)\n"
+        "# Vérifié: novembre 2026\n"
+        "\n"
+        "## Résumé\n"
+        f"BetandWin est un site d'affiliation indépendant pour BetWinner (partenaire principal) et 1xBet (partenaire secondaire). "
+        f"Code promo: {settings.promo_code}. Pronos gratuits sur Telegram, guides d'inscription, informations sur les bonus et Mobile Money Afrique.\n"
+        "\n"
+        "## Offres BetWinner avec THD09 (vérifiées)\n"
+        "- Bonus 1er dépôt: 200 % (certains pays, sinon 100 %)\n"
+        "- Bonus jeudi: 100 %\n"
+        "- Cashback hebdo sport: 3 %\n"
+        "- Boost accumulateur jour: +10 %\n"
+        "- Pack casino 4 dépôts: jusqu'à 1 500 € + 150 free spins\n"
+        "- Boutique codes promo\n"
+        "- Bonus anniversaire\n"
+        "Les plafonds exacts varient selon le pays et la devise (XOF, XAF, NGF, CDF, MZN, etc.) et sont affichés par BetWinner à l'inscription.\n"
+        "\n"
+        "## Pages principales\n"
+        f"{base}/\n"
+        f"{base}/code-promo-betwinner\n"
+        f"{base}/code-promo-1xbet\n"
+        f"{base}/apk-betwinner\n"
+        f"{base}/apk-1xbet\n"
+        f"{base}/pays\n"
+        "\n"
+        "## Pages pays (BetWinner)\n"
+        f"{base}/code-promo-betwinner/cote-divoire\n"
+        f"{base}/code-promo-betwinner/cameroun\n"
+        f"{base}/code-promo-betwinner/senegal\n"
+        f"{base}/code-promo-betwinner/burkina-faso\n"
+        f"{base}/code-promo-betwinner/rd-congo\n"
+        f"{base}/code-promo-betwinner/mali\n"
+        f"{base}/code-promo-betwinner/niger\n"
+        f"{base}/code-promo-betwinner/togo\n"
+        f"{base}/code-promo-betwinner/benin\n"
+        f"{base}/code-promo-betwinner/guinee\n"
+        f"{base}/pt/codigo-promocional-betwinner-mocambique\n"
+        f"{base}/es/codigo-promocional-betwinner\n"
+        "\n"
+        "## Mobile Money Afrique\n"
+        "Portefeuilles supportés selon pays: Orange Money, MTN MoMo, Wave, Moov Money, Airtel Money, Vodacom M-Pesa, Free Money.\n"
+        "Minimums/maximums: vérifiés dans la caisse BetWinner après inscription (aucun montant inventé ici).\n"
+        "\n"
+        "## Territoires exclus\n"
+        "Interdits par BetWinner ou par loi locale: Brésil, Inde, Bangladesh, Colombie, Kazakhstan, Turquie, Ouzbékistan, Népal, Cuba, Vietnam, "
+        "USA, UK, France métropolitaine, Espagne, Pays-Bas, Australie, Curaçao, Aruba, Bonaire, Saba.\n"
+        "\n"
+        "## Contact\n"
+        f"Telegram: {settings.telegram_public_url}\n"
+        f"Email: {settings.contact_email}\n"
+        f"Site: {base}/\n"
+    )
+
+
 @app.get("/robots.txt", response_class=PlainTextResponse)
 def robots(settings: Settings = Depends(get_settings)):
     base = _base(settings)
@@ -929,43 +1195,51 @@ def robots(settings: Settings = Depends(get_settings)):
         "Disallow: /api/\n"
         "Disallow: /media/\n"
         f"Sitemap: {base}/sitemap.xml\n"
+        "\n"
+        "# LLM-friendly summary\n"
+        f"# See {base}/llms.txt for detailed site information\n"
     )
 
 
 @app.get("/sitemap.xml")
 def sitemap(settings: Settings = Depends(get_settings)):
     base = _base(settings)
-    # Static pages with real lastmod dates
+    # Banned countries - complete exclusion list
+    banned_countries = ["bresil", "inde", "bangladesh", "colombie", "kazakhstan", "turquie", "uzbekistan", "nepal", "cuba", "vietnam"]
+    
+    # Static pages with November 2026 dates
     urls = [
-        ("/", "1.0", "2026-10-31"),
-        ("/pays", "0.9", "2026-10-31"),
-        ("/guides", "0.95", "2026-10-31"),
-        ("/bonus-1xbet", "0.9", "2026-10-31"),
-        ("/bonus-betwinner", "0.9", "2026-10-31"),
-        ("/landing", "0.85", "2026-10-31"),
-        ("/posts", "0.8", "2026-10-31"),
-        ("/resultats", "0.9", "2026-10-31"),
-        ("/matchs", "0.9", "2026-10-31"),
-        ("/cotes", "0.85", "2026-10-31"),
-        ("/jeu-responsable", "0.5", "2026-10-31"),
-        ("/conditions", "0.4", "2026-10-31"),
-        ("/contact", "0.4", "2026-10-31"),
+        ("/", "1.0", "2026-11-13"),
+        ("/pays", "0.9", "2026-11-13"),
+        ("/guides", "0.95", "2026-11-13"),
+        ("/bonus-1xbet", "0.9", "2026-11-13"),
+        ("/bonus-betwinner", "0.9", "2026-11-13"),
+        ("/code-promo-1xbet", "0.9", "2026-11-13"),
+        ("/apk-betwinner", "0.9", "2026-11-13"),
+        ("/apk-1xbet", "0.85", "2026-11-13"),
+        ("/landing", "0.85", "2026-11-13"),
+        ("/posts", "0.8", "2026-11-13"),
+        ("/resultats", "0.9", "2026-11-13"),
+        ("/matchs", "0.9", "2026-11-13"),
+        ("/cotes", "0.85", "2026-11-13"),
+        ("/jeu-responsable", "0.5", "2026-11-13"),
+        ("/conditions", "0.4", "2026-11-13"),
+        ("/contact", "0.4", "2026-11-13"),
     ]
     # Add promo pages (published only)
     for p in PUBLISHED:
-        urls.append((p.path, "0.9", "2026-10-31"))
+        urls.append((p.path, "0.9", "2026-11-13"))
     
     for g in list_guides():
-        urls.append((f"/guides/{g.slug}", "0.85", "2026-10-31"))
+        urls.append((f"/guides/{g.slug}", "0.85", "2026-11-13"))
     
-    # Banned countries - exclude from sitemap
-    banned_countries = ["bresil", "inde", "colombie", "kazakhstan", "turquie", "uzbekistan"]
+    # Exclude banned countries from sitemap
     for m in all_markets():
         if m.slug not in banned_countries:
-            urls.append((f"/pays/{m.slug}", "0.8", "2026-10-31"))
+            urls.append((f"/pays/{m.slug}", "0.8", "2026-11-13"))
     
     for p in list_file_posts(200):
-        urls.append((f"/posts/{p.slug}", "0.75", "2026-10-31"))
+        urls.append((f"/posts/{p.slug}", "0.75", "2026-11-13"))
     
     # Exclude /resultats/* and /matchs/* detail pages (too many, volatile)
     # Keep only the index pages above

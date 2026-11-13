@@ -13,10 +13,12 @@
   <section class="panel">
     <h2>Bonus &amp; inscription {{ market.name }}</h2>
     <ul>
+      <li><strong>BetWinner {{ market.name }}</strong> — lien partenaire + code promo <strong>{{ promo_code }}</strong> (priorité)</li>
       <li><strong>1xBet {{ market.name }}</strong> — inscription via mon lien partenaire, devise {{ market.currency }}</li>
-      <li><strong>BetWinner {{ market.name }}</strong> — lien partenaire + code promo <strong>{{ promo_code }}</strong></li>
       <li>Pronos gratuits chaque jour sur Telegram</li>
-      <li>18+ uniquement · jouer responsable</li>
+      {% if promo_page %}
+      <li><a href="{{ promo_page.path }}">Guide complet BetWinner {{ market.name }}</a> — Bonus 200 %, Mobile Money, dépôt/retrait</li>
+      {% endif %}
     </ul>
   </section>
 
