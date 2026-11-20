@@ -154,21 +154,22 @@ async def track_page_views(request: Request, call_next):
     user_agent = request.headers.get("user-agent")
     is_bot = _is_bot(user_agent)
     
-    # Create a lightweight background task (FastAPI will run it after response is sent)
-    import asyncio
-    asyncio.create_task(
-        asyncio.to_thread(
-            _record_page_view,
-            path,
-            request.query_params.get("src"),
-            request.query_params.get("c"),
-            request.headers.get("referer"),
-            request.client.host if request.client else "",
-            user_agent,
-            is_bot,
-            get_settings(),
-        )
+    # Use BackgroundTasks to ensure proper task lifecycle management
+    from starlette.background import BackgroundTask
+    
+    # Add background task to response (runs after response is sent)
+    task = BackgroundTask(
+        _record_page_view,
+        path,
+        request.query_params.get("src"),
+        request.query_params.get("c"),
+        request.headers.get("referer"),
+        request.client.host if request.client else "",
+        user_agent,
+        is_bot,
+        get_settings(),
     )
+    response.background = task
     
     return response
 
@@ -201,8 +202,9 @@ def _hash_ip(ip: str, secret: str) -> str:
 
 def _is_bot(user_agent: str | None) -> bool:
     """Detect common bots and uptime pingers by user agent."""
-    if not user_agent:
-        return False
+    # Treat empty or missing user agent as bot
+    if not user_agent or not user_agent.strip():
+        return True
     ua_lower = user_agent.lower()
     bot_patterns = [
         "bot", "crawl", "spider", "scrape", "curl", "wget",

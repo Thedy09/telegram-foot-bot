@@ -139,20 +139,26 @@ All added French copy follows the specified rules:
 
 ## Sitemap Changes
 
-**Before**: 181 URLs (112 thin posts)
-**After**: ~105 URLs (core pages only)
+**Before** (main branch): 174 URLs
+- 15 core pages
+- 13 promo pages
+- 5 guides
+- 36 country pages
+- 105 /posts detail pages (thin content)
+
+**After** (this PR): 69 URLs
+- Same core, promo, guides, and country pages
+- 105 /posts detail pages removed
 
 **Removed**:
-- All `/posts/{slug}` detail pages
+- 105 `/posts/{slug}` detail pages (auto-generated thin content)
 - `/resultats/*` and `/matchs/*` detail pages were already excluded
 
-**Kept**:
-- Home, countries list, guides list
-- All country pages (`/pays/{slug}`)
-- All guide pages (`/guides/{slug}`)
-- All promo pages (`/code-promo-betwinner/*`)
-- Index pages: `/posts`, `/resultats`, `/matchs`, `/cotes`
-- Legal pages: `/conditions`, `/contact`
+**Kept** (69 URLs total):
+- 15 core pages: home, countries list, guides list, bonus pages, APK pages, landing, posts index, resultats, matchs, cotes, conditions, contact
+- 13 promo pages (`/code-promo-betwinner/*`)
+- 5 guide pages (`/guides/{slug}`)
+- 36 country pages (`/pays/{slug}`)
 
 ## Next Steps
 

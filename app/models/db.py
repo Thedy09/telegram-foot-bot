@@ -115,6 +115,8 @@ def init_db() -> None:
                 conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN click_id VARCHAR(64)")
             if "ref_code" not in cols_clicks:
                 conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN ref_code VARCHAR(64)")
+            if "referrer" not in cols_clicks:
+                conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN referrer VARCHAR(512)")
             cols_conv = {r[1] for r in conn.exec_driver_sql("PRAGMA table_info(conversions)").fetchall()}
             if "click_id" not in cols_conv:
                 conn.exec_driver_sql("ALTER TABLE conversions ADD COLUMN click_id VARCHAR(64)")
