@@ -11,11 +11,11 @@ from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import markdown
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
-from fastapi import Depends, FastAPI, Form, Header, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, Form, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import func
+from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 from zoneinfo import ZoneInfo
 
@@ -128,58 +128,47 @@ app = FastAPI(title="Affiliate Growth Engine", version="1.1.0")
 
 @app.middleware("http")
 async def track_page_views(request: Request, call_next):
-    """Track page views (excluding static files, API, and admin routes)."""
+    """Track page views in background (never blocks requests)."""
+    # Process the request first
     response = await call_next(request)
     
+    # Only track successful GET requests
+    if request.method != "GET" or not (200 <= response.status_code < 300):
+        return response
+    
     path = request.url.path
-    # Skip tracking for static, media, API, dashboard, and health endpoints
-    if not any(path.startswith(p) for p in ["/static/", "/media/", "/api/", "/dashboard", "/health"]):
-        # Skip redirects and error responses
-        if 200 <= response.status_code < 300:
-            try:
-                db = SessionLocal()
-                try:
-                    src = request.query_params.get("src")
-                    campaign = request.query_params.get("c")
-                    referrer = request.headers.get("referer")
-                    user_agent = request.headers.get("user-agent")
-                    ip = request.client.host if request.client else ""
-                    
-                    # Basic country detection from IP (can be enhanced with GeoIP)
-                    country = None  # Could use GeoIP here if available
-                    
-                    settings = get_settings()
-                    ip_hash = _hash_ip(ip, settings.app_secret) if ip else None
-                    
-                    page_view = PageView(
-                        path=path[:512],
-                        src=src[:64] if src else None,
-                        campaign=campaign[:128] if campaign else None,
-                        referrer=referrer[:512] if referrer else None,
-                        country=country,
-                        ip_hash=ip_hash,
-                        user_agent=user_agent[:500] if user_agent else None,
-                    )
-                    db.add(page_view)
-                    db.commit()
-                    
-                    # Also log to stdout in parseable format for persistence
-                    import json
-                    log_entry = {
-                        "event": "page_view",
-                        "timestamp": datetime.utcnow().isoformat(),
-                        "path": path,
-                        "src": src,
-                        "campaign": campaign,
-                        "referrer": referrer,
-                        "country": country,
-                    }
-                    print(f"PAGE_VIEW: {json.dumps(log_entry)}", flush=True)
-                finally:
-                    db.close()
-            except Exception as e:
-                # Don't fail requests if tracking fails
-                print(f"Page view tracking error: {e}", flush=True)
+    
+    # Exclude non-page requests: static assets, admin, health checks, sitemaps, robots
+    excluded_prefixes = ["/static/", "/media/", "/api/", "/dashboard", "/stats"]
+    excluded_paths = ["/health", "/robots.txt", "/sitemap.xml"]
+    excluded_suffixes = [".txt", ".xml", ".ico"]
+    
+    if any(path.startswith(p) for p in excluded_prefixes):
+        return response
+    if path in excluded_paths:
+        return response
+    if any(path.endswith(s) for s in excluded_suffixes):
+        return response
+    
+    # Schedule background task to record the view
+    user_agent = request.headers.get("user-agent")
+    is_bot = _is_bot(user_agent)
+    
+    # Create a lightweight background task (FastAPI will run it after response is sent)
+    import asyncio
+    asyncio.create_task(
+        asyncio.to_thread(
+            _record_page_view,
+            path,
+            request.query_params.get("src"),
+            request.query_params.get("c"),
+            request.headers.get("referer"),
+            request.client.host if request.client else "",
+            user_agent,
+            is_bot,
+            get_settings(),
+        )
+    )
     
     return response
 
@@ -208,6 +197,70 @@ scheduler: BackgroundScheduler | None = None
 
 def _hash_ip(ip: str, secret: str) -> str:
     return hashlib.sha256(f"{secret}:{ip}".encode()).hexdigest()[:32]
+
+
+def _is_bot(user_agent: str | None) -> bool:
+    """Detect common bots and uptime pingers by user agent."""
+    if not user_agent:
+        return False
+    ua_lower = user_agent.lower()
+    bot_patterns = [
+        "bot", "crawl", "spider", "scrape", "curl", "wget",
+        "python-requests", "python-urllib", "go-http-client",
+        "uptimerobot", "pingdom", "newrelic", "monitis",
+        "googlebot", "bingbot", "yandexbot", "ahrefsbot", "semrushbot",
+        "dotbot", "mj12bot", "baiduspider", "duckduckbot",
+        "render-healthcheck", "health-check", "kube-probe",
+    ]
+    return any(pattern in ua_lower for pattern in bot_patterns)
+
+
+def _record_page_view(
+    path: str,
+    src: str | None,
+    campaign: str | None,
+    referrer: str | None,
+    ip: str,
+    user_agent: str | None,
+    is_bot: bool,
+    settings: Settings,
+) -> None:
+    """Record page view in background (never blocks the request)."""
+    try:
+        db = SessionLocal()
+        try:
+            ip_hash = _hash_ip(ip, settings.app_secret) if ip else None
+            country = None  # Placeholder for GeoIP
+            
+            page_view = PageView(
+                path=path[:512],
+                src=src[:64] if src else None,
+                campaign=campaign[:128] if campaign else None,
+                referrer=referrer[:512] if referrer else None,
+                country=country,
+                ip_hash=ip_hash,
+                user_agent=user_agent[:500] if user_agent else None,
+                is_bot=is_bot,
+            )
+            db.add(page_view)
+            db.commit()
+            
+            # Also log to stdout for persistence
+            log_entry = {
+                "event": "page_view",
+                "timestamp": datetime.utcnow().isoformat(),
+                "path": path,
+                "src": src,
+                "campaign": campaign,
+                "referrer": referrer,
+                "is_bot": is_bot,
+            }
+            print(f"PAGE_VIEW: {json.dumps(log_entry)}", flush=True)
+        finally:
+            db.close()
+    except Exception as e:
+        # Never fail silently - log the error
+        print(f"Page view recording error: {e}", flush=True)
 
 
 def _require_admin(
@@ -425,8 +478,9 @@ def stats_page(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
     token: str | None = Query(default=None),
+    show_bots: bool = Query(default=False),
 ):
-    """Protected stats endpoint showing page views and clicks."""
+    """Protected stats endpoint showing page views and clicks (humans by default)."""
     # Check STATS_TOKEN env var
     stats_token = settings.stats_token
     if not stats_token:
@@ -437,70 +491,80 @@ def stats_page(
     # Get stats for last 30 days
     since = datetime.utcnow() - timedelta(days=30)
     
+    # Bot filter clause
+    bot_filter = "" if show_bots else "AND is_bot = 0"
+    
     # Page views by day
     page_views_by_day = db.execute(
-        """
+        text(f"""
         SELECT DATE(created_at) as day, COUNT(*) as views
         FROM page_views
-        WHERE created_at >= :since
+        WHERE created_at >= :since {bot_filter}
         GROUP BY DATE(created_at)
         ORDER BY day DESC
-        """,
+        """),
         {"since": since}
     ).fetchall()
     
     # Page views by src
     page_views_by_src = db.execute(
-        """
+        text(f"""
         SELECT COALESCE(src, 'direct') as source, COUNT(*) as views
         FROM page_views
-        WHERE created_at >= :since
+        WHERE created_at >= :since {bot_filter}
         GROUP BY src
         ORDER BY views DESC
         LIMIT 20
-        """,
+        """),
         {"since": since}
     ).fetchall()
     
     # Click redirects by day
     clicks_by_day = db.execute(
-        """
+        text("""
         SELECT DATE(created_at) as day, COUNT(*) as clicks
         FROM clicks
         WHERE created_at >= :since
         GROUP BY DATE(created_at)
         ORDER BY day DESC
-        """,
+        """),
         {"since": since}
     ).fetchall()
     
     # Click redirects by src
     clicks_by_src = db.execute(
-        """
+        text("""
         SELECT source, COUNT(*) as clicks
         FROM clicks
         WHERE created_at >= :since
         GROUP BY source
         ORDER BY clicks DESC
         LIMIT 20
-        """,
+        """),
         {"since": since}
     ).fetchall()
     
     # Top pages
     top_pages = db.execute(
-        """
+        text(f"""
         SELECT path, COUNT(*) as views
         FROM page_views
-        WHERE created_at >= :since
+        WHERE created_at >= :since {bot_filter}
         GROUP BY path
         ORDER BY views DESC
         LIMIT 20
-        """,
+        """),
         {"since": since}
     ).fetchall()
     
-    total_page_views = db.query(func.count(PageView.id)).filter(PageView.created_at >= since).scalar() or 0
+    # Total counts with bot filter
+    if show_bots:
+        total_page_views = db.query(func.count(PageView.id)).filter(PageView.created_at >= since).scalar() or 0
+    else:
+        total_page_views = db.query(func.count(PageView.id)).filter(
+            PageView.created_at >= since, PageView.is_bot == False
+        ).scalar() or 0
+    
     total_clicks = db.query(func.count(Click.id)).filter(Click.created_at >= since).scalar() or 0
     
     return templates.TemplateResponse(
@@ -516,6 +580,7 @@ def stats_page(
             "clicks_by_src": clicks_by_src,
             "top_pages": top_pages,
             "since": since.strftime("%Y-%m-%d"),
+            "show_bots": show_bots,
         },
     )
 
@@ -1393,54 +1458,40 @@ def robots(settings: Settings = Depends(get_settings)):
 def sitemap(settings: Settings = Depends(get_settings)):
     base = _base(settings)
     
-    def get_file_lastmod(path: Path) -> str:
-        """Get last modification date from file, fallback to current date."""
-        try:
-            if path.exists():
-                mtime = datetime.fromtimestamp(path.stat().st_mtime)
-                return mtime.strftime("%Y-%m-%d")
-        except Exception:
-            pass
-        return datetime.utcnow().strftime("%Y-%m-%d")
+    # Use stable dates: November 2026 (this PR's date) as baseline
+    # These dates should be updated when pages are actually modified
+    baseline_date = "2026-11-20"
     
-    # Static pages - use current date for dynamic pages
-    current_date = datetime.utcnow().strftime("%Y-%m-%d")
+    # Static pages - use baseline for pages defined in code
     urls = [
-        ("/", "1.0", current_date),
-        ("/pays", "0.9", current_date),
-        ("/guides", "0.95", current_date),
-        ("/bonus-1xbet", "0.9", current_date),
-        ("/bonus-betwinner", "0.9", current_date),
-        ("/code-promo-1xbet", "0.9", current_date),
-        ("/apk-betwinner", "0.9", current_date),
-        ("/apk-1xbet", "0.85", current_date),
-        ("/landing", "0.85", current_date),
-        ("/posts", "0.8", current_date),
-        ("/resultats", "0.9", current_date),
-        ("/matchs", "0.9", current_date),
-        ("/cotes", "0.85", current_date),
-        ("/conditions", "0.4", current_date),
-        ("/contact", "0.4", current_date),
+        ("/", "1.0", baseline_date),
+        ("/pays", "0.9", baseline_date),
+        ("/guides", "0.95", baseline_date),
+        ("/bonus-1xbet", "0.9", baseline_date),
+        ("/bonus-betwinner", "0.9", baseline_date),
+        ("/code-promo-1xbet", "0.9", baseline_date),
+        ("/apk-betwinner", "0.9", baseline_date),
+        ("/apk-1xbet", "0.85", baseline_date),
+        ("/landing", "0.85", baseline_date),
+        ("/posts", "0.8", baseline_date),
+        ("/resultats", "0.9", baseline_date),
+        ("/matchs", "0.9", baseline_date),
+        ("/cotes", "0.85", baseline_date),
+        ("/conditions", "0.4", baseline_date),
+        ("/contact", "0.4", baseline_date),
     ]
     
-    # Add promo pages (published only) with file modification dates
-    promo_data_file = BASE_DIR / "data" / "promo_pages.py"
-    promo_lastmod = get_file_lastmod(promo_data_file)
+    # Add promo pages (published only) - use baseline
     for p in PUBLISHED:
-        urls.append((p.path, "0.9", promo_lastmod))
+        urls.append((p.path, "0.9", baseline_date))
     
-    # Add guides with file modification dates
-    guides_dir = BASE_DIR.parent / "content" / "guides"
+    # Add guides - use baseline
     for g in list_guides():
-        guide_file = guides_dir / f"{g.slug}.md"
-        lastmod = get_file_lastmod(guide_file)
-        urls.append((f"/guides/{g.slug}", "0.85", lastmod))
+        urls.append((f"/guides/{g.slug}", "0.85", baseline_date))
     
-    # Add country pages - use markets data file modification date
-    markets_file = BASE_DIR / "data" / "markets.py"
-    markets_lastmod = get_file_lastmod(markets_file)
+    # Add country pages - use baseline
     for m in _public_markets():
-        urls.append((f"/pays/{m.slug}", "0.8", markets_lastmod))
+        urls.append((f"/pays/{m.slug}", "0.8", baseline_date))
     
     # REMOVED: /posts/{slug} URLs - these are now noindexed thin content
     # The /posts index page remains in the sitemap above
@@ -1482,6 +1533,8 @@ def redirect_partner(
     click_id = uuid.uuid4().hex
     ip = request.client.host if request.client else ""
     ref_code = re_code(ref) if ref else None
+    referrer = request.headers.get("referer")
+    
     db.add(
         Click(
             click_id=click_id,
@@ -1489,6 +1542,7 @@ def redirect_partner(
             source=src[:64],
             campaign=c[:128],
             ref_code=ref_code,
+            referrer=referrer[:512] if referrer else None,
             ip_hash=_hash_ip(ip, settings.app_secret) if ip else None,
             user_agent=(request.headers.get("user-agent") or "")[:500],
         )

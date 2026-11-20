@@ -22,6 +22,7 @@ class Click(Base):
     source: Mapped[str] = mapped_column(String(64), index=True, default="direct")
     campaign: Mapped[str] = mapped_column(String(128), index=True, default="organic")
     ref_code: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    referrer: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
@@ -90,6 +91,7 @@ class PageView(Base):
     country: Mapped[Optional[str]] = mapped_column(String(8), nullable=True, index=True)
     ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    is_bot: Mapped[bool] = mapped_column(Integer, default=0, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
 
 
