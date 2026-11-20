@@ -35,6 +35,7 @@ from app.models.db import (
     Click,
     ContentPost,
     Conversion,
+    PageView,
     Referral,
     SessionLocal,
     WeeklyRun,
@@ -123,6 +124,64 @@ def _fmt_odd(value: object) -> str:
 templates.env.filters["odd"] = _fmt_odd
 
 app = FastAPI(title="Affiliate Growth Engine", version="1.1.0")
+
+
+@app.middleware("http")
+async def track_page_views(request: Request, call_next):
+    """Track page views (excluding static files, API, and admin routes)."""
+    response = await call_next(request)
+    
+    path = request.url.path
+    # Skip tracking for static, media, API, dashboard, and health endpoints
+    if not any(path.startswith(p) for p in ["/static/", "/media/", "/api/", "/dashboard", "/health"]):
+        # Skip redirects and error responses
+        if 200 <= response.status_code < 300:
+            try:
+                db = SessionLocal()
+                try:
+                    src = request.query_params.get("src")
+                    campaign = request.query_params.get("c")
+                    referrer = request.headers.get("referer")
+                    user_agent = request.headers.get("user-agent")
+                    ip = request.client.host if request.client else ""
+                    
+                    # Basic country detection from IP (can be enhanced with GeoIP)
+                    country = None  # Could use GeoIP here if available
+                    
+                    settings = get_settings()
+                    ip_hash = _hash_ip(ip, settings.app_secret) if ip else None
+                    
+                    page_view = PageView(
+                        path=path[:512],
+                        src=src[:64] if src else None,
+                        campaign=campaign[:128] if campaign else None,
+                        referrer=referrer[:512] if referrer else None,
+                        country=country,
+                        ip_hash=ip_hash,
+                        user_agent=user_agent[:500] if user_agent else None,
+                    )
+                    db.add(page_view)
+                    db.commit()
+                    
+                    # Also log to stdout in parseable format for persistence
+                    import json
+                    log_entry = {
+                        "event": "page_view",
+                        "timestamp": datetime.utcnow().isoformat(),
+                        "path": path,
+                        "src": src,
+                        "campaign": campaign,
+                        "referrer": referrer,
+                        "country": country,
+                    }
+                    print(f"PAGE_VIEW: {json.dumps(log_entry)}", flush=True)
+                finally:
+                    db.close()
+            except Exception as e:
+                # Don't fail requests if tracking fails
+                print(f"Page view tracking error: {e}", flush=True)
+    
+    return response
 
 
 class StaticFilesWithCacheControl(StaticFiles):
@@ -358,6 +417,107 @@ def dashboard(
     if provided and expected and secrets.compare_digest(str(provided), expected):
         resp.set_cookie("bw_admin", expected, max_age=60 * 60 * 24 * 14, httponly=True, samesite="lax")
     return resp
+
+
+@app.get("/stats", response_class=HTMLResponse)
+def stats_page(
+    request: Request,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_settings),
+    token: str | None = Query(default=None),
+):
+    """Protected stats endpoint showing page views and clicks."""
+    # Check STATS_TOKEN env var
+    stats_token = settings.stats_token
+    if not stats_token:
+        raise HTTPException(status_code=503, detail="STATS_TOKEN not configured")
+    if not token or not secrets.compare_digest(str(token), stats_token):
+        raise HTTPException(status_code=401, detail="Invalid stats token")
+    
+    # Get stats for last 30 days
+    since = datetime.utcnow() - timedelta(days=30)
+    
+    # Page views by day
+    page_views_by_day = db.execute(
+        """
+        SELECT DATE(created_at) as day, COUNT(*) as views
+        FROM page_views
+        WHERE created_at >= :since
+        GROUP BY DATE(created_at)
+        ORDER BY day DESC
+        """,
+        {"since": since}
+    ).fetchall()
+    
+    # Page views by src
+    page_views_by_src = db.execute(
+        """
+        SELECT COALESCE(src, 'direct') as source, COUNT(*) as views
+        FROM page_views
+        WHERE created_at >= :since
+        GROUP BY src
+        ORDER BY views DESC
+        LIMIT 20
+        """,
+        {"since": since}
+    ).fetchall()
+    
+    # Click redirects by day
+    clicks_by_day = db.execute(
+        """
+        SELECT DATE(created_at) as day, COUNT(*) as clicks
+        FROM clicks
+        WHERE created_at >= :since
+        GROUP BY DATE(created_at)
+        ORDER BY day DESC
+        """,
+        {"since": since}
+    ).fetchall()
+    
+    # Click redirects by src
+    clicks_by_src = db.execute(
+        """
+        SELECT source, COUNT(*) as clicks
+        FROM clicks
+        WHERE created_at >= :since
+        GROUP BY source
+        ORDER BY clicks DESC
+        LIMIT 20
+        """,
+        {"since": since}
+    ).fetchall()
+    
+    # Top pages
+    top_pages = db.execute(
+        """
+        SELECT path, COUNT(*) as views
+        FROM page_views
+        WHERE created_at >= :since
+        GROUP BY path
+        ORDER BY views DESC
+        LIMIT 20
+        """,
+        {"since": since}
+    ).fetchall()
+    
+    total_page_views = db.query(func.count(PageView.id)).filter(PageView.created_at >= since).scalar() or 0
+    total_clicks = db.query(func.count(Click.id)).filter(Click.created_at >= since).scalar() or 0
+    
+    return templates.TemplateResponse(
+        "stats.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "total_page_views": total_page_views,
+            "total_clicks": total_clicks,
+            "page_views_by_day": page_views_by_day,
+            "page_views_by_src": page_views_by_src,
+            "clicks_by_day": clicks_by_day,
+            "clicks_by_src": clicks_by_src,
+            "top_pages": top_pages,
+            "since": since.strftime("%Y-%m-%d"),
+        },
+    )
 
 
 @app.get("/pays", response_class=HTMLResponse)
@@ -1232,38 +1392,58 @@ def robots(settings: Settings = Depends(get_settings)):
 @app.get("/sitemap.xml")
 def sitemap(settings: Settings = Depends(get_settings)):
     base = _base(settings)
-    # Banned countries - complete exclusion list
-        
-    # Static pages with November 2026 dates
+    
+    def get_file_lastmod(path: Path) -> str:
+        """Get last modification date from file, fallback to current date."""
+        try:
+            if path.exists():
+                mtime = datetime.fromtimestamp(path.stat().st_mtime)
+                return mtime.strftime("%Y-%m-%d")
+        except Exception:
+            pass
+        return datetime.utcnow().strftime("%Y-%m-%d")
+    
+    # Static pages - use current date for dynamic pages
+    current_date = datetime.utcnow().strftime("%Y-%m-%d")
     urls = [
-        ("/", "1.0", "2026-11-13"),
-        ("/pays", "0.9", "2026-11-13"),
-        ("/guides", "0.95", "2026-11-13"),
-        ("/bonus-1xbet", "0.9", "2026-11-13"),
-        ("/bonus-betwinner", "0.9", "2026-11-13"),
-        ("/code-promo-1xbet", "0.9", "2026-11-13"),
-        ("/apk-betwinner", "0.9", "2026-11-13"),
-        ("/apk-1xbet", "0.85", "2026-11-13"),
-        ("/landing", "0.85", "2026-11-13"),
-        ("/posts", "0.8", "2026-11-13"),
-        ("/resultats", "0.9", "2026-11-13"),
-        ("/matchs", "0.9", "2026-11-13"),
-        ("/cotes", "0.85", "2026-11-13"),
-        ("/conditions", "0.4", "2026-11-13"),
-        ("/contact", "0.4", "2026-11-13"),
+        ("/", "1.0", current_date),
+        ("/pays", "0.9", current_date),
+        ("/guides", "0.95", current_date),
+        ("/bonus-1xbet", "0.9", current_date),
+        ("/bonus-betwinner", "0.9", current_date),
+        ("/code-promo-1xbet", "0.9", current_date),
+        ("/apk-betwinner", "0.9", current_date),
+        ("/apk-1xbet", "0.85", current_date),
+        ("/landing", "0.85", current_date),
+        ("/posts", "0.8", current_date),
+        ("/resultats", "0.9", current_date),
+        ("/matchs", "0.9", current_date),
+        ("/cotes", "0.85", current_date),
+        ("/conditions", "0.4", current_date),
+        ("/contact", "0.4", current_date),
     ]
-    # Add promo pages (published only)
+    
+    # Add promo pages (published only) with file modification dates
+    promo_data_file = BASE_DIR / "data" / "promo_pages.py"
+    promo_lastmod = get_file_lastmod(promo_data_file)
     for p in PUBLISHED:
-        urls.append((p.path, "0.9", "2026-11-13"))
+        urls.append((p.path, "0.9", promo_lastmod))
     
+    # Add guides with file modification dates
+    guides_dir = BASE_DIR.parent / "content" / "guides"
     for g in list_guides():
-        urls.append((f"/guides/{g.slug}", "0.85", "2026-11-13"))
+        guide_file = guides_dir / f"{g.slug}.md"
+        lastmod = get_file_lastmod(guide_file)
+        urls.append((f"/guides/{g.slug}", "0.85", lastmod))
     
+    # Add country pages - use markets data file modification date
+    markets_file = BASE_DIR / "data" / "markets.py"
+    markets_lastmod = get_file_lastmod(markets_file)
     for m in _public_markets():
-        urls.append((f"/pays/{m.slug}", "0.8", "2026-11-13"))
+        urls.append((f"/pays/{m.slug}", "0.8", markets_lastmod))
     
-    for p in list_file_posts(200):
-        urls.append((f"/posts/{p.slug}", "0.75", "2026-11-13"))
+    # REMOVED: /posts/{slug} URLs - these are now noindexed thin content
+    # The /posts index page remains in the sitemap above
     
     # Exclude /resultats/* and /matchs/* detail pages (too many, volatile)
     # Keep only the index pages above
@@ -1377,6 +1557,7 @@ def view_post(
     settings: Settings = Depends(get_settings),
 ):
     post = get_file_post(slug)
+    is_file_post = post is not None
     if post is None:
         post = db.query(ContentPost).filter(ContentPost.slug == slug).first()
     if not post:
@@ -1411,6 +1592,8 @@ def view_post(
             post=post,
             html_body=html_body,
             cta=f"{base}/r/{partner}?src=blog&c={post.slug}",
+            # Noindex auto-generated file posts to prevent thin content penalty
+            noindex=is_file_post,
         ),
     )
 

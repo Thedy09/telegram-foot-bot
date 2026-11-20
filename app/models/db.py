@@ -79,6 +79,20 @@ class WeeklyRun(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
+class PageView(Base):
+    __tablename__ = "page_views"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    path: Mapped[str] = mapped_column(String(512), index=True)
+    src: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    campaign: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, index=True)
+    referrer: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
+    country: Mapped[Optional[str]] = mapped_column(String(8), nullable=True, index=True)
+    ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
+
+
 settings = get_settings()
 engine = create_engine(
     settings.database_url,

@@ -40,6 +40,9 @@ class Settings(BaseSettings):
 
     contact_email: str = "tdorvi@gmail.com"
     telegram_public_url: str = "https://t.me/betandwin91"
+    
+    # Stats endpoint protection
+    stats_token: str = ""
 
     @property
     def markets(self) -> list[str]:

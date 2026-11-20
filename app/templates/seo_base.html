@@ -6,7 +6,7 @@
   <title>{{ meta_title }}</title>
   <meta name="description" content="{{ meta_description }}" />
   <meta name="google-site-verification" content="yX7mPQDd73jPmUi-veU2hG1Rao0Va4mnaK7ymfRlt2s" />
-  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="robots" content="{% if noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}" />
   <link rel="canonical" href="{{ canonical }}" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{{ meta_title }}" />
