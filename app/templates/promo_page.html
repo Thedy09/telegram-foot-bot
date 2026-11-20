@@ -42,6 +42,12 @@
     </figure>
   </header>
 
+  <aside class="panel" style="background: linear-gradient(135deg, #0088cc 0%, #005580 100%); color: white; border: none; text-align: center;">
+    <h3 style="color: white; margin-bottom: 0.5rem;">{{ p.ui.tg_banner_title }}</h3>
+    <p style="opacity: 0.95; margin-bottom: 1rem;">{{ p.ui.tg_banner_text.replace('{promo_code}', promo_code) }}</p>
+    <a class="btn btn-gold" href="{{ telegram_url }}" rel="noopener" target="_blank" style="display: inline-block;">@Betandwin91</a>
+  </aside>
+
   {% if p.comparison_table %}
   <section class="panel">
     <h2>{{ p.ui.comparison_title }}</h2>

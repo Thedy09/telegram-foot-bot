@@ -22,6 +22,7 @@ class Click(Base):
     source: Mapped[str] = mapped_column(String(64), index=True, default="direct")
     campaign: Mapped[str] = mapped_column(String(128), index=True, default="organic")
     ref_code: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    referrer: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
     ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
@@ -79,6 +80,21 @@ class WeeklyRun(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
+class PageView(Base):
+    __tablename__ = "page_views"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    path: Mapped[str] = mapped_column(String(512), index=True)
+    src: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    campaign: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, index=True)
+    referrer: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
+    country: Mapped[Optional[str]] = mapped_column(String(8), nullable=True, index=True)
+    ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    is_bot: Mapped[bool] = mapped_column(Integer, default=0, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
+
+
 settings = get_settings()
 engine = create_engine(
     settings.database_url,
@@ -99,6 +115,8 @@ def init_db() -> None:
                 conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN click_id VARCHAR(64)")
             if "ref_code" not in cols_clicks:
                 conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN ref_code VARCHAR(64)")
+            if "referrer" not in cols_clicks:
+                conn.exec_driver_sql("ALTER TABLE clicks ADD COLUMN referrer VARCHAR(512)")
             cols_conv = {r[1] for r in conn.exec_driver_sql("PRAGMA table_info(conversions)").fetchall()}
             if "click_id" not in cols_conv:
                 conn.exec_driver_sql("ALTER TABLE conversions ADD COLUMN click_id VARCHAR(64)")

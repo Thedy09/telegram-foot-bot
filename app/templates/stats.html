@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Stats — {{ brand }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem;">
+  <h1>Statistiques de trafic</h1>
+  <p style="color: #666; margin-bottom: 2rem;">Depuis le {{ since }}</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+      <h3 style="margin: 0 0 0.5rem; color: #666; font-size: 0.875rem; text-transform: uppercase;">Pages vues</h3>
+      <p style="margin: 0; font-size: 2rem; font-weight: bold; color: #000;">{{ "{:,}".format(total_page_views) }}</p>
+    </div>
+    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+      <h3 style="margin: 0 0 0.5rem; color: #666; font-size: 0.875rem; text-transform: uppercase;">Clics /r</h3>
+      <p style="margin: 0; font-size: 2rem; font-weight: bold; color: #000;">{{ "{:,}".format(total_clicks) }}</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+    <div>
+      <h2 style="margin-bottom: 1rem;">Pages vues par jour</h2>
+      <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+        <thead style="background: #f8f9fa;">
+          <tr>
+            <th style="text-align: left; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Jour</th>
+            <th style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Vues</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in page_views_by_day %}
+          <tr>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #f0f0f0;">{{ row[0] }}</td>
+            <td style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #f0f0f0; font-weight: 600;">{{ "{:,}".format(row[1]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2 style="margin-bottom: 1rem;">Clics /r par jour</h2>
+      <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+        <thead style="background: #f8f9fa;">
+          <tr>
+            <th style="text-align: left; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Jour</th>
+            <th style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Clics</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in clicks_by_day %}
+          <tr>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #f0f0f0;">{{ row[0] }}</td>
+            <td style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #f0f0f0; font-weight: 600;">{{ "{:,}".format(row[1]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+    <div>
+      <h2 style="margin-bottom: 1rem;">Pages vues par source</h2>
+      <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+        <thead style="background: #f8f9fa;">
+          <tr>
+            <th style="text-align: left; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Source</th>
+            <th style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Vues</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in page_views_by_src %}
+          <tr>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #f0f0f0;">{{ row[0] }}</td>
+            <td style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #f0f0f0; font-weight: 600;">{{ "{:,}".format(row[1]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2 style="margin-bottom: 1rem;">Clics /r par source</h2>
+      <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+        <thead style="background: #f8f9fa;">
+          <tr>
+            <th style="text-align: left; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Source</th>
+            <th style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Clics</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in clicks_by_src %}
+          <tr>
+            <td style="padding: 0.75rem; border-bottom: 1px solid #f0f0f0;">{{ row[0] }}</td>
+            <td style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #f0f0f0; font-weight: 600;">{{ "{:,}".format(row[1]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h2 style="margin-bottom: 1rem;">Top 20 pages</h2>
+    <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+      <thead style="background: #f8f9fa;">
+        <tr>
+          <th style="text-align: left; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Chemin</th>
+          <th style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #dee2e6;">Vues</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in top_pages %}
+        <tr>
+          <td style="padding: 0.75rem; border-bottom: 1px solid #f0f0f0;"><code>{{ row[0] }}</code></td>
+          <td style="text-align: right; padding: 0.75rem; border-bottom: 1px solid #f0f0f0; font-weight: 600;">{{ "{:,}".format(row[1]) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
