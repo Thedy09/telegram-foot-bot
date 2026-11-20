@@ -12,7 +12,7 @@ This update addresses SEO issues, adds comprehensive traffic tracking, improves 
 
 **Solution**: 
 - Added `noindex, follow` meta tag to auto-generated posts from `content/weekly/`
-- Removed `/posts/{slug}` URLs from sitemap (76 URLs removed)
+- Removed `/posts/{slug}` URLs from sitemap (105 URLs removed)
 - Kept the `/posts` index page indexable
 - Posts remain accessible via direct links and internal navigation
 
