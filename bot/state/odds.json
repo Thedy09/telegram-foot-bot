@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T22:59:54Z",
+  "updated_at": "2026-12-01T23:26:55Z",
   "sources": [
     "espn",
     "odds_api"
@@ -9,5 +9,6462 @@
     "1xBet réel seulement si The Odds API (onexbet) est configuré.",
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
-  "matches": {}
+  "matches": {
+    "401932936": {
+      "event_id": "401932936",
+      "home": "Bayer Leverkusen",
+      "away": "RB Leipzig",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 4.1,
+          "away": 3.25,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ger.dfb_pokal"
+    },
+    "401932917": {
+      "event_id": "401932917",
+      "home": "Kaiserslautern",
+      "away": "SC Freiburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 5.0,
+          "draw": 4.3,
+          "away": 1.61,
+          "over_25": 1.57,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ger.dfb_pokal"
+    },
+    "401936412": {
+      "event_id": "401936412",
+      "home": "Ceuta",
+      "away": "Cádiz",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.35,
+          "away": 2.65,
+          "over_25": 1.8,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401932563": {
+      "event_id": "401932563",
+      "home": "Heerenveen",
+      "away": "De Treffers",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.15,
+          "draw": 7.0,
+          "away": 10.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.67,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ned.cup"
+    },
+    "401882698": {
+      "event_id": "401882698",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.5,
+          "draw": 5.5,
+          "away": 1.4,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.74,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.1"
+    },
+    "401936423": {
+      "event_id": "401936423",
+      "home": "Sant Andreu",
+      "away": "Eibar",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.35,
+          "draw": 3.65,
+          "away": 2.1,
+          "over_25": 1.77,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936425": {
+      "event_id": "401936425",
+      "home": "Almería",
+      "away": "Granada",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.05,
+          "draw": 3.6,
+          "away": 3.55,
+          "over_25": 1.83,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936402": {
+      "event_id": "401936402",
+      "home": "CD Sabadell",
+      "away": "Sporting Gijón",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.25,
+          "draw": 3.2,
+          "away": 3.4,
+          "over_25": 2.15,
+          "under_25": 1.69,
+          "totals_line": 2.5,
+          "over": 2.15,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936405": {
+      "event_id": "401936405",
+      "home": "Cultural Leonesa",
+      "away": "Castellón",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.0,
+          "draw": 3.65,
+          "away": 1.91,
+          "over_25": 1.87,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.87,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936433": {
+      "event_id": "401936433",
+      "home": "Eldense",
+      "away": "Tenerife",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.4,
+          "draw": 3.1,
+          "away": 3.25,
+          "over_25": 2.3,
+          "under_25": 1.59,
+          "totals_line": 2.5,
+          "over": 2.3,
+          "under": 1.59,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936403": {
+      "event_id": "401936403",
+      "home": "Mirandés",
+      "away": "Leganés",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.35,
+          "away": 2.7,
+          "over_25": 1.83,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936404": {
+      "event_id": "401936404",
+      "home": "Zamora CF",
+      "away": "Real Valladolid",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.3,
+          "draw": 3.7,
+          "away": 2.1,
+          "over_25": 1.91,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401932562": {
+      "event_id": "401932562",
+      "home": "FC Eindhoven",
+      "away": "Quick Boys",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.2,
+          "draw": 3.8,
+          "away": 2.6,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.56,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ned.cup"
+    },
+    "401879222": {
+      "event_id": "401879222",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.59,
+          "draw": 4.5,
+          "away": 5.25,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.67,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401879220": {
+      "event_id": "401879220",
+      "home": "Hull City",
+      "away": "Nottingham Forest",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.9,
+          "draw": 3.6,
+          "away": 1.95,
+          "over_25": 1.95,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401879219": {
+      "event_id": "401879219",
+      "home": "Liverpool",
+      "away": "Sunderland",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.29,
+          "draw": 5.75,
+          "away": 10.0,
+          "over_25": 1.61,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401879218": {
+      "event_id": "401879218",
+      "home": "Manchester City",
+      "away": "Leeds United",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.65,
+          "draw": 4.2,
+          "away": 4.9,
+          "over_25": 1.62,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401878326": {
+      "event_id": "401878326",
+      "home": "Dundee",
+      "away": "Celtic",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 8.0,
+          "draw": 5.5,
+          "away": 1.32,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "sco.1"
+    },
+    "401878325": {
+      "event_id": "401878325",
+      "home": "Falkirk",
+      "away": "Motherwell",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.6,
+          "away": 2.9,
+          "over_25": 1.69,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "sco.1"
+    },
+    "401878324": {
+      "event_id": "401878324",
+      "home": "Heart of Midlothian",
+      "away": "Aberdeen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.54,
+          "draw": 4.6,
+          "away": 5.25,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.35,
+          "under": 1.56,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "sco.1"
+    },
+    "401878323": {
+      "event_id": "401878323",
+      "home": "Kilmarnock",
+      "away": "Hibernian",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.1,
+          "draw": 3.55,
+          "away": 2.2,
+          "over_25": 1.62,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "sco.1"
+    },
+    "401878322": {
+      "event_id": "401878322",
+      "home": "Rangers",
+      "away": "Dundee United",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.22,
+          "draw": 7.0,
+          "away": 10.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "sco.1"
+    },
+    "401878321": {
+      "event_id": "401878321",
+      "home": "St Johnstone",
+      "away": "St Mirren",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 3.75,
+          "away": 3.55,
+          "over_25": 1.62,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "sco.1"
+    },
+    "401932916": {
+      "event_id": "401932916",
+      "home": "Eintracht Frankfurt",
+      "away": "Borussia Dortmund",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.2,
+          "draw": 3.95,
+          "away": 2.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ger.dfb_pokal"
+    },
+    "401932918": {
+      "event_id": "401932918",
+      "home": "VfL Bochum",
+      "away": "FC Augsburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.05,
+          "draw": 3.75,
+          "away": 2.15,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ger.dfb_pokal"
+    },
+    "401936416": {
+      "event_id": "401936416",
+      "home": "Arosa",
+      "away": "Celta Vigo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 11.0,
+          "draw": 7.0,
+          "away": 1.22,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401936421": {
+      "event_id": "401936421",
+      "home": "Rayo Majadahonda",
+      "away": "Mallorca",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.5,
+          "draw": 3.8,
+          "away": 1.77,
+          "over_25": 1.91,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.copa_del_rey"
+    },
+    "401912495": {
+      "event_id": "401912495",
+      "home": "Como",
+      "away": "Cremonese",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.2,
+          "draw": 7.0,
+          "away": 12.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.05,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ita.coppa_italia"
+    },
+    "401932559": {
+      "event_id": "401932559",
+      "home": "Fortuna Sittard",
+      "away": "FC Twente",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.5,
+          "draw": 4.8,
+          "away": 1.35,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.05,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "ned.cup"
+    },
+    "401879223": {
+      "event_id": "401879223",
+      "home": "AFC Bournemouth",
+      "away": "Brighton & Hove Albion",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.2,
+          "draw": 3.65,
+          "away": 3.15,
+          "over_25": 1.67,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401878751": {
+      "event_id": "401878751",
+      "home": "Aston Villa",
+      "away": "Everton",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 3.7,
+          "away": 3.7,
+          "over_25": 1.74,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401878750": {
+      "event_id": "401878750",
+      "home": "Brentford",
+      "away": "Arsenal",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.85,
+          "draw": 3.7,
+          "away": 1.95,
+          "over_25": 1.8,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401879217": {
+      "event_id": "401879217",
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.85,
+          "away": 2.8,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "eng.1"
+    },
+    "401882700": {
+      "event_id": "401882700",
+      "home": "Barcelona",
+      "away": "Atlético Madrid",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.4,
+          "draw": 5.75,
+          "away": 6.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.69,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-02",
+      "source": "esp.1"
+    },
+    "401933719": {
+      "event_id": "401933719",
+      "home": "New England Revolution",
+      "away": "Philadelphia Union",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.8,
+          "draw": 3.35,
+          "away": 2.35,
+          "over_25": 1.69,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "usa.1"
+    },
+    "401841338": {
+      "event_id": "401841338",
+      "home": "Athletico-PR",
+      "away": "São Paulo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.38,
+          "draw": 4.7,
+          "away": 7.5,
+          "over_25": 1.74,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841339": {
+      "event_id": "401841339",
+      "home": "Bahia",
+      "away": "Atlético-MG",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 3.65,
+          "away": 3.5,
+          "over_25": 1.65,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841340": {
+      "event_id": "401841340",
+      "home": "Cruzeiro",
+      "away": "Internacional",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.4,
+          "draw": 3.55,
+          "away": 2.7,
+          "over_25": 1.59,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841341": {
+      "event_id": "401841341",
+      "home": "Flamengo",
+      "away": "Chapecoense",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.07,
+          "draw": 12.0,
+          "away": 18.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 4.5,
+          "over": 2.15,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841347": {
+      "event_id": "401841347",
+      "home": "Grêmio",
+      "away": "Mirassol",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.75,
+          "away": 4.1,
+          "over_25": 1.77,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841343": {
+      "event_id": "401841343",
+      "home": "Palmeiras",
+      "away": "Coritiba",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.15,
+          "draw": 3.65,
+          "away": 2.1,
+          "over_25": 1.62,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841344": {
+      "event_id": "401841344",
+      "home": "Red Bull Bragantino",
+      "away": "Fluminense",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.56,
+          "draw": 4.2,
+          "away": 5.25,
+          "over_25": 1.65,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841345": {
+      "event_id": "401841345",
+      "home": "Remo",
+      "away": "Corinthians",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 5.5,
+          "draw": 4.0,
+          "away": 1.57,
+          "over_25": 1.83,
+          "under_25": 1.83,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841346": {
+      "event_id": "401841346",
+      "home": "Santos",
+      "away": "Botafogo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.69,
+          "draw": 4.1,
+          "away": 4.3,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.57,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401841342": {
+      "event_id": "401841342",
+      "home": "Vasco da Gama",
+      "away": "Vitória",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.44,
+          "draw": 4.6,
+          "away": 6.5,
+          "over_25": 1.65,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "bra.1"
+    },
+    "401933735": {
+      "event_id": "401933735",
+      "home": "St. Louis CITY SC",
+      "away": "LAFC",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 3.4,
+          "away": 2.5,
+          "over_25": 1.62,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "usa.1"
+    },
+    "401931984": {
+      "event_id": "401931984",
+      "home": "Toluca",
+      "away": "Cruz Azul",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.1,
+          "draw": 3.75,
+          "away": 3.05,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.56,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "mex.1"
+    },
+    "401933715": {
+      "event_id": "401933715",
+      "home": "San Jose Earthquakes",
+      "away": "Houston Dynamo FC",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.0,
+          "draw": 3.5,
+          "away": 3.45,
+          "over_25": 1.77,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "usa.1"
+    },
+    "401936420": {
+      "event_id": "401936420",
+      "home": "Real Ávila",
+      "away": "Getafe",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 5.75,
+          "draw": 4.2,
+          "away": 1.57,
+          "over_25": 1.91,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "esp.copa_del_rey"
+    },
+    "401878749": {
+      "event_id": "401878749",
+      "home": "Tottenham Hotspur",
+      "away": "Fulham",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.8,
+          "away": 4.6,
+          "over_25": 1.83,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "eng.1"
+    },
+    "401936418": {
+      "event_id": "401936418",
+      "home": "Amorebieta",
+      "away": "Osasuna",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.5,
+          "draw": 4.8,
+          "away": 1.47,
+          "over_25": 1.62,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "esp.copa_del_rey"
+    },
+    "401936407": {
+      "event_id": "401936407",
+      "home": "Coria",
+      "away": "Málaga",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.7,
+          "draw": 4.1,
+          "away": 1.87,
+          "over_25": 1.83,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "esp.copa_del_rey"
+    },
+    "401936410": {
+      "event_id": "401936410",
+      "home": "Real Jaen CF",
+      "away": "Valencia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.3,
+          "draw": 4.0,
+          "away": 1.77,
+          "over_25": 1.65,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "esp.copa_del_rey"
+    },
+    "401936419": {
+      "event_id": "401936419",
+      "home": "Real Zaragoza",
+      "away": "Burgos",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 3.3,
+          "away": 2.8,
+          "over_25": 2.15,
+          "under_25": 1.69,
+          "totals_line": 2.5,
+          "over": 2.15,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "esp.copa_del_rey"
+    },
+    "401912261": {
+      "event_id": "401912261",
+      "home": "Juventus",
+      "away": "Sassuolo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.3,
+          "draw": 5.25,
+          "away": 8.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.54,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-03",
+      "source": "ita.coppa_italia"
+    },
+    "401931999": {
+      "event_id": "401931999",
+      "home": "Monterrey",
+      "away": "Guadalajara",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.25,
+          "draw": 3.3,
+          "away": 3.05,
+          "over_25": 1.91,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "mex.1"
+    },
+    "401888231": {
+      "event_id": "401888231",
+      "home": "Galatasaray",
+      "away": "Caykur Rizespor",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.38,
+          "draw": 5.25,
+          "away": 6.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "tur.1"
+    },
+    "401881732": {
+      "event_id": "401881732",
+      "home": "SC Rheindorf Altach",
+      "away": "RB Salzburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.3,
+          "draw": 4.0,
+          "away": 1.71,
+          "over_25": 1.59,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "aut.1"
+    },
+    "401875522": {
+      "event_id": "401875522",
+      "home": "Telstar",
+      "away": "FC Groningen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.85,
+          "draw": 3.85,
+          "away": 2.2,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "ned.1"
+    },
+    "401884718": {
+      "event_id": "401884718",
+      "home": "Bayern Munich",
+      "away": "SC Paderborn 07",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.17,
+          "draw": 8.0,
+          "away": 10.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.62,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "ger.1"
+    },
+    "401933793": {
+      "event_id": "401933793",
+      "home": "Wimborne Town",
+      "away": "Bradford City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 10.0,
+          "draw": 6.0,
+          "away": 1.28,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.35,
+          "under": 1.59,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "eng.fa"
+    },
+    "401874984": {
+      "event_id": "401874984",
+      "home": "Bologna",
+      "away": "AS Roma",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.5,
+          "draw": 3.95,
+          "away": 1.67,
+          "over_25": 1.67,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "ita.1"
+    },
+    "401876378": {
+      "event_id": "401876378",
+      "home": "Toulouse",
+      "away": "Paris Saint-Germain",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 5.75,
+          "draw": 4.9,
+          "away": 1.49,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "fra.1"
+    },
+    "401933818": {
+      "event_id": "401933818",
+      "home": "Wycombe Wanderers",
+      "away": "Milton Keynes Dons",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.65,
+          "away": 2.95,
+          "over_25": 1.65,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "eng.fa"
+    },
+    "401882786": {
+      "event_id": "401882786",
+      "home": "Alavés",
+      "away": "Espanyol",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.0,
+          "draw": 3.35,
+          "away": 3.95,
+          "over_25": 2.1,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.1,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "esp.1"
+    },
+    "401880116": {
+      "event_id": "401880116",
+      "home": "Sheffield United",
+      "away": "West Ham United",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.15,
+          "draw": 3.55,
+          "away": 2.25,
+          "over_25": 1.83,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "eng.2"
+    },
+    "401885376": {
+      "event_id": "401885376",
+      "home": "Sporting CP",
+      "away": "Maritimo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.17,
+          "draw": 7.0,
+          "away": 12.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.67,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-04",
+      "source": "por.1"
+    },
+    "401888232": {
+      "event_id": "401888232",
+      "home": "Konyaspor",
+      "away": "Gaziantep FK",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.91,
+          "draw": 3.5,
+          "away": 3.7,
+          "over_25": 1.77,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "tur.1"
+    },
+    "401879213": {
+      "event_id": "401879213",
+      "home": "Chelsea",
+      "away": "Liverpool",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.1,
+          "draw": 3.8,
+          "away": 2.1,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401880124": {
+      "event_id": "401880124",
+      "home": "Bolton Wanderers",
+      "away": "Blackburn Rovers",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.55,
+          "away": 2.9,
+          "over_25": 1.65,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880123": {
+      "event_id": "401880123",
+      "home": "Bristol City",
+      "away": "Swansea City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.55,
+          "draw": 3.45,
+          "away": 2.65,
+          "over_25": 1.83,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880119": {
+      "event_id": "401880119",
+      "home": "Middlesbrough",
+      "away": "Derby County",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.26,
+          "draw": 6.0,
+          "away": 10.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880114": {
+      "event_id": "401880114",
+      "home": "Watford",
+      "away": "Millwall",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.9,
+          "draw": 3.45,
+          "away": 2.35,
+          "over_25": 1.8,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401882780": {
+      "event_id": "401882780",
+      "home": "Racing Santander",
+      "away": "Deportivo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.7,
+          "away": 2.85,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "esp.1"
+    },
+    "401888365": {
+      "event_id": "401888365",
+      "home": "Amed SFK",
+      "away": "Alanyaspor",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.51,
+          "draw": 4.1,
+          "away": 5.75,
+          "over_25": 1.71,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "tur.1"
+    },
+    "401874975": {
+      "event_id": "401874975",
+      "home": "Monza",
+      "away": "Como",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.5,
+          "draw": 4.4,
+          "away": 1.39,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ita.1"
+    },
+    "401884712": {
+      "event_id": "401884712",
+      "home": "1. FC Union Berlin",
+      "away": "Hamburg SV",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.25,
+          "away": 2.75,
+          "over_25": 1.77,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ger.1"
+    },
+    "401884716": {
+      "event_id": "401884716",
+      "home": "Bayer Leverkusen",
+      "away": "Borussia Mönchengladbach",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.26,
+          "draw": 6.0,
+          "away": 8.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.74,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ger.1"
+    },
+    "401884713": {
+      "event_id": "401884713",
+      "home": "FC Augsburg",
+      "away": "FC Cologne",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.0,
+          "draw": 3.75,
+          "away": 3.05,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.05,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ger.1"
+    },
+    "401884717": {
+      "event_id": "401884717",
+      "home": "RB Leipzig",
+      "away": "Mainz",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.53,
+          "draw": 4.5,
+          "away": 4.6,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ger.1"
+    },
+    "401884715": {
+      "event_id": "401884715",
+      "home": "SC Freiburg",
+      "away": "TSG Hoffenheim",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.95,
+          "away": 3.7,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ger.1"
+    },
+    "401879216": {
+      "event_id": "401879216",
+      "home": "AFC Bournemouth",
+      "away": "Hull City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.38,
+          "draw": 5.0,
+          "away": 7.5,
+          "over_25": 1.57,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401879215": {
+      "event_id": "401879215",
+      "home": "Aston Villa",
+      "away": "Crystal Palace",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.62,
+          "draw": 4.2,
+          "away": 4.8,
+          "over_25": 1.57,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401879211": {
+      "event_id": "401879211",
+      "home": "Leeds United",
+      "away": "Ipswich Town",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.49,
+          "draw": 4.4,
+          "away": 6.0,
+          "over_25": 1.67,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401879210": {
+      "event_id": "401879210",
+      "home": "Manchester United",
+      "away": "Coventry City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.48,
+          "draw": 4.8,
+          "away": 5.75,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.67,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401880121": {
+      "event_id": "401880121",
+      "home": "Cardiff City",
+      "away": "Lincoln City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.71,
+          "draw": 4.4,
+          "away": 4.1,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880120": {
+      "event_id": "401880120",
+      "home": "Charlton Athletic",
+      "away": "Birmingham City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.9,
+          "draw": 3.6,
+          "away": 1.91,
+          "over_25": 1.87,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.87,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880118": {
+      "event_id": "401880118",
+      "home": "Norwich City",
+      "away": "Wrexham",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.8,
+          "away": 4.4,
+          "over_25": 1.74,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880117": {
+      "event_id": "401880117",
+      "home": "Portsmouth",
+      "away": "West Bromwich Albion",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.2,
+          "draw": 3.25,
+          "away": 2.3,
+          "over_25": 2.05,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 2.05,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880115": {
+      "event_id": "401880115",
+      "home": "Stoke City",
+      "away": "Queens Park Rangers",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.45,
+          "draw": 3.15,
+          "away": 3.0,
+          "over_25": 2.0,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.0,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401880113": {
+      "event_id": "401880113",
+      "home": "Wolverhampton Wanderers",
+      "away": "Southampton",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.9,
+          "away": 4.2,
+          "over_25": 1.71,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.2"
+    },
+    "401933817": {
+      "event_id": "401933817",
+      "home": "Chesterfield",
+      "away": "Cheltenham Town",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.53,
+          "draw": 4.5,
+          "away": 5.5,
+          "over_25": 1.57,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933790": {
+      "event_id": "401933790",
+      "home": "Colchester United",
+      "away": "Mansfield Town",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.45,
+          "draw": 3.65,
+          "away": 2.0,
+          "over_25": 1.67,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933816": {
+      "event_id": "401933816",
+      "home": "Exeter City",
+      "away": "Stevenage",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.25,
+          "draw": 3.35,
+          "away": 2.2,
+          "over_25": 1.95,
+          "under_25": 1.83,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933797": {
+      "event_id": "401933797",
+      "home": "Grimsby Town",
+      "away": "Oldham Athletic",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.87,
+          "draw": 3.85,
+          "away": 3.8,
+          "over_25": 1.65,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933788": {
+      "event_id": "401933788",
+      "home": "Port Vale",
+      "away": "Leyton Orient",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.45,
+          "draw": 3.6,
+          "away": 2.65,
+          "over_25": 1.56,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.56,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933819": {
+      "event_id": "401933819",
+      "home": "Reading",
+      "away": "Stockport County",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.65,
+          "away": 2.4,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.35,
+          "under": 1.56,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933798": {
+      "event_id": "401933798",
+      "home": "Rochdale",
+      "away": "Newport County",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.5,
+          "away": 3.0,
+          "over_25": 1.71,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933802": {
+      "event_id": "401933802",
+      "home": "Rotherham United",
+      "away": "Bristol Rovers",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.2,
+          "draw": 3.45,
+          "away": 2.2,
+          "over_25": 1.83,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933796": {
+      "event_id": "401933796",
+      "home": "Shrewsbury Town",
+      "away": "Burton Albion",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.25,
+          "away": 3.1,
+          "over_25": 2.05,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.05,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933800": {
+      "event_id": "401933800",
+      "home": "Wigan Athletic",
+      "away": "Barnsley",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.2,
+          "draw": 3.65,
+          "away": 3.05,
+          "over_25": 1.61,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401933799": {
+      "event_id": "401933799",
+      "home": "York City",
+      "away": "Carlisle United",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 4.0,
+          "away": 3.4,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401882779": {
+      "event_id": "401882779",
+      "home": "Rayo Vallecano",
+      "away": "Levante",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.74,
+          "draw": 3.85,
+          "away": 4.4,
+          "over_25": 1.71,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "esp.1"
+    },
+    "401885379": {
+      "event_id": "401885379",
+      "home": "C.D. Nacional",
+      "away": "Benfica",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 12.0,
+          "draw": 7.5,
+          "away": 1.15,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.91,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "por.1"
+    },
+    "401875521": {
+      "event_id": "401875521",
+      "home": "Willem II",
+      "away": "Feyenoord Rotterdam",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 9.5,
+          "draw": 6.5,
+          "away": 1.2,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ned.1"
+    },
+    "401888234": {
+      "event_id": "401888234",
+      "home": "Istanbul Basaksehir",
+      "away": "Fenerbahce",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.3,
+          "draw": 4.0,
+          "away": 1.87,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "tur.1"
+    },
+    "401881735": {
+      "event_id": "401881735",
+      "home": "TSV Hartberg",
+      "away": "Grazer AK",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.87,
+          "draw": 3.75,
+          "away": 3.65,
+          "over_25": 1.62,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "aut.1"
+    },
+    "401876384": {
+      "event_id": "401876384",
+      "home": "Lille",
+      "away": "AJ Auxerre",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.54,
+          "draw": 4.2,
+          "away": 6.0,
+          "over_25": 1.83,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "fra.1"
+    },
+    "401875023": {
+      "event_id": "401875023",
+      "home": "Frosinone",
+      "away": "Internazionale",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.8,
+          "draw": 5.0,
+          "away": 1.47,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ita.1"
+    },
+    "401933789": {
+      "event_id": "401933789",
+      "home": "Dover Athletic",
+      "away": "Leicester City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 11.0,
+          "draw": 7.5,
+          "away": 1.19,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401878747": {
+      "event_id": "401878747",
+      "home": "Nottingham Forest",
+      "away": "Brighton & Hove Albion",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.8,
+          "draw": 3.45,
+          "away": 2.45,
+          "over_25": 1.77,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401882777": {
+      "event_id": "401882777",
+      "home": "Villarreal",
+      "away": "Real Sociedad",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.74,
+          "draw": 4.3,
+          "away": 4.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "esp.1"
+    },
+    "401884714": {
+      "event_id": "401884714",
+      "home": "Eintracht Frankfurt",
+      "away": "Werder Bremen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.05,
+          "draw": 3.75,
+          "away": 3.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ger.1"
+    },
+    "401875523": {
+      "event_id": "401875523",
+      "home": "Sparta Rotterdam",
+      "away": "NEC Nijmegen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.05,
+          "draw": 3.75,
+          "away": 2.05,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ned.1"
+    },
+    "401885377": {
+      "event_id": "401885377",
+      "home": "Santa Clara",
+      "away": "FC Porto",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 7.0,
+          "draw": 4.2,
+          "away": 1.43,
+          "over_25": 1.87,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.87,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "por.1"
+    },
+    "401881736": {
+      "event_id": "401881736",
+      "home": "Rapid Vienna",
+      "away": "LASK Linz",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.7,
+          "away": 2.85,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "aut.1"
+    },
+    "401875527": {
+      "event_id": "401875527",
+      "home": "AZ Alkmaar",
+      "away": "PSV Eindhoven",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.8,
+          "away": 2.25,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.83,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ned.1"
+    },
+    "401874788": {
+      "event_id": "401874788",
+      "home": "Napoli",
+      "away": "Lecce",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.3,
+          "draw": 5.0,
+          "away": 7.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.4,
+          "under": 1.53,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ita.1"
+    },
+    "401876382": {
+      "event_id": "401876382",
+      "home": "AS Monaco",
+      "away": "Angers",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.26,
+          "draw": 6.0,
+          "away": 10.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "fra.1"
+    },
+    "401876385": {
+      "event_id": "401876385",
+      "home": "Lens",
+      "away": "Le Havre AC",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.32,
+          "draw": 5.5,
+          "away": 8.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "fra.1"
+    },
+    "401876381": {
+      "event_id": "401876381",
+      "home": "Paris FC",
+      "away": "Le Mans",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.47,
+          "draw": 4.6,
+          "away": 6.0,
+          "over_25": 1.59,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "fra.1"
+    },
+    "401876379": {
+      "event_id": "401876379",
+      "home": "Strasbourg",
+      "away": "Lorient",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.05,
+          "draw": 3.4,
+          "away": 3.6,
+          "over_25": 1.95,
+          "under_25": 1.77,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "fra.1"
+    },
+    "401879214": {
+      "event_id": "401879214",
+      "home": "Brentford",
+      "away": "Manchester City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.5,
+          "draw": 3.85,
+          "away": 1.95,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.1"
+    },
+    "401882783": {
+      "event_id": "401882783",
+      "home": "Barcelona",
+      "away": "Celta Vigo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.12,
+          "draw": 10.5,
+          "away": 14.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 4.5,
+          "over": 2.2,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "esp.1"
+    },
+    "401875526": {
+      "event_id": "401875526",
+      "home": "Fortuna Sittard",
+      "away": "PEC Zwolle",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.1,
+          "draw": 3.5,
+          "away": 3.1,
+          "over_25": 1.65,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "ned.1"
+    },
+    "401933791": {
+      "event_id": "401933791",
+      "home": "Barrow",
+      "away": "Kidderminster Harriers",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.83,
+          "draw": 3.85,
+          "away": 4.0,
+          "over_25": 1.67,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "eng.fa"
+    },
+    "401885382": {
+      "event_id": "401885382",
+      "home": "Braga",
+      "away": "Arouca",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.53,
+          "draw": 3.95,
+          "away": 5.75,
+          "over_25": 1.87,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.87,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-05",
+      "source": "por.1"
+    },
+    "401888229": {
+      "event_id": "401888229",
+      "home": "Erzurum BB",
+      "away": "Kocaelispor",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 2.95,
+          "away": 2.8,
+          "over_25": 2.25,
+          "under_25": 1.54,
+          "totals_line": 2.5,
+          "over": 2.25,
+          "under": 1.54,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "tur.1"
+    },
+    "401875524": {
+      "event_id": "401875524",
+      "home": "Heerenveen",
+      "away": "SC Cambuur",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.59,
+          "draw": 4.4,
+          "away": 4.4,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.83,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ned.1"
+    },
+    "401875017": {
+      "event_id": "401875017",
+      "home": "Genoa",
+      "away": "Torino",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.05,
+          "away": 3.3,
+          "over_25": 2.2,
+          "under_25": 1.62,
+          "totals_line": 2.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ita.1"
+    },
+    "401880122": {
+      "event_id": "401880122",
+      "home": "Burnley",
+      "away": "Preston North End",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.67,
+          "draw": 4.1,
+          "away": 4.7,
+          "over_25": 1.62,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.2"
+    },
+    "401933795": {
+      "event_id": "401933795",
+      "home": "Salisbury FC",
+      "away": "Blackpool",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.4,
+          "draw": 4.4,
+          "away": 1.67,
+          "over_25": 1.59,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.fa"
+    },
+    "401882781": {
+      "event_id": "401882781",
+      "home": "Osasuna",
+      "away": "Elche",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.05,
+          "draw": 3.5,
+          "away": 3.5,
+          "over_25": 1.95,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "esp.1"
+    },
+    "401888233": {
+      "event_id": "401888233",
+      "home": "Genclerbirligi",
+      "away": "Eyupspor",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.42,
+          "draw": 4.3,
+          "away": 7.0,
+          "over_25": 1.8,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "tur.1"
+    },
+    "401896806": {
+      "event_id": "401896806",
+      "home": "Kalamata",
+      "away": "Levadiakos",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.4,
+          "draw": 3.15,
+          "away": 2.85,
+          "over_25": 2.05,
+          "under_25": 1.65,
+          "totals_line": 2.5,
+          "over": 2.05,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "gre.1"
+    },
+    "401875528": {
+      "event_id": "401875528",
+      "home": "Ajax Amsterdam",
+      "away": "FC Utrecht",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.32,
+          "draw": 5.75,
+          "away": 6.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ned.1"
+    },
+    "401875525": {
+      "event_id": "401875525",
+      "home": "Go Ahead Eagles",
+      "away": "FC Twente",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 5.25,
+          "draw": 4.5,
+          "away": 1.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.83,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ned.1"
+    },
+    "401881734": {
+      "event_id": "401881734",
+      "home": "SV Josko Ried",
+      "away": "WSG Swarovski Tirol",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.55,
+          "away": 3.05,
+          "over_25": 1.61,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "aut.1"
+    },
+    "401881733": {
+      "event_id": "401881733",
+      "home": "Wolfsberger",
+      "away": "Austria Lustenau",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.1,
+          "draw": 3.7,
+          "away": 3.05,
+          "over_25": 1.59,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "aut.1"
+    },
+    "401879212": {
+      "event_id": "401879212",
+      "home": "Everton",
+      "away": "Fulham",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.4,
+          "draw": 3.4,
+          "away": 2.9,
+          "over_25": 1.91,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.1"
+    },
+    "401878748": {
+      "event_id": "401878748",
+      "home": "Newcastle United",
+      "away": "Sunderland",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.83,
+          "draw": 3.7,
+          "away": 4.1,
+          "over_25": 1.77,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.1"
+    },
+    "401875029": {
+      "event_id": "401875029",
+      "home": "Lazio",
+      "away": "Atalanta",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 3.75,
+          "away": 3.15,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ita.1"
+    },
+    "401876377": {
+      "event_id": "401876377",
+      "home": "Troyes",
+      "away": "Lyon",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.85,
+          "draw": 3.65,
+          "away": 1.91,
+          "over_25": 1.8,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "fra.1"
+    },
+    "401896718": {
+      "event_id": "401896718",
+      "home": "Asteras Tripoli",
+      "away": "Kifisia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.25,
+          "draw": 3.1,
+          "away": 3.1,
+          "over_25": 2.2,
+          "under_25": 1.59,
+          "totals_line": 2.5,
+          "over": 2.2,
+          "under": 1.59,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "gre.1"
+    },
+    "401884711": {
+      "event_id": "401884711",
+      "home": "Schalke 04",
+      "away": "Borussia Dortmund",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.6,
+          "draw": 4.1,
+          "away": 1.59,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.57,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ger.1"
+    },
+    "401933792": {
+      "event_id": "401933792",
+      "home": "AFC Fylde",
+      "away": "Luton Town",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.8,
+          "draw": 4.7,
+          "away": 1.57,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.87,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.fa"
+    },
+    "401882785": {
+      "event_id": "401882785",
+      "home": "Athletic Club",
+      "away": "Real Madrid",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.4,
+          "draw": 4.3,
+          "away": 1.67,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "esp.1"
+    },
+    "401933794": {
+      "event_id": "401933794",
+      "home": "Crewe Alexandra",
+      "away": "Plymouth Argyle",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.5,
+          "draw": 3.8,
+          "away": 1.95,
+          "over_25": 1.59,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.fa"
+    },
+    "401885383": {
+      "event_id": "401885383",
+      "home": "Estrela",
+      "away": "Gil Vicente",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 3.2,
+          "away": 2.6,
+          "over_25": 1.95,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "por.1"
+    },
+    "401885378": {
+      "event_id": "401885378",
+      "home": "Rio Ave",
+      "away": "Casa Pia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.2,
+          "draw": 3.2,
+          "away": 3.2,
+          "over_25": 1.95,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "por.1"
+    },
+    "401896716": {
+      "event_id": "401896716",
+      "home": "Panathinaikos",
+      "away": "Aris",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.38,
+          "draw": 4.9,
+          "away": 6.5,
+          "over_25": 1.59,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "gre.1"
+    },
+    "401875529": {
+      "event_id": "401875529",
+      "home": "ADO Den Haag",
+      "away": "Excelsior",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.45,
+          "away": 2.75,
+          "over_25": 1.62,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ned.1"
+    },
+    "401888366": {
+      "event_id": "401888366",
+      "home": "Trabzonspor",
+      "away": "Çorum FK",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.39,
+          "draw": 4.9,
+          "away": 6.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "tur.1"
+    },
+    "401896805": {
+      "event_id": "401896805",
+      "home": "OFI Crete",
+      "away": "Iraklis",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.87,
+          "draw": 3.45,
+          "away": 3.85,
+          "over_25": 1.95,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "gre.1"
+    },
+    "401881737": {
+      "event_id": "401881737",
+      "home": "SK Sturm Graz",
+      "away": "Austria Vienna",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.75,
+          "away": 4.0,
+          "over_25": 1.67,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "aut.1"
+    },
+    "401876380": {
+      "event_id": "401876380",
+      "home": "Stade Rennais",
+      "away": "Brest",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.05,
+          "draw": 3.65,
+          "away": 3.4,
+          "over_25": 1.62,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "fra.1"
+    },
+    "401879209": {
+      "event_id": "401879209",
+      "home": "Tottenham Hotspur",
+      "away": "Arsenal",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.55,
+          "draw": 3.5,
+          "away": 2.0,
+          "over_25": 1.83,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.1"
+    },
+    "401884710": {
+      "event_id": "401884710",
+      "home": "SV Elversberg",
+      "away": "VfB Stuttgart",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.35,
+          "draw": 4.1,
+          "away": 1.83,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.91,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ger.1"
+    },
+    "401875006": {
+      "event_id": "401875006",
+      "home": "Juventus",
+      "away": "Udinese",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.41,
+          "draw": 4.3,
+          "away": 6.5,
+          "over_25": 1.8,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ita.1"
+    },
+    "401882782": {
+      "event_id": "401882782",
+      "home": "Getafe",
+      "away": "Valencia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.5,
+          "draw": 2.95,
+          "away": 3.15,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 1.5,
+          "over": 1.56,
+          "under": 2.4,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "esp.1"
+    },
+    "401896714": {
+      "event_id": "401896714",
+      "home": "PAOK",
+      "away": "Volos NFC",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.18,
+          "draw": 7.0,
+          "away": 11.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.91,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "gre.1"
+    },
+    "401933815": {
+      "event_id": "401933815",
+      "home": "Plymouth Parkway",
+      "away": "Barnet",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 7.5,
+          "draw": 4.7,
+          "away": 1.41,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.05,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "eng.fa"
+    },
+    "401885381": {
+      "event_id": "401885381",
+      "home": "Estoril",
+      "away": "Vitória de Guimaraes",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.3,
+          "draw": 3.45,
+          "away": 2.05,
+          "over_25": 1.67,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "por.1"
+    },
+    "401874995": {
+      "event_id": "401874995",
+      "home": "AC Milan",
+      "away": "Parma",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.19,
+          "draw": 6.0,
+          "away": 11.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.35,
+          "under": 1.56,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "ita.1"
+    },
+    "401876383": {
+      "event_id": "401876383",
+      "home": "Marseille",
+      "away": "Nice",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 3.85,
+          "away": 3.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "fra.1"
+    },
+    "401882784": {
+      "event_id": "401882784",
+      "home": "Atlético Madrid",
+      "away": "Real Betis",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.59,
+          "draw": 4.4,
+          "away": 5.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "esp.1"
+    },
+    "401937453": {
+      "event_id": "401937453",
+      "home": "River Plate",
+      "away": "Independiente",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.5,
+          "draw": 3.9,
+          "away": 6.0,
+          "over_25": 1.95,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "arg.1"
+    },
+    "401937487": {
+      "event_id": "401937487",
+      "home": "Rosario Central",
+      "away": "Boca Juniors",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.75,
+          "draw": 2.9,
+          "away": 2.65,
+          "over_25": 2.25,
+          "under_25": 1.54,
+          "totals_line": 2.5,
+          "over": 2.25,
+          "under": 1.54,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "arg.1"
+    },
+    "401885380": {
+      "event_id": "401885380",
+      "home": "FC Famalicao",
+      "away": "Académico de Viseu",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.91,
+          "draw": 3.1,
+          "away": 4.3,
+          "over_25": 1.91,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-06",
+      "source": "por.1"
+    },
+    "401931987": {
+      "event_id": "401931987",
+      "home": "Guadalajara",
+      "away": "Monterrey",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.0,
+          "draw": 3.25,
+          "away": 2.3,
+          "over_25": 1.83,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "mex.1"
+    },
+    "401896715": {
+      "event_id": "401896715",
+      "home": "Panetolikos",
+      "away": "Atromitos",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.45,
+          "draw": 3.15,
+          "away": 2.1,
+          "over_25": 2.05,
+          "under_25": 1.65,
+          "totals_line": 2.5,
+          "over": 2.05,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "gre.1"
+    },
+    "401875011": {
+      "event_id": "401875011",
+      "home": "Venezia",
+      "away": "Sassuolo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.2,
+          "draw": 3.3,
+          "away": 2.95,
+          "over_25": 1.74,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "ita.1"
+    },
+    "401933801": {
+      "event_id": "401933801",
+      "home": "Guiseley",
+      "away": "Notts County",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.5,
+          "draw": 4.9,
+          "away": 1.43,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.59,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "eng.fa"
+    },
+    "401875107": {
+      "event_id": "401875107",
+      "home": "Fiorentina",
+      "away": "Cagliari",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.62,
+          "draw": 3.8,
+          "away": 4.7,
+          "over_25": 1.71,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "ita.1"
+    },
+    "401882778": {
+      "event_id": "401882778",
+      "home": "Sevilla",
+      "away": "Málaga",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.43,
+          "draw": 4.5,
+          "away": 7.0,
+          "over_25": 1.77,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "esp.1"
+    },
+    "401885384": {
+      "event_id": "401885384",
+      "home": "Alverca",
+      "away": "Moreirense",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.83,
+          "draw": 3.45,
+          "away": 4.1,
+          "over_25": 2.0,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 2.0,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-07",
+      "source": "por.1"
+    },
+    "401915290": {
+      "event_id": "401915290",
+      "home": "Viking FK",
+      "away": "Feyenoord Rotterdam",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.9,
+          "away": 2.35,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.91,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915372": {
+      "event_id": "401915372",
+      "home": "Villarreal",
+      "away": "Sabah FK",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.19,
+          "draw": 7.5,
+          "away": 11.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.62,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915289": {
+      "event_id": "401915289",
+      "home": "AEK Athens",
+      "away": "Galatasaray",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.45,
+          "draw": 3.65,
+          "away": 2.65,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915288": {
+      "event_id": "401915288",
+      "home": "AS Roma",
+      "away": "Sporting CP",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.59,
+          "draw": 4.5,
+          "away": 5.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915286": {
+      "event_id": "401915286",
+      "home": "Aston Villa",
+      "away": "Paris Saint-Germain",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.6,
+          "draw": 4.0,
+          "away": 1.87,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.1,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915285": {
+      "event_id": "401915285",
+      "home": "Barcelona",
+      "away": "Manchester City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.71,
+          "draw": 4.6,
+          "away": 3.85,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 4.5,
+          "over": 2.25,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915284": {
+      "event_id": "401915284",
+      "home": "Bayern Munich",
+      "away": "Slavia Prague",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.18,
+          "draw": 7.5,
+          "away": 12.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.67,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915371": {
+      "event_id": "401915371",
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 4.2,
+          "away": 3.25,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915287": {
+      "event_id": "401915287",
+      "home": "Napoli",
+      "away": "Club Brugge",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 4.3,
+          "away": 3.9,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-08",
+      "source": "uefa.champions"
+    },
+    "401915283": {
+      "event_id": "401915283",
+      "home": "Real Betis",
+      "away": "Como",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.65,
+          "draw": 3.75,
+          "away": 2.4,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.59,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915282": {
+      "event_id": "401915282",
+      "home": "Slovan Bratislava",
+      "away": "Shakhtar Donetsk",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.7,
+          "draw": 4.1,
+          "away": 1.67,
+          "over_25": 1.59,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401882849": {
+      "event_id": "401882849",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.05,
+          "draw": 3.25,
+          "away": 2.4,
+          "over_25": 2.1,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.1,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "esp.1"
+    },
+    "401915367": {
+      "event_id": "401915367",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.2,
+          "draw": 3.9,
+          "away": 2.85,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.35,
+          "under": 1.56,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915368": {
+      "event_id": "401915368",
+      "home": "Borussia Dortmund",
+      "away": "Internazionale",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.5,
+          "draw": 3.8,
+          "away": 2.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.05,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915281": {
+      "event_id": "401915281",
+      "home": "LASK Linz",
+      "away": "Fenerbahce",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.75,
+          "draw": 3.75,
+          "away": 2.35,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915370": {
+      "event_id": "401915370",
+      "home": "Lens",
+      "away": "Bodo/Glimt",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.9,
+          "away": 2.95,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915369": {
+      "event_id": "401915369",
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.49,
+          "draw": 4.7,
+          "away": 5.75,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915366": {
+      "event_id": "401915366",
+      "home": "PSV Eindhoven",
+      "away": "Atlético Madrid",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.3,
+          "draw": 4.1,
+          "away": 1.95,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915365": {
+      "event_id": "401915365",
+      "home": "VfB Stuttgart",
+      "away": "Lille",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.71,
+          "draw": 4.3,
+          "away": 4.2,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.67,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-09",
+      "source": "uefa.champions"
+    },
+    "401915737": {
+      "event_id": "401915737",
+      "home": "Kairat Almaty",
+      "away": "Universitatea Craiova",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.8,
+          "draw": 3.15,
+          "away": 2.55,
+          "over_25": 2.0,
+          "under_25": 1.71,
+          "totals_line": 2.5,
+          "over": 2.0,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915511": {
+      "event_id": "401915511",
+      "home": "Anderlecht",
+      "away": "TSG Hoffenheim",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.55,
+          "draw": 3.65,
+          "away": 2.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915500": {
+      "event_id": "401915500",
+      "home": "Ararat-Armenia",
+      "away": "NEC Nijmegen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 6.0,
+          "draw": 5.25,
+          "away": 1.39,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915494": {
+      "event_id": "401915494",
+      "home": "AZ Alkmaar",
+      "away": "SK Sturm Graz",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.45,
+          "draw": 4.7,
+          "away": 6.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915499": {
+      "event_id": "401915499",
+      "home": "Hapoel Be'er",
+      "away": "Juventus",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 7.5,
+          "draw": 5.75,
+          "away": 1.31,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.05,
+          "under": 1.69,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915496": {
+      "event_id": "401915496",
+      "home": "Jagiellonia Bialystok",
+      "away": "Crystal Palace",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.4,
+          "draw": 4.2,
+          "away": 1.65,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.35,
+          "under": 1.54,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915495": {
+      "event_id": "401915495",
+      "home": "Marseille",
+      "away": "Celta Vigo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.35,
+          "away": 2.9,
+          "over_25": 1.91,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915487": {
+      "event_id": "401915487",
+      "home": "NK Celje",
+      "away": "Olympiacos",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 5.25,
+          "draw": 4.2,
+          "away": 1.56,
+          "over_25": 1.65,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915498": {
+      "event_id": "401915498",
+      "home": "Omonia Nicosia",
+      "away": "Celtic",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.0,
+          "draw": 3.65,
+          "away": 2.15,
+          "over_25": 1.56,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.56,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915497": {
+      "event_id": "401915497",
+      "home": "Stade Rennais",
+      "away": "Dinamo Zagreb",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.71,
+          "draw": 3.95,
+          "away": 4.3,
+          "over_25": 1.62,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915800": {
+      "event_id": "401915800",
+      "home": "F.C. København",
+      "away": "FC Lugano",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.71,
+          "draw": 3.8,
+          "away": 4.4,
+          "over_25": 1.69,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915736": {
+      "event_id": "401915736",
+      "home": "Getafe",
+      "away": "Inter D'Escaldes",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.18,
+          "draw": 7.0,
+          "away": 13.0,
+          "over_25": 1.56,
+          "under_25": 2.3,
+          "totals_line": 2.5,
+          "over": 1.56,
+          "under": 2.3,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915799": {
+      "event_id": "401915799",
+      "home": "Iberia 1999",
+      "away": "Red Star Belgrade",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.6,
+          "draw": 4.0,
+          "away": 1.65,
+          "over_25": 1.59,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915735": {
+      "event_id": "401915735",
+      "home": "KuPS Kuopio",
+      "away": "CSKA Sofia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.0,
+          "draw": 3.7,
+          "away": 1.8,
+          "over_25": 1.74,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915734": {
+      "event_id": "401915734",
+      "home": "Riga FC",
+      "away": "Atalanta",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.5,
+          "draw": 4.1,
+          "away": 1.67,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.54,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915733": {
+      "event_id": "401915733",
+      "home": "SC Freiburg",
+      "away": "Panathinaikos",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.77,
+          "draw": 3.8,
+          "away": 4.2,
+          "over_25": 1.71,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915797": {
+      "event_id": "401915797",
+      "home": "SK Brann",
+      "away": "Braga",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.75,
+          "draw": 3.7,
+          "away": 1.87,
+          "over_25": 1.69,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915796": {
+      "event_id": "401915796",
+      "home": "Trabzonspor",
+      "away": "Jablonec",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.54,
+          "draw": 4.6,
+          "away": 5.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.57,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915493": {
+      "event_id": "401915493",
+      "home": "AC Milan",
+      "away": "Sunderland",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.83,
+          "draw": 3.6,
+          "away": 4.0,
+          "over_25": 1.83,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.83,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915488": {
+      "event_id": "401915488",
+      "home": "AFC Bournemouth",
+      "away": "Viktoria Plzen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.18,
+          "draw": 7.5,
+          "away": 11.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.87,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915492": {
+      "event_id": "401915492",
+      "home": "Bayer Leverkusen",
+      "away": "Besiktas",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.56,
+          "draw": 4.5,
+          "away": 5.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915491": {
+      "event_id": "401915491",
+      "home": "Benfica",
+      "away": "OFI Crete",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.11,
+          "draw": 9.0,
+          "away": 15.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.62,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915486": {
+      "event_id": "401915486",
+      "home": "Lech Poznan",
+      "away": "Ferencvaros",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.65,
+          "draw": 3.5,
+          "away": 2.45,
+          "over_25": 1.69,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915510": {
+      "event_id": "401915510",
+      "home": "Levski Sofia",
+      "away": "Lillestrom",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.69,
+          "draw": 3.85,
+          "away": 4.6,
+          "over_25": 1.8,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915485": {
+      "event_id": "401915485",
+      "home": "Lyon",
+      "away": "Union St.-Gilloise",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.45,
+          "away": 3.2,
+          "over_25": 1.77,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915489": {
+      "event_id": "401915489",
+      "home": "RB Salzburg",
+      "away": "Sparta Prague",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.95,
+          "draw": 3.9,
+          "away": 3.3,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.25,
+          "under": 1.57,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915490": {
+      "event_id": "401915490",
+      "home": "Real Sociedad",
+      "away": "Torreense",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.22,
+          "draw": 6.0,
+          "away": 12.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.77,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa"
+    },
+    "401915795": {
+      "event_id": "401915795",
+      "home": "AGF",
+      "away": "FC Twente",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.3,
+          "draw": 4.0,
+          "away": 1.71,
+          "over_25": 1.54,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.54,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915732": {
+      "event_id": "401915732",
+      "home": "Brighton & Hove Albion",
+      "away": "AS Monaco",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.56,
+          "draw": 4.3,
+          "away": 5.0,
+          "over_25": 1.57,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.57,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915629": {
+      "event_id": "401915629",
+      "home": "Egnatia",
+      "away": "Kauno Zalgiris",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.8,
+          "draw": 3.6,
+          "away": 4.2,
+          "over_25": 1.77,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915794": {
+      "event_id": "401915794",
+      "home": "FC Thun",
+      "away": "KAA Gent",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.15,
+          "draw": 3.6,
+          "away": 2.1,
+          "over_25": 1.69,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915792": {
+      "event_id": "401915792",
+      "home": "Hajduk Split",
+      "away": "FC Nordsjælland",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.25,
+          "draw": 3.4,
+          "away": 3.05,
+          "over_25": 1.71,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915793": {
+      "event_id": "401915793",
+      "home": "Heart of Midlothian",
+      "away": "Borac Banja Luka",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.69,
+          "draw": 3.95,
+          "away": 4.4,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.3,
+          "under": 1.54,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915628": {
+      "event_id": "401915628",
+      "home": "Mjällby AIF",
+      "away": "Pafos",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.55,
+          "draw": 3.25,
+          "away": 2.7,
+          "over_25": 1.87,
+          "under_25": 1.83,
+          "totals_line": 2.5,
+          "over": 1.87,
+          "under": 1.83,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401915630": {
+      "event_id": "401915630",
+      "home": "Sint-Truidense",
+      "away": "Ajax Amsterdam",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.05,
+          "draw": 3.7,
+          "away": 2.1,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-10",
+      "source": "uefa.europa.conf"
+    },
+    "401884704": {
+      "event_id": "401884704",
+      "home": "Hamburg SV",
+      "away": "Schalke 04",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.15,
+          "draw": 3.4,
+          "away": 2.9,
+          "over_25": 1.69,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-11",
+      "source": "ger.1"
+    },
+    "401874775": {
+      "event_id": "401874775",
+      "home": "Udinese",
+      "away": "Frosinone",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.7,
+          "draw": 3.6,
+          "away": 2.2,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.15,
+          "under": 1.62,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-11",
+      "source": "ita.1"
+    },
+    "401876375": {
+      "event_id": "401876375",
+      "home": "AJ Auxerre",
+      "away": "Toulouse",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.5,
+          "draw": 3.55,
+          "away": 2.0,
+          "over_25": 1.74,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.74,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-11",
+      "source": "fra.1"
+    },
+    "401882773": {
+      "event_id": "401882773",
+      "home": "Elche",
+      "away": "Sevilla",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.25,
+          "draw": 3.3,
+          "away": 2.2,
+          "over_25": 1.95,
+          "under_25": 1.77,
+          "totals_line": 2.5,
+          "over": 1.95,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-11",
+      "source": "esp.1"
+    },
+    "401882771": {
+      "event_id": "401882771",
+      "home": "Levante",
+      "away": "Alavés",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.55,
+          "draw": 3.3,
+          "away": 2.65,
+          "over_25": 1.87,
+          "under_25": 1.87,
+          "totals_line": 2.5,
+          "over": 1.87,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "esp.1"
+    },
+    "401874820": {
+      "event_id": "401874820",
+      "home": "Cagliari",
+      "away": "Venezia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.45,
+          "draw": 3.1,
+          "away": 2.65,
+          "over_25": 1.91,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ita.1"
+    },
+    "401884709": {
+      "event_id": "401884709",
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.4,
+          "draw": 4.8,
+          "away": 5.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ger.1"
+    },
+    "401884703": {
+      "event_id": "401884703",
+      "home": "FC Cologne",
+      "away": "RB Leipzig",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.45,
+          "draw": 4.0,
+          "away": 1.77,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.8,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ger.1"
+    },
+    "401884701": {
+      "event_id": "401884701",
+      "home": "SC Paderborn 07",
+      "away": "SV Elversberg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.1,
+          "draw": 3.6,
+          "away": 2.85,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.2,
+          "under": 1.61,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ger.1"
+    },
+    "401884708": {
+      "event_id": "401884708",
+      "home": "VfB Stuttgart",
+      "away": "1. FC Union Berlin",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.29,
+          "draw": 5.5,
+          "away": 6.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.83,
+          "under": 1.87,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ger.1"
+    },
+    "401882767": {
+      "event_id": "401882767",
+      "home": "Villarreal",
+      "away": "Rayo Vallecano",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.61,
+          "draw": 4.2,
+          "away": 4.8,
+          "over_25": 1.54,
+          "under_25": 2.35,
+          "totals_line": 2.5,
+          "over": 1.54,
+          "under": 2.35,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "esp.1"
+    },
+    "401876370": {
+      "event_id": "401876370",
+      "home": "Paris Saint-Germain",
+      "away": "Paris FC",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.44,
+          "draw": 4.9,
+          "away": 5.75,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.71,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "fra.1"
+    },
+    "401874982": {
+      "event_id": "401874982",
+      "home": "Lecce",
+      "away": "Sassuolo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.55,
+          "draw": 3.35,
+          "away": 2.4,
+          "over_25": 1.8,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ita.1"
+    },
+    "401882770": {
+      "event_id": "401882770",
+      "home": "Málaga",
+      "away": "Barcelona",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 12.0,
+          "draw": 9.0,
+          "away": 1.14,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 4.5,
+          "over": 2.15,
+          "under": 1.65,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "esp.1"
+    },
+    "401884705": {
+      "event_id": "401884705",
+      "home": "Borussia Mönchengladbach",
+      "away": "Eintracht Frankfurt",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 3.55,
+          "away": 2.3,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 2.0,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ger.1"
+    },
+    "401874821": {
+      "event_id": "401874821",
+      "home": "Como",
+      "away": "Bologna",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.5,
+          "draw": 4.0,
+          "away": 5.25,
+          "over_25": 1.67,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "ita.1"
+    },
+    "401876376": {
+      "event_id": "401876376",
+      "home": "Angers",
+      "away": "Strasbourg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.1,
+          "draw": 3.75,
+          "away": 1.77,
+          "over_25": 1.62,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "fra.1"
+    },
+    "401876374": {
+      "event_id": "401876374",
+      "home": "Brest",
+      "away": "Troyes",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.83,
+          "draw": 3.65,
+          "away": 4.0,
+          "over_25": 1.8,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "fra.1"
+    },
+    "401876373": {
+      "event_id": "401876373",
+      "home": "Le Havre AC",
+      "away": "Le Mans",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.55,
+          "draw": 3.5,
+          "away": 2.55,
+          "over_25": 1.69,
+          "under_25": 2.05,
+          "totals_line": 2.5,
+          "over": 1.69,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "fra.1"
+    },
+    "401876371": {
+      "event_id": "401876371",
+      "home": "Nice",
+      "away": "Lens",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.35,
+          "draw": 3.45,
+          "away": 2.8,
+          "over_25": 1.61,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "fra.1"
+    },
+    "401882775": {
+      "event_id": "401882775",
+      "home": "Real Betis",
+      "away": "Racing Santander",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.38,
+          "draw": 5.5,
+          "away": 6.5,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.71,
+          "under": 2.05,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-12",
+      "source": "esp.1"
+    },
+    "401875007": {
+      "event_id": "401875007",
+      "home": "Lazio",
+      "away": "AS Roma",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.35,
+          "draw": 3.3,
+          "away": 2.0,
+          "over_25": 1.56,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.56,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ita.1"
+    },
+    "401882776": {
+      "event_id": "401882776",
+      "home": "Atlético Madrid",
+      "away": "Valencia",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.31,
+          "draw": 5.25,
+          "away": 8.5,
+          "over_25": 1.67,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.67,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "esp.1"
+    },
+    "401874766": {
+      "event_id": "401874766",
+      "home": "Internazionale",
+      "away": "Torino",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.2,
+          "draw": 6.0,
+          "away": 9.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.91,
+          "under": 1.77,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ita.1"
+    },
+    "401876372": {
+      "event_id": "401876372",
+      "home": "Lorient",
+      "away": "Lille",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.15,
+          "draw": 3.15,
+          "away": 2.3,
+          "over_25": 2.25,
+          "under_25": 1.57,
+          "totals_line": 2.5,
+          "over": 2.25,
+          "under": 1.57,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "fra.1"
+    },
+    "401884706": {
+      "event_id": "401884706",
+      "home": "Mainz",
+      "away": "SC Freiburg",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.4,
+          "draw": 3.5,
+          "away": 2.5,
+          "over_25": 1.65,
+          "under_25": 2.1,
+          "totals_line": 2.5,
+          "over": 1.65,
+          "under": 2.1,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ger.1"
+    },
+    "401882774": {
+      "event_id": "401882774",
+      "home": "Deportivo",
+      "away": "Athletic Club",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.05,
+          "draw": 3.3,
+          "away": 2.25,
+          "over_25": 1.91,
+          "under_25": 1.8,
+          "totals_line": 2.5,
+          "over": 1.91,
+          "under": 1.8,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "esp.1"
+    },
+    "401876369": {
+      "event_id": "401876369",
+      "home": "Stade Rennais",
+      "away": "AS Monaco",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.3,
+          "draw": 3.55,
+          "away": 2.8,
+          "over_25": 1.59,
+          "under_25": 2.25,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.25,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "fra.1"
+    },
+    "401884707": {
+      "event_id": "401884707",
+      "home": "TSG Hoffenheim",
+      "away": "Bayern Munich",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.7,
+          "draw": 4.8,
+          "away": 1.47,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.61,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ger.1"
+    },
+    "401874761": {
+      "event_id": "401874761",
+      "home": "Parma",
+      "away": "Fiorentina",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 4.5,
+          "draw": 3.95,
+          "away": 1.59,
+          "over_25": 1.62,
+          "under_25": 2.15,
+          "totals_line": 2.5,
+          "over": 1.62,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ita.1"
+    },
+    "401882768": {
+      "event_id": "401882768",
+      "home": "Real Sociedad",
+      "away": "Getafe",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.57,
+          "draw": 4.0,
+          "away": 5.25,
+          "over_25": 1.77,
+          "under_25": 1.95,
+          "totals_line": 2.5,
+          "over": 1.77,
+          "under": 1.95,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "esp.1"
+    },
+    "401884702": {
+      "event_id": "401884702",
+      "home": "Werder Bremen",
+      "away": "Bayer Leverkusen",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 3.2,
+          "draw": 3.75,
+          "away": 1.91,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.95,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ger.1"
+    },
+    "401875028": {
+      "event_id": "401875028",
+      "home": "Napoli",
+      "away": "AC Milan",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.25,
+          "draw": 3.25,
+          "away": 2.8,
+          "over_25": 1.8,
+          "under_25": 1.91,
+          "totals_line": 2.5,
+          "over": 1.8,
+          "under": 1.91,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "ita.1"
+    },
+    "401876368": {
+      "event_id": "401876368",
+      "home": "Lyon",
+      "away": "Marseille",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.05,
+          "draw": 3.6,
+          "away": 3.25,
+          "over_25": 1.61,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.61,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "fra.1"
+    },
+    "401882769": {
+      "event_id": "401882769",
+      "home": "Real Madrid",
+      "away": "Osasuna",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.15,
+          "draw": 8.0,
+          "away": 13.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.74,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-13",
+      "source": "esp.1"
+    },
+    "401875032": {
+      "event_id": "401875032",
+      "home": "Atalanta",
+      "away": "Genoa",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.74,
+          "draw": 3.6,
+          "away": 4.0,
+          "over_25": 1.71,
+          "under_25": 2.0,
+          "totals_line": 2.5,
+          "over": 1.71,
+          "under": 2.0,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-14",
+      "source": "ita.1"
+    },
+    "401874783": {
+      "event_id": "401874783",
+      "home": "Juventus",
+      "away": "Monza",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.3,
+          "draw": 4.9,
+          "away": 7.5,
+          "over_25": 1.59,
+          "under_25": 2.2,
+          "totals_line": 2.5,
+          "over": 1.59,
+          "under": 2.2,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-14",
+      "source": "ita.1"
+    },
+    "401882772": {
+      "event_id": "401882772",
+      "home": "Espanyol",
+      "away": "Celta Vigo",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 2.6,
+          "draw": 3.2,
+          "away": 2.7,
+          "over_25": 2.0,
+          "under_25": 1.74,
+          "totals_line": 2.5,
+          "over": 2.0,
+          "under": 1.74,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-14",
+      "source": "esp.1"
+    },
+    "401932185": {
+      "event_id": "401932185",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "books": [
+        {
+          "book": "espn",
+          "label": "ESPN (DraftKings)",
+          "provider": "DraftKings",
+          "partner": false,
+          "home": 1.08,
+          "draw": 9.5,
+          "away": 14.0,
+          "over_25": null,
+          "under_25": null,
+          "totals_line": 3.5,
+          "over": 1.62,
+          "under": 2.15,
+          "updated_at": "2026-12-01T23:26:55Z"
+        }
+      ],
+      "date": "2026-12-15",
+      "source": "eng.league_cup"
+    }
+  }
 }
