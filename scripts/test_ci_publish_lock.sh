@@ -151,4 +151,49 @@ if [ "$got" != '{"owner":"A"}' ]; then
   exit 1
 fi
 echo "clone en retard avancé"
+
+# Débounce Render : un main ancien déploie, le commit suivant saute.
+bare2="$tmp/bare2.git"
+git init --bare -b main "$bare2" >/dev/null
+git --git-dir="$bare2" config receive.denyNonFastForwards true
+olddir="$tmp/old"
+git clone "$bare2" "$olddir" >/dev/null
+git -C "$olddir" config user.email "lock-test@example.com"
+git -C "$olddir" config user.name "lock-test"
+mkdir -p "$olddir/bot/state"
+printf 'old\n' > "$olddir/bot/state/programme_state.json"
+printf 'old\n' > "$olddir/bot/fixtures.json"
+git -C "$olddir" add -- bot/state bot/fixtures.json
+GIT_AUTHOR_DATE='2020-01-01T00:00:00Z' \
+  GIT_COMMITTER_DATE='2020-01-01T00:00:00Z' \
+  git -C "$olddir" commit -m "init old" >/dev/null
+git -C "$olddir" push origin main >/dev/null
+(
+  cd "$olddir"
+  LOCK_REMOTE="$bare2" RENDER_DEPLOY_INTERVAL_SECONDS=1200
+  printf 'new\n' > bot/state/programme_state.json
+  ci_commit_and_push
+)
+msg="$(git --git-dir="$bare2" log -1 --format=%s main)"
+case "$msg" in
+  *"[skip render]"*)
+    echo "un commit déployable ancien ne doit pas sauter Render : $msg" >&2
+    exit 1
+    ;;
+esac
+(
+  cd "$olddir"
+  LOCK_REMOTE="$bare2" RENDER_DEPLOY_INTERVAL_SECONDS=1200
+  printf 'newer\n' > bot/state/programme_state.json
+  ci_commit_and_push
+)
+msg="$(git --git-dir="$bare2" log -1 --format=%s main)"
+case "$msg" in
+  *"[skip render]"*) ;;
+  *)
+    echo "le second commit doit sauter Render : $msg" >&2
+    exit 1
+    ;;
+esac
+echo "débounce Render ok"
 echo "ok"

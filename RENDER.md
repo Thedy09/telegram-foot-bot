@@ -77,6 +77,14 @@ Plus de spin-down, sans moniteur externe.
 ⚠️ Le keep-alive (UptimeRobot ou autre) consomme tes **heures Free Render** (~750 h/mois).  
 24 h/24 ≈ quasi tout le quota. Si tu satures, passe au Starter.
 
+Les commits d'état du bot (`bot/state`, `bot/fixtures.json`) partent toutes les
+quelques minutes. Un deploy Render à chaque commit se chevauche avec le
+précédent : le port est ouvert, mais Render abandonne au bout d'environ
+15 min (`Port scan timeout`). `scripts/ci_publish_lock.sh` n'ajoute
+`[skip render]` que lorsque le dernier commit déployable a moins de 20 min.
+Le site se met à jour au plus une fois par 20 min, et les commits sautés
+sont inclus dans le deploy suivant.
+
 ## 5. Domaine custom (plus tard)
 
 Render → ton service → **Settings → Custom Domains** → pointe un domaine acheté (Porkbun, etc.).

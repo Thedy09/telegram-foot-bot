@@ -114,14 +114,45 @@ ci_rebase_onto_main() {
   return 1
 }
 
+# Les commits d'état partent toutes les 3 à 5 min. Chacun lançait un deploy
+# Render. Sur le plan Free, le deploy suivant démarre avant que le port du
+# précédent soit vu : Render attend ~15 min puis échoue
+# (« Port scan timeout reached, no open ports detected ») alors que
+# l'application écoute déjà. On ne déclenche donc un deploy que si le
+# précédent commit déployable a au moins RENDER_DEPLOY_INTERVAL_SECONDS.
+# Les commits intermédiaires restent sur main ([skip ci] [skip render]) et
+# partent avec le deploy suivant. 20 min couvre le timeout de 18 min.
+: "${RENDER_DEPLOY_INTERVAL_SECONDS:=1200}"
+
+_render_commit_suffix() {
+  local ref last now age interval
+  ref="refs/remotes/ci-lock/main"
+  interval="${RENDER_DEPLOY_INTERVAL_SECONDS}"
+  git fetch "$LOCK_REMOTE" "+refs/heads/main:${ref}" >/dev/null 2>&1 || true
+  if ! git rev-parse --verify --quiet "$ref" >/dev/null 2>&1; then
+    return 0
+  fi
+  last="$(git log -1 --format=%ct --grep='\[skip render\]' --invert-grep "$ref" 2>/dev/null || true)"
+  if [ -z "$last" ]; then
+    return 0
+  fi
+  now="$(date +%s)"
+  age=$((now - last))
+  if [ "$age" -lt "$interval" ]; then
+    echo "Deploy Render sauté (${age}s < ${interval}s)." >&2
+    printf ' [skip render]'
+  fi
+}
+
 ci_commit_and_push() {
-  local attempt
+  local attempt suffix
   git add -- bot/state bot/fixtures.json
   if git diff --cached --quiet; then
     echo "Aucun changement — rien à committer."
     return 0
   fi
-  git commit -m "chore: état bot + pronos + calendrier [skip ci]"
+  suffix="$(_render_commit_suffix)"
+  git commit -m "chore: état bot + pronos + calendrier [skip ci]${suffix}"
   attempt=1
   while [ "$attempt" -le "$LOCK_PUSH_ATTEMPTS" ]; do
     if ! ci_rebase_onto_main; then
