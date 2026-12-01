@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-02T00:19:50Z",
+  "updated_at": "2026-12-01T00:51:47Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -42535,7 +42535,7 @@
       "away_team_id": "7879",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7879.png",
-      "when_label": "Aujourd'hui · 18:45 GMT",
+      "when_label": "Vendredi 23/10 · 18:45 GMT",
       "market": "over_25",
       "selection": "over_25",
       "selection_label": "Plus de 2.5 buts",
@@ -42556,18 +42556,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 3,
+      "score_label": "KV Kortrijk 1-3 KV Mechelen",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878967-2026-10-23-KV-Kortrijk-KV-Mechelen-over_25_win.png",
       "telegram_posted_at": "2026-10-23 14:47",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-01 00:50",
       "created_at": "2026-10-23 00:07",
       "digest_telegram_at": "2026-10-23 14:47",
-      "digest_facebook_at": "2026-10-23 14:47"
+      "digest_facebook_at": "2026-10-23 14:47",
+      "validated_at": "2026-12-01 00:49",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 2,
+          "fouls": 18,
+          "yellow_cards": 4,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 7,
+          "possession": 38.7
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 8,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 61.3
+        },
+        "totals": {
+          "shots": 25,
+          "shots_on_target": 10,
+          "corners": 6,
+          "fouls": 30,
+          "yellow_cards": 6,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 14,
+            "total": 25
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 18,
+            "away": 12,
+            "total": 30
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 2,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 38.7,
+            "away": 61.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878967-2026-10-23-KV-Kortrijk-KV-Mechelen-over_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878967-2026-10-23-KV-Kortrijk-KV-Mechelen-over_25_win.mp4"
     },
     {
       "id": "401880207-2026-10-23-Bolton-Wanderers-Middlesbrough-double_chance",
@@ -49263,16 +49366,118 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 3,
+      "score_label": "Atalanta 0-3 Parma",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": null,
       "facebook_posted_at": null,
-      "created_at": "2026-11-02 00:04"
+      "created_at": "2026-11-02 00:04",
+      "validated_at": "2026-12-01 00:50",
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 1,
+          "possession": 69.6
+        },
+        "away": {
+          "shots": 6,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 10,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 6,
+          "possession": 30.4
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 9,
+          "corners": 13,
+          "fouls": 18,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 6,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 3,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 5,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 10,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 69.6,
+            "away": 30.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874971-2026-11-02-Atalanta-Parma-double_chance_stats.png"
     },
     {
       "id": "401888260-2026-11-02-Genclerbirligi-Alanyaspor-under_25",
@@ -49308,16 +49513,118 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 5,
+      "score_away": 0,
+      "score_label": "Genclerbirligi 5-0 Alanyaspor",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": null,
       "facebook_posted_at": null,
-      "created_at": "2026-11-02 00:04"
+      "created_at": "2026-11-02 00:04",
+      "validated_at": "2026-12-01 00:50",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 7,
+          "corners": 3,
+          "fouls": 15,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 41.2
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 3,
+          "corners": 1,
+          "fouls": 10,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 58.8
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 10,
+          "corners": 4,
+          "fouls": 25,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 15,
+            "away": 10,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.2,
+            "away": 58.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401888260-2026-11-02-Genclerbirligi-Alanyaspor-under_25_stats.png"
     },
     {
       "id": "401896739-2026-11-02-Atromitos-Volos-NFC-double_chance",
@@ -49332,7 +49639,7 @@
       "away_team_id": "20043",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20043.png",
-      "when_label": "Aujourd'hui · 16:00 GMT",
+      "when_label": "Lundi 02/11 · 16:00 GMT",
       "market": "double_chance",
       "selection": "home_or_draw",
       "selection_label": "Double chance 1X (Atromitos ou nul)",
@@ -49353,16 +49660,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 0,
+      "score_label": "Atromitos 3-0 Volos NFC",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401896739-2026-11-02-Atromitos-Volos-NFC-double_chance_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-11-02 00:04"
+      "facebook_posted_at": "2026-12-01 00:50",
+      "created_at": "2026-11-02 00:04",
+      "validated_at": "2026-12-01 00:50",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 5,
+          "corners": 1,
+          "fouls": 22,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 3,
+          "possession": 56
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 3,
+          "corners": 2,
+          "fouls": 23,
+          "yellow_cards": 3,
+          "red_cards": 2,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 44
+        },
+        "totals": {
+          "shots": 17,
+          "shots_on_target": 8,
+          "corners": 3,
+          "fouls": 45,
+          "yellow_cards": 4,
+          "red_cards": 2,
+          "offsides": 6,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 5,
+            "total": 17
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 22,
+            "away": 23,
+            "total": 45
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 56,
+            "away": 44,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401896739-2026-11-02-Atromitos-Volos-NFC-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401896739-2026-11-02-Atromitos-Volos-NFC-double_chance_win.mp4"
     },
     {
       "id": "401885403-2026-11-02-Benfica-Alverca-1x2",
@@ -49377,7 +49787,7 @@
       "away_team_id": "21613",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
-      "when_label": "Aujourd'hui · 20:15 GMT",
+      "when_label": "Lundi 02/11 · 20:15 GMT",
       "market": "1x2",
       "selection": "home",
       "selection_label": "Victoire Benfica",
@@ -49398,16 +49808,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Benfica 1-0 Alverca",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885403-2026-11-02-Benfica-Alverca-1x2_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-11-02 00:19"
+      "facebook_posted_at": "2026-12-01 00:51",
+      "created_at": "2026-11-02 00:19",
+      "validated_at": "2026-12-01 00:50",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 4,
+          "corners": 8,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 4,
+          "possession": 65.2
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 34.8
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 8,
+          "corners": 13,
+          "fouls": 26,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 8,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 5,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 15,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 65.2,
+            "away": 34.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885403-2026-11-02-Benfica-Alverca-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401885403-2026-11-02-Benfica-Alverca-1x2_win.mp4"
     },
     {
       "id": "401885407-2026-11-02-Gil-Vicente-Vit-ria-de-Guimaraes-under_25",
@@ -49422,7 +49935,7 @@
       "away_team_id": "5309",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
-      "when_label": "Aujourd'hui · 20:15 GMT",
+      "when_label": "Lundi 02/11 · 20:15 GMT",
       "market": "under_25",
       "selection": "under_25",
       "selection_label": "Moins de 2.5 buts",
@@ -49443,16 +49956,119 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "pending",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Gil Vicente 0-0 Vitória de Guimaraes",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885407-2026-11-02-Gil-Vicente-Vit-ria-de-Guimaraes-under_25_win.png",
       "telegram_posted_at": null,
-      "facebook_posted_at": null,
-      "created_at": "2026-11-02 00:19"
+      "facebook_posted_at": "2026-12-01 00:51",
+      "created_at": "2026-11-02 00:19",
+      "validated_at": "2026-12-01 00:51",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 1,
+          "corners": 2,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 48.3
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 21,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 51.7
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 38,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 11,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 21,
+            "total": 38
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 48.3,
+            "away": 51.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401885407-2026-11-02-Gil-Vicente-Vit-ria-de-Guimaraes-under_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401885407-2026-11-02-Gil-Vicente-Vit-ria-de-Guimaraes-under_25_win.mp4"
     }
   ]
 }
