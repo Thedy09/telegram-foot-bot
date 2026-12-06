@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T21:39:48Z",
+  "updated_at": "2026-12-06T21:42:47Z",
   "posts": [
     {
       "id": "stats-761660",
@@ -69867,6 +69867,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "time": "19:45",
       "facebook_posted_at": "2026-12-06 21:39"
+    },
+    {
+      "id": "stats-401876383",
+      "event_id": "401876383",
+      "date": "2026-12-06",
+      "home": "Marseille",
+      "away": "Nice",
+      "source": "fra.1",
+      "competition": "Ligue 1",
+      "score_label": "Marseille 1-0 Nice",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 56
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 3,
+          "corners": 7,
+          "fouls": 9,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 44
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 8,
+          "corners": 11,
+          "fouls": 18,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 11,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 3,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 7,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 9,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 56,
+            "away": 44,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2502.png",
+      "time": "19:45",
+      "facebook_posted_at": "2026-12-06 21:42"
     }
   ]
 }
