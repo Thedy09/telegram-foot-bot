@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-06T19:54:42Z",
+  "last_updated": "2026-12-06T19:55:43Z",
   "last_daily_scan": "2026-12-01",
   "current_phase": "DFB-Pokal — Holstein Kiel vs FC Cologne",
   "matches_confirmed": 485,
@@ -7231,10 +7231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "116'",
-        "name": "STATUS_OVERTIME",
-        "description": "Overtime",
-        "shortDetail": "116'"
+        "detail": "117'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "117'"
       }
     },
     {
@@ -7254,12 +7254,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -7306,10 +7306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "9'",
+        "detail": "10'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "9'"
+        "shortDetail": "10'"
       }
     },
     {
@@ -7331,10 +7331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "10'",
+        "detail": "11'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "10'"
+        "shortDetail": "11'"
       }
     },
     {
