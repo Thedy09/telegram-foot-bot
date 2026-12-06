@@ -116,25 +116,36 @@ _CLOCK_MINUTE_RE = re.compile(r"\b(\d{1,3})(?:\+\d+)?'")
 DEFAULT_MINUTES_AFTER_KICKOFF = 120
 
 
-def _status_blob(status: dict | None) -> str:
-    st = status or {}
+def _as_status_dict(status: Any) -> dict:
+    """Dict statut ESPN. Un statut string de prono (« posted_tg ») n'en est pas un."""
+    return status if isinstance(status, dict) else {}
+
+
+def _status_blob(status: Any) -> str:
+    st = _as_status_dict(status)
+    if not st:
+        return ""
     return " ".join(
         str(st.get(key) or "")
         for key in ("name", "description", "detail", "shortDetail")
     )
 
 
-def status_is_not_played(status: dict | None) -> bool:
-    """True si le match est reporté, annulé, interrompu, retardé ou forfait."""
-    if not status:
+def status_is_not_played(status: Any) -> bool:
+    """True si le match est reporté, annulé, interrompu, retardé ou forfait.
+
+    Un statut non-dict (prono « posted_tg », « pending ») n'est pas un statut
+    ESPN reporté : False, sans lever.
+    """
+    if not isinstance(status, dict) or not status:
         return False
     return bool(_NOT_PLAYED_RE.search(_status_blob(status)))
 
 
-def status_is_final(status: dict | None) -> bool:
+def status_is_final(status: Any) -> bool:
     """True si le scoreboard ou le summary a déjà le score définitif."""
-    st = status or {}
-    if status_is_not_played(st):
+    st = _as_status_dict(status)
+    if not st or status_is_not_played(st):
         return False
     state = str(st.get("state") or "").lower()
     if state == "post" or bool(st.get("completed")):
@@ -142,17 +153,19 @@ def status_is_final(status: dict | None) -> bool:
     return bool(_FINAL_RE.search(_status_blob(st)))
 
 
-def still_in_extra_time(status: dict | None) -> bool:
+def still_in_extra_time(status: Any) -> bool:
     """True si le match est encore en prolongation / tirs au but."""
+    if not isinstance(status, dict):
+        return False
     if status_is_final(status) or status_is_not_played(status):
         return False
     return bool(_ET_IN_PLAY_RE.search(_status_blob(status)))
 
 
-def still_in_regulation_play(status: dict | None) -> bool:
+def still_in_regulation_play(status: Any) -> bool:
     """True si ESPN indique explicitement un match en cours avant la 90e min."""
-    st = status or {}
-    if status_is_final(st) or status_is_not_played(st):
+    st = _as_status_dict(status)
+    if not st or status_is_final(st) or status_is_not_played(st):
         return False
     if str(st.get("state") or "").lower() != "in":
         return False
@@ -191,7 +204,7 @@ def scores_ready_to_publish(
     """True dès que le score est publiable : FT ESPN, ou fin théorique sans ET."""
     if match.get("score_home") is None or match.get("score_away") is None:
         return False
-    st = match.get("status") or {}
+    st = _as_status_dict(match.get("status"))
     if status_is_not_played(st):
         return False
     if status_is_final(st):
@@ -428,9 +441,34 @@ def _score_from_fixtures(
 def _summary_status(data: dict) -> dict:
     header = data.get("header") or {}
     competitions = header.get("competitions") or []
-    if not competitions:
+    if not competitions or not isinstance(competitions[0], dict):
         return {}
-    return (competitions[0].get("status") or {}).get("type") or {}
+    raw = competitions[0].get("status") or {}
+    if not isinstance(raw, dict):
+        return {}
+    typed = raw.get("type") or {}
+    return typed if isinstance(typed, dict) else {}
+
+
+def _match_espn_status(match: dict) -> dict:
+    """Statut ESPN du scoreboard. Le statut string d'un prono est ignoré."""
+    own = match.get("status")
+    if isinstance(own, dict):
+        return own
+    event_id = str(match.get("event_id") or "").strip()
+    if not event_id and not isinstance(own, str):
+        event_id = str(match.get("id") or "").strip()
+    key = (match.get("date"), match.get("home"), match.get("away"))
+    for fixture in _load_fixtures():
+        same_id = bool(event_id) and str(fixture.get("id") or "") == event_id
+        same_teams = (
+            fixture.get("date") == key[0]
+            and fixture.get("home") == key[1]
+            and fixture.get("away") == key[2]
+        )
+        if same_id or same_teams:
+            return _as_status_dict(fixture.get("status"))
+    return {}
 
 
 def _summary_is_final(data: dict) -> bool:
@@ -484,7 +522,9 @@ def fetch_espn_summary(
     score_home = score_away = None
     stats = None
     summary_status = _summary_status(data) if data else {}
-    if status_is_not_played(summary_status) or status_is_not_played(match.get("status")):
+    # Jamais match["status"] brut : sur un prono c'est "posted_tg" / "pending".
+    board_status = _match_espn_status(match)
+    if status_is_not_played(summary_status) or status_is_not_played(board_status):
         return None
     if data and _summary_is_final(data):
         score_home, score_away = _espn_scores(data)
@@ -726,7 +766,7 @@ def eligible_matches(
             continue
         if not post_friendlies and is_friendly_source(slug):
             continue
-        st = m.get("status") or {}
+        st = _as_status_dict(m.get("status"))
         if status_is_not_played(st):
             continue
         dt = _match_dt(m)
@@ -1054,7 +1094,7 @@ def compute_next_poll_interval(
             continue
         if not post_friendlies and is_friendly_source(slug):
             continue
-        st = m.get("status") or {}
+        st = _as_status_dict(m.get("status"))
         if status_is_not_played(st):
             continue
         tg_done, fb_done = channels_already_posted(m, tips=tips, posts=posts)

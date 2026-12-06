@@ -840,7 +840,8 @@ def _fixture_status(tip: dict) -> dict:
             and match.get("away") == tip.get("away")
         )
         if same_id or same_teams:
-            return match.get("status") or {}
+            status = match.get("status")
+            return status if isinstance(status, dict) else {}
     return {}
 
 

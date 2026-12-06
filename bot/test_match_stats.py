@@ -1118,6 +1118,101 @@ class StatusSafetyTests(unittest.TestCase):
                 ms.fetch_espn_summary(m, now=datetime(2026, 8, 14, 22, 0), minutes_after=120)
             )
 
+    def test_tip_status_string_does_not_crash_and_espn_dict_still_gates(self) -> None:
+        """Un prono « posted_tg » ne doit pas faire planter le job scores."""
+        now = datetime(2026, 8, 14, 23, 0)
+        self.assertFalse(ms.status_is_not_played("posted_tg"))
+        self.assertFalse(ms.status_is_final("posted_tg"))
+        self.assertEqual(ms._status_blob("posted_tg"), "")
+        self.assertFalse(ms.still_in_extra_time("posted_tg"))
+        self.assertFalse(ms.still_in_regulation_play("pending"))
+
+        postponed = {
+            "state": "post",
+            "completed": False,
+            "detail": "Postponed",
+            "name": "STATUS_POSTPONED",
+        }
+        self.assertTrue(ms.status_is_not_played(postponed))
+        self.assertFalse(ms.status_is_final(postponed))
+        self.assertFalse(
+            ms.scores_ready_to_publish(
+                _match(time="18:00", score_home=0, score_away=0, status=postponed),
+                now=now,
+                minutes_after=120,
+            )
+        )
+
+        ft = {"state": "post", "completed": True, "detail": "FT", "name": "STATUS_FULL_TIME"}
+        self.assertTrue(ms.status_is_final(ft))
+        self.assertTrue(
+            ms.scores_ready_to_publish(
+                _match(status=ft, score_home=2, score_away=1),
+                now=now,
+                minutes_after=120,
+            )
+        )
+
+        summary_ft = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {"type": ft},
+                        "competitors": [
+                            {"homeAway": "home", "score": "2"},
+                            {"homeAway": "away", "score": "1"},
+                        ],
+                    }
+                ]
+            }
+        }
+        tip = _match(status="posted_tg", event_id="401000001", score_home=None, score_away=None)
+        tmp = Path(tempfile.mkdtemp())
+        old = ms.FIXTURES_PATH
+        ms.FIXTURES_PATH = tmp / "fixtures.json"
+        ms.FIXTURES_PATH.write_text(json.dumps({"matches": []}), encoding="utf-8")
+        try:
+            with patch("match_stats.requests.get") as get:
+                get.return_value.raise_for_status.return_value = None
+                get.return_value.json.return_value = summary_ft
+                published = ms.fetch_espn_summary(tip, now=now, minutes_after=120)
+            self.assertIsNotNone(published)
+            assert published is not None
+            self.assertEqual((published["score_home"], published["score_away"]), (2, 1))
+
+            ms.FIXTURES_PATH.write_text(
+                json.dumps(
+                    {"matches": [_match(status=postponed, score_home=0, score_away=0)]}
+                ),
+                encoding="utf-8",
+            )
+            with patch("match_stats.requests.get") as get:
+                get.return_value.raise_for_status.return_value = None
+                get.return_value.json.return_value = summary_ft
+                self.assertIsNone(ms.fetch_espn_summary(tip, now=now, minutes_after=120))
+
+            with patch("match_stats.requests.get") as get:
+                get.return_value.raise_for_status.return_value = None
+                get.return_value.json.return_value = summary_ft
+                self.assertIsNone(
+                    ms.fetch_espn_summary(
+                        _match(status=postponed, score_home=0, score_away=0),
+                        now=now,
+                        minutes_after=120,
+                    )
+                )
+
+            ft_match = _match(status=ft, score_home=2, score_away=1)
+            with patch("match_stats.requests.get") as get:
+                get.return_value.raise_for_status.return_value = None
+                get.return_value.json.return_value = summary_ft
+                finished = ms.fetch_espn_summary(ft_match, now=now, minutes_after=120)
+            self.assertIsNotNone(finished)
+            assert finished is not None
+            self.assertEqual((finished["score_home"], finished["score_away"]), (2, 1))
+        finally:
+            ms.FIXTURES_PATH = old
+
 
 class RefreshTodayScoresTests(unittest.TestCase):
     """Non-régression : upsert des matchs absents + pas d'écriture inutile."""
