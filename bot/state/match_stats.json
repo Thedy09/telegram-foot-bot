@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T19:55:48Z",
+  "updated_at": "2026-12-06T20:02:48Z",
   "posts": [
     {
       "id": "stats-761660",
@@ -69633,6 +69633,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5309.png",
       "time": "18:00",
       "facebook_posted_at": "2026-12-06 19:55"
+    },
+    {
+      "id": "stats-401933815",
+      "event_id": "401933815",
+      "date": "2026-12-06",
+      "home": "Plymouth Parkway",
+      "away": "Barnet",
+      "source": "eng.fa",
+      "competition": "FA Cup",
+      "score_label": "Plymouth Parkway 0-1 Barnet",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 6,
+          "shots_on_target": 0,
+          "corners": 2,
+          "fouls": 24,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 25.5
+        },
+        "away": {
+          "shots": 30,
+          "shots_on_target": 6,
+          "corners": 20,
+          "fouls": 10,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 0,
+          "possession": 74.5
+        },
+        "totals": {
+          "shots": 36,
+          "shots_on_target": 6,
+          "corners": 22,
+          "fouls": 34,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 6,
+            "away": 30,
+            "total": 36
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 6,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 20,
+            "total": 22
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 24,
+            "away": 10,
+            "total": 34
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 4,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 25.5,
+            "away": 74.5,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132948.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png",
+      "time": "17:30",
+      "facebook_posted_at": "2026-12-06 20:02"
     }
   ]
 }
