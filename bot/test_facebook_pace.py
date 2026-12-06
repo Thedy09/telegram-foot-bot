@@ -117,6 +117,8 @@ class GraphErrorTests(unittest.TestCase):
         self.assertNotIn("secret", text)
 
     def test_rejected_me_still_uses_the_page_token(self) -> None:
+        facebook.clear_token_cache()
+
         class Response:
             ok = False
             status_code = 400
@@ -127,9 +129,12 @@ class GraphErrorTests(unittest.TestCase):
 
         with (
             patch.dict(os.environ, {"FB_PAGE_TOKEN": "page-token"}),
-            patch.object(facebook.requests, "get", return_value=Response()),
+            patch.object(facebook.requests, "get", return_value=Response()) as mock_get,
         ):
             self.assertEqual(facebook._page_access_token("103344299529682"), "page-token")
+            # Deuxième appel : servi depuis le cache mémoire (pas de 2e GET /me).
+            self.assertEqual(facebook._page_access_token("103344299529682"), "page-token")
+            self.assertEqual(mock_get.call_count, 1)
 
 
 if __name__ == "__main__":

@@ -133,5 +133,56 @@ class OddsApiDisabledTests(unittest.TestCase):
                 self.assertEqual(od.fetch_odds_api(), [])
 
 
+class EspnOddsDayByDayTests(unittest.TestCase):
+    def test_queries_single_day_never_range(self) -> None:
+        seen_dates: list[str] = []
+
+        class FakeResp:
+            def raise_for_status(self) -> None:
+                return None
+
+            def json(self) -> dict:
+                return {
+                    "events": [
+                        {
+                            "id": "501",
+                            "date": "2026-12-06T18:00:00Z",
+                            "competitions": [
+                                {
+                                    "odds": [ESPN_ODDS],
+                                    "competitors": [
+                                        {"homeAway": "home", "team": {"displayName": "Arsenal"}},
+                                        {"homeAway": "away", "team": {"displayName": "Chelsea"}},
+                                    ],
+                                }
+                            ],
+                        }
+                    ]
+                }
+
+        class FakeSession:
+            def get(self, _url: str, *, params: dict, **_kwargs):
+                seen_dates.append(str(params.get("dates") or ""))
+                return FakeResp()
+
+        with (
+            patch.object(
+                od,
+                "_league_sources",
+                return_value=[{"slug": "eng.1", "url": "https://example.test/eng.1/scoreboard"}],
+            ),
+            patch.object(od, "get_thread_session", return_value=FakeSession()),
+        ):
+            rows = od.fetch_espn_odds(lookahead_days=2)
+
+        self.assertEqual(len(seen_dates), 3)
+        for d in seen_dates:
+            self.assertNotIn("-", d)
+            self.assertEqual(len(d), 8)
+        # Même event id sur 3 jours -> dédupliqué
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["id"], "501")
+
+
 if __name__ == "__main__":
     unittest.main()

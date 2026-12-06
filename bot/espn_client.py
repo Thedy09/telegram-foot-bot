@@ -7,6 +7,12 @@ en-têtes navigateur.
 
 from __future__ import annotations
 
+import threading
+
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 ESPN_API_HOST = "site.web.api.espn.com"
 ESPN_API_BASE = f"https://{ESPN_API_HOST}/apis/site/v2/sports/soccer"
 
@@ -27,6 +33,41 @@ ESPN_HEADERS = {
     "Referer": "https://www.espn.com/",
     "Origin": "https://www.espn.com",
 }
+
+_THREAD_LOCAL = threading.local()
+
+
+def build_session(*, max_retries: int = 2, pool_maxsize: int = 16) -> requests.Session:
+    """Session HTTP persistante (keep-alive + retries sur erreurs transitoires)."""
+    session = requests.Session()
+    session.headers.update(ESPN_HEADERS)
+    retry = Retry(
+        total=max_retries,
+        connect=max_retries,
+        read=max_retries,
+        status=max_retries,
+        backoff_factor=0.35,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=("GET",),
+        raise_on_status=False,
+    )
+    adapter = HTTPAdapter(
+        pool_connections=pool_maxsize,
+        pool_maxsize=pool_maxsize,
+        max_retries=retry,
+    )
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
+
+def get_thread_session() -> requests.Session:
+    """Retourne une session HTTP réutilisable propre au thread courant."""
+    session = getattr(_THREAD_LOCAL, "session", None)
+    if session is None:
+        session = build_session()
+        _THREAD_LOCAL.session = session
+    return session
 
 
 def scoreboard_url(slug: str) -> str:

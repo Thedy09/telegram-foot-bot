@@ -166,13 +166,23 @@ def _mean_luma(img: Image.Image) -> float:
     return sum(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b, _a in samples) / len(samples)
 
 
+_FAILED_LOGO_URLS: set[str] = set()
+_FIXTURES_LOGO_CACHE: tuple[tuple[str, int, int] | None, dict[str, tuple[dict[str, str], dict[str, str]]]] = (
+    None,
+    {},
+)
+
+
 def _fetch_logo_image(url: str) -> Image.Image | None:
+    if url in _FAILED_LOGO_URLS:
+        return None
     try:
         req = urllib.request.Request(url, headers=dict(ESPN_HEADERS))
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             raw = resp.read()
         return Image.open(io.BytesIO(raw)).convert("RGBA")
     except (urllib.error.URLError, OSError, ValueError):
+        _FAILED_LOGO_URLS.add(url)
         return None
 
 
@@ -224,27 +234,40 @@ def _load_cached_logo(team_id: str | None, logo_url: str | None = None) -> Image
 
 
 def _logos_from_fixtures(event_id: str) -> tuple[dict[str, str], dict[str, str]]:
-    """Retrouve home/away ids+logos dans fixtures.json."""
+    """Retrouve home/away ids+logos dans fixtures.json (index mis en cache)."""
+    global _FIXTURES_LOGO_CACHE
     empty = ({}, {})
     if not event_id or not FIXTURES_PATH.exists():
         return empty
     try:
-        data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        st = FIXTURES_PATH.stat()
+        sig = (str(FIXTURES_PATH), st.st_mtime_ns, st.st_size)
+    except OSError:
         return empty
-    for m in data.get("matches") or []:
-        if str(m.get("id") or "") != str(event_id):
-            continue
-        home = {
-            "team_id": str(m.get("home_team_id") or ""),
-            "logo": str(m.get("home_logo") or ""),
-        }
-        away = {
-            "team_id": str(m.get("away_team_id") or ""),
-            "logo": str(m.get("away_logo") or ""),
-        }
-        return home, away
-    return empty
+
+    cached_sig, index = _FIXTURES_LOGO_CACHE
+    if cached_sig != sig:
+        try:
+            data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return empty
+        index = {}
+        for m in data.get("matches") or []:
+            mid = str(m.get("id") or "")
+            if not mid:
+                continue
+            home = {
+                "team_id": str(m.get("home_team_id") or ""),
+                "logo": str(m.get("home_logo") or ""),
+            }
+            away = {
+                "team_id": str(m.get("away_team_id") or ""),
+                "logo": str(m.get("away_logo") or ""),
+            }
+            index[mid] = (home, away)
+        _FIXTURES_LOGO_CACHE = (sig, index)
+
+    return index.get(str(event_id), empty)
 
 
 def _logos_from_espn(event_id: str, source: str) -> tuple[dict[str, str], dict[str, str]]:

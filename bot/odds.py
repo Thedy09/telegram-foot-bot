@@ -26,6 +26,7 @@ import os
 import re
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from espn_client import ESPN_HEADERS, normalize_espn_url, scoreboard_url
+from espn_client import ESPN_HEADERS, get_thread_session, normalize_espn_url, scoreboard_url
 
 log = logging.getLogger("foot-bot.odds")
 
@@ -378,61 +379,96 @@ def _league_sources() -> list[dict]:
     return out
 
 
-def fetch_espn_odds(*, lookahead_days: int = 2, timeout: int = 20) -> list[dict]:
-    """Requête scoreboards ligues (fenêtre courte) → matchs + odds_snapshot."""
-    today = datetime.now(ZoneInfo(_tz())).date()
-    start = today.strftime("%Y%m%d")
-    end = (today + timedelta(days=max(lookahead_days, 0))).strftime("%Y%m%d")
-    found: list[dict] = []
-    for src in _league_sources():
-        url = src["url"]
-        dates = start if start == end else f"{start}-{end}"
+def _fetch_espn_odds_one(
+    src: dict,
+    day: str,
+    tz_name: str,
+    *,
+    timeout: int = 15,
+) -> list[dict]:
+    """Récupère les cotes ESPN pour une source et une journée (YYYYMMDD)."""
+    session = get_thread_session()
+    try:
+        r = session.get(
+            src["url"],
+            params={"dates": day},
+            timeout=timeout,
+            headers=ESPN_HEADERS,
+        )
+        r.raise_for_status()
+        data = r.json()
+    except (requests.RequestException, ValueError) as e:
+        log.warning("ESPN odds %s (%s) : %s", src["slug"], day, e)
+        return []
+    if not isinstance(data, dict):
+        return []
+    rows: list[dict] = []
+    tz = ZoneInfo(tz_name)
+    for ev in data.get("events") or []:
+        comps = ev.get("competitions") or []
+        if not comps:
+            continue
+        snap = snapshot_from_espn_competition(comps[0])
+        if not snap:
+            continue
+        home = away = ""
+        for c in comps[0].get("competitors") or []:
+            name = (c.get("team") or {}).get("displayName") or ""
+            if c.get("homeAway") == "home":
+                home = name
+            elif c.get("homeAway") == "away":
+                away = name
+        raw_date = ev.get("date") or ""
+        date_local = ""
         try:
-            r = requests.get(
-                url,
-                params={"dates": dates},
-                timeout=timeout,
-                headers=ESPN_HEADERS,
-            )
-            r.raise_for_status()
-            data = r.json()
-        except (requests.RequestException, ValueError) as e:
-            log.warning("ESPN odds %s : %s", src["slug"], e)
-            continue
-        if not isinstance(data, dict):
-            continue
-        for ev in data.get("events") or []:
-            comps = ev.get("competitions") or []
-            if not comps:
-                continue
-            snap = snapshot_from_espn_competition(comps[0])
-            if not snap:
-                continue
-            home = away = ""
-            for c in comps[0].get("competitors") or []:
-                name = (c.get("team") or {}).get("displayName") or ""
-                if c.get("homeAway") == "home":
-                    home = name
-                elif c.get("homeAway") == "away":
-                    away = name
-            raw_date = ev.get("date") or ""
-            date_local = ""
-            try:
-                dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
-                date_local = dt.astimezone(ZoneInfo(_tz())).strftime("%Y-%m-%d")
-            except ValueError:
-                pass
-            found.append(
-                {
-                    "id": str(ev.get("id") or ""),
-                    "home": home,
-                    "away": away,
-                    "date": date_local,
-                    "source": src["slug"],
-                    "odds_snapshot": snap,
-                }
-            )
-        time.sleep(0.15)
+            dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+            date_local = dt.astimezone(tz).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+        rows.append(
+            {
+                "id": str(ev.get("id") or ""),
+                "home": home,
+                "away": away,
+                "date": date_local,
+                "source": src["slug"],
+                "odds_snapshot": snap,
+            }
+        )
+    return rows
+
+
+def fetch_espn_odds(*, lookahead_days: int = 2, timeout: int = 15) -> list[dict]:
+    """Requête scoreboards ligues jour par jour en parallèle → matchs + odds_snapshot.
+
+    L'API ESPN web renvoie HTTP 400 sur les plages multi-jours (`start-end`) :
+    on interroge chaque date individuellement (`?dates=YYYYMMDD`).
+    """
+    tz_name = _tz()
+    today = datetime.now(ZoneInfo(tz_name)).date()
+    days = [
+        (today + timedelta(days=offset)).strftime("%Y%m%d")
+        for offset in range(max(lookahead_days, 0) + 1)
+    ]
+    tasks = [(src, day) for src in _league_sources() for day in days]
+    if not tasks:
+        return []
+
+    found: list[dict] = []
+    seen_ids: set[str] = set()
+    workers = min(8, len(tasks))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for batch in pool.map(
+            lambda item: _fetch_espn_odds_one(item[0], item[1], tz_name, timeout=timeout),
+            tasks,
+        ):
+            for row in batch:
+                eid = row.get("id") or ""
+                if eid and eid in seen_ids:
+                    continue
+                if eid:
+                    seen_ids.add(eid)
+                found.append(row)
     return found
 
 
@@ -635,6 +671,11 @@ def refresh_odds(*, force: bool = False, persist: bool = True) -> dict[str, Any]
         prev = load_cache()
         if prev.get("matches"):
             log.warning("Collecte cotes vide — cache précédent conservé.")
+            # Met à jour updated_at pour respecter le TTL au lieu de relancer
+            # 144 requêtes ESPN à chaque tick de 5 min.
+            prev["updated_at"] = _now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
+            if persist:
+                save_cache(prev)
             return prev
 
     cache["matches"] = _prune_matches(cache.get("matches") or {})

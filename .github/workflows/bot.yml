@@ -1,32 +1,15 @@
 name: Foot Bot (Telegram + Facebook)
 
-# GitHub retarde le cron */15 (~1 lancement / 6 h). Une fois lancé, le job
-# boucle (3 min de 08 h à 10 h, 5 min de 12 h à 22 h, sinon 15 min) ~5 h 45.
-# Le programme 08:00–10:00 a aussi `.github/workflows/programme.yml`.
-# Les scores ont aussi `.github/workflows/scores.yml` (décalage des minutes).
+# Crons décalés hors minutes de pointe (:00 / :30) pour limiter les retards
+# GitHub Actions. Une fois lancé, le job boucle ~5 h 30 avec intervalle
+# adaptatif (3 min le matin, 1–5 min pendant les matchs 12 h–23 h 59, 10 min la nuit).
+# Les scores temps réel ont en plus `.github/workflows/scores.yml`.
 # Fuseau bot = Africa/Lome (UTC+0).
 on:
   schedule:
-    - cron: "*/15 * * * *"
-    - cron: "0,10,20 8 * * *"
-    - cron: "0,10 9 * * *"
-    - cron: "0 12 * * *"
-    - cron: "30 12 * * *"
-    - cron: "0 13 * * *"
-    - cron: "30 13 * * *"
-    - cron: "0 14 * * *"
-    - cron: "30 14 * * *"
-    - cron: "0 15 * * *"
-    - cron: "30 15 * * *"
-    - cron: "0 16 * * *"
-    - cron: "30 16 * * *"
-    - cron: "0 17 * * *"
-    - cron: "30 17 * * *"
-    - cron: "0 18 * * *"
-    - cron: "30 18 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 21 * * *"
-    - cron: "0 22 * * *"
+    - cron: "8,23,38,53 * * * *"
+    - cron: "2,17,32,47 8-9 * * *"
+    - cron: "14,44 12-23 * * *"
   workflow_dispatch:
     inputs:
       action:
@@ -35,6 +18,7 @@ on:
         default: tick
         options:
           - tick
+          - scores
           - programme
           - test-fb
           - diag-fb
@@ -48,10 +32,7 @@ permissions:
   contents: write
 
 # Groupe propre à ce workflow : un second tick attend, il ne tourne pas
-# en parallèle. Le groupe n'est pas partagé avec programme/scores, sinon
-# la boucle de ~6 h empêcherait l'autre fichier de démarrer. L'exclusion
-# entre workflows est le verrou de scripts/ci_publish_lock.sh, tenu
-# seulement le temps d'un passage.
+# en parallèle. L'exclusion entre workflows est le verrou scripts/ci_publish_lock.sh.
 concurrency:
   group: foot-bot-tick
   cancel-in-progress: false
@@ -62,15 +43,17 @@ jobs:
     timeout-minutes: 360
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: main
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
 
       - name: Installer les dépendances
         run: pip install -r requirements.txt
@@ -100,7 +83,7 @@ jobs:
           source scripts/ci_publish_lock.sh
           trap ci_release_lock EXIT
           trap 'ci_release_lock; exit 143' INT TERM
-          end=$((SECONDS + 20700))
+          end=$((SECONDS + 19800))
           while true; do
             iter_start=$SECONDS
             echo "=== Tick $(date -u +%H:%M:%S) UTC action=$ACTION ==="
@@ -109,16 +92,21 @@ jobs:
               break
             fi
             if [ "$SECONDS" -ge "$end" ]; then
-              echo "Fin de la boucle (fenêtre 5 h 45 écoulée)."
+              echo "Fin de la boucle (fenêtre 5 h 30 écoulée)."
               break
             fi
-            hour=$(date -u +%H)
+            hour=$((10#$(date -u +%H)))
             if [ "$hour" -ge 8 ] && [ "$hour" -le 9 ]; then
               interval=180
-            elif [ "$hour" -ge 12 ] && [ "$hour" -le 22 ]; then
-              interval=300
+            elif [ "$hour" -ge 12 ] && [ "$hour" -le 23 ]; then
+              interval="$(python bot/match_stats.py --next-poll 2>/dev/null || echo 300)"
+              if ! [[ "$interval" =~ ^[0-9]+$ ]] || [ "$interval" -lt 90 ]; then
+                interval=90
+              elif [ "$interval" -gt 300 ]; then
+                interval=300
+              fi
             else
-              interval=900
+              interval=600
             fi
             elapsed=$((SECONDS - iter_start))
             remain=$((interval - elapsed))

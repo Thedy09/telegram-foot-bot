@@ -1,9 +1,9 @@
 name: Scraper matchs (quotidien)
 
+# Minutes décalées (:17) pour éviter la congestion GitHub Actions à :00.
 on:
   schedule:
-    - cron: "0 5 * * *"
-    - cron: "0 */6 * * *"
+    - cron: "17 5,11,17,23 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -25,44 +25,48 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: bot
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: main
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
 
       - name: Installer les dépendances
         run: pip install -r requirements.txt
-        working-directory: .
 
-      - name: Scanner les matchs (ESPN → fixtures.json)
-        run: |
-          MODE="${{ github.event.inputs.mode || 'daily' }}"
-          if [ "$MODE" = "dry-run" ]; then
-            python update_fixtures.py --daily --dry-run
-          else
-            python update_fixtures.py --daily
-            python odds.py --refresh || echo "Cotes ESPN optionnelles — on continue."
-          fi
-        env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-
-      - name: Committer le calendrier si modifié
-        if: ${{ github.event.inputs.mode != 'dry-run' }}
-        working-directory: .
+      - name: Configurer git
         run: |
           git config user.name "foot-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add bot/fixtures.json bot/state/scraper_state.json bot/state/odds.json
-          if git diff --cached --quiet; then
-            echo "Calendrier inchangé — rien à committer."
-          else
-            git commit -m "chore: scan quotidien calendrier ligues (scrape ESPN) [skip ci]"
-            git push
+
+      - name: Scanner les matchs et committer sous verrou
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          MODE: ${{ github.event.inputs.mode || 'daily' }}
+        run: |
+          set -euo pipefail
+          if [ "$MODE" = "dry-run" ]; then
+            python bot/update_fixtures.py --daily --dry-run
+            exit 0
           fi
+          # shellcheck source=scripts/ci_publish_lock.sh
+          source scripts/ci_publish_lock.sh
+          trap ci_release_lock EXIT
+          trap 'ci_release_lock; exit 143' INT TERM
+
+          run_scrape() {
+            ci_rebase_onto_main
+            python bot/update_fixtures.py --daily
+            python bot/odds.py --refresh || echo "Cotes ESPN optionnelles — on continue."
+            ci_commit_and_push
+          }
+
+          ci_with_lock run_scrape

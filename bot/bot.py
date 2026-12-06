@@ -1492,6 +1492,32 @@ def _run_predictions_pipeline() -> None:
     )
 
 
+def _run_validate_tips_pipeline() -> None:
+    """Valide les pronos terminés et publie les wins immédiatement (sans créer de tips)."""
+    if predictions_engine is None:
+        return
+    if not CONFIG.get("predictions", {}).get("enabled", True):
+        return
+
+    def post_fb(caption: str, image_path: Path = None) -> None:
+        publish_facebook(caption, image_path=image_path, immediate=True)
+
+    promoted = predictions_engine.validate_and_promote(
+        post_facebook=post_fb,
+        post_photo=_post_photo,
+    )
+    if promoted:
+        log.info("Validation pronos express : %s win(s) → Facebook", len(promoted))
+
+
+def _run_scores_pipeline() -> None:
+    """Pipeline résultats temps réel : pronos gagnants d'abord, puis stats de chaque match."""
+    if facebook is not None:
+        facebook.reset_run_pace()
+    _run_validate_tips_pipeline()
+    _run_match_stats_pipeline(dry_run=False)
+
+
 def _run_match_stats_pipeline(*, dry_run: bool = False) -> None:
     """Stats ESPN de chaque match terminé (hors pronos déjà postés)."""
     if match_stats_engine is None:
@@ -1800,6 +1826,11 @@ if __name__ == "__main__":
         help="Publie les stats ESPN de chaque match terminé (hors pronos déjà postés).",
     )
     parser.add_argument(
+        "--scores",
+        action="store_true",
+        help="Validation express des pronos terminés + publication immédiate des scores/stats.",
+    )
+    parser.add_argument(
         "--match-stats-dry",
         action="store_true",
         help="Liste les matchs éligibles aux stats sans publier.",
@@ -1915,6 +1946,8 @@ if __name__ == "__main__":
         _run_match_stats_pipeline(dry_run=True)
     elif args.match_stats:
         _run_match_stats_pipeline(dry_run=False)
+    elif args.scores:
+        _run_scores_pipeline()
     elif args.odds:
         _run_odds_pipeline(force=True)
     elif args.test_gen:

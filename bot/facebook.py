@@ -33,6 +33,14 @@ GRAPH = "https://graph.facebook.com/v21.0"
 
 # Compteur du process en cours. Remis à zéro à chaque tick (process neuf en CI).
 _posts_this_run = 0
+# Cache en mémoire (page_id, raw_token) → page_access_token pour éviter
+# un appel GET /me redondant avant chaque photo lors d'une vague de résultats.
+_page_token_cache: dict[tuple[str, str], str] = {}
+
+
+def clear_token_cache() -> None:
+    """Vide le cache mémoire du token de page (utile pour les tests)."""
+    _page_token_cache.clear()
 
 
 class FacebookDeferred(Exception):
@@ -209,6 +217,10 @@ def _page_access_token(page_id: str) -> str:
     Si /me refuse le token, on l'utilise quand même : c'est le jeton de page stocké.
     """
     token = _token()
+    cache_key = (str(page_id), token)
+    cached = _page_token_cache.get(cache_key)
+    if cached:
+        return cached
 
     r = requests.get(
         f"{GRAPH}/me",
@@ -220,8 +232,10 @@ def _page_access_token(page_id: str) -> str:
             "Lecture du token /me refusée (%s). Envoi avec le token de page tel quel.",
             graph_error_text(r) or f"HTTP {r.status_code}",
         )
+        _page_token_cache[cache_key] = token
         return token
     if str(r.json().get("id") or "") == str(page_id):
+        _page_token_cache[cache_key] = token
         return token
 
     r = requests.get(
@@ -237,6 +251,7 @@ def _page_access_token(page_id: str) -> str:
             "Vérifie que le token a les droits pages_manage_posts + pages_read_engagement "
             "et que tu es admin de la page."
         )
+    _page_token_cache[cache_key] = page_token
     return page_token
 
 

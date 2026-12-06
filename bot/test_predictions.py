@@ -813,6 +813,25 @@ class FacebookWinTests(unittest.TestCase):
         self.assertEqual(saved["status"], "won")
         self.assertIsNone(saved.get("facebook_posted_at"))
 
+    def test_postponed_or_live_78_fixture_is_not_validated_early(self) -> None:
+        for st in (
+            {"state": "post", "completed": False, "detail": "Postponed", "name": "STATUS_POSTPONED"},
+            {"state": "in", "completed": False, "detail": "78'", "name": "STATUS_SECOND_HALF"},
+        ):
+            posted = self._run(
+                [self._tip()],
+                now=datetime(2026, 8, 14, 22, 10),
+                fixtures=[
+                    {
+                        "date": "2026-08-14",
+                        "home": "Arsenal",
+                        "away": "Chelsea",
+                        "status": st,
+                    }
+                ],
+            )
+            self.assertEqual(posted, [], st)
+
 
 if __name__ == "__main__":
     unittest.main()

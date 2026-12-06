@@ -13,9 +13,9 @@
 
 : "${LOCK_REMOTE:=origin}"
 : "${LOCK_BRANCH:=foot-bot-lock}"
-: "${LOCK_TTL_SECONDS:=5400}"
+: "${LOCK_TTL_SECONDS:=1800}"
 : "${LOCK_WAIT_SECONDS:=1500}"
-: "${LOCK_POLL_SECONDS:=20}"
+: "${LOCK_POLL_SECONDS:=5}"
 : "${LOCK_PUSH_ATTEMPTS:=5}"
 : "${LOCK_PUSH_RETRY_SLEEP:=2}"
 

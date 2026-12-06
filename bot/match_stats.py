@@ -15,6 +15,7 @@ import argparse
 import json
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Callable
@@ -29,7 +30,7 @@ from competitions import (
     is_stats_source,
     source_rank,
 )
-from espn_client import ESPN_HEADERS, summary_url
+from espn_client import ESPN_HEADERS, get_thread_session, summary_url
 
 try:
     import affiche as affiche_mod
@@ -82,18 +83,37 @@ _JOURS_FR = (
     "Dimanche",
 )
 
+# Match reporté, annulé, interrompu ou retardé : JAMAIS considéré comme terminé
+# (ESPN met souvent state="post", completed=False, detail="Postponed", score 0-0).
+_NOT_PLAYED_RE = re.compile(
+    r"(?i)(?:\bpostponed\b|\bcancell?ed\b|\babandoned\b|\bsuspended\b|"
+    r"\bforfeit\b|\bdelayed\b|\bawarded\b|\bwalkover\b|"
+    r"status_postponed|status_cancell?ed|status_abandoned|"
+    r"status_suspended|status_delayed|status_forfeit|"
+    r"\breport[ée]e?\b|\bannul[ée]e?\b|\bsuspendue?\b|\binterrompue?\b)"
+)
+
 # « FT » / STATUS_FULL_TIME alors que state est encore « in » : le score est déjà final.
 # Halftime, 90'+4' et « in progress » ne matchent pas.
 _FINAL_RE = re.compile(
     r"(?i)(?:\bft\b|full[\s_-]?time|\baet\b|\bfinal\b|"
     r"après\s+prolongation|after\s+extra\s+time|penalt\w*|tirs?\s+au\s+but|termin[ée]e?)"
 )
-# Prolongations / tirs au but encore en cours : on n'utilise pas le repli « 95 min ».
+# Prolongations / tirs au but encore en cours : on n'utilise pas le repli horaire.
 _ET_IN_PLAY_RE = re.compile(
     r"(?i)(?:\bet\b|\bextra\s*time\b|\bprolongation\b|"
     r"\b(?:9[1-9]|1[01]\d|120)(?:\+\d+)?'|"
     r"\bpen(?:alty|alt))"
 )
+# Temps réglementaire clairement en cours (1re mi-temps, mi-temps ou horloge < 90') :
+# ne jamais publier prématurément un score à la 78e minute.
+_HALFTIME_OR_FIRST_HALF_RE = re.compile(
+    r"(?i)(?:\bht\b|\bhalftime\b|\bhalf[\s_-]?time\b|\bmi-temps\b|"
+    r"first[\s_-]?half|status_first_half|status_halftime)"
+)
+_CLOCK_MINUTE_RE = re.compile(r"\b(\d{1,3})(?:\+\d+)?'")
+
+DEFAULT_MINUTES_AFTER_KICKOFF = 120
 
 
 def _status_blob(status: dict | None) -> str:
@@ -104,9 +124,18 @@ def _status_blob(status: dict | None) -> str:
     )
 
 
+def status_is_not_played(status: dict | None) -> bool:
+    """True si le match est reporté, annulé, interrompu, retardé ou forfait."""
+    if not status:
+        return False
+    return bool(_NOT_PLAYED_RE.search(_status_blob(status)))
+
+
 def status_is_final(status: dict | None) -> bool:
     """True si le scoreboard ou le summary a déjà le score définitif."""
     st = status or {}
+    if status_is_not_played(st):
+        return False
     state = str(st.get("state") or "").lower()
     if state == "post" or bool(st.get("completed")):
         return True
@@ -115,9 +144,25 @@ def status_is_final(status: dict | None) -> bool:
 
 def still_in_extra_time(status: dict | None) -> bool:
     """True si le match est encore en prolongation / tirs au but."""
-    if status_is_final(status):
+    if status_is_final(status) or status_is_not_played(status):
         return False
     return bool(_ET_IN_PLAY_RE.search(_status_blob(status)))
+
+
+def still_in_regulation_play(status: dict | None) -> bool:
+    """True si ESPN indique explicitement un match en cours avant la 90e min."""
+    st = status or {}
+    if status_is_final(st) or status_is_not_played(st):
+        return False
+    if str(st.get("state") or "").lower() != "in":
+        return False
+    blob = _status_blob(st)
+    if _HALFTIME_OR_FIRST_HALF_RE.search(blob):
+        return True
+    minutes = [int(m) for m in _CLOCK_MINUTE_RE.findall(blob)]
+    if minutes and max(minutes) < 90:
+        return True
+    return False
 
 
 def kickoff_window_elapsed(
@@ -132,7 +177,7 @@ def kickoff_window_elapsed(
     wait = int(
         minutes_after
         if minutes_after is not None
-        else _ms_cfg().get("minutes_after_kickoff", 95)
+        else _ms_cfg().get("minutes_after_kickoff", DEFAULT_MINUTES_AFTER_KICKOFF)
     )
     return (now or _now()) >= dt + timedelta(minutes=wait)
 
@@ -147,9 +192,11 @@ def scores_ready_to_publish(
     if match.get("score_home") is None or match.get("score_away") is None:
         return False
     st = match.get("status") or {}
+    if status_is_not_played(st):
+        return False
     if status_is_final(st):
         return True
-    if still_in_extra_time(st):
+    if still_in_extra_time(st) or still_in_regulation_play(st):
         return False
     return kickoff_window_elapsed(match, now, minutes_after)
 
@@ -414,27 +461,31 @@ def fetch_espn_summary(
     *,
     now: datetime | None = None,
     minutes_after: int | None = None,
+    session: requests.Session | None = None,
 ) -> dict[str, Any] | None:
-    """Score final + stats boxscore. None si match pas terminé / introuvable."""
+    """Score final + stats boxscore. None si match pas terminé / reporté / introuvable."""
     event_id = str(match.get("event_id") or match.get("id") or "").strip()
     slug = (match.get("source") or "").strip()
     data = None
+    getter = session.get if session is not None else requests.get
     if event_id and slug:
         try:
-            r = requests.get(
+            r = getter(
                 summary_url(slug),
                 params={"event": event_id},
-                timeout=25,
+                timeout=20,
                 headers=ESPN_HEADERS,
             )
             r.raise_for_status()
             data = r.json()
-        except requests.RequestException as e:
+        except (requests.RequestException, ValueError) as e:
             log.warning("ESPN summary échoué pour %s : %s", event_id, e)
 
     score_home = score_away = None
     stats = None
     summary_status = _summary_status(data) if data else {}
+    if status_is_not_played(summary_status) or status_is_not_played(match.get("status")):
+        return None
     if data and _summary_is_final(data):
         score_home, score_away = _espn_scores(data)
         stats = parse_match_stats(data)
@@ -454,6 +505,7 @@ def fetch_espn_summary(
             sh is not None
             and sa is not None
             and not still_in_extra_time(summary_status)
+            and not still_in_regulation_play(summary_status)
             and kickoff_window_elapsed(match, now, minutes_after)
         ):
             score_home, score_away = sh, sa
@@ -662,7 +714,7 @@ def eligible_matches(
     if not _publish_from_reached(now, ms):
         return []
     post_friendlies = bool(ms.get("post_friendlies", False))
-    minutes_after = int(ms.get("minutes_after_kickoff", 95))
+    minutes_after = int(ms.get("minutes_after_kickoff", DEFAULT_MINUTES_AFTER_KICKOFF))
     out: list[dict] = []
     for m in matches:
         if m.get("tbd"):
@@ -675,14 +727,16 @@ def eligible_matches(
         if not post_friendlies and is_friendly_source(slug):
             continue
         st = m.get("status") or {}
+        if status_is_not_played(st):
+            continue
         dt = _match_dt(m)
         if dt and now < dt:
             continue
         # FT / post : publication immédiate. Sinon, après la fin théorique,
-        # un statut « in » périmé (sans FT) est revérifié chez ESPN — sauf
-        # si le match est encore en prolongation.
+        # un statut « in » périmé (90'+) est revérifié chez ESPN — sauf si le
+        # match est encore en jeu (< 90', mi-temps) ou en prolongation.
         if not status_is_final(st):
-            if still_in_extra_time(st):
+            if still_in_extra_time(st) or still_in_regulation_play(st):
                 continue
             if dt is None or now < dt + timedelta(minutes=minutes_after):
                 continue
@@ -754,11 +808,11 @@ def publish_finished_match_stats(
     _ = post_text  # texte seul interdit : stats publiées seulement avec affiche
     share_tg = bool(ms.get("share_telegram", True))
     share_fb = bool(ms.get("share_facebook", True))
-    now = now or _now()
-    max_tick = tick_post_budget(ms, now=now)
+    now_val = now or _now()
+    max_tick = tick_post_budget(ms, now=now_val)
     require_boxscore = bool(ms.get("require_boxscore", False))
 
-    if not _publish_from_reached(now, ms):
+    if not _publish_from_reached(now_val, ms):
         log.info(
             "Stats matchs : reportées jusqu'à %s (heure locale).",
             ms.get("publish_from"),
@@ -775,8 +829,11 @@ def publish_finished_match_stats(
     tips = _load_tips()
     posts = _load_state()
     matches = _load_fixtures()
+    explicit_now = now is not None
+    now = now or _now()
     cands = eligible_matches(matches, tips=tips, posts=posts, cfg=ms, now=now)
     fetch = fetch_summary or fetch_espn_summary
+    minutes_after = int(ms.get("minutes_after_kickoff", DEFAULT_MINUTES_AFTER_KICKOFF))
 
     result: dict[str, Any] = {
         "candidates": len(cands),
@@ -795,6 +852,24 @@ def publish_finished_match_stats(
         return result
 
     log.info("Stats matchs : %s candidat(s), budget %s / tick.", len(cands), max_tick)
+
+    # Pré-chargement parallèle des summaries ESPN lors d'une vague de fins de match.
+    prefetched: dict[str, dict[str, Any] | None] = {}
+    if not dry_run and fetch_summary is None and len(cands) > 1:
+        batch = cands[:max_tick]
+        workers = min(6, len(batch))
+
+        def _fetch_one(m: dict) -> tuple[str, dict[str, Any] | None]:
+            return match_post_id(m), fetch_espn_summary(
+                m,
+                now=now,
+                minutes_after=minutes_after,
+                session=get_thread_session(),
+            )
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for pid, summ in pool.map(_fetch_one, batch):
+                prefetched[pid] = summ
 
     changed = False
     published_n = 0
@@ -818,7 +893,18 @@ def publish_finished_match_stats(
             published_n += 1
             continue
 
-        summary = fetch(match)
+        pid = match_post_id(match)
+        if pid in prefetched:
+            summary = prefetched[pid]
+        elif fetch_summary is None:
+            summary = fetch_espn_summary(
+                match,
+                now=now,
+                minutes_after=minutes_after,
+                session=get_thread_session(),
+            )
+        else:
+            summary = fetch(match)
         if summary is None:
             result["skipped_no_summary"] += 1
             log.info(
@@ -867,7 +953,8 @@ def publish_finished_match_stats(
             )
             continue
 
-        posted_at = now.strftime("%Y-%m-%d %H:%M")
+        stamp_now = now if explicit_now else _now()
+        posted_at = stamp_now.strftime("%Y-%m-%d %H:%M")
         caption_tg = build_stats_caption(payload, for_facebook=False).replace("*", "")
         ok_tg = True
         if need_tg:
@@ -920,6 +1007,108 @@ def publish_finished_match_stats(
     return result
 
 
+def compute_next_poll_interval(
+    *,
+    matches: list[dict] | None = None,
+    tips: list[dict] | None = None,
+    posts: list[dict] | None = None,
+    now: datetime | None = None,
+    cfg: dict | None = None,
+    fast_seconds: int = 60,
+    live_early_seconds: int = 180,
+    upcoming_seconds: int = 300,
+    idle_seconds: int = 600,
+) -> int:
+    """Calcule l'intervalle optimal (en secondes) avant le prochain scan scores.
+
+    - ``fast_seconds`` (60 s) dès qu'un match européen non publié est terminé,
+      en prolongation, en fin de 2e mi-temps (>= 75 min), ou dans la fenêtre
+      de coup de sifflet final (+85 à +165 min après coup d'envoi).
+    - ``live_early_seconds`` (180 s) pendant la 1re mi-temps / début 2e mi-temps,
+      avec réveil au plus tard à coup d'envoi + 85 min.
+    - ``upcoming_seconds`` (300 s) s'il reste des matchs prévus aujourd'hui.
+    - ``idle_seconds`` (600 s) lorsqu'il n'y a plus de match européen en attente.
+    """
+    ms = cfg or _ms_cfg()
+    now = now or _now()
+    matches = matches if matches is not None else _load_fixtures()
+    tips = tips if tips is not None else _load_tips()
+    posts = posts if posts is not None else _load_state()
+    post_friendlies = bool(ms.get("post_friendlies", False))
+    share_tg = bool(ms.get("share_telegram", True))
+    share_fb = bool(ms.get("share_facebook", True))
+
+    best: int | None = None
+
+    def _consider(seconds: int) -> None:
+        nonlocal best
+        clamped = max(fast_seconds, int(seconds))
+        if best is None or clamped < best:
+            best = clamped
+
+    for m in matches:
+        if m.get("tbd") or not is_local_today(m, now):
+            continue
+        slug = m.get("source") or ""
+        if not is_stats_source(slug) or not is_european_source(slug):
+            continue
+        if not post_friendlies and is_friendly_source(slug):
+            continue
+        st = m.get("status") or {}
+        if status_is_not_played(st):
+            continue
+        tg_done, fb_done = channels_already_posted(m, tips=tips, posts=posts)
+        if (not share_tg or tg_done) and (not share_fb or fb_done):
+            continue
+
+        if status_is_final(st) or still_in_extra_time(st):
+            return fast_seconds
+
+        dt = _match_dt(m)
+        if dt is None:
+            continue
+        elapsed_min = (now - dt).total_seconds() / 60.0
+        state = str(st.get("state") or "").lower()
+
+        if (state == "in" and elapsed_min >= 75.0) or (85.0 <= elapsed_min <= 165.0):
+            return fast_seconds
+        if state == "in" or (0.0 <= elapsed_min < 85.0):
+            until_finish = int((dt + timedelta(minutes=85) - now).total_seconds())
+            _consider(min(live_early_seconds, max(fast_seconds, until_finish)))
+        elif elapsed_min < 0.0:
+            until_kickoff = int((dt - now).total_seconds())
+            _consider(min(upcoming_seconds, max(fast_seconds, until_kickoff)))
+        else:
+            # Match très en retard (> 165 min) sans statut final : polling modéré.
+            _consider(upcoming_seconds)
+
+    # Pronos du jour encore en attente de validation / publication Facebook
+    today_iso = now.date().isoformat()
+    for t in tips:
+        if str(t.get("date") or "") != today_iso:
+            continue
+        if not is_european_source(t.get("source")):
+            continue
+        status = str(t.get("status") or "")
+        need_val = status in {"posted_tg", "pending"}
+        need_fb_retry = status == "won" and not t.get("facebook_posted_at")
+        if not need_val and not need_fb_retry:
+            continue
+        if need_fb_retry:
+            return fast_seconds
+        dt = _match_dt(t)
+        if dt is None:
+            continue
+        elapsed_min = (now - dt).total_seconds() / 60.0
+        if 85.0 <= elapsed_min <= 165.0:
+            return fast_seconds
+        if 0.0 <= elapsed_min < 85.0:
+            until_finish = int((dt + timedelta(minutes=85) - now).total_seconds())
+            _consider(min(live_early_seconds, max(fast_seconds, until_finish)))
+
+    return best if best is not None else idle_seconds
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     parser = argparse.ArgumentParser(
@@ -930,7 +1119,15 @@ def main() -> int:
         action="store_true",
         help="Liste les matchs éligibles sans publier ni appeler ESPN summary.",
     )
+    parser.add_argument(
+        "--next-poll",
+        action="store_true",
+        help="Affiche uniquement le délai optimal (en secondes) avant le prochain scan.",
+    )
     args = parser.parse_args()
+    if args.next_poll:
+        print(compute_next_poll_interval())
+        return 0
     result = publish_finished_match_stats(
         post_photo=lambda *_a, **_k: False,
         post_text=lambda *_a, **_k: False,

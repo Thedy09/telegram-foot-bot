@@ -1043,5 +1043,225 @@ class ImportSmokeTests(unittest.TestCase):
         self.assertTrue(callable(pred._fetch_espn_summary))
 
 
+class StatusSafetyTests(unittest.TestCase):
+    """Non-régression : matchs reportés (0-0) et matchs encore en jeu (78')."""
+
+    def test_postponed_and_canceled_are_never_final_or_eligible(self) -> None:
+        now = datetime(2026, 8, 14, 23, 0)
+        cfg = {
+            "post_friendlies": False,
+            "require_boxscore": False,
+            "minutes_after_kickoff": 120,
+            "share_telegram": True,
+            "share_facebook": True,
+        }
+        for st in (
+            {"state": "post", "completed": False, "detail": "Postponed", "name": "STATUS_POSTPONED"},
+            {"state": "post", "completed": False, "detail": "Canceled", "name": "STATUS_CANCELED"},
+            {"state": "post", "completed": False, "detail": "Abandoned"},
+            {"state": "in", "completed": False, "detail": "Suspended"},
+            {"state": "pre", "completed": False, "detail": "Delayed"},
+        ):
+            self.assertTrue(ms.status_is_not_played(st), st)
+            self.assertFalse(ms.status_is_final(st), st)
+            m = _match(time="18:00", score_home=0, score_away=0, status=st)
+            self.assertFalse(ms.scores_ready_to_publish(m, now=now, minutes_after=120), st)
+            self.assertEqual(ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=cfg), [], st)
+
+    def test_live_78_minute_is_not_published_even_after_minutes_after(self) -> None:
+        """Régression Como vs Venezia (78' à +98 min) : ne jamais poster avant la fin."""
+        now = datetime(2026, 8, 14, 22, 10)  # +130 min après 20:00 (retard de coup d'envoi)
+        cfg = {
+            "post_friendlies": False,
+            "require_boxscore": False,
+            "minutes_after_kickoff": 120,
+            "share_telegram": True,
+            "share_facebook": True,
+        }
+        for st in (
+            {"state": "in", "completed": False, "detail": "78'", "name": "STATUS_SECOND_HALF"},
+            {"state": "in", "completed": False, "detail": "88'", "description": "Second Half"},
+            {"state": "in", "completed": False, "detail": "HT", "name": "STATUS_HALFTIME"},
+            {"state": "in", "completed": False, "detail": "45'+2'", "name": "STATUS_FIRST_HALF"},
+        ):
+            self.assertTrue(ms.still_in_regulation_play(st), st)
+            m = _match(time="20:00", score_home=1, score_away=0, status=st)
+            self.assertFalse(ms.scores_ready_to_publish(m, now=now, minutes_after=120), st)
+            self.assertEqual(ms.eligible_matches([m], tips=[], posts=[], now=now, cfg=cfg), [], st)
+
+    def test_fetch_summary_rejects_postponed_even_if_fixture_missing_status(self) -> None:
+        summary = {
+            "header": {
+                "competitions": [
+                    {
+                        "status": {
+                            "type": {
+                                "state": "post",
+                                "completed": False,
+                                "detail": "Postponed",
+                                "name": "STATUS_POSTPONED",
+                            }
+                        },
+                        "competitors": [
+                            {"homeAway": "home", "score": "0"},
+                            {"homeAway": "away", "score": "0"},
+                        ],
+                    }
+                ]
+            }
+        }
+        m = _match(time="18:00", score_home=0, score_away=0, status={"state": "pre"})
+        with patch("match_stats.requests.get") as get:
+            get.return_value.raise_for_status.return_value = None
+            get.return_value.json.return_value = summary
+            self.assertIsNone(
+                ms.fetch_espn_summary(m, now=datetime(2026, 8, 14, 22, 0), minutes_after=120)
+            )
+
+
+class RefreshTodayScoresTests(unittest.TestCase):
+    """Non-régression : upsert des matchs absents + pas d'écriture inutile."""
+
+    def test_inserts_missing_match_and_skips_noop_write(self) -> None:
+        tmp = Path(tempfile.mkdtemp())
+        old_fix = uf.FIXTURES_PATH
+        uf.FIXTURES_PATH = tmp / "fixtures.json"
+        uf.FIXTURES_PATH.write_text(
+            json.dumps({"matches": [], "matches_today": 0, "last_updated": "2026-08-14T05:00:00Z"}),
+            encoding="utf-8",
+        )
+        fresh_match = {
+            "id": "401999999",
+            "date": "2026-08-14",
+            "time": "17:00",
+            "home": "Bayern",
+            "away": "Dortmund",
+            "source": "ger.1",
+            "stage": "Bundesliga",
+            "tbd": False,
+            "score_home": 2,
+            "score_away": 1,
+            "status": {"state": "post", "completed": True, "detail": "FT"},
+            "odds_snapshot": {"book": "espn", "home": 1.8},
+        }
+        try:
+            with (
+                patch.object(uf, "_today_local", return_value=date(2026, 8, 14)),
+                patch.object(
+                    uf,
+                    "_sources",
+                    return_value=[{"slug": "ger.1", "label": "Bundesliga", "url": "https://example.test"}],
+                ),
+                patch.object(uf, "_fetch_espn_range", return_value=([dict(fresh_match)], True)),
+            ):
+                rc1 = uf.refresh_today_scores()
+                self.assertEqual(rc1, 0)
+                saved = json.loads(uf.FIXTURES_PATH.read_text(encoding="utf-8"))
+                self.assertEqual(len(saved["matches"]), 1)
+                self.assertEqual(saved["matches"][0]["id"], "401999999")
+                self.assertNotIn("odds_snapshot", saved["matches"][0])
+                first_stamp = saved["last_updated"]
+
+                # Second passage identique : aucun changement -> fichier inchangé.
+                rc2 = uf.refresh_today_scores()
+                self.assertEqual(rc2, 0)
+                saved2 = json.loads(uf.FIXTURES_PATH.read_text(encoding="utf-8"))
+                self.assertEqual(saved2["last_updated"], first_stamp)
+        finally:
+            uf.FIXTURES_PATH = old_fix
+
+    def test_creates_fixtures_file_when_missing(self) -> None:
+        tmp = Path(tempfile.mkdtemp())
+        old_fix = uf.FIXTURES_PATH
+        uf.FIXTURES_PATH = tmp / "fixtures.json"
+        fresh_match = {
+            "id": "401888888",
+            "date": "2026-08-14",
+            "time": "19:00",
+            "home": "PSG",
+            "away": "OM",
+            "source": "fra.1",
+            "stage": "Ligue 1",
+            "tbd": False,
+            "score_home": 3,
+            "score_away": 0,
+            "status": {"state": "post", "completed": True, "detail": "FT"},
+        }
+        try:
+            with (
+                patch.object(uf, "_today_local", return_value=date(2026, 8, 14)),
+                patch.object(
+                    uf,
+                    "_sources",
+                    return_value=[{"slug": "fra.1", "label": "Ligue 1", "url": "https://example.test"}],
+                ),
+                patch.object(uf, "_fetch_espn_range", return_value=([fresh_match], True)),
+            ):
+                rc = uf.refresh_today_scores()
+                self.assertEqual(rc, 0)
+                self.assertTrue(uf.FIXTURES_PATH.exists())
+                saved = json.loads(uf.FIXTURES_PATH.read_text(encoding="utf-8"))
+                self.assertEqual(len(saved["matches"]), 1)
+        finally:
+            uf.FIXTURES_PATH = old_fix
+
+
+class AdaptivePollingTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.cfg = {
+            "post_friendlies": False,
+            "share_telegram": False,
+            "share_facebook": True,
+        }
+
+    def test_60s_in_finishing_window(self) -> None:
+        m = _match(time="15:00", status={"state": "in", "completed": False, "detail": "82'"})
+        now = datetime(2026, 8, 14, 16, 40)  # +100 min
+        self.assertEqual(
+            ms.compute_next_poll_interval(matches=[m], tips=[], posts=[], now=now, cfg=self.cfg),
+            60,
+        )
+
+    def test_60s_when_final_and_unposted(self) -> None:
+        m = _match(time="15:00", status={"state": "post", "completed": True, "detail": "FT"})
+        now = datetime(2026, 8, 14, 17, 10)
+        self.assertEqual(
+            ms.compute_next_poll_interval(matches=[m], tips=[], posts=[], now=now, cfg=self.cfg),
+            60,
+        )
+
+    def test_180s_during_first_half(self) -> None:
+        m = _match(time="15:00", status={"state": "in", "completed": False, "detail": "25'"})
+        now = datetime(2026, 8, 14, 15, 25)
+        self.assertEqual(
+            ms.compute_next_poll_interval(matches=[m], tips=[], posts=[], now=now, cfg=self.cfg),
+            180,
+        )
+
+    def test_300s_before_kickoff(self) -> None:
+        m = _match(time="20:00", status={"state": "pre", "completed": False})
+        now = datetime(2026, 8, 14, 15, 0)
+        self.assertEqual(
+            ms.compute_next_poll_interval(matches=[m], tips=[], posts=[], now=now, cfg=self.cfg),
+            300,
+        )
+
+    def test_600s_when_all_posted_or_postponed(self) -> None:
+        posted_m = _match(id="1", time="15:00")
+        postponed_m = _match(
+            id="2",
+            time="18:00",
+            status={"state": "post", "completed": False, "detail": "Postponed"},
+        )
+        posts = [{"id": "1", "event_id": "1", "facebook_posted_at": "2026-08-14 17:00"}]
+        now = datetime(2026, 8, 14, 19, 30)
+        self.assertEqual(
+            ms.compute_next_poll_interval(
+                matches=[posted_m, postponed_m], tips=[], posts=posts, now=now, cfg=self.cfg
+            ),
+            600,
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

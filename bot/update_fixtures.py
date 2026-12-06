@@ -19,16 +19,25 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import re
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
 
-from espn_client import ESPN_HEADERS, normalize_espn_url, scoreboard_url
+from espn_client import (
+    ESPN_HEADERS,
+    get_thread_session,
+    normalize_espn_url,
+    scoreboard_url,
+)
+
+MAX_HTTP_WORKERS = 8
 
 try:
     import odds as odds_mod
@@ -368,16 +377,32 @@ def _parse_espn_event(event: dict, tz_name: str, stage_label: str) -> dict | Non
     return parsed
 
 
+def _write_json_atomic(path: Path, payload: dict) -> None:
+    """Écriture atomique JSON (évite un fixtures.json tronqué en cas d'arrêt)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    os.replace(tmp, path)
+
+
 def _fetch_espn_range(
     board_url: str,
     start: str,
     end: str,
     stage_label: str,
     source_slug: str,
+    *,
+    timeout: int = 20,
+    session: requests.Session | None = None,
 ) -> tuple[list[dict], bool]:
     """Récupère les matchs ESPN entre deux dates YYYYMMDD (inclus).
 
     Retourne (matches, ok). ok=False si la requête HTTP a échoué.
+    Si ESPN rejette une plage multi-jours en HTTP 400, bascule automatiquement
+    en requêtes jour par jour.
     """
     board_url = normalize_espn_url(board_url)
     url = (
@@ -386,14 +411,20 @@ def _fetch_espn_range(
         else f"{board_url}?dates={start}"
     )
     log.info("Scan ESPN [%s] %s → %s", source_slug, start, end)
+    getter = session.get if session is not None else requests.get
     try:
-        r = requests.get(url, timeout=30, headers=ESPN_HEADERS)
+        r = getter(url, timeout=timeout, headers=ESPN_HEADERS)
+        if start != end and r.status_code == 400:
+            return _fetch_espn_days(
+                board_url, start, end, stage_label, source_slug,
+                timeout=timeout, session=session,
+            )
         r.raise_for_status()
-    except requests.RequestException as e:
+        data = r.json()
+    except (requests.RequestException, ValueError) as e:
         log.warning("Échec scan %s (%s–%s) : %s", source_slug, start, end, e)
         return [], False
 
-    data = r.json()
     tz = _timezone()
     matches = []
     for ev in data.get("events", []):
@@ -405,6 +436,37 @@ def _fetch_espn_range(
     if matches:
         log.info("  → %d match(s) trouvé(s)", len(matches))
     return matches, True
+
+
+def _fetch_espn_days(
+    board_url: str,
+    start: str,
+    end: str,
+    stage_label: str,
+    source_slug: str,
+    *,
+    timeout: int = 20,
+    session: requests.Session | None = None,
+) -> tuple[list[dict], bool]:
+    """Repli jour par jour quand ESPN refuse une plage start-end (HTTP 400)."""
+    try:
+        cur = datetime.strptime(start, "%Y%m%d").date()
+        end_d = datetime.strptime(end, "%Y%m%d").date()
+    except ValueError:
+        return [], False
+    all_matches: list[dict] = []
+    any_ok = False
+    while cur <= end_d:
+        day = cur.strftime("%Y%m%d")
+        batch, ok = _fetch_espn_range(
+            board_url, day, day, stage_label, source_slug,
+            timeout=timeout, session=session,
+        )
+        if ok:
+            any_ok = True
+            all_matches.extend(batch)
+        cur += timedelta(days=1)
+    return all_matches, any_ok
 
 
 def _iter_scan_blocks(
@@ -429,46 +491,70 @@ def _iter_scan_blocks(
 def _scan_all_sources(
     start: date, end: date
 ) -> tuple[list[dict], int, int, list[str]]:
-    """Parcourt toutes les sources. Ligues : jour-par-jour sur toute la fenêtre.
+    """Parcourt toutes les sources en parallèle (jour-par-jour sur la fenêtre).
 
     Retourne (matches, ok_count, fail_count, failed_slugs).
     failed_slugs = sources dont toutes les requêtes ont échoué (à fusionner
     avec l'ancien calendrier pour ne pas perdre la journée).
     """
-    found: list[dict] = []
-    ok_count = 0
-    fail_count = 0
-    failed_slugs: list[str] = []
-    for source in _sources():
+    tasks: list[tuple[int, dict, date, date]] = []
+    sources = _sources()
+    for source in sources:
         s_start, s_end = _source_scan_window(source, start, end)
         if s_start > s_end:
             continue
         # Jour-par-jour = meilleure couverture ESPN (week-end + midweek).
         n_daily = (s_end - s_start).days + 1
-        blocks = _iter_scan_blocks(s_start, s_end, n_daily)
-        src_ok = 0
-        src_fail = 0
-        for b_start, b_end in blocks:
-            batch, ok = _fetch_espn_range(
-                source["url"],
-                b_start.strftime("%Y%m%d"),
-                b_end.strftime("%Y%m%d"),
-                source["label"],
-                source["slug"],
-            )
-            found.extend(batch)
-            if ok:
-                ok_count += 1
-                src_ok += 1
-            else:
-                fail_count += 1
-                src_fail += 1
-        if src_ok == 0 and src_fail > 0:
-            failed_slugs.append(source["slug"])
+        for b_start, b_end in _iter_scan_blocks(s_start, s_end, n_daily):
+            tasks.append((len(tasks), source, b_start, b_end))
+
+    if not tasks:
+        return [], 0, 0, []
+
+    results: dict[int, tuple[str, list[dict], bool]] = {}
+
+    def _run_one(item: tuple[int, dict, date, date]) -> tuple[int, str, list[dict], bool]:
+        idx, source, b_start, b_end = item
+        batch, ok = _fetch_espn_range(
+            source["url"],
+            b_start.strftime("%Y%m%d"),
+            b_end.strftime("%Y%m%d"),
+            source["label"],
+            source["slug"],
+            timeout=20,
+            session=get_thread_session(),
+        )
+        return idx, source["slug"], batch, ok
+
+    workers = min(MAX_HTTP_WORKERS, len(tasks))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for idx, slug, batch, ok in pool.map(_run_one, tasks):
+            results[idx] = (slug, batch, ok)
+
+    found: list[dict] = []
+    ok_count = 0
+    fail_count = 0
+    per_source_ok: Counter[str] = Counter()
+    per_source_fail: Counter[str] = Counter()
+    for idx in range(len(tasks)):
+        slug, batch, ok = results[idx]
+        found.extend(batch)
+        if ok:
+            ok_count += 1
+            per_source_ok[slug] += 1
+        else:
+            fail_count += 1
+            per_source_fail[slug] += 1
+
+    failed_slugs: list[str] = []
+    for source in sources:
+        slug = source["slug"]
+        if per_source_ok[slug] == 0 and per_source_fail[slug] > 0:
+            failed_slugs.append(slug)
             log.warning(
                 "Source %s totalement en échec (%d requête(s)) — calendrier conservé.",
-                source["slug"],
-                src_fail,
+                slug,
+                per_source_fail[slug],
             )
     return found, ok_count, fail_count, failed_slugs
 
@@ -703,10 +789,7 @@ def update_fixtures(
         m.pop("odds_snapshot", None)
     data["matches"] = matches
 
-    FIXTURES_PATH.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    _write_json_atomic(FIXTURES_PATH, data)
     _save_scraper_state(
         scan_date=today.isoformat(),
         matches_total=len(matches),
@@ -720,11 +803,56 @@ def update_fixtures(
     return 0
 
 
-def refresh_today_scores(*, dry_run: bool = False) -> int:
-    """Met à jour scores et statuts du jour, sans rescanner les deux semaines.
+_NOT_PLAYED_STATUS_RE = re.compile(
+    r"(?i)\b(?:postponed|cancell?ed|abandoned|suspended|forfeit|delayed|awarded)\b"
+)
 
-    Un appel par championnat, date du jour seulement. Assez court pour
-    tourner à chaque tick et publier le score dès le coup de sifflet final.
+
+def _match_is_finished(match: dict) -> bool:
+    st = match.get("status") or {}
+    blob = " ".join(str(st.get(k) or "") for k in ("name", "description", "detail", "shortDetail"))
+    if _NOT_PLAYED_STATUS_RE.search(blob):
+        return False
+    return bool(st.get("completed")) or str(st.get("state") or "").lower() == "post"
+
+
+def _merge_fresh_match(old: dict, fresh: dict) -> bool:
+    """Met à jour les champs évolutifs d'un match existant. Retourne True si modifié."""
+    changed = False
+    status = fresh.get("status") or {}
+    if status and old.get("status") != status:
+        old["status"] = status
+        changed = True
+    for key in (
+        "score_home",
+        "score_away",
+        "date",
+        "time",
+        "home_logo",
+        "away_logo",
+        "home_team_id",
+        "away_team_id",
+        "stage",
+        "source",
+        "venue",
+    ):
+        val = fresh.get(key)
+        if val not in (None, "") and old.get(key) != val:
+            old[key] = val
+            changed = True
+    if "tbd" in fresh and old.get("tbd") != fresh["tbd"]:
+        old["tbd"] = fresh["tbd"]
+        changed = True
+    return changed
+
+
+def refresh_today_scores(*, dry_run: bool = False) -> int:
+    """Met à jour et insère les scores/statuts européens du jour (parallèle, rapide).
+
+    - Insère les matchs du jour absents de fixtures.json (évite tout retard si le
+      scan quotidien n'a pas encore tourné ou a raté un championnat).
+    - N'écrit fixtures.json que si au moins un match a été ajouté ou modifié
+      (évite les commits git à vide et la contention de verrou).
     """
     from competitions import EUROPE_SLUGS
 
@@ -733,17 +861,26 @@ def refresh_today_scores(*, dry_run: bool = False) -> int:
     sources = [s for s in _sources() if s.get("slug") in EUROPE_SLUGS]
     found: list[dict] = []
     ok_count = 0
-    for source in sources:
-        batch, ok = _fetch_espn_range(
+
+    def _fetch_one(source: dict) -> tuple[list[dict], bool]:
+        return _fetch_espn_range(
             source["url"],
             day,
             day,
             source["label"],
             source["slug"],
+            timeout=15,
+            session=get_thread_session(),
         )
-        if ok:
-            ok_count += 1
-            found.extend(batch)
+
+    if sources:
+        workers = min(MAX_HTTP_WORKERS, len(sources))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for batch, ok in pool.map(_fetch_one, sources):
+                if ok:
+                    ok_count += 1
+                    found.extend(batch)
+
     if ok_count == 0:
         log.error("Rafraîchissement des scores du jour en échec — fixtures conservées.")
         return 1
@@ -751,47 +888,84 @@ def refresh_today_scores(*, dry_run: bool = False) -> int:
         log.info("Aucun match européen aujourd'hui — rien à mettre à jour.")
         return 0
 
-    if not FIXTURES_PATH.exists():
-        log.warning("fixtures.json absent — lance un scan complet d'abord.")
-        return 1
-    data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
-    previous = data.get("matches") or []
-    by_id = {str(m.get("id")): m for m in previous if m.get("id")}
+    existed = FIXTURES_PATH.exists()
+    if existed:
+        try:
+            data = json.loads(FIXTURES_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            data = {}
+    else:
+        sc = _scraper_config()
+        data = {
+            "competition": sc.get("competition", "Veille multi-compétitions (ligues + internationales)"),
+            "timezone_note": (
+                "Horaires en heure de Lomé (Africa/Lomé, UTC+0). "
+                "Veille multi-compétitions via ESPN (update_fixtures.py). "
+                "Chaque match peut porter id/status/scores pour valider les pronos."
+            ),
+            "sources": [s["slug"] for s in _sources()],
+            "matches": [],
+        }
+
+    previous = list(data.get("matches") or [])
+    by_id: dict[str, dict] = {str(m.get("id")): m for m in previous if m.get("id")}
+    by_key: dict[tuple, dict] = {
+        (m.get("date"), m.get("home"), m.get("away")): m for m in previous
+    }
+
+    added = 0
     updated = 0
-    for fresh in found:
-        fid = str(fresh.get("id") or "")
-        if not fid or fid not in by_id:
+    need_sort = False
+    for raw_fresh in found:
+        fresh = {k: v for k, v in raw_fresh.items() if k != "odds_snapshot"}
+        if not fresh.get("source"):
+            fresh.pop("source", None)
+        fid = str(fresh.get("id") or "").strip()
+        key = (fresh.get("date"), fresh.get("home"), fresh.get("away"))
+        existing = by_id.get(fid) if fid else None
+        if existing is None:
+            existing = by_key.get(key)
+            if existing is not None and fid and not existing.get("id"):
+                existing["id"] = fid
+                by_id[fid] = existing
+        if existing is None:
+            previous.append(fresh)
+            if fid:
+                by_id[fid] = fresh
+            by_key[key] = fresh
+            added += 1
+            need_sort = True
             continue
-        old = by_id[fid]
-        status = fresh.get("status") or {}
-        if status:
-            old["status"] = status
-        if fresh.get("score_home") is not None:
-            old["score_home"] = fresh["score_home"]
-        if fresh.get("score_away") is not None:
-            old["score_away"] = fresh["score_away"]
-        updated += 1
-    finished = sum(
-        1
-        for m in found
-        if (m.get("status") or {}).get("completed")
-        or str((m.get("status") or {}).get("state") or "").lower() == "post"
-    )
+        prev_dt = (existing.get("date"), existing.get("time"))
+        if _merge_fresh_match(existing, fresh):
+            updated += 1
+            if (existing.get("date"), existing.get("time")) != prev_dt:
+                need_sort = True
+
+    finished = sum(1 for m in found if _match_is_finished(m))
     log.info(
-        "Scores du jour : %d match(s) européen(s), %d terminé(s), %d statut(s) mis à jour.",
+        "Scores du jour : %d match(s) européen(s), %d terminé(s), %d ajouté(s), %d modifié(s).",
         len(found),
         finished,
+        added,
         updated,
     )
     if dry_run:
         return 0
+
+    matches_today_count = len(_matches_today(previous))
+    if existed and added == 0 and updated == 0 and data.get("matches_today") == matches_today_count:
+        log.info("Aucun changement de score/statut — fixtures.json inchangé.")
+        return 0
+
+    if need_sort:
+        previous.sort(key=lambda m: (m.get("date", ""), m.get("time") or "99:99"))
+
     data["matches"] = previous
     data["last_updated"] = datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data["matches_today"] = len(_matches_today(previous))
-    FIXTURES_PATH.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    data["matches_today"] = matches_today_count
+    data["matches_confirmed"] = sum(1 for m in previous if not m.get("tbd"))
+    _write_json_atomic(FIXTURES_PATH, data)
     return 0
 
 

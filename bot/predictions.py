@@ -39,7 +39,13 @@ from competitions import (
     is_stats_source,
     source_rank,
 )
-from match_stats import fetch_espn_summary, status_is_final
+from match_stats import (
+    fetch_espn_summary,
+    status_is_final,
+    status_is_not_played,
+    still_in_extra_time,
+    still_in_regulation_play,
+)
 
 log = logging.getLogger("foot-bot.predictions")
 
@@ -823,8 +829,8 @@ def evaluate_tip(tip: dict, score_home: int, score_away: int) -> str:
     return "void"
 
 
-def _fixture_is_final(tip: dict) -> bool:
-    """True si le scoreboard du jour a déjà le score définitif de ce prono."""
+def _fixture_status(tip: dict) -> dict:
+    """Statut scoreboard du jour pour ce prono (ou {} si absent)."""
     event_id = str(tip.get("event_id") or "").strip()
     for match in _load_fixtures():
         same_id = event_id and str(match.get("id") or "") == event_id
@@ -834,8 +840,18 @@ def _fixture_is_final(tip: dict) -> bool:
             and match.get("away") == tip.get("away")
         )
         if same_id or same_teams:
-            return status_is_final(match.get("status"))
-    return False
+            return match.get("status") or {}
+    return {}
+
+
+def _fixture_is_final(tip: dict) -> bool:
+    """True si le scoreboard du jour a déjà le score définitif de ce prono."""
+    return status_is_final(_fixture_status(tip))
+
+
+def _minutes_after_kickoff() -> int:
+    ms = _cfg().get("match_stats") or {}
+    return int(ms.get("minutes_after_kickoff", 120))
 
 
 def _fetch_espn_summary(tip: dict) -> dict[str, Any] | None:
@@ -1000,10 +1016,17 @@ def validate_and_promote(
                 dt = None
         if dt and _now() < dt:
             continue
-        # Le délai de 95 min ne s'applique que si le scoreboard n'a pas encore FT.
-        # Sinon le prono gagnant part au tick suivant le coup de sifflet.
-        if dt and _now() < dt + timedelta(minutes=95) and not _fixture_is_final(tip):
+        fx_status = _fixture_status(tip)
+        if status_is_not_played(fx_status):
             continue
+        # FT / post : validation immédiate dès le coup de sifflet final.
+        # Sinon on attend la fin théorique (120 min) et on ne coupe jamais un match
+        # encore en jeu (< 90' / mi-temps / prolongation).
+        if not status_is_final(fx_status):
+            if still_in_regulation_play(fx_status) or still_in_extra_time(fx_status):
+                continue
+            if dt and _now() < dt + timedelta(minutes=_minutes_after_kickoff()):
+                continue
 
         summary = _fetch_espn_summary(tip)
         if summary is None:

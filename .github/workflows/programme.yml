@@ -1,22 +1,20 @@
 name: Programme du jour
 
-# Job dédié 07:50–10:00 Africa/Lome. GitHub retarde souvent */15 ; un
-# second fichier a sa propre file et n'est pas annulé par scores / Foot Bot.
+# Job dédié 07:50–10:00 Africa/Lome. File séparée de scores / Foot Bot.
 # Une fois lancé, on boucle toutes les 3 min jusqu'à 10:00 inclus,
 # la même borne que in_programme_window() dans bot/bot.py.
 on:
   schedule:
-    - cron: "50 7 * * *"
-    - cron: "*/5 8-9 * * *"
-    - cron: "0 10 * * *"
+    - cron: "52 7 * * *"
+    - cron: "3,13,23,33,43,53 8-9 * * *"
+    - cron: "2 10 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-# File séparée du tick et des scores (une boucle de 6 h ne doit pas
-# avaler ce créneau). Un second passage de ce fichier attend.
-# L'exclusion avec les autres workflows est scripts/ci_publish_lock.sh.
+# File séparée du tick et des scores (une boucle de 5 h 30 ne doit pas
+# avaler ce créneau). L'exclusion entre workflows est scripts/ci_publish_lock.sh.
 concurrency:
   group: foot-bot-programme
   cancel-in-progress: false
@@ -27,15 +25,17 @@ jobs:
     timeout-minutes: 150
     steps:
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: main
 
       - name: Installer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
 
       - name: Installer les dépendances
         run: pip install -r requirements.txt
@@ -66,8 +66,8 @@ jobs:
           # 07:50 → 10:00 Lomé (UTC+0). 10:00 est encore dans la fenêtre.
           end_hm=1000
           while true; do
-            now_hm=$(date -u +%H%M)
-            if [ "$now_hm" -lt 0750 ]; then
+            now_hm=$((10#$(date -u +%H%M)))
+            if [ "$now_hm" -lt 750 ]; then
               echo "Trop tôt ($now_hm UTC) — on attend 07:50."
               sleep 60
               continue
@@ -82,7 +82,7 @@ jobs:
             if [ "$TICK_LOOP" != "1" ]; then
               break
             fi
-            now_hm=$(date -u +%H%M)
+            now_hm=$((10#$(date -u +%H%M)))
             if [ "$now_hm" -gt "$end_hm" ]; then
               echo "Fenêtre close après ce passage."
               break
