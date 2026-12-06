@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-06T22:24:42Z",
+  "last_updated": "2026-12-06T22:25:43Z",
   "last_daily_scan": "2026-12-01",
   "current_phase": "DFB-Pokal — Holstein Kiel vs FC Cologne",
   "matches_confirmed": 485,
@@ -7426,15 +7426,15 @@
       "venue": "Vila Nova de Famalicão / Estádio Municipal 22 de Junho",
       "tbd": false,
       "source": "por.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "90'+5'"
+        "detail": "90'+6'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "90'+6'"
       }
     },
     {
