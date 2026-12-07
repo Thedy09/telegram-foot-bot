@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T09:59:37Z",
+  "updated_at": "2026-12-07T21:23:21Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -51677,18 +51677,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 4,
+      "score_label": "Guiseley 2-4 Notts County",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401933801-2026-12-07-Guiseley-Notts-County-1x2_win.png",
       "telegram_posted_at": "2026-12-07 09:59",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-07 21:23",
       "created_at": "2026-12-07 01:17",
       "digest_telegram_at": "2026-12-07 09:59",
-      "digest_facebook_at": "2026-12-07 09:59"
+      "digest_facebook_at": "2026-12-07 09:59",
+      "validated_at": "2026-12-07 21:22",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 4,
+          "corners": 1,
+          "fouls": 7,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 2,
+          "possession": 39.3
+        },
+        "away": {
+          "shots": 17,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 11,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 2,
+          "possession": 60.7
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 10,
+          "corners": 9,
+          "fouls": 18,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 17,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 6,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 8,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 11,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.3,
+            "away": 60.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401933801-2026-12-07-Guiseley-Notts-County-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401933801-2026-12-07-Guiseley-Notts-County-1x2_win.mp4"
     },
     {
       "id": "401878317-2026-12-07-Hibernian-Rangers-double_chance",
