@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-07T20:15:55Z",
+  "last_updated": "2026-12-07T20:18:55Z",
   "last_daily_scan": "2026-12-07",
   "current_phase": "Liga Profesional Argentina — Rosario Central vs Boca Juniors",
   "matches_confirmed": 502,
@@ -3181,10 +3181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+1'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3206,10 +3206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "27'",
+        "detail": "30'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "27'"
+        "shortDetail": "30'"
       }
     },
     {
@@ -3227,14 +3227,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "13'",
+        "detail": "16'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "13'"
+        "shortDetail": "16'"
       }
     },
     {
@@ -3256,10 +3256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "14'",
+        "detail": "17'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "14'"
+        "shortDetail": "17'"
       }
     },
     {
@@ -3279,12 +3279,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Mon, December 7th at 3:15 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
