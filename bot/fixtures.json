@@ -1,11 +1,11 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-07T04:15:47Z",
+  "last_updated": "2026-12-07T16:57:39Z",
   "last_daily_scan": "2026-12-07",
   "current_phase": "Liga Profesional Argentina — Rosario Central vs Boca Juniors",
-  "matches_confirmed": 501,
-  "matches_today": 11,
+  "matches_confirmed": 502,
+  "matches_today": 10,
   "window_start": "2026-12-05",
   "window_end": "2026-12-21",
   "sources": [
@@ -3060,31 +3060,6 @@
         "name": "STATUS_FULL_TIME",
         "description": "Full Time",
         "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401937990",
-      "date": "2026-12-07",
-      "time": "02:00",
-      "home": "Oita Trinita",
-      "away": "Roasso Kumamoto",
-      "home_team_id": "7105",
-      "away_team_id": "21761",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7105.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21761.png",
-      "stage": "Match amical clubs",
-      "venue": "Oita / Oita Sports Club",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sun, December 6th at 9:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
       }
     },
     {
@@ -6513,6 +6488,31 @@
       }
     },
     {
+      "id": "401938808",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "home": "Rosario Central",
+      "away": "River Plate",
+      "home_team_id": "17",
+      "away_team_id": "16",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
+      "stage": "Liga Profesional Argentina",
+      "venue": "La Plata / Estadio Único Diego Armando Maradona",
+      "tbd": false,
+      "source": "arg.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "TBD",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "TBD"
+      }
+    },
+    {
       "id": "401885372",
       "date": "2026-12-12",
       "time": "20:30",
@@ -7688,6 +7688,31 @@
       }
     },
     {
+      "id": "401938872",
+      "date": "2026-12-13",
+      "time": "20:00",
+      "home": "Guadalajara",
+      "away": "Cruz Azul",
+      "home_team_id": "219",
+      "away_team_id": "218",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png",
+      "stage": "Liga MX",
+      "venue": "Guadalajara / Estadio Akron",
+      "tbd": false,
+      "source": "mex.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "TBD",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "TBD"
+      }
+    },
+    {
       "id": "401885369",
       "date": "2026-12-13",
       "time": "20:30",
@@ -8348,7 +8373,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
       "stage": "Copa del Rey",
-      "venue": "Encamp / Estadi de la FAF d'Encamp",
+      "venue": "Andorra la Vieja / Estadi Nacional d'Andorra",
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
