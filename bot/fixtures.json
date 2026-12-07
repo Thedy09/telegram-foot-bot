@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-07T21:43:11Z",
+  "last_updated": "2026-12-07T21:43:55Z",
   "last_daily_scan": "2026-12-07",
   "current_phase": "Liga Profesional Argentina — Rosario Central vs Boca Juniors",
   "matches_confirmed": 502,
@@ -3226,15 +3226,15 @@
       "venue": "Sevilla / Ramón Sánchez Pizjuán Stadium",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 4,
+      "score_home": 5,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "83'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "83'"
       }
     },
     {
@@ -3281,10 +3281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "65'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "65'"
+        "shortDetail": "66'"
       }
     },
     {
