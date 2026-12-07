@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-07T19:04:25Z",
+  "last_updated": "2026-12-07T19:05:25Z",
   "last_daily_scan": "2026-12-07",
   "current_phase": "Liga Profesional Argentina — Rosario Central vs Boca Juniors",
   "matches_confirmed": 502,
@@ -3151,15 +3151,15 @@
       "venue": "Venezia / Stadio Pier Luigi Penzo",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "72'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "72'"
+        "detail": "73'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "73'"
       }
     },
     {
