@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T18:52:31Z",
+  "updated_at": "2026-12-07T18:56:31Z",
   "posts": [
     {
       "id": "stats-401841249",
@@ -70101,6 +70101,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/789.png",
       "time": "17:00",
       "facebook_posted_at": "2026-12-07 18:52"
+    },
+    {
+      "id": "stats-401896715",
+      "event_id": "401896715",
+      "date": "2026-12-07",
+      "home": "Panetolikos",
+      "away": "Atromitos",
+      "source": "gre.1",
+      "competition": "Super League Grèce",
+      "score_label": "Panetolikos 2-1 Atromitos",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 18,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 42
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 3,
+          "possession": 58
+        },
+        "totals": {
+          "shots": 17,
+          "shots_on_target": 9,
+          "corners": 8,
+          "fouls": 39,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 8,
+            "total": 17
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 18,
+            "away": 21,
+            "total": 39
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 6,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 42,
+            "away": 58,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
+      "time": "17:00",
+      "facebook_posted_at": "2026-12-07 18:56"
     }
   ]
 }
