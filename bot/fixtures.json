@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-07T20:30:57Z",
+  "last_updated": "2026-12-07T20:33:55Z",
   "last_daily_scan": "2026-12-07",
   "current_phase": "Liga Profesional Argentina — Rosario Central vs Boca Juniors",
   "matches_confirmed": 502,
@@ -3181,10 +3181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "47'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "47'"
       }
     },
     {
@@ -3201,15 +3201,15 @@
       "venue": "Firenze / Stadio Artemio Franchi",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
+        "detail": "45'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "42'"
+        "shortDetail": "45'"
       }
     },
     {
@@ -3226,15 +3226,15 @@
       "venue": "Sevilla / Ramón Sánchez Pizjuán Stadium",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "28'",
+        "detail": "31'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "28'"
+        "shortDetail": "31'"
       }
     },
     {
@@ -3256,10 +3256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "29'",
+        "detail": "32'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "29'"
+        "shortDetail": "32'"
       }
     },
     {
@@ -3281,10 +3281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "13'",
+        "detail": "16'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "13'"
+        "shortDetail": "16'"
       }
     },
     {
