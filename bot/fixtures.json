@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-08T21:40:30Z",
+  "last_updated": "2026-12-08T21:41:23Z",
   "last_daily_scan": "2026-12-08",
   "current_phase": "Ligue des Champions — Viking FK vs Feyenoord Rotterdam",
   "matches_confirmed": 436,
@@ -1629,12 +1629,12 @@
       "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1706,10 +1706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+7'",
+        "detail": "90'+8'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+7'"
+        "shortDetail": "90'+8'"
       }
     },
     {
@@ -1756,10 +1756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
+        "detail": "85'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "84'"
+        "shortDetail": "85'"
       }
     },
     {
@@ -1781,10 +1781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "83'",
+        "detail": "84'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "83'"
+        "shortDetail": "84'"
       }
     },
     {
@@ -1806,10 +1806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "77'",
+        "detail": "79'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "77'"
+        "shortDetail": "79'"
       }
     },
     {
@@ -1831,10 +1831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "79'",
+        "detail": "80'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "79'"
+        "shortDetail": "80'"
       }
     },
     {
@@ -1856,10 +1856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "83'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "83'"
+        "detail": "85'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "85'"
       }
     },
     {
@@ -1906,10 +1906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "83'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "83'"
       }
     },
     {
@@ -1931,10 +1931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "83'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "83'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "83'",
+        "detail": "84'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "83'"
+        "shortDetail": "84'"
       }
     },
     {
