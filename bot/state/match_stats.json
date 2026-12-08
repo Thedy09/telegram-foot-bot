@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:37:25Z",
+  "updated_at": "2026-12-08T21:40:21Z",
   "posts": [
     {
       "id": "stats-401841248",
@@ -71037,6 +71037,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
       "time": "19:45",
       "facebook_posted_at": "2026-12-08 21:37"
+    },
+    {
+      "id": "stats-401880108",
+      "event_id": "401880108",
+      "date": "2026-12-08",
+      "home": "Swansea City",
+      "away": "Bolton Wanderers",
+      "source": "eng.2",
+      "competition": "Championship",
+      "score_label": "Swansea City 1-2 Bolton Wanderers",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 2,
+          "corners": 14,
+          "fouls": 6,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": 69.3
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 30.7
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 8,
+          "corners": 17,
+          "fouls": 20,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 14,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 14,
+            "away": 3,
+            "total": 17
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 14,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 69.3,
+            "away": 30.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "time": "19:45",
+      "facebook_posted_at": "2026-12-08 21:40"
     }
   ]
 }
