@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-08T21:53:23Z",
+  "last_updated": "2026-12-08T21:53:46Z",
   "last_daily_scan": "2026-12-08",
   "current_phase": "Ligue des Champions — Viking FK vs Feyenoord Rotterdam",
   "matches_confirmed": 436,
@@ -1757,8 +1757,8 @@
         "state": "in",
         "completed": false,
         "detail": "90'+7'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "90'+7'"
       }
     },
@@ -1806,10 +1806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'",
+        "detail": "90'+1'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'"
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
+        "detail": "90'+6'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "shortDetail": "90'+6'"
       }
     },
     {
