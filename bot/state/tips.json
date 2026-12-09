@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T19:35:58Z",
+  "updated_at": "2026-12-09T19:41:33Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -53173,18 +53173,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 0,
+      "score_away": 0,
+      "score_label": "Real Betis 0-0 Como",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-12-09 09:02",
       "facebook_posted_at": null,
       "created_at": "2026-12-09 00:01",
       "digest_telegram_at": "2026-12-09 09:02",
-      "digest_facebook_at": "2026-12-09 09:02"
+      "digest_facebook_at": "2026-12-09 09:02",
+      "validated_at": "2026-12-09 19:41",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 0,
+          "corners": 6,
+          "fouls": 14,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 43.5
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 1,
+          "possession": 56.5
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 3,
+          "corners": 11,
+          "fouls": 33,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 14,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 5,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 19,
+            "total": 33
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 5,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 43.5,
+            "away": 56.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915283-2026-12-09-Real-Betis-Como-over_25_stats.png"
     },
     {
       "id": "401915282-2026-12-09-Slovan-Bratislava-Shakhtar-Donetsk-double_chance",
