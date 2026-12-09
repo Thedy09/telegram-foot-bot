@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-09T21:20:53Z",
+  "last_updated": "2026-12-09T21:21:01Z",
   "last_daily_scan": "2026-12-09",
   "current_phase": "Ligue des Champions — Real Betis vs Como",
   "matches_confirmed": 389,
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "62'",
+        "detail": "63'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "62'"
+        "shortDetail": "63'"
       }
     },
     {
@@ -982,8 +982,8 @@
         "state": "in",
         "completed": false,
         "detail": "62'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "62'"
       }
     },
