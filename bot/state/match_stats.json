@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T19:41:38Z",
+  "updated_at": "2026-12-09T21:36:01Z",
   "posts": [
     {
       "id": "stats-401841613",
@@ -71739,6 +71739,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
       "time": "17:45",
       "facebook_posted_at": "2026-12-09 19:41"
+    },
+    {
+      "id": "stats-401880104",
+      "event_id": "401880104",
+      "date": "2026-12-09",
+      "home": "Derby County",
+      "away": "Bristol City",
+      "source": "eng.2",
+      "competition": "Championship",
+      "score_label": "Derby County 3-0 Bristol City",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 7,
+          "corners": 8,
+          "fouls": 5,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 47.3
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 4,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 52.7
+        },
+        "totals": {
+          "shots": 29,
+          "shots_on_target": 11,
+          "corners": 11,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 15,
+            "total": 29
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 3,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.3,
+            "away": 52.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 3,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png",
+      "time": "19:45",
+      "facebook_posted_at": "2026-12-09 21:35"
     }
   ]
 }
