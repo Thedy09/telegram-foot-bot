@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T09:02:56Z",
+  "updated_at": "2026-12-09T19:35:58Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -53220,18 +53220,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 0,
+      "score_away": 3,
+      "score_label": "Slovan Bratislava 0-3 Shakhtar Donetsk",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915282-2026-12-09-Slovan-Bratislava-Shakhtar-Donetsk-double_chance_win.png",
       "telegram_posted_at": "2026-12-09 09:02",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-09 19:35",
       "created_at": "2026-12-09 00:01",
       "digest_telegram_at": "2026-12-09 09:02",
-      "digest_facebook_at": "2026-12-09 09:02"
+      "digest_facebook_at": "2026-12-09 09:02",
+      "validated_at": "2026-12-09 19:35",
+      "match_stats": {
+        "home": {
+          "shots": 8,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 9,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 30.5
+        },
+        "away": {
+          "shots": 20,
+          "shots_on_target": 7,
+          "corners": 4,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 69.5
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 8,
+          "corners": 7,
+          "fouls": 20,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 8,
+            "away": 20,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 11,
+            "total": 20
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 30.5,
+            "away": 69.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915282-2026-12-09-Slovan-Bratislava-Shakhtar-Donetsk-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401915282-2026-12-09-Slovan-Bratislava-Shakhtar-Donetsk-double_chance_win.mp4"
     },
     {
       "id": "401915368-2026-12-09-Borussia-Dortmund-Internazionale-over_25",
