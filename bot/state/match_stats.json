@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T21:53:22Z",
+  "updated_at": "2026-12-09T21:55:27Z",
   "posts": [
     {
       "id": "stats-401841613",
@@ -72558,6 +72558,240 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
       "time": "20:00",
       "facebook_posted_at": "2026-12-09 21:53"
+    },
+    {
+      "id": "stats-401915367",
+      "event_id": "401915367",
+      "date": "2026-12-09",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "score_label": "Arsenal 2-4 Real Madrid",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 3,
+          "corners": 9,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 50.1
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 6,
+          "corners": 4,
+          "fouls": 4,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 49.9
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 9,
+          "corners": 13,
+          "fouls": 18,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 11,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 4,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 4,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 2,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 50.1,
+            "away": 49.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 4,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-09 21:55"
+    },
+    {
+      "id": "stats-401915366",
+      "event_id": "401915366",
+      "date": "2026-12-09",
+      "home": "PSV Eindhoven",
+      "away": "Atlético Madrid",
+      "source": "uefa.champions",
+      "competition": "Ligue des Champions",
+      "score_label": "PSV Eindhoven 1-1 Atlético Madrid",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 9,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 16,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 53.4
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 46.6
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 28,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 5,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 16,
+            "away": 12,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 53.4,
+            "away": 46.6,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-09 21:55"
     }
   ]
 }
