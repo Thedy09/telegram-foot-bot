@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-10T17:04:26Z",
+  "last_updated": "2026-12-10T17:05:56Z",
   "last_daily_scan": "2026-12-10",
   "current_phase": "Ligue Conférence — Kairat Almaty vs Universitatea Craiova",
   "matches_confirmed": 384,
@@ -877,14 +877,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "77'",
+        "detail": "78'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "77'"
+        "shortDetail": "78'"
       }
     },
     {
