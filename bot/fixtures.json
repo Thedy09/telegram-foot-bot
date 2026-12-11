@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-11T20:21:00Z",
+  "last_updated": "2026-12-11T20:21:51Z",
   "last_daily_scan": "2026-12-11",
   "current_phase": "Liga MX — Cruz Azul vs Guadalajara",
   "matches_confirmed": 367,
@@ -1454,12 +1454,12 @@
       "score_home": 0,
       "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1506,10 +1506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -1556,10 +1556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -1581,10 +1581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "18'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "18'"
+        "shortDetail": "19'"
       }
     },
     {
@@ -1606,10 +1606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "21'",
+        "detail": "22'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "21'"
+        "shortDetail": "22'"
       }
     },
     {
@@ -1631,10 +1631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "3'"
+        "shortDetail": "4'"
       }
     },
     {
