@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-11T20:49:51Z",
+  "last_updated": "2026-12-11T20:50:51Z",
   "last_daily_scan": "2026-12-11",
   "current_phase": "Liga MX — Cruz Azul vs Guadalajara",
   "matches_confirmed": 367,
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -1506,10 +1506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "46'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "46'"
       }
     },
     {
@@ -1527,14 +1527,14 @@
       "tbd": false,
       "source": "fra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "49'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "49'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -1556,10 +1556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "47'",
+        "detail": "48'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "47'"
+        "shortDetail": "48'"
       }
     },
     {
@@ -1631,10 +1631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "32'",
+        "detail": "33'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "32'"
+        "shortDetail": "33'"
       }
     },
     {
