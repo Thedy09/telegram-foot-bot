@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-11T01:13:41Z",
-  "last_daily_scan": "2026-12-10",
-  "current_phase": "Ligue Conférence — Kairat Almaty vs Universitatea Craiova",
-  "matches_confirmed": 384,
-  "matches_today": 12,
-  "window_start": "2026-12-08",
-  "window_end": "2026-12-24",
+  "last_updated": "2026-12-11T12:01:01Z",
+  "last_daily_scan": "2026-12-11",
+  "current_phase": "Liga MX — Cruz Azul vs Guadalajara",
+  "matches_confirmed": 367,
+  "matches_today": 13,
+  "window_start": "2026-12-09",
+  "window_end": "2026-12-25",
   "sources": [
     "eng.1",
     "esp.1",
@@ -62,431 +62,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401915290",
-      "date": "2026-12-08",
-      "time": "17:45",
-      "home": "Viking FK",
-      "away": "Feyenoord Rotterdam",
-      "home_team_id": "510",
-      "away_team_id": "142",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
-      "stage": "Ligue des Champions",
-      "venue": "Stavanger / Viking Stadion",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 3,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915372",
-      "date": "2026-12-08",
-      "time": "17:45",
-      "home": "Villarreal",
-      "away": "Sabah FK",
-      "home_team_id": "102",
-      "away_team_id": "21922",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
-      "stage": "Ligue des Champions",
-      "venue": "Villarreal / Estadio de la Cerámica",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 4,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880111",
-      "date": "2026-12-08",
-      "time": "19:45",
-      "home": "Blackburn Rovers",
-      "away": "Norwich City",
-      "home_team_id": "365",
-      "away_team_id": "381",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
-      "stage": "Championship",
-      "venue": "Blackburn / Ewood Park",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880110",
-      "date": "2026-12-08",
-      "time": "19:45",
-      "home": "Millwall",
-      "away": "Sheffield United",
-      "home_team_id": "391",
-      "away_team_id": "398",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
-      "stage": "Championship",
-      "venue": "London / The Den",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880109",
-      "date": "2026-12-08",
-      "time": "19:45",
-      "home": "Queens Park Rangers",
-      "away": "Wolverhampton Wanderers",
-      "home_team_id": "334",
-      "away_team_id": "380",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-      "stage": "Championship",
-      "venue": "London / MATRADE Loftus Road",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 0,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880108",
-      "date": "2026-12-08",
-      "time": "19:45",
-      "home": "Swansea City",
-      "away": "Bolton Wanderers",
-      "home_team_id": "318",
-      "away_team_id": "358",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
-      "stage": "Championship",
-      "venue": "Swansea / Swansea.com Stadium",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880107",
-      "date": "2026-12-08",
-      "time": "19:45",
-      "home": "West Bromwich Albion",
-      "away": "Cardiff City",
-      "home_team_id": "383",
-      "away_team_id": "347",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
-      "stage": "Championship",
-      "venue": "West Bromwich / The Hawthorns",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880105",
-      "date": "2026-12-08",
-      "time": "19:45",
-      "home": "Wrexham",
-      "away": "Charlton Athletic",
-      "home_team_id": "352",
-      "away_team_id": "372",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
-      "stage": "Championship",
-      "venue": "Wrexham / STōK Cae Ras",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880112",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "Birmingham City",
-      "away": "Watford",
-      "home_team_id": "392",
-      "away_team_id": "395",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
-      "stage": "Championship",
-      "venue": "Birmingham / St. Andrew's Stadium",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 3,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401880106",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "West Ham United",
-      "away": "Middlesbrough",
-      "home_team_id": "371",
-      "away_team_id": "369",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
-      "stage": "Championship",
-      "venue": "London / London Stadium",
-      "tbd": false,
-      "source": "eng.2",
-      "score_home": 0,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915289",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "AEK Athens",
-      "away": "Galatasaray",
-      "home_team_id": "887",
-      "away_team_id": "432",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
-      "stage": "Ligue des Champions",
-      "venue": "Athens / OPAP Arena",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 3,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915288",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "AS Roma",
-      "away": "Sporting CP",
-      "home_team_id": "104",
-      "away_team_id": "2250",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-      "stage": "Ligue des Champions",
-      "venue": "Roma / Olimpico",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915286",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "Aston Villa",
-      "away": "Paris Saint-Germain",
-      "home_team_id": "362",
-      "away_team_id": "160",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
-      "stage": "Ligue des Champions",
-      "venue": "Birmingham / Villa Park",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915285",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "Barcelona",
-      "away": "Manchester City",
-      "home_team_id": "83",
-      "away_team_id": "382",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-      "stage": "Ligue des Champions",
-      "venue": "Barcelona / Spotify Camp Nou",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915284",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "Bayern Munich",
-      "away": "Slavia Prague",
-      "home_team_id": "132",
-      "away_team_id": "494",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
-      "stage": "Ligue des Champions",
-      "venue": "München / Allianz Arena",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 3,
-      "score_away": 5,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915371",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "Manchester United",
-      "away": "RB Leipzig",
-      "home_team_id": "360",
-      "away_team_id": "11420",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
-      "stage": "Ligue des Champions",
-      "venue": "Manchester / Old Trafford",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401915287",
-      "date": "2026-12-08",
-      "time": "20:00",
-      "home": "Napoli",
-      "away": "Club Brugge",
-      "home_team_id": "114",
-      "away_team_id": "570",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
-      "stage": "Ligue des Champions",
-      "venue": "Napoli / Stadio Diego Armando Maradona",
-      "tbd": false,
-      "source": "uefa.champions",
-      "score_home": 2,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
     {
       "id": "401915283",
       "date": "2026-12-09",
@@ -828,31 +403,6 @@
       "source": "uefa.champions",
       "score_home": 0,
       "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401936213",
-      "date": "2026-12-09",
-      "time": "23:00",
-      "home": "Peru",
-      "away": "Panama",
-      "home_team_id": "211",
-      "away_team_id": "2659",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/per.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/pan.png",
-      "stage": "Match amical",
-      "venue": "Cusco / Estadio Inca Garcilaso de la Vega",
-      "tbd": false,
-      "source": "fifa.friendly",
-      "score_home": 4,
-      "score_away": 0,
       "status": {
         "state": "post",
         "completed": true,
@@ -1354,12 +904,12 @@
       "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1377,14 +927,14 @@
       "tbd": false,
       "source": "uefa.europa",
       "score_home": 2,
-      "score_away": 1,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1401,15 +951,15 @@
       "venue": "Leverkusen / BayArena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "36'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "36'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1426,15 +976,15 @@
       "venue": "Lisbon / Estádio da Luz",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 3,
-      "score_away": 0,
+      "score_home": 6,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1451,15 +1001,15 @@
       "venue": "Poznan / Municipal Stadium-Poznan",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1476,15 +1026,15 @@
       "venue": "Sofia / Vasil Levski National Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1501,15 +1051,15 @@
       "venue": "Lyon / Groupama Stadium",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 1,
-      "score_away": 1,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1529,12 +1079,12 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1551,15 +1101,15 @@
       "venue": "San Sebastian / Reale Arena",
       "tbd": false,
       "source": "uefa.europa",
-      "score_home": 0,
-      "score_away": 1,
+      "score_home": 3,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1576,15 +1126,15 @@
       "venue": "Randers / Cepheus Park Randers",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1601,15 +1151,15 @@
       "venue": "Falmer / American Express Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1626,15 +1176,15 @@
       "venue": "Tirana / Air Albania Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1652,14 +1202,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 2,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1677,14 +1227,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1701,15 +1251,15 @@
       "venue": "Edinburgh / Tynecastle Park",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1729,12 +1279,12 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1751,15 +1301,15 @@
       "venue": "Sint-Truiden / Daio Wasabi Stayen Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1776,15 +1326,15 @@
       "venue": "Mexico City / Estadio Banorte",
       "tbd": false,
       "source": "mex.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 10th at 9:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1798,7 +1348,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132496.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22172.png",
       "stage": "Match amical clubs",
-      "venue": "Vlasim / UMT Vlašim",
+      "venue": "Vlasim / Sportovní Areál Na Lukách",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -1832,6 +1382,31 @@
         "state": "pre",
         "completed": false,
         "detail": "Fri, December 11th at 12:00 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401940856",
+      "date": "2026-12-11",
+      "time": "17:30",
+      "home": "BSC YOUNG BOYS BERN II",
+      "away": "LAUSANNE SPORTS II",
+      "home_team_id": "133790",
+      "away_team_id": "132493",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133790.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132493.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, December 11th at 12:30 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -2873,7 +2448,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20729.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
       "stage": "Super Lig",
-      "venue": "Istanbul / Esenyurt Necmi Kadioglu Stadi",
+      "venue": "Istanbul / Recep Tayyip Erdogan Stadium",
       "tbd": false,
       "source": "tur.1",
       "score_home": 0,
