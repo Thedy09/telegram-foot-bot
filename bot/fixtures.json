@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-11T20:34:25Z",
+  "last_updated": "2026-12-11T20:36:51Z",
   "last_daily_scan": "2026-12-11",
   "current_phase": "Liga MX — Cruz Azul vs Guadalajara",
   "matches_confirmed": 367,
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "46'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "46'"
       }
     },
     {
@@ -1506,10 +1506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -1581,10 +1581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "33'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "33'"
       }
     },
     {
@@ -1606,10 +1606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1631,10 +1631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "16'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "16'"
+        "shortDetail": "19'"
       }
     },
     {
