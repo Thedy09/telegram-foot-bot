@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-11T19:46:51Z",
+  "last_updated": "2026-12-11T19:47:51Z",
   "last_daily_scan": "2026-12-11",
   "current_phase": "Liga MX — Cruz Azul vs Guadalajara",
   "matches_confirmed": 367,
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "17'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "17'"
+        "detail": "18'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "18'"
       }
     },
     {
@@ -1504,12 +1504,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 11th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
@@ -1531,10 +1531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "3'"
       }
     },
     {
@@ -1554,12 +1554,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 11th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
