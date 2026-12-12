@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:50:59Z",
+  "updated_at": "2026-12-12T16:22:29Z",
   "posts": [
     {
       "id": "stats-401915436",
@@ -65404,6 +65404,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
       "time": "14:00",
       "facebook_posted_at": "2026-12-12 15:50"
+    },
+    {
+      "id": "stats-401884703",
+      "event_id": "401884703",
+      "date": "2026-12-12",
+      "home": "FC Cologne",
+      "away": "RB Leipzig",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "score_label": "FC Cologne 4-1 RB Leipzig",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 9,
+          "corners": 4,
+          "fouls": 7,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 7,
+          "possession": 32.8
+        },
+        "away": {
+          "shots": 30,
+          "shots_on_target": 8,
+          "corners": 13,
+          "fouls": 12,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 67.2
+        },
+        "totals": {
+          "shots": 46,
+          "shots_on_target": 17,
+          "corners": 17,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 12,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 30,
+            "total": 46
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 8,
+            "total": 17
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 13,
+            "total": 17
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 7,
+            "away": 12,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 6,
+            "away": 0,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 32.8,
+            "away": 67.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 4,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+      "time": "14:30",
+      "facebook_posted_at": "2026-12-12 16:22"
     }
   ]
 }
