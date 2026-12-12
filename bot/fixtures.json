@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T15:04:25Z",
+  "last_updated": "2026-12-12T15:07:25Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -1404,12 +1404,12 @@
       "score_home": 3,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+14'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+14'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -1501,15 +1501,15 @@
       "venue": "Aue / Signal Iduna Park",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1526,15 +1526,15 @@
       "venue": "Cologne / RheinEnergieStadion",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1556,10 +1556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1581,10 +1581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1602,14 +1602,14 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "7'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "7'"
       }
     },
     {
@@ -1631,10 +1631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "7'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "7'"
       }
     },
     {
@@ -1656,10 +1656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "4'"
+        "detail": "7'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "7'"
       }
     },
     {
@@ -1681,10 +1681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "6'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "6'"
       }
     },
     {
@@ -1706,10 +1706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
+        "detail": "6'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "3'"
+        "shortDetail": "6'"
       }
     },
     {
@@ -1731,10 +1731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "5'"
       }
     },
     {
@@ -1756,10 +1756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "4'"
+        "detail": "7'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "7'"
       }
     },
     {
@@ -1781,10 +1781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "7'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "7'"
       }
     },
     {
@@ -1806,10 +1806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "4'"
+        "detail": "6'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "6'"
       }
     },
     {
@@ -1831,10 +1831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "7'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "7'"
       }
     },
     {
@@ -1856,10 +1856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "5'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "5'"
+        "detail": "8'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "8'"
       }
     },
     {
@@ -1881,10 +1881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "7'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "7'"
       }
     },
     {
@@ -1906,10 +1906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "4'"
+        "detail": "7'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "7'"
       }
     },
     {
@@ -1931,10 +1931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "7'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "7'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "4'"
+        "detail": "7'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "7'"
       }
     },
     {
