@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T13:49:25Z",
+  "last_updated": "2026-12-12T13:50:55Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -1331,10 +1331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -1356,10 +1356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "62'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "62'"
       }
     },
     {
@@ -1381,10 +1381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "63'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "63'"
       }
     },
     {
@@ -1431,10 +1431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+5'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+5'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
