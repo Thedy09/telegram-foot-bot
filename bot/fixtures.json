@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T17:25:25Z",
+  "last_updated": "2026-12-12T17:26:55Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -2029,12 +2029,12 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2081,10 +2081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -2102,14 +2102,14 @@
       "tbd": false,
       "source": "aut.1",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -2131,10 +2131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -2181,10 +2181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "25'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "25'"
+        "detail": "26'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "26'"
       }
     },
     {
@@ -2206,10 +2206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "9'",
+        "detail": "11'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "9'"
+        "shortDetail": "11'"
       }
     },
     {
