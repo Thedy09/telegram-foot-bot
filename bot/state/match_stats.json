@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T16:22:29Z",
+  "updated_at": "2026-12-12T16:27:03Z",
   "posts": [
     {
       "id": "stats-401915436",
@@ -65521,6 +65521,240 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
       "time": "14:30",
       "facebook_posted_at": "2026-12-12 16:22"
+    },
+    {
+      "id": "stats-401884709",
+      "event_id": "401884709",
+      "date": "2026-12-12",
+      "home": "Borussia Dortmund",
+      "away": "FC Augsburg",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "score_label": "Borussia Dortmund 4-2 FC Augsburg",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 7,
+          "corners": 10,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 54.1
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 45.9
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 13,
+          "corners": 18,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 19,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 6,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 10,
+            "away": 8,
+            "total": 18
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 9,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 54.1,
+            "away": 45.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 4,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
+      "time": "14:30",
+      "facebook_posted_at": "2026-12-12 16:26"
+    },
+    {
+      "id": "stats-401884708",
+      "event_id": "401884708",
+      "date": "2026-12-12",
+      "home": "VfB Stuttgart",
+      "away": "1. FC Union Berlin",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "score_label": "VfB Stuttgart 2-1 1. FC Union Berlin",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 27,
+          "shots_on_target": 9,
+          "corners": 9,
+          "fouls": 6,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 1,
+          "possession": 65.7
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 1,
+          "corners": 3,
+          "fouls": 10,
+          "yellow_cards": 3,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 7,
+          "possession": 34.3
+        },
+        "totals": {
+          "shots": 34,
+          "shots_on_target": 10,
+          "corners": 12,
+          "fouls": 16,
+          "yellow_cards": 4,
+          "red_cards": 1,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 27,
+            "away": 7,
+            "total": 34
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 1,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 9,
+            "away": 3,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 65.7,
+            "away": 34.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+      "time": "14:30",
+      "facebook_posted_at": "2026-12-12 16:27"
     }
   ]
 }

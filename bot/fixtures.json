@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T16:25:25Z",
+  "last_updated": "2026-12-12T16:26:55Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -1504,12 +1504,12 @@
       "score_home": 4,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1556,10 +1556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+2'",
+        "detail": "90'+3'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "shortDetail": "90'+3'"
       }
     },
     {
@@ -1579,12 +1579,12 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1606,10 +1606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "64'",
+        "detail": "65'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "64'"
+        "shortDetail": "65'"
       }
     },
     {
@@ -1631,10 +1631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1656,10 +1656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "68'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "68'"
       }
     },
     {
@@ -1681,10 +1681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "65'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "65'"
+        "shortDetail": "66'"
       }
     },
     {
@@ -1706,10 +1706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "69'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "69'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -1731,10 +1731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "64'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "64'"
+        "shortDetail": "66'"
       }
     },
     {
@@ -1756,10 +1756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1781,10 +1781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1806,10 +1806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -1827,14 +1827,14 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -1856,10 +1856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "69'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "69'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -1881,10 +1881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1906,10 +1906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "68'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "68'"
       }
     },
     {
@@ -1931,10 +1931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1981,10 +1981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "53'",
+        "detail": "54'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "53'"
+        "shortDetail": "54'"
       }
     },
     {
@@ -2081,10 +2081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "25'",
+        "detail": "26'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "25'"
+        "shortDetail": "26'"
       }
     },
     {
@@ -2106,10 +2106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "25'",
+        "detail": "27'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "25'"
+        "shortDetail": "27'"
       }
     },
     {
@@ -2126,15 +2126,15 @@
       "venue": "Paris / Parc des Princes",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "10'",
+        "detail": "12'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "10'"
+        "shortDetail": "12'"
       }
     },
     {
