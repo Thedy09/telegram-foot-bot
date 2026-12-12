@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T17:47:55Z",
+  "last_updated": "2026-12-12T23:45:39Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -2079,12 +2079,12 @@
       "score_home": 0,
       "score_away": 4,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "89'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "89'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2104,12 +2104,12 @@
       "score_home": 0,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2129,12 +2129,12 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "71'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "71'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2151,15 +2151,15 @@
       "venue": "Levadia / Levadia Municipal Stadium",
       "tbd": false,
       "source": "gre.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "60'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "60'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2179,12 +2179,12 @@
       "score_home": 0,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2201,15 +2201,15 @@
       "venue": "La Louvière / Easi Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "32'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "32'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2226,15 +2226,15 @@
       "venue": "Manchester / Etihad Stadium",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "17'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "17'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2252,14 +2252,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "15'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "15'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2276,15 +2276,15 @@
       "venue": "Mönchengladbach / BORUSSIA-PARK",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 1,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "18'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "18'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2301,15 +2301,15 @@
       "venue": "Heerenveen / Abe Lenstra Stadion",
       "tbd": false,
       "source": "ned.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 12:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2326,15 +2326,15 @@
       "venue": "Funchal / Estádio do Marítimo",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 1:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2401,15 +2401,15 @@
       "venue": "Wien / Allianz Stadion",
       "tbd": false,
       "source": "aut.1",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 1:30 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2426,15 +2426,15 @@
       "venue": "Como / Giuseppe Sinigaglia",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2451,15 +2451,15 @@
       "venue": "Angers / Stade Raymond Kopa",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2477,14 +2477,14 @@
       "tbd": false,
       "source": "fra.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2501,15 +2501,15 @@
       "venue": "Le Havre / Stade Océane",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2526,15 +2526,15 @@
       "venue": "Nice / Allianz Riviera",
       "tbd": false,
       "source": "fra.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2551,15 +2551,15 @@
       "venue": "Beveren / Freethielstadion",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2576,15 +2576,15 @@
       "venue": "Waregem / Elindus Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2601,15 +2601,15 @@
       "venue": "Sevilla / Estadio La Cartuja",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2627,14 +2627,14 @@
       "tbd": false,
       "source": "ned.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2652,14 +2652,14 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 12th at 3:30 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
