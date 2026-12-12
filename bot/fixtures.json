@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T15:01:25Z",
+  "last_updated": "2026-12-12T15:04:25Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -1402,14 +1402,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 3,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+11'",
+        "detail": "90'+14'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+11'"
+        "shortDetail": "90'+14'"
       }
     },
     {
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "48'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "48'"
       }
     },
     {
@@ -1506,10 +1506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -1526,15 +1526,15 @@
       "venue": "Cologne / RheinEnergieStadion",
       "tbd": false,
       "source": "ger.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -1556,10 +1556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -1581,10 +1581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -1604,12 +1604,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, December 12th at 10:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
@@ -1627,14 +1627,14 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1656,10 +1656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1679,12 +1679,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, December 12th at 10:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "2'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "2'"
       }
     },
     {
@@ -1706,10 +1706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "3'"
       }
     },
     {
@@ -1729,12 +1729,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, December 12th at 10:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "2'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "2'"
       }
     },
     {
@@ -1756,10 +1756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1781,10 +1781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1804,12 +1804,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, December 12th at 10:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "4'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "4'"
       }
     },
     {
@@ -1831,10 +1831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1856,10 +1856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "5'"
       }
     },
     {
@@ -1881,10 +1881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1906,10 +1906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -1931,10 +1931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "2'"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "1'"
+        "detail": "4'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "4'"
       }
     },
     {
