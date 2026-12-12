@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T14:23:55Z",
+  "last_updated": "2026-12-12T14:25:25Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -1329,12 +1329,12 @@
       "score_home": 1,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1354,12 +1354,12 @@
       "score_home": 3,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1381,10 +1381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
+        "detail": "90'+7'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "shortDetail": "90'+7'"
       }
     },
     {
@@ -1402,14 +1402,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 3,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "64'",
+        "detail": "65'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "64'"
+        "shortDetail": "65'"
       }
     },
     {
@@ -1431,10 +1431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "62'",
+        "detail": "64'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "62'"
+        "shortDetail": "64'"
       }
     },
     {
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "24'",
+        "detail": "26'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "24'"
+        "shortDetail": "26'"
       }
     },
     {
