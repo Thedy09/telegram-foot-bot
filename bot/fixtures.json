@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-12T13:01:25Z",
+  "last_updated": "2026-12-12T13:04:25Z",
   "last_daily_scan": "2026-12-12",
   "current_phase": "Super Lig — Erzurum BB vs Kasimpasa",
   "matches_confirmed": 382,
@@ -1331,10 +1331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "30'",
+        "detail": "33'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "30'"
+        "shortDetail": "33'"
       }
     },
     {
@@ -1351,15 +1351,15 @@
       "venue": "London / MATRADE Loftus Road",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -1381,10 +1381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -1404,12 +1404,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, December 12th at 8:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "3'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "3'"
       }
     },
     {
@@ -1431,10 +1431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "5'"
       }
     },
     {
