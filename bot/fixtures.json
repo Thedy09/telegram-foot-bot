@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-13T17:33:21Z",
+  "last_updated": "2026-12-13T17:34:00Z",
   "last_daily_scan": "2026-12-13",
   "current_phase": "MLS — Vancouver Whitecaps vs St. Louis CITY SC",
   "matches_confirmed": 352,
@@ -2432,8 +2432,8 @@
         "state": "in",
         "completed": false,
         "detail": "90'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "90'"
       }
     },
@@ -2456,10 +2456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -2481,10 +2481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "72'",
+        "detail": "73'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "72'"
+        "shortDetail": "73'"
       }
     },
     {
@@ -2506,10 +2506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "57'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "57'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -2581,10 +2581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "33'"
+        "detail": "34'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "34'"
       }
     },
     {
@@ -2606,10 +2606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -2656,10 +2656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "3'"
       }
     },
     {
