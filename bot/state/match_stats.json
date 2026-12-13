@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T17:24:05Z",
+  "updated_at": "2026-12-13T17:39:04Z",
   "posts": [
     {
       "id": "stats-401915416",
@@ -72090,6 +72090,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12698.png",
       "time": "15:30",
       "facebook_posted_at": "2026-12-13 17:24"
+    },
+    {
+      "id": "stats-401875519",
+      "event_id": "401875519",
+      "date": "2026-12-13",
+      "home": "AZ Alkmaar",
+      "away": "NEC Nijmegen",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "score_label": "AZ Alkmaar 0-1 NEC Nijmegen",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 8,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 47.4
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 4,
+          "corners": 9,
+          "fouls": 12,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 52.6
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 8,
+          "corners": 13,
+          "fouls": 24,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 8,
+            "away": 15,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 9,
+            "total": 13
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 12,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 4,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.4,
+            "away": 52.6,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "time": "15:45",
+      "facebook_posted_at": "2026-12-13 17:39"
     }
   ]
 }
