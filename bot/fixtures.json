@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-13T15:51:00Z",
+  "last_updated": "2026-12-13T15:51:21Z",
   "last_daily_scan": "2026-12-13",
   "current_phase": "MLS — Vancouver Whitecaps vs St. Louis CITY SC",
   "matches_confirmed": 352,
@@ -2081,10 +2081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+3'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -2131,10 +2131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+1'",
+        "detail": "90'+2'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+1'"
+        "shortDetail": "90'+2'"
       }
     },
     {
@@ -2331,10 +2331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+3'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+3'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -2381,10 +2381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "20'",
+        "detail": "21'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "20'"
+        "shortDetail": "21'"
       }
     },
     {
@@ -2406,10 +2406,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "20'",
+        "detail": "21'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "20'"
+        "shortDetail": "21'"
       }
     },
     {
