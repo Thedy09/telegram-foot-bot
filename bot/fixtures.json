@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-13T20:25:42Z",
+  "last_updated": "2026-12-13T20:26:09Z",
   "last_daily_scan": "2026-12-13",
   "current_phase": "MLS — Vancouver Whitecaps vs St. Louis CITY SC",
   "matches_confirmed": 353,
@@ -2876,15 +2876,15 @@
       "venue": "Madrid / Santiago Bernabéu",
       "tbd": false,
       "source": "esp.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "23'",
+        "detail": "24'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "23'"
+        "shortDetail": "24'"
       }
     },
     {
