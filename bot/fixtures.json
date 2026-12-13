@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-13T15:20:00Z",
+  "last_updated": "2026-12-13T15:21:00Z",
   "last_daily_scan": "2026-12-13",
   "current_phase": "MLS — Vancouver Whitecaps vs St. Louis CITY SC",
   "matches_confirmed": 352,
@@ -1981,10 +1981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -2006,10 +2006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "88'",
+        "detail": "89'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "88'"
+        "shortDetail": "89'"
       }
     },
     {
@@ -2031,10 +2031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+2'",
+        "detail": "90'+3'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "shortDetail": "90'+3'"
       }
     },
     {
@@ -2054,12 +2054,12 @@
       "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2081,10 +2081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "62'",
+        "detail": "63'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "62'"
+        "shortDetail": "63'"
       }
     },
     {
@@ -2106,10 +2106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "62'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "62'"
       }
     },
     {
@@ -2131,10 +2131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -2156,10 +2156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "62'",
+        "detail": "63'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "62'"
+        "shortDetail": "63'"
       }
     },
     {
@@ -2181,10 +2181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "62'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "62'"
       }
     },
     {
@@ -2256,10 +2256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "19'",
+        "detail": "20'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "19'"
+        "shortDetail": "20'"
       }
     },
     {
@@ -2276,15 +2276,15 @@
       "venue": "Edinburgh / Tynecastle Park",
       "tbd": false,
       "source": "sco.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "19'",
+        "detail": "20'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "19'"
+        "shortDetail": "20'"
       }
     },
     {
@@ -2302,14 +2302,14 @@
       "tbd": false,
       "source": "gre.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "19'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "19'"
+        "detail": "21'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "21'"
       }
     },
     {
@@ -2331,10 +2331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "17'",
+        "detail": "18'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "17'"
+        "shortDetail": "18'"
       }
     },
     {
@@ -2356,10 +2356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "3'"
+        "shortDetail": "4'"
       }
     },
     {
