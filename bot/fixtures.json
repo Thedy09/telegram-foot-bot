@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-13T17:00:20Z",
+  "last_updated": "2026-12-13T17:01:00Z",
   "last_daily_scan": "2026-12-13",
   "current_phase": "MLS — Vancouver Whitecaps vs St. Louis CITY SC",
   "matches_confirmed": 352,
@@ -2356,10 +2356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
+        "detail": "85'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "84'"
+        "shortDetail": "85'"
       }
     },
     {
@@ -2381,10 +2381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "73'",
+        "detail": "74'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "73'"
+        "shortDetail": "74'"
       }
     },
     {
@@ -2406,10 +2406,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "71'",
+        "detail": "72'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "71'"
+        "shortDetail": "72'"
       }
     },
     {
@@ -2431,10 +2431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "57'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "57'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -2506,10 +2506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'"
+        "detail": "45'+1'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "45'+1'"
       }
     },
     {
@@ -2556,10 +2556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "30'",
+        "detail": "31'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "30'"
+        "shortDetail": "31'"
       }
     },
     {
@@ -2579,12 +2579,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, December 13th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
@@ -2604,12 +2604,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, December 13th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
