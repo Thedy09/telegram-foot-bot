@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T15:25:56Z",
+  "updated_at": "2026-12-13T15:27:04Z",
   "posts": [
     {
       "id": "stats-401915416",
@@ -70452,6 +70452,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
       "time": "13:30",
       "facebook_posted_at": "2026-12-13 15:25"
+    },
+    {
+      "id": "stats-401875518",
+      "event_id": "401875518",
+      "date": "2026-12-13",
+      "home": "FC Groningen",
+      "away": "Feyenoord Rotterdam",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "score_label": "FC Groningen 6-5 Feyenoord Rotterdam",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 9,
+          "corners": 2,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 7,
+          "possession": 39.6
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 12,
+          "corners": 8,
+          "fouls": 12,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 60.4
+        },
+        "totals": {
+          "shots": 35,
+          "shots_on_target": 21,
+          "corners": 10,
+          "fouls": 22,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 21,
+            "total": 35
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 12,
+            "total": 21
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 8,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 12,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 39.6,
+            "away": 60.4,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 6,
+      "score_away": 5,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "time": "13:30",
+      "facebook_posted_at": "2026-12-13 15:27"
     }
   ]
 }
