@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-14T20:05:55Z",
+  "last_updated": "2026-12-14T20:08:55Z",
   "last_daily_scan": "2026-12-14",
   "current_phase": "Liga MX — Guadalajara vs Cruz Azul",
   "matches_confirmed": 343,
@@ -2731,10 +2731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "20'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "20'"
+        "detail": "23'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "23'"
       }
     },
     {
@@ -2756,10 +2756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "5'",
+        "detail": "8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "5'"
+        "shortDetail": "8'"
       }
     },
     {
@@ -2781,10 +2781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
+        "detail": "6'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "3'"
+        "shortDetail": "6'"
       }
     },
     {
