@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:38:56Z",
+  "updated_at": "2026-12-14T21:57:56Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -56723,18 +56723,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 2,
+      "score_away": 0,
+      "score_label": "Hull City 2-0 Tottenham Hotspur",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-12-14 09:02",
       "facebook_posted_at": null,
       "created_at": "2026-12-14 03:44",
       "digest_telegram_at": "2026-12-14 09:02",
-      "digest_facebook_at": "2026-12-14 09:02"
+      "digest_facebook_at": "2026-12-14 09:02",
+      "validated_at": "2026-12-14 21:57",
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 5,
+          "corners": 5,
+          "fouls": 14,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": 20.3
+        },
+        "away": {
+          "shots": 21,
+          "shots_on_target": 6,
+          "corners": 12,
+          "fouls": 9,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 79.7
+        },
+        "totals": {
+          "shots": 32,
+          "shots_on_target": 11,
+          "corners": 17,
+          "fouls": 23,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 21,
+            "total": 32
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 12,
+            "total": 17
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 9,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 20.3,
+            "away": 79.7,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879205-2026-12-14-Hull-City-Tottenham-Hotspur-double_chance_stats.png"
     },
     {
       "id": "401875032-2026-12-14-Atalanta-Genoa-double_chance",
