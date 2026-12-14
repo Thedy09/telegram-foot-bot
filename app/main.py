@@ -498,9 +498,10 @@ def _stats_cookie_secure(request: Request, settings: Settings) -> bool:
 
 
 def _set_stats_cookie(resp: Response, settings: Settings, request: Request) -> None:
+    token = (settings.stats_token or "").strip()
     resp.set_cookie(
         STATS_COOKIE,
-        settings.stats_token,
+        token,
         max_age=60 * 60 * 24 * 30,
         httponly=True,
         samesite="lax",
