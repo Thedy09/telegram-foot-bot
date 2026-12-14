@@ -91,7 +91,8 @@ class PageView(Base):
     country: Mapped[Optional[str]] = mapped_column(String(8), nullable=True, index=True)
     ip_hash: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
     user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    is_bot: Mapped[bool] = mapped_column(Integer, default=0, index=True)
+    # Integer 0/1 (pas Boolean) : compatible SQLite + Postgres/psycopg2
+    is_bot: Mapped[int] = mapped_column(Integer, default=0, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
 
 

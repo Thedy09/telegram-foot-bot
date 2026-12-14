@@ -242,7 +242,7 @@ def _record_page_view(
                 country=country,
                 ip_hash=ip_hash,
                 user_agent=user_agent[:500] if user_agent else None,
-                is_bot=is_bot,
+                is_bot=1 if is_bot else 0,
             )
             db.add(page_view)
             db.commit()
@@ -487,20 +487,44 @@ def _stats_token_ok(provided: str | None, expected: str) -> bool:
         return False
 
 
+def _stats_cookie_secure(request: Request, settings: Settings) -> bool:
+    """Secure derrière le TLS terminator Render (uvicorn voit souvent http)."""
+    if request.url.scheme == "https":
+        return True
+    forwarded = (request.headers.get("x-forwarded-proto") or "").split(",")[0].strip().lower()
+    if forwarded == "https":
+        return True
+    return (settings.app_base_url or "").lower().startswith("https://")
+
+
+def _set_stats_cookie(resp: Response, settings: Settings, request: Request) -> None:
+    resp.set_cookie(
+        STATS_COOKIE,
+        settings.stats_token,
+        max_age=60 * 60 * 24 * 30,
+        httponly=True,
+        samesite="lax",
+        secure=_stats_cookie_secure(request, settings),
+    )
+
+
 def _extract_stats_token(
     request: Request,
     token: str | None = None,
     x_stats_token: str | None = None,
 ) -> str | None:
-    """Token via header / cookie / query (query = legacy, à éviter dans les logs)."""
+    """Première source valide parmi header / Bearer / query / cookie.
+
+    Query avant cookie : un ?token= frais doit remplacer un bw_stats périmé
+    (ex. après rotation de STATS_TOKEN) et déclencher la redirection.
+    """
     auth = request.headers.get("authorization", "")
     bearer = auth.removeprefix("Bearer ").strip() if auth.lower().startswith("bearer ") else ""
-    return (
-        x_stats_token
-        or bearer
-        or request.cookies.get(STATS_COOKIE)
-        or token
-    )
+    expected = (get_settings().stats_token or "").strip()
+    for candidate in (x_stats_token, bearer, token, request.cookies.get(STATS_COOKIE)):
+        if _stats_token_ok(candidate, expected):
+            return candidate
+    return x_stats_token or bearer or token or request.cookies.get(STATS_COOKIE)
 
 
 def _stats_login_response(request: Request, settings: Settings, *, error: str | None = None) -> HTMLResponse:
@@ -592,29 +616,22 @@ def stats_page(
     if not stats_token:
         raise HTTPException(status_code=503, detail="STATS_TOKEN not configured")
 
-    provided = _extract_stats_token(request, token=token, x_stats_token=x_stats_token)
-    if not _stats_token_ok(provided, stats_token):
-        return _stats_login_response(request, settings)
-
-    # Évite que le token reste dans l'URL (logs Render / historique navigateur)
+    # Query token d'abord : retire le secret de l'URL même si un vieux cookie existe
     if token and _stats_token_ok(token, stats_token):
         resp = RedirectResponse("/stats", status_code=303)
-        resp.set_cookie(
-            STATS_COOKIE,
-            stats_token,
-            max_age=60 * 60 * 24 * 30,
-            httponly=True,
-            samesite="lax",
-            secure=request.url.scheme == "https",
-        )
+        _set_stats_cookie(resp, settings, request)
         return resp
+
+    provided = _extract_stats_token(request, token=None, x_stats_token=x_stats_token)
+    if not _stats_token_ok(provided, stats_token):
+        return _stats_login_response(request, settings)
 
     since = datetime.utcnow() - timedelta(days=30)
     daily = _build_daily_stats(db, since)
 
     page_views_by_src = (
         db.query(func.coalesce(PageView.src, "direct"), func.count(PageView.id))
-        .filter(PageView.created_at >= since, PageView.is_bot == False)  # noqa: E712
+        .filter(PageView.created_at >= since, PageView.is_bot == 0)
         .group_by(PageView.src)
         .order_by(func.count(PageView.id).desc())
         .limit(20)
@@ -638,7 +655,7 @@ def stats_page(
     )
     top_pages = (
         db.query(PageView.path, func.count(PageView.id))
-        .filter(PageView.created_at >= since, PageView.is_bot == False)  # noqa: E712
+        .filter(PageView.created_at >= since, PageView.is_bot == 0)
         .group_by(PageView.path)
         .order_by(func.count(PageView.id).desc())
         .limit(20)
@@ -666,15 +683,9 @@ def stats_page(
             "tz_label": "Africa/Lome (UTC)",
         },
     )
-    if not request.cookies.get(STATS_COOKIE):
-        resp.set_cookie(
-            STATS_COOKIE,
-            stats_token,
-            max_age=60 * 60 * 24 * 30,
-            httponly=True,
-            samesite="lax",
-            secure=request.url.scheme == "https",
-        )
+    cookie_val = request.cookies.get(STATS_COOKIE)
+    if not _stats_token_ok(cookie_val, stats_token):
+        _set_stats_cookie(resp, settings, request)
     return resp
 
 
@@ -691,14 +702,7 @@ def stats_login(
     if not _stats_token_ok(token, stats_token):
         return _stats_login_response(request, settings, error="Jeton invalide")
     resp = RedirectResponse("/stats", status_code=303)
-    resp.set_cookie(
-        STATS_COOKIE,
-        stats_token,
-        max_age=60 * 60 * 24 * 30,
-        httponly=True,
-        samesite="lax",
-        secure=request.url.scheme == "https",
-    )
+    _set_stats_cookie(resp, settings, request)
     return resp
 
 
