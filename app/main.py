@@ -15,7 +15,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, Form, Header, HTTPExcepti
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import func, text
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from zoneinfo import ZoneInfo
 
@@ -474,117 +474,239 @@ def dashboard(
     return resp
 
 
+STATS_COOKIE = "bw_stats"
+STATS_TZ = ZoneInfo("Africa/Lome")  # Africa/Lome == UTC (pas de DST)
+
+
+def _stats_token_ok(provided: str | None, expected: str) -> bool:
+    if not provided or not expected:
+        return False
+    try:
+        return secrets.compare_digest(str(provided), expected)
+    except (TypeError, ValueError):
+        return False
+
+
+def _extract_stats_token(
+    request: Request,
+    token: str | None = None,
+    x_stats_token: str | None = None,
+) -> str | None:
+    """Token via header / cookie / query (query = legacy, à éviter dans les logs)."""
+    auth = request.headers.get("authorization", "")
+    bearer = auth.removeprefix("Bearer ").strip() if auth.lower().startswith("bearer ") else ""
+    return (
+        x_stats_token
+        or bearer
+        or request.cookies.get(STATS_COOKIE)
+        or token
+    )
+
+
+def _stats_login_response(request: Request, settings: Settings, *, error: str | None = None) -> HTMLResponse:
+    return templates.TemplateResponse(
+        "stats_login.html",
+        {
+            "request": request,
+            "brand": settings.brand_name,
+            "error": error,
+        },
+        status_code=401 if error else 200,
+    )
+
+
+def _day_key(dt: datetime | None) -> str:
+    """Jour calendaire Africa/Lome (= UTC)."""
+    if dt is None:
+        return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=ZoneInfo("UTC"))
+    return dt.astimezone(STATS_TZ).date().isoformat()
+
+
+def _build_daily_stats(db: Session, since: datetime) -> list[dict]:
+    """Table jour → vues humaines / bots + clics /r ventilés par src et campagne."""
+    from collections import defaultdict
+
+    human_by_day: dict[str, int] = defaultdict(int)
+    bot_by_day: dict[str, int] = defaultdict(int)
+    clicks_by_day: dict[str, int] = defaultdict(int)
+    click_breakdown: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+
+    for is_bot, created_at in (
+        db.query(PageView.is_bot, PageView.created_at)
+        .filter(PageView.created_at >= since)
+        .all()
+    ):
+        day = _day_key(created_at)
+        if not day:
+            continue
+        if is_bot:
+            bot_by_day[day] += 1
+        else:
+            human_by_day[day] += 1
+
+    for source, campaign, created_at in (
+        db.query(Click.source, Click.campaign, Click.created_at)
+        .filter(Click.created_at >= since)
+        .all()
+    ):
+        day = _day_key(created_at)
+        if not day:
+            continue
+        clicks_by_day[day] += 1
+        src = (source or "direct").strip() or "direct"
+        camp = (campaign or "organic").strip() or "organic"
+        click_breakdown[day][f"{src} / {camp}"] += 1
+
+    days = sorted(
+        set(human_by_day) | set(bot_by_day) | set(clicks_by_day),
+        reverse=True,
+    )
+    rows: list[dict] = []
+    for day in days:
+        breakdown = click_breakdown.get(day) or {}
+        breakdown_sorted = sorted(breakdown.items(), key=lambda x: (-x[1], x[0]))
+        rows.append(
+            {
+                "day": day,
+                "human_views": human_by_day.get(day, 0),
+                "bot_views": bot_by_day.get(day, 0),
+                "clicks": clicks_by_day.get(day, 0),
+                "clicks_by_campaign": breakdown_sorted,
+            }
+        )
+    return rows
+
+
 @app.get("/stats", response_class=HTMLResponse)
 def stats_page(
     request: Request,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_settings),
     token: str | None = Query(default=None),
-    show_bots: bool = Query(default=False),
+    x_stats_token: str | None = Header(default=None, alias="X-Stats-Token"),
 ):
-    """Protected stats endpoint showing page views and clicks (humans by default)."""
-    # Check STATS_TOKEN env var
-    stats_token = settings.stats_token
+    """Stats protégées. Préférer cookie / header ; ?token= legacy (redirige + pose cookie)."""
+    stats_token = (settings.stats_token or "").strip()
     if not stats_token:
         raise HTTPException(status_code=503, detail="STATS_TOKEN not configured")
-    if not token or not secrets.compare_digest(str(token), stats_token):
-        raise HTTPException(status_code=401, detail="Invalid stats token")
-    
-    # Get stats for last 30 days
+
+    provided = _extract_stats_token(request, token=token, x_stats_token=x_stats_token)
+    if not _stats_token_ok(provided, stats_token):
+        return _stats_login_response(request, settings)
+
+    # Évite que le token reste dans l'URL (logs Render / historique navigateur)
+    if token and _stats_token_ok(token, stats_token):
+        resp = RedirectResponse("/stats", status_code=303)
+        resp.set_cookie(
+            STATS_COOKIE,
+            stats_token,
+            max_age=60 * 60 * 24 * 30,
+            httponly=True,
+            samesite="lax",
+            secure=request.url.scheme == "https",
+        )
+        return resp
+
     since = datetime.utcnow() - timedelta(days=30)
-    
-    # Bot filter clause
-    bot_filter = "" if show_bots else "AND is_bot = 0"
-    
-    # Page views by day
-    page_views_by_day = db.execute(
-        text(f"""
-        SELECT DATE(created_at) as day, COUNT(*) as views
-        FROM page_views
-        WHERE created_at >= :since {bot_filter}
-        GROUP BY DATE(created_at)
-        ORDER BY day DESC
-        """),
-        {"since": since}
-    ).fetchall()
-    
-    # Page views by src
-    page_views_by_src = db.execute(
-        text(f"""
-        SELECT COALESCE(src, 'direct') as source, COUNT(*) as views
-        FROM page_views
-        WHERE created_at >= :since {bot_filter}
-        GROUP BY src
-        ORDER BY views DESC
-        LIMIT 20
-        """),
-        {"since": since}
-    ).fetchall()
-    
-    # Click redirects by day
-    clicks_by_day = db.execute(
-        text("""
-        SELECT DATE(created_at) as day, COUNT(*) as clicks
-        FROM clicks
-        WHERE created_at >= :since
-        GROUP BY DATE(created_at)
-        ORDER BY day DESC
-        """),
-        {"since": since}
-    ).fetchall()
-    
-    # Click redirects by src
-    clicks_by_src = db.execute(
-        text("""
-        SELECT source, COUNT(*) as clicks
-        FROM clicks
-        WHERE created_at >= :since
-        GROUP BY source
-        ORDER BY clicks DESC
-        LIMIT 20
-        """),
-        {"since": since}
-    ).fetchall()
-    
-    # Top pages
-    top_pages = db.execute(
-        text(f"""
-        SELECT path, COUNT(*) as views
-        FROM page_views
-        WHERE created_at >= :since {bot_filter}
-        GROUP BY path
-        ORDER BY views DESC
-        LIMIT 20
-        """),
-        {"since": since}
-    ).fetchall()
-    
-    # Total counts with bot filter
-    if show_bots:
-        total_page_views = db.query(func.count(PageView.id)).filter(PageView.created_at >= since).scalar() or 0
-    else:
-        total_page_views = db.query(func.count(PageView.id)).filter(
-            PageView.created_at >= since, PageView.is_bot == False
-        ).scalar() or 0
-    
-    total_clicks = db.query(func.count(Click.id)).filter(Click.created_at >= since).scalar() or 0
-    
-    return templates.TemplateResponse(
+    daily = _build_daily_stats(db, since)
+
+    page_views_by_src = (
+        db.query(func.coalesce(PageView.src, "direct"), func.count(PageView.id))
+        .filter(PageView.created_at >= since, PageView.is_bot == False)  # noqa: E712
+        .group_by(PageView.src)
+        .order_by(func.count(PageView.id).desc())
+        .limit(20)
+        .all()
+    )
+    clicks_by_src = (
+        db.query(Click.source, func.count(Click.id))
+        .filter(Click.created_at >= since)
+        .group_by(Click.source)
+        .order_by(func.count(Click.id).desc())
+        .limit(20)
+        .all()
+    )
+    clicks_by_campaign = (
+        db.query(Click.source, Click.campaign, func.count(Click.id))
+        .filter(Click.created_at >= since)
+        .group_by(Click.source, Click.campaign)
+        .order_by(func.count(Click.id).desc())
+        .limit(30)
+        .all()
+    )
+    top_pages = (
+        db.query(PageView.path, func.count(PageView.id))
+        .filter(PageView.created_at >= since, PageView.is_bot == False)  # noqa: E712
+        .group_by(PageView.path)
+        .order_by(func.count(PageView.id).desc())
+        .limit(20)
+        .all()
+    )
+
+    total_human = sum(r["human_views"] for r in daily)
+    total_bot = sum(r["bot_views"] for r in daily)
+    total_clicks = sum(r["clicks"] for r in daily)
+
+    resp = templates.TemplateResponse(
         "stats.html",
         {
             "request": request,
             "brand": settings.brand_name,
-            "total_page_views": total_page_views,
+            "total_page_views": total_human,
+            "total_bot_views": total_bot,
             "total_clicks": total_clicks,
-            "page_views_by_day": page_views_by_day,
+            "daily_rows": daily,
             "page_views_by_src": page_views_by_src,
-            "clicks_by_day": clicks_by_day,
             "clicks_by_src": clicks_by_src,
+            "clicks_by_campaign": clicks_by_campaign,
             "top_pages": top_pages,
             "since": since.strftime("%Y-%m-%d"),
-            "show_bots": show_bots,
+            "tz_label": "Africa/Lome (UTC)",
         },
     )
+    if not request.cookies.get(STATS_COOKIE):
+        resp.set_cookie(
+            STATS_COOKIE,
+            stats_token,
+            max_age=60 * 60 * 24 * 30,
+            httponly=True,
+            samesite="lax",
+            secure=request.url.scheme == "https",
+        )
+    return resp
+
+
+@app.post("/stats/login", response_class=HTMLResponse)
+def stats_login(
+    request: Request,
+    settings: Settings = Depends(get_settings),
+    token: str = Form(...),
+):
+    """Formulaire de connexion : pose un cookie httponly (pas de token dans les logs d’accès)."""
+    stats_token = (settings.stats_token or "").strip()
+    if not stats_token:
+        raise HTTPException(status_code=503, detail="STATS_TOKEN not configured")
+    if not _stats_token_ok(token, stats_token):
+        return _stats_login_response(request, settings, error="Jeton invalide")
+    resp = RedirectResponse("/stats", status_code=303)
+    resp.set_cookie(
+        STATS_COOKIE,
+        stats_token,
+        max_age=60 * 60 * 24 * 30,
+        httponly=True,
+        samesite="lax",
+        secure=request.url.scheme == "https",
+    )
+    return resp
+
+
+@app.post("/stats/logout")
+def stats_logout():
+    resp = RedirectResponse("/stats", status_code=303)
+    resp.delete_cookie(STATS_COOKIE)
+    return resp
 
 
 @app.get("/pays", response_class=HTMLResponse)

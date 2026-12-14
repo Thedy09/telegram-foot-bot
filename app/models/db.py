@@ -96,19 +96,23 @@ class PageView(Base):
 
 
 settings = get_settings()
+_db_url = settings.sqlalchemy_database_url
+_is_sqlite = _db_url.startswith("sqlite")
 engine = create_engine(
-    settings.database_url,
-    connect_args={"check_same_thread": False} if settings.database_url.startswith("sqlite") else {},
+    _db_url,
+    pool_pre_ping=not _is_sqlite,
+    connect_args={"check_same_thread": False} if _is_sqlite else {},
 )
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 
 def init_db() -> None:
     Path = __import__("pathlib").Path
-    Path("data").mkdir(exist_ok=True)
+    if _is_sqlite:
+        Path("data").mkdir(exist_ok=True)
     Base.metadata.create_all(bind=engine)
     # Colonnes ajoutées sur SQLite existant (best effort)
-    if settings.database_url.startswith("sqlite"):
+    if _is_sqlite:
         with engine.begin() as conn:
             cols_clicks = {r[1] for r in conn.exec_driver_sql("PRAGMA table_info(clicks)").fetchall()}
             if "click_id" not in cols_clicks:
