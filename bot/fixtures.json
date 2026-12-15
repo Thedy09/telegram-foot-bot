@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-15T22:06:56Z",
+  "last_updated": "2026-12-15T22:11:55Z",
   "last_daily_scan": "2026-12-15",
   "current_phase": "Copa del Rey — CE Europa vs Málaga",
   "matches_confirmed": 306,
@@ -1481,10 +1481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "103'",
-        "name": "STATUS_OVERTIME",
-        "description": "Overtime",
-        "shortDetail": "103'"
+        "detail": "Extra Time Halftime",
+        "name": "STATUS_HALFTIME_ET",
+        "description": "Extra Time Halftime",
+        "shortDetail": "ET-HT"
       }
     },
     {
@@ -1506,10 +1506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "97'",
+        "detail": "102'",
         "name": "STATUS_OVERTIME",
         "description": "Overtime",
-        "shortDetail": "97'"
+        "shortDetail": "102'"
       }
     },
     {
