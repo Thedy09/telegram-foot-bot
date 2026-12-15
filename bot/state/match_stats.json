@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T21:50:06Z",
+  "updated_at": "2026-12-15T21:52:42Z",
   "posts": [
     {
       "id": "stats-401888377",
@@ -70552,6 +70552,357 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "time": "20:00",
       "facebook_posted_at": "2026-12-15 21:50"
+    },
+    {
+      "id": "stats-401932185",
+      "event_id": "401932185",
+      "date": "2026-12-15",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "source": "eng.league_cup",
+      "competition": "EFL Cup",
+      "score_label": "Manchester City 5-0 Bradford City",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 9,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 0,
+          "possession": 87.3
+        },
+        "away": {
+          "shots": 3,
+          "shots_on_target": 0,
+          "corners": 1,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 12.7
+        },
+        "totals": {
+          "shots": 22,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 16,
+          "yellow_cards": 0,
+          "red_cards": 1,
+          "offsides": 2,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 3,
+            "total": 22
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 0,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 7,
+            "total": 16
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 0,
+            "away": 4,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 87.3,
+            "away": 12.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 5,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-15 21:52"
+    },
+    {
+      "id": "stats-401938080",
+      "event_id": "401938080",
+      "date": "2026-12-15",
+      "home": "Real Zaragoza",
+      "away": "Barcelona",
+      "source": "esp.copa_del_rey",
+      "competition": "Copa del Rey",
+      "score_label": "Real Zaragoza 0-3 Barcelona",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 3,
+          "corners": 7,
+          "fouls": 12,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 34.3
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 6,
+          "corners": 5,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 8,
+          "saves": 3,
+          "possession": 65.7
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 9,
+          "corners": 12,
+          "fouls": 26,
+          "yellow_cards": 5,
+          "red_cards": 1,
+          "offsides": 9,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 9,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 14,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 8,
+            "total": 9
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 34.3,
+            "away": 65.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 3,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/91.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-15 21:52"
+    },
+    {
+      "id": "stats-401912258",
+      "event_id": "401912258",
+      "date": "2026-12-15",
+      "home": "Bologna",
+      "away": "Palermo",
+      "source": "ita.coppa_italia",
+      "competition": "Coppa Italia",
+      "score_label": "Bologna 1-1 Palermo",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 5,
+          "corners": 1,
+          "fouls": 14,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": 47.2
+        },
+        "away": {
+          "shots": 15,
+          "shots_on_target": 6,
+          "corners": 3,
+          "fouls": 13,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 5,
+          "possession": 52.8
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 11,
+          "corners": 4,
+          "fouls": 27,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 15,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 13,
+            "total": 27
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 5,
+            "away": 5,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 47.2,
+            "away": 52.8,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-15 21:52"
     }
   ]
 }
