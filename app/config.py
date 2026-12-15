@@ -44,6 +44,11 @@ class Settings(BaseSettings):
     # Stats endpoint protection
     stats_token: str = ""
 
+    # Pronos / calendrier frais sans redeploy (repo public raw GitHub)
+    # Ex.: https://raw.githubusercontent.com/Thedy09/telegram-foot-bot/main
+    bot_data_base_url: str = ""
+    bot_data_cache_seconds: int = 90
+
     @property
     def markets(self) -> list[str]:
         return [m.strip() for m in self.target_markets.split(",") if m.strip()]
@@ -51,6 +56,16 @@ class Settings(BaseSettings):
     @property
     def effective_admin_token(self) -> str:
         return (self.admin_token or self.app_secret or "").strip()
+
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        """Normalise postgres:// → postgresql:// (SQLAlchemy)."""
+        url = (self.database_url or "").strip()
+        if not url:
+            url = f"sqlite:///{ROOT / 'data' / 'affiliate.db'}"
+        if url.startswith("postgres://"):
+            return "postgresql://" + url[len("postgres://") :]
+        return url
 
     def partner_url(self, partner: str) -> str:
         key = partner.lower().strip()

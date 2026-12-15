@@ -11,6 +11,12 @@ services:
     buildCommand: pip install -r requirements-render.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    # Ne pas redéployer quand le bot pousse seulement l'état / le calendrier.
+    # Le site charge ces JSON à chaud via BOT_DATA_BASE_URL (raw GitHub).
+    buildFilter:
+      ignoredPaths:
+        - bot/state/**
+        - bot/fixtures.json
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.11"
@@ -28,8 +34,15 @@ services:
         value: "@betandwin91"
       - key: CONTENT_TZ
         value: Africa/Lome
+      - key: BOT_DATA_BASE_URL
+        value: https://raw.githubusercontent.com/Thedy09/telegram-foot-bot/main
+      - key: BOT_DATA_CACHE_SECONDS
+        value: "90"
+      # Remplacer par une URL Postgres durable (Neon free). SQLite local = perdu à chaque deploy/spin-down.
       - key: DATABASE_URL
-        value: sqlite:///./data/affiliate.db
+        sync: false
+      - key: STATS_TOKEN
+        sync: false
       - key: APP_SECRET
         generateValue: true
       - key: AFFILIATE_1XBET_URL

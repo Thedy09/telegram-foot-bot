@@ -2,13 +2,10 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
-TIPS_PATH = ROOT / "bot" / "state" / "tips.json"
+from app.services.bot_data import load_bot_json
 
 
 @dataclass
@@ -43,15 +40,12 @@ class TipView:
 
 
 def _load_raw() -> list[dict[str, Any]]:
-    if not TIPS_PATH.exists():
-        return []
-    try:
-        data = json.loads(TIPS_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return []
+    data = load_bot_json("bot/state/tips.json", default=[])
     if isinstance(data, list):
         return data
-    return list(data.get("tips") or [])
+    if isinstance(data, dict):
+        return list(data.get("tips") or [])
+    return []
 
 
 def _to_view(t: dict[str, Any]) -> TipView:
@@ -89,8 +83,8 @@ def list_open_tips_for_day(day: str | None = None, limit: int = 8) -> list[TipVi
     """Pronos encore ouverts pour un jour (heure Lomé)."""
     if not day:
         try:
-            cfg = json.loads((ROOT / "bot" / "config.json").read_text(encoding="utf-8"))
-            tz = str(cfg.get("timezone") or "Africa/Lome")
+            cfg = load_bot_json("bot/config.json", default={})
+            tz = str((cfg or {}).get("timezone") or "Africa/Lome")
         except Exception:
             tz = "Africa/Lome"
         from datetime import datetime

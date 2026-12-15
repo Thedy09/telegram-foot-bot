@@ -2,19 +2,12 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parents[2]
-FIXTURES_PATH = ROOT / "bot" / "fixtures.json"
-ODDS_PATH = ROOT / "bot" / "state" / "odds.json"
-TIPS_PATH = ROOT / "bot" / "state" / "tips.json"
-STATS_PATH = ROOT / "bot" / "state" / "match_stats.json"
-CONFIG_PATH = ROOT / "bot" / "config.json"
+from app.services.bot_data import load_bot_json
 
 _JOURS_FR = (
     "Lundi",
@@ -138,8 +131,8 @@ class MatchView:
 
 def _tz() -> str:
     try:
-        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-        return str(cfg.get("timezone") or "Africa/Lome")
+        cfg = load_bot_json("bot/config.json", default={})
+        return str((cfg or {}).get("timezone") or "Africa/Lome")
     except Exception:
         return "Africa/Lome"
 
@@ -148,24 +141,19 @@ def today_local() -> str:
     return datetime.now(ZoneInfo(_tz())).date().isoformat()
 
 
-def _load_json(path: Path) -> dict[str, Any]:
-    if not path.exists():
-        return {}
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
+def _load_json(rel_path: str) -> dict[str, Any]:
+    data = load_bot_json(rel_path, default={})
+    return data if isinstance(data, dict) else {}
 
 
 def _load_matches_raw() -> list[dict[str, Any]]:
-    data = _load_json(FIXTURES_PATH)
+    data = _load_json("bot/fixtures.json")
     items = data.get("matches") or []
     return items if isinstance(items, list) else []
 
 
 def _odds_index() -> dict[str, list[OddsBook]]:
-    data = _load_json(ODDS_PATH)
+    data = _load_json("bot/state/odds.json")
     matches = data.get("matches") or {}
     out: dict[str, list[OddsBook]] = {}
     if not isinstance(matches, dict):
@@ -237,7 +225,7 @@ def _stats_from_payload(payload: dict[str, Any] | None) -> list[dict[str, Any]]:
 
 
 def _tips_index() -> dict[str, dict[str, Any]]:
-    data = _load_json(TIPS_PATH)
+    data = _load_json("bot/state/tips.json")
     tips = data.get("tips") if isinstance(data.get("tips"), list) else []
     by_event: dict[str, dict[str, Any]] = {}
     for t in tips:
@@ -253,7 +241,7 @@ def _tips_index() -> dict[str, dict[str, Any]]:
 
 
 def _stats_index() -> dict[str, dict[str, Any]]:
-    data = _load_json(STATS_PATH)
+    data = _load_json("bot/state/match_stats.json")
     posts = data.get("posts") if isinstance(data.get("posts"), list) else []
     out: dict[str, dict[str, Any]] = {}
     for p in posts:
@@ -431,7 +419,7 @@ def nearby_days(center: str | None = None) -> list[dict[str, str]]:
 
 
 def odds_meta() -> dict[str, Any]:
-    data = _load_json(ODDS_PATH)
+    data = _load_json("bot/state/odds.json")
     sources = list(data.get("sources") or [])
     has_1x_book = False
     has_bw_book = False

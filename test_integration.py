@@ -122,24 +122,84 @@ def test_redirect_with_tracking():
 
 
 def test_stats_endpoint():
-    """Test that /stats endpoint requires token and returns HTML."""
-    # Without token - should fail
+    """Test /stats auth: login form, query redirect+cookie, header, daily table."""
+    # Without token - login form (no secret in URL)
     response = client.get("/stats")
-    assert response.status_code == 401, "Stats without token should return 401"
-    print("✓ /stats requires authentication")
-    
-    # With wrong token - should fail
-    response = client.get("/stats?token=wrong-token")
-    assert response.status_code == 401, "Stats with wrong token should return 401"
-    print("✓ /stats rejects invalid token")
-    
-    # With correct token - should succeed
-    response = client.get("/stats?token=test-stats-token-67890")
-    assert response.status_code == 200, f"Stats with valid token failed: {response.status_code}"
-    
+    assert response.status_code == 200, "Stats without token should show login form"
     content = response.content.decode("utf-8")
-    assert "Statistiques de trafic" in content or "Pages vues" in content, "Stats page should have traffic data"
-    print("✓ /stats returns analytics dashboard with valid token")
+    assert 'action="/stats/login"' in content, "Login form should POST to /stats/login"
+    print("✓ /stats shows login form without cookie/header")
+
+    # Wrong query token - still login (legacy path treated as missing auth)
+    response = client.get("/stats?token=wrong-token", follow_redirects=False)
+    assert response.status_code in {200, 401}, "Wrong token must not open stats"
+    assert "Statistiques de trafic" not in response.content.decode("utf-8") or "Par jour" not in response.content.decode("utf-8")
+    print("✓ /stats rejects invalid token")
+
+    # Legacy query token → redirect + Set-Cookie (token leaves the URL)
+    response = client.get("/stats?token=test-stats-token-67890", follow_redirects=False)
+    assert response.status_code == 303, f"Expected redirect after query token, got {response.status_code}"
+    assert response.headers.get("location") == "/stats"
+    set_cookie = response.headers.get("set-cookie", "")
+    assert "bw_stats=" in set_cookie, "Should set bw_stats cookie"
+    print("✓ /stats?token= redirects and sets cookie")
+
+    # Stale cookie must not block a valid ?token= (rotation STATS_TOKEN)
+    response = client.get(
+        "/stats?token=test-stats-token-67890",
+        cookies={"bw_stats": "old-stale-token"},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303, "Valid query token should win over stale cookie"
+    assert "bw_stats=" in response.headers.get("set-cookie", "")
+    print("✓ /stats?token= overrides stale cookie")
+
+    # Cookie auth
+    response = client.get("/stats", cookies={"bw_stats": "test-stats-token-67890"})
+    assert response.status_code == 200
+    content = response.content.decode("utf-8")
+    assert "Par jour" in content, "Daily table missing"
+    assert "Vues humaines" in content
+    assert "Vues bots" in content
+    print("✓ /stats cookie auth shows daily human/bot table")
+
+    # Header auth
+    response = client.get("/stats", headers={"X-Stats-Token": "test-stats-token-67890"})
+    assert response.status_code == 200
+    assert "Par jour" in response.content.decode("utf-8")
+    print("✓ /stats accepts X-Stats-Token header")
+
+    # Form login
+    response = client.post(
+        "/stats/login",
+        data={"token": "test-stats-token-67890"},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303
+    assert "bw_stats=" in response.headers.get("set-cookie", "")
+    print("✓ /stats/login sets cookie")
+
+    # Secure cookie when APP_BASE_URL is https (Render TLS terminator)
+    from app.config import get_settings
+    from app.main import _stats_cookie_secure
+    from starlette.requests import Request as StarletteRequest
+
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "GET",
+        "scheme": "http",
+        "path": "/stats",
+        "raw_path": b"/stats",
+        "query_string": b"",
+        "headers": [(b"x-forwarded-proto", b"https")],
+        "client": ("127.0.0.1", 123),
+        "server": ("test", 80),
+    }
+    req = StarletteRequest(scope)
+    assert _stats_cookie_secure(req, get_settings()) is True
+    print("✓ stats cookie Secure respects X-Forwarded-Proto")
 
 
 def test_bot_detection():

@@ -152,7 +152,7 @@ if [ "$got" != '{"owner":"A"}' ]; then
 fi
 echo "clone en retard avancé"
 
-# Débounce Render : un main ancien déploie, le commit suivant saute.
+# Commits d'état bot : toujours [skip render] (plus de debounce).
 bare2="$tmp/bare2.git"
 git init --bare -b main "$bare2" >/dev/null
 git --git-dir="$bare2" config receive.denyNonFastForwards true
@@ -170,30 +170,17 @@ GIT_AUTHOR_DATE='2020-01-01T00:00:00Z' \
 git -C "$olddir" push origin main >/dev/null
 (
   cd "$olddir"
-  LOCK_REMOTE="$bare2" RENDER_DEPLOY_INTERVAL_SECONDS=1200
+  LOCK_REMOTE="$bare2"
   printf 'new\n' > bot/state/programme_state.json
-  ci_commit_and_push
-)
-msg="$(git --git-dir="$bare2" log -1 --format=%s main)"
-case "$msg" in
-  *"[skip render]"*)
-    echo "un commit déployable ancien ne doit pas sauter Render : $msg" >&2
-    exit 1
-    ;;
-esac
-(
-  cd "$olddir"
-  LOCK_REMOTE="$bare2" RENDER_DEPLOY_INTERVAL_SECONDS=1200
-  printf 'newer\n' > bot/state/programme_state.json
   ci_commit_and_push
 )
 msg="$(git --git-dir="$bare2" log -1 --format=%s main)"
 case "$msg" in
   *"[skip render]"*) ;;
   *)
-    echo "le second commit doit sauter Render : $msg" >&2
+    echo "le commit d'état doit toujours sauter Render : $msg" >&2
     exit 1
     ;;
 esac
-echo "débounce Render ok"
+echo "skip render état bot ok"
 echo "ok"
