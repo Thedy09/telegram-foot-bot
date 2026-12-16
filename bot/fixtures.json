@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-16T21:14:55Z",
+  "last_updated": "2026-12-16T21:15:32Z",
   "last_daily_scan": "2026-12-16",
   "current_phase": "Taça de Portugal — Vianense vs Mafra",
   "matches_confirmed": 283,
@@ -631,10 +631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
+        "detail": "85'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "84'"
+        "shortDetail": "85'"
       }
     },
     {
@@ -681,10 +681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "58'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "58'"
+        "detail": "59'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "59'"
       }
     },
     {
@@ -732,8 +732,8 @@
         "state": "in",
         "completed": false,
         "detail": "58'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "58'"
       }
     },
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "57'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "57'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -831,10 +831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "26'",
+        "detail": "27'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "26'"
+        "shortDetail": "27'"
       }
     },
     {
