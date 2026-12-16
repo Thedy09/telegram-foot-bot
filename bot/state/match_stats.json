@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T21:56:39Z",
+  "updated_at": "2026-12-16T22:00:01Z",
   "posts": [
     {
       "id": "stats-401888271",
@@ -71522,6 +71522,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
       "time": "20:00",
       "facebook_posted_at": "2026-12-16 21:56"
+    },
+    {
+      "id": "stats-401938084",
+      "event_id": "401938084",
+      "date": "2026-12-16",
+      "home": "Mirandés",
+      "away": "Deportivo",
+      "source": "esp.copa_del_rey",
+      "competition": "Copa del Rey",
+      "score_label": "Mirandés 1-2 Deportivo",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 6,
+          "corners": 6,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 6,
+          "possession": 48.7
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 8,
+          "corners": 6,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": 51.3
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 14,
+          "corners": 12,
+          "fouls": 24,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 11,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 19,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 8,
+            "total": 14
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 6,
+            "total": 12
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 5,
+            "total": 11
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 48.7,
+            "away": 51.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4515.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-16 21:59"
     }
   ]
 }
