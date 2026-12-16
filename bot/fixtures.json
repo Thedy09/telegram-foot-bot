@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-16T21:51:32Z",
+  "last_updated": "2026-12-16T21:52:25Z",
   "last_daily_scan": "2026-12-16",
   "current_phase": "Taça de Portugal — Vianense vs Mafra",
   "matches_confirmed": 283,
@@ -656,10 +656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+3'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -702,7 +702,7 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
@@ -731,10 +731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+4'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+1'",
+        "detail": "90'+2'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+1'"
+        "shortDetail": "90'+2'"
       }
     },
     {
@@ -781,10 +781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+1'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+1'"
+        "detail": "90'+2'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "90'+2'"
       }
     },
     {
