@@ -1045,6 +1045,84 @@ def promo_pt(request: Request, settings: Settings = Depends(get_settings)):
     return _render_promo(request, settings, get_page("/pt/codigo-promocional-betwinner-mocambique"))
 
 
+@app.get("/pt/codigo-promocional-betwinner", response_class=HTMLResponse)
+def promo_pt_br(request: Request, settings: Settings = Depends(get_settings)):
+    """Landing SEO pt-BR para a busca «código promocional betwinner THD09»."""
+    base = _base(settings)
+    path = "/pt/codigo-promocional-betwinner"
+    canonical = f"{base}{path}"
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y")
+    bonus_rows = [
+        ("Bônus esporte (1º depósito)", "100 % até 500 R$ no 1º depósito"),
+        ("Pack cassino", "Até 7.500 R$ + 150 giros (à escolha entre esporte e cassino)"),
+        ("Recarga", "+100 % toda quinta"),
+        ("Cashback esporte", "3 % por semana"),
+        ("Acumulador do dia", "+10 % nas cotas do Acumulador do dia"),
+    ]
+    steps = [
+        "Abra o botão « Cadastrar com o código THD09 » desta página (ele passa pelo redirecionamento do site).",
+        "Na página de cadastro da BetWinner, preencha os dados pedidos.",
+        "No campo « Código promocional », digite THD09 (ou deixe o valor se já estiver preenchido).",
+        "Conclua o cadastro e, se a oferta de boas-vindas for proposta, escolha esporte ou cassino conforme a tabela acima.",
+    ]
+    meta_title = "Código promocional BetWinner THD09 — bônus e cadastro (pt-BR)"
+    meta_desc = (
+        "Código promocional BetWinner THD09: bônus esporte 100 % até 500 R$, pack cassino até 7.500 R$ + 150 giros, "
+        "recarga +100 % às quintas, cashback 3 % e +10 % no Acumulador do dia. Copie o código e cadastre-se."
+    )
+    json_ld_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": canonical,
+                "url": canonical,
+                "name": meta_title,
+                "description": meta_desc,
+                "inLanguage": "pt-BR",
+                "dateModified": datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat(),
+            },
+            {
+                "@type": "HowTo",
+                "@id": f"{canonical}#howto",
+                "name": "Como usar o código THD09 no cadastro",
+                "step": [
+                    {"@type": "HowToStep", "position": i + 1, "name": f"Passo {i + 1}", "text": step}
+                    for i, step in enumerate(steps)
+                ],
+            },
+        ],
+    }
+    return templates.TemplateResponse(
+        "promo_pt_br.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=meta_title,
+            meta_description=meta_desc,
+            canonical=canonical,
+            json_ld=json.dumps(json_ld_data, ensure_ascii=False),
+            page_lang="pt-BR",
+            og_locale="pt_BR",
+            site=base,
+            h1="Código promocional BetWinner THD09",
+            lead=(
+                "O código promocional BetWinner THD09 é o código de parceiro do canal BetandWin. "
+                "Nesta página você encontra o código em destaque, a oferta resumida e o passo a passo para digitá-lo no cadastro."
+            ),
+            updated_label=f"Atualizado em {today}",
+            bonus_rows=bonus_rows,
+            steps=steps,
+            cta_url=_track(settings, "betwinner", "seo-pt", "pt-codigo-1216"),
+            image="bonus-pt",
+            image_alt="Código promocional BetWinner THD09 — oferta de bônus",
+            og_image="og-pt.jpg",
+            img_w=560,
+            img_h=749,
+        ),
+    )
+
+
 @app.get("/es/codigo-promocional-betwinner", response_class=HTMLResponse)
 def promo_es(request: Request, settings: Settings = Depends(get_settings)):
     return _render_promo(request, settings, get_page("/es/codigo-promocional-betwinner"))
@@ -1548,6 +1626,7 @@ def llms_txt(settings: Settings = Depends(get_settings)):
         f"{base}/code-promo-betwinner/togo\n"
         f"{base}/code-promo-betwinner/benin\n"
         f"{base}/code-promo-betwinner/guinee\n"
+        f"{base}/pt/codigo-promocional-betwinner\n"
         f"{base}/pt/codigo-promocional-betwinner-mocambique\n"
         f"{base}/es/codigo-promocional-betwinner\n"
         "\n"
@@ -1602,6 +1681,7 @@ def sitemap(settings: Settings = Depends(get_settings)):
         ("/apk-betwinner", "0.9", baseline_date),
         ("/apk-1xbet", "0.85", baseline_date),
         ("/landing", "0.85", baseline_date),
+        ("/pt/codigo-promocional-betwinner", "0.9", "2026-12-16"),
         ("/posts", "0.8", baseline_date),
         ("/resultats", "0.9", baseline_date),
         ("/matchs", "0.9", baseline_date),

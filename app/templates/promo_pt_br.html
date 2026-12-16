@@ -1,0 +1,129 @@
+{% extends "seo_base.html" %}
+{# Landing SEO pt-BR — código promocional BetWinner THD09 #}
+{% block og_image %}
+  <meta property="og:image" content="{{ site }}/static/img/{{ og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ image_alt }}" />
+  <meta name="twitter:image" content="{{ site }}/static/img/{{ og_image }}" />
+{% endblock %}
+{% block head_extra %}
+  <link rel="alternate" hreflang="pt-BR" href="{{ canonical }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site }}/code-promo-betwinner" />
+  <link rel="stylesheet" href="/static/promo.css?v=20261216a" />
+  <link rel="preload" as="image" href="/static/img/{{ image }}.webp" type="image/webp" />
+{% endblock %}
+{% block content %}
+<main class="wrap promo">
+  <nav class="crumbs muted" aria-label="Navegação estrutural">
+    <a href="/">Início</a>
+    › <span>Código promocional BetWinner</span>
+  </nav>
+
+  <header class="promo-hero">
+    <div class="promo-hero__text">
+      <h1>{{ h1 }}</h1>
+      <p class="lead">{{ lead }}</p>
+      <p class="muted small freshness" id="freshness-line">{{ updated_label }}</p>
+      <div class="code-badge code-badge--copy" aria-label="Código promocional">
+        <span class="code-badge__label">Código promocional :</span>
+        <strong class="code-badge__code" id="promo-code-value">{{ promo_code }}</strong>
+        <button type="button" class="btn btn-copy" id="copy-promo-btn" data-code="{{ promo_code }}">Copiar</button>
+        <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" hidden>Copiado</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-gold btn-xl" href="{{ cta_url }}" rel="sponsored nofollow">Cadastrar com o código {{ promo_code }}</a>
+        <a class="btn btn-dark" href="{{ telegram }}" rel="noopener" target="_blank">Entrar no canal do Telegram</a>
+      </div>
+      <p class="muted small">Link do site: o código {{ promo_code }} deve ser digitado no campo « Código promocional » se for solicitado no cadastro.</p>
+    </div>
+    <figure class="promo-hero__img">
+      <picture>
+        <source srcset="/static/img/{{ image }}.webp" type="image/webp" />
+        <img src="/static/img/{{ image }}.jpg" alt="{{ image_alt }}" width="{{ img_w }}" height="{{ img_h }}" fetchpriority="high" decoding="async" />
+      </picture>
+    </figure>
+  </header>
+
+  <section class="panel">
+    <h2>A oferta THD09 em um relance</h2>
+    <div class="table-wrap">
+      <table class="bonus-table">
+        <tbody>
+          {% for label, value in bonus_rows %}
+          <tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Como usar o código THD09 no cadastro</h2>
+    <ol class="steps">
+      {% for step in steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+    <p><a class="btn btn-gold" href="{{ cta_url }}" rel="sponsored nofollow">Cadastrar com o código {{ promo_code }}</a></p>
+  </section>
+
+  <aside class="panel" style="background: linear-gradient(135deg, #0088cc 0%, #005580 100%); color: white; border: none; text-align: center;">
+    <h3 style="color: white; margin-bottom: 0.5rem;">Entre no canal do Telegram</h3>
+    <p style="opacity: 0.95; margin-bottom: 1rem;">Prognósticos, análises e resultados · Código {{ promo_code }} compartilhado diariamente</p>
+    <a class="btn btn-gold" href="{{ telegram }}" rel="noopener" target="_blank" style="display: inline-block;">@Betandwin91</a>
+  </aside>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById("copy-promo-btn");
+  var feedback = document.getElementById("copy-feedback");
+  if (!btn || !feedback) return;
+  var code = btn.getAttribute("data-code") || "THD09";
+  var resetTimer = null;
+  function showCopied() {
+    feedback.hidden = false;
+    feedback.textContent = "Copiado";
+    btn.textContent = "Copiado";
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      feedback.hidden = true;
+      btn.textContent = "Copiar";
+    }, 1600);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showCopied();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(showCopied).catch(function () {
+        fallbackCopy(code);
+      });
+    } else {
+      fallbackCopy(code);
+    }
+  });
+})();
+</script>
+{% endblock %}
+{% block footer %}
+  <footer class="footer footer--pro">
+    <div class="footer__row">
+      <strong>{{ brand }}</strong>
+      <span>Link de parceiro BetWinner · <a href="{{ telegram }}" rel="noopener">Telegram</a></span>
+    </div>
+    <p class="muted small">BetandWin é um site de afiliado independente, não o site oficial da BetWinner. Ofertas e condições podem mudar: só valem as informações exibidas na BetWinner no momento do cadastro.</p>
+    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/code-promo-betwinner">Code THD09</a> · <a href="/apk-betwinner">APK</a></p>
+  </footer>
+{% endblock %}

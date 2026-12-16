@@ -40,6 +40,7 @@ OK_ROUTES = [
     "/pays/cote-divoire",
     "/code-promo-betwinner",
     *[f"/code-promo-betwinner/{s}" for s in FR_COUNTRIES],
+    "/pt/codigo-promocional-betwinner",
     "/pt/codigo-promocional-betwinner-mocambique",
     "/es/codigo-promocional-betwinner",
     "/code-promo-1xbet",
@@ -133,6 +134,37 @@ def test_pt_es_welcome_100_not_200():
         assert "200 %" not in html and "200%" not in html
         assert "100 %" in html or "100%" in html
         assert "<th>Avantage</th>" not in html
+
+
+def test_pt_br_landing_thd09():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    path = "/pt/codigo-promocional-betwinner"
+    r = client.get(path)
+    assert r.status_code == 200
+    html = r.text
+    assert 'lang="pt-BR"' in html
+    assert "Código promocional BetWinner THD09" in html
+    assert "500 R$" in html
+    assert "7.500 R$" in html
+    assert "150 giros" in html
+    assert "+100 %" in html or "+100%" in html
+    assert "3 %" in html or "3%" in html
+    assert "+10 %" in html or "+10%" in html
+    assert 'id="copy-promo-btn"' in html
+    assert "Copiar" in html
+    assert "/r/betwinner?src=seo-pt&amp;c=pt-codigo-1216" in html or "/r/betwinner?src=seo-pt&c=pt-codigo-1216" in html
+    assert "bwredir.com" not in html
+    assert "bw-prm" not in html
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y")
+    assert f"Atualizado em {today}" in html
+    assert "garantido" not in html.lower()
+    assert "garanti" not in html.lower()
+    assert "100% seguro" not in html.lower() and "100 % sûr" not in html.lower()
+    # Canonical + meta
+    assert 'rel="canonical"' in html
+    assert path in html
 
 
 def test_apk_and_1xbet_pages_full_content():
