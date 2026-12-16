@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-16T19:21:41Z",
+  "last_updated": "2026-12-16T19:22:28Z",
   "last_daily_scan": "2026-12-16",
   "current_phase": "Taça de Portugal — Vianense vs Mafra",
   "matches_confirmed": 283,
@@ -477,14 +477,14 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "71'",
+        "detail": "72'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "71'"
+        "shortDetail": "72'"
       }
     },
     {
@@ -531,10 +531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "61'"
+        "detail": "62'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "62'"
       }
     },
     {
@@ -556,10 +556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "61'",
+        "detail": "62'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "61'"
+        "shortDetail": "62'"
       }
     },
     {
@@ -576,15 +576,15 @@
       "venue": "Funchal / Estádio do Marítimo",
       "tbd": false,
       "source": "por.taca.portugal",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "64'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "64'"
+        "detail": "65'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "65'"
       }
     },
     {
@@ -606,10 +606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "21'",
+        "detail": "22'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "21'"
+        "shortDetail": "22'"
       }
     },
     {
