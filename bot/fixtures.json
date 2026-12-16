@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-16T18:35:55Z",
+  "last_updated": "2026-12-16T18:36:54Z",
   "last_daily_scan": "2026-12-16",
   "current_phase": "Taça de Portugal — Vianense vs Mafra",
   "matches_confirmed": 283,
@@ -456,10 +456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "75'",
+        "detail": "76'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "75'"
+        "shortDetail": "76'"
       }
     },
     {
@@ -477,14 +477,14 @@
       "tbd": false,
       "source": "ned.cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
+        "detail": "45'+1'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'"
+        "shortDetail": "45'+1'"
       }
     },
     {
@@ -506,10 +506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -531,10 +531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -556,10 +556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "32'",
+        "detail": "33'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "32'"
+        "shortDetail": "33'"
       }
     },
     {
@@ -581,10 +581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "35'"
+        "detail": "36'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "36'"
       }
     },
     {
