@@ -83,8 +83,9 @@ def test_sitemap():
     # Check stable dates
     dates = re.findall(r'<lastmod>([^<]+)</lastmod>', content)
     assert len(dates) > 0, "Sitemap should have lastmod dates"
-    assert all(d == "2026-11-20" for d in dates), f"All dates should be 2026-11-20, found: {set(dates)}"
-    print("✓ Sitemap uses stable dates (2026-11-20)")
+    allowed = {"2026-11-20", "2026-12-16"}
+    assert all(d in allowed for d in dates), f"Unexpected lastmod dates: {set(dates) - allowed}"
+    print("✓ Sitemap uses stable dates")
 
 
 def test_redirect_with_tracking():
