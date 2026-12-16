@@ -20,7 +20,12 @@
   border-radius: 999px;
   cursor: pointer;
 }
-.btn-copy:hover, .btn-copy:focus-visible { background: #2a3140; outline: none; }
+.btn-copy:hover { background: #2a3140; }
+.btn-copy:focus-visible {
+  background: #2a3140;
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 .copy-feedback { font-size: .85rem; font-weight: 600; color: var(--ink); }
 .promo .freshness { margin: 0 0 .75rem; }
 .btn-xl { font-size: 1.1rem; padding: .95rem 1.5rem; }

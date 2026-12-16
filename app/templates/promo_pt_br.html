@@ -99,11 +99,14 @@
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.select();
+    var ok = false;
     try {
-      document.execCommand("copy");
-      showCopied();
-    } catch (e) {}
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
     document.body.removeChild(ta);
+    if (ok) showCopied();
   }
   btn.addEventListener("click", function () {
     if (navigator.clipboard && navigator.clipboard.writeText) {
