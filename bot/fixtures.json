@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-16T16:29:58Z",
+  "last_updated": "2026-12-16T16:30:58Z",
   "last_daily_scan": "2026-12-16",
   "current_phase": "Taça de Portugal — Vianense vs Mafra",
   "matches_confirmed": 283,
@@ -431,10 +431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "117'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "117'"
+        "detail": "119'",
+        "name": "STATUS_OVERTIME",
+        "description": "Overtime",
+        "shortDetail": "119'"
       }
     },
     {
