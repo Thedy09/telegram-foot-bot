@@ -45,6 +45,7 @@ from app.models.db import (
 from app.services.content_generator import week_key_for
 from app.services.content_store import get_file_post, list_file_posts
 from app.services.guides_store import get_guide, list_guides
+from app.services.palpites_pt import page_payload as palpites_page_payload
 from app.services.matches_store import (
     featured_today,
     get_match,
@@ -1123,6 +1124,75 @@ def promo_pt_br(request: Request, settings: Settings = Depends(get_settings)):
     )
 
 
+@app.get("/pt/palpites-do-dia", response_class=HTMLResponse)
+def palpites_do_dia(request: Request, settings: Settings = Depends(get_settings)):
+    """Palpites do dia (pt-BR) — dados vivos de bot/state/tips.json."""
+    base = _base(settings)
+    path = "/pt/palpites-do-dia"
+    canonical = f"{base}{path}"
+    payload = palpites_page_payload()
+    day_label = payload["day_label"]
+    meta_title = f"Palpites do dia — {day_label} | BetandWin"
+    meta_desc = (
+        f"Palpites de futebol de {day_label} do canal @Betandwin91: mercado, seleção, "
+        "hora de publicação e resultado (acertou/errou) com placar. Histórico recente e código THD09."
+    )
+    json_ld_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": canonical,
+                "url": canonical,
+                "name": meta_title,
+                "description": meta_desc,
+                "inLanguage": "pt-BR",
+                "dateModified": payload["day_iso"],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{canonical}#breadcrumb",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{base}/"},
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Código promocional BetWinner",
+                        "item": f"{base}/pt/codigo-promocional-betwinner",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "Palpites do dia",
+                        "item": canonical,
+                    },
+                ],
+            },
+        ],
+    }
+    return templates.TemplateResponse(
+        "palpites_do_dia.html",
+        _seo_ctx(
+            request,
+            settings,
+            meta_title=meta_title,
+            meta_description=meta_desc,
+            canonical=canonical,
+            json_ld=json.dumps(json_ld_data, ensure_ascii=False),
+            page_lang="pt-BR",
+            og_locale="pt_BR",
+            site=base,
+            cta_url=_track(settings, "betwinner", "seo-pt", "palpites-do-dia"),
+            day_label=day_label,
+            day_iso=payload["day_iso"],
+            today_tips=payload["today_tips"],
+            has_today=payload["has_today"],
+            history=payload["history"],
+            tally=payload["tally"],
+        ),
+    )
+
+
 @app.get("/es/codigo-promocional-betwinner", response_class=HTMLResponse)
 def promo_es(request: Request, settings: Settings = Depends(get_settings)):
     return _render_promo(request, settings, get_page("/es/codigo-promocional-betwinner"))
@@ -1627,6 +1697,7 @@ def llms_txt(settings: Settings = Depends(get_settings)):
         f"{base}/code-promo-betwinner/benin\n"
         f"{base}/code-promo-betwinner/guinee\n"
         f"{base}/pt/codigo-promocional-betwinner\n"
+        f"{base}/pt/palpites-do-dia\n"
         f"{base}/pt/codigo-promocional-betwinner-mocambique\n"
         f"{base}/es/codigo-promocional-betwinner\n"
         "\n"
@@ -1682,6 +1753,7 @@ def sitemap(settings: Settings = Depends(get_settings)):
         ("/apk-1xbet", "0.85", baseline_date),
         ("/landing", "0.85", baseline_date),
         ("/pt/codigo-promocional-betwinner", "0.9", "2026-12-16"),
+        ("/pt/palpites-do-dia", "0.9", "2026-12-17"),
         ("/posts", "0.8", baseline_date),
         ("/resultats", "0.9", baseline_date),
         ("/matchs", "0.9", baseline_date),
