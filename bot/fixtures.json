@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T20:50:15Z",
+  "last_updated": "2026-12-17T20:50:55Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 279,
@@ -781,10 +781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+4'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -1081,10 +1081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+4'",
+        "detail": "45'+5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+4'"
+        "shortDetail": "45'+5'"
       }
     },
     {
@@ -1106,10 +1106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+4'",
+        "detail": "45'+5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+4'"
+        "shortDetail": "45'+5'"
       }
     },
     {
@@ -1131,10 +1131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+4'"
+        "detail": "45'+5'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "45'+5'"
       }
     },
     {
@@ -1281,10 +1281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+3'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+3'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
