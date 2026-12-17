@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T21:55:15Z",
+  "last_updated": "2026-12-17T21:56:15Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 280,
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+3'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -954,12 +954,12 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1081,10 +1081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+3'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -1106,10 +1106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+2'",
+        "detail": "90'+3'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "shortDetail": "90'+3'"
       }
     },
     {
@@ -1131,10 +1131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'",
+        "detail": "90'+1'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'"
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -1179,12 +1179,12 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "90'+6'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
