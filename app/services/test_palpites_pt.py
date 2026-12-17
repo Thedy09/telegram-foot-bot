@@ -36,6 +36,14 @@ def test_selection_label_pt_from_structured_fields():
         selection_label_pt(market="over_25", selection="over_25", home="A", away="B")
         == "Mais de 2.5 gols"
     )
+    assert (
+        selection_label_pt(market="btts", selection="btts_yes", home="A", away="B")
+        == "Ambas marcam"
+    )
+    assert (
+        selection_label_pt(market="btts", selection="btts_no", home="A", away="B")
+        == "Ambas não marcam"
+    )
 
 
 def test_reference_odd_never_invented_for_double_chance_or_wrong_line():
@@ -100,6 +108,67 @@ def test_published_label_only_from_telegram_posted_at():
     prior = _to_card({**base, "telegram_posted_at": "2026-12-16 22:30"})
     assert prior is not None
     assert prior.published_display == "Publicado em 16/12/2026 às 19:30"
+
+
+def test_unposted_settled_tip_has_no_public_badge():
+    card = _to_card(
+        {
+            "id": "settled-unposted",
+            "date": "2026-12-17",
+            "time": "20:00",
+            "home": "A",
+            "away": "B",
+            "competition": "Ligue 1",
+            "market": "1x2",
+            "selection": "home",
+            "status": "won",
+            "result": "won",
+            "score_label": "A 2-0 B",
+            "created_at": "2026-12-17 00:01",
+            "telegram_posted_at": None,
+        }
+    )
+    assert card is not None
+    assert card.telegram_posted is False
+    assert card.badge is None
+    assert card.score_label is None
+    assert card.published_display is None
+
+
+def test_kickoff_sort_uses_absolute_datetime_not_sp_clock():
+    early_lome = _to_card(
+        {
+            "id": "early",
+            "date": "2026-12-17",
+            "time": "01:00",
+            "home": "Early",
+            "away": "B",
+            "competition": "Ligue 1",
+            "market": "1x2",
+            "selection": "home",
+            "status": "pending",
+            "telegram_posted_at": "2026-12-16 09:00",
+        }
+    )
+    late_lome = _to_card(
+        {
+            "id": "late",
+            "date": "2026-12-17",
+            "time": "20:00",
+            "home": "Late",
+            "away": "B",
+            "competition": "Ligue 1",
+            "market": "1x2",
+            "selection": "home",
+            "status": "pending",
+            "telegram_posted_at": "2026-12-16 09:00",
+        }
+    )
+    assert early_lome and late_lome
+    # 01:00 Lomé → 22:00 previous evening SP; still sorts before 20:00 Lomé
+    assert early_lome.kickoff_sort < late_lome.kickoff_sort
+    assert early_lome.kickoff_label == "22:00"
+    assert late_lome.kickoff_label == "17:00"
 
 
 def test_history_and_tally_exclude_unposted_and_future_days():

@@ -71,6 +71,7 @@ class PalpiteCard:
     selection: str
     selection_label_pt: str
     kickoff_label: str | None
+    kickoff_sort: str  # absolute ISO for chronological sort (not SP clock string)
     published_label: str | None  # HH:MM or "DD/MM/AAAA às HH:MM" when cross-day
     published_display: str | None  # full « Publicado … » phrase, or None if not posted
     telegram_posted: bool
@@ -91,6 +92,9 @@ class PalpiteCard:
 
     @property
     def badge(self) -> str | None:
+        """Public result badge — only for tips actually posted to the channel."""
+        if not self.telegram_posted:
+            return None
         outcome = self.result or self.status
         if outcome == "won":
             return "acertou"
@@ -190,8 +194,13 @@ def selection_label_pt(*, market: str, selection: str, home: str, away: str, fal
         return "Mais de 2.5 gols"
     if m in {"under_25", "under"} or s == "under_25":
         return "Menos de 2.5 gols"
-    if m == "btts" or s in {"btts_yes", "btts"}:
-        return "Ambas marcam"
+    if m == "btts" or s in {"btts_yes", "btts_no", "btts"}:
+        if s in {"btts_no", "no"}:
+            return "Ambas não marcam"
+        if s in {"btts_yes", "yes", "btts"}:
+            return "Ambas marcam"
+        # Unknown btts selection — do not invent "yes"
+        return fallback or s or m
     return fallback or s or m
 
 
@@ -315,13 +324,14 @@ def _to_card(raw: dict[str, Any]) -> PalpiteCard | None:
             fallback=view.selection_label,
         ),
         kickoff_label=_fmt_sp_time(kick),
+        kickoff_sort=kick.isoformat() if kick else f"{view.date}T99:99:99",
         published_label=pub_label,
         published_display=_published_display(pub_label),
         telegram_posted=posted,
         reference_odd=odd,
         status=view.status,
         result=view.result,
-        score_label=view.score_label,
+        score_label=view.score_label if posted else None,
         date_iso=view.date,
         date_label=format_date_br(view.date),
     )
@@ -336,7 +346,7 @@ def list_palpites_for_day(day: date | str | None = None) -> list[PalpiteCard]:
         day_iso = str(day)[:10]
     cards = [_to_card(t) for t in _load_raw() if t.get("date") == day_iso]
     out = [c for c in cards if c is not None]
-    out.sort(key=lambda c: (c.kickoff_label or "", c.home, c.away, c.id))
+    out.sort(key=lambda c: (c.kickoff_sort, c.home, c.away, c.id))
     return out
 
 
@@ -364,7 +374,7 @@ def list_history_days(*, exclude_day: date | str | None = None, max_days: int = 
     days_sorted = sorted(by_day.keys(), reverse=True)[:max_days]
     history: list[DayHistory] = []
     for d in days_sorted:
-        tips = sorted(by_day[d], key=lambda c: (c.kickoff_label or "", c.home, c.id))
+        tips = sorted(by_day[d], key=lambda c: (c.kickoff_sort, c.home, c.id))
         n_won = sum(1 for t in tips if (t.result or t.status) == "won")
         n_lost = sum(1 for t in tips if (t.result or t.status) == "lost")
         history.append(
