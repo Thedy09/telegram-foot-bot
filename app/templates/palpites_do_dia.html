@@ -64,9 +64,10 @@
     <div class="promo-hero__text">
       <h1>Palpites do dia — {{ day_label }}</h1>
       <p class="lead">
-        Seleções publicadas pelo canal
-        <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>
-        antes do apito inicial. Depois do jogo, cada palpite fica marcado como acertou ou errou, com o placar final.
+        Seleções do canal
+        <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>:
+        o horário « Publicado às » aparece só depois da postagem no Telegram, antes do apito.
+        Depois do jogo, cada palpite publicado fica marcado como acertou ou errou, com o placar final.
       </p>
       {% if tally.n_settled > 0 %}
       <div class="tally" aria-label="Balanço dos últimos {{ tally.days }} dias">
@@ -108,7 +109,7 @@
         </div>
         <div class="tip-card__foot">
           <span class="muted">
-            {% if t.published_label %}Publicado às {{ t.published_label }}{% else %}Horário de publicação em breve{% endif %}
+            {% if t.published_display %}{{ t.published_display }}{% else %}Horário de publicação em breve{% endif %}
           </span>
           {% if t.badge == 'acertou' %}
           <span class="badge badge--acertou">Acertou{% if t.score_label %} · {{ t.score_label }}{% endif %}</span>
@@ -126,8 +127,14 @@
     {% else %}
     <div class="empty-today">
       <p><strong>Os palpites de hoje saem em breve no canal.</strong></p>
+      {% if history %}
       <p class="muted" style="margin-bottom:0">Enquanto isso, confira o histórico recente abaixo ou acompanhe
         <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>.</p>
+      {% else %}
+      <p class="muted" style="margin-bottom:0">Acompanhe
+        <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>
+        para ver as seleções assim que forem publicadas.</p>
+      {% endif %}
     </div>
     {% endif %}
   </section>
@@ -157,9 +164,7 @@
             {% endif %}
           </div>
           <div class="tip-card__foot">
-            <span class="muted">
-              {% if t.published_label %}Publicado às {{ t.published_label }}{% endif %}
-            </span>
+            <span class="muted">{% if t.published_display %}{{ t.published_display }}{% endif %}</span>
             {% if t.badge == 'acertou' %}
             <span class="badge badge--acertou">Acertou{% if t.score_label %} · {{ t.score_label }}{% endif %}</span>
             {% elif t.badge == 'errou' %}

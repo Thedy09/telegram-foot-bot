@@ -196,8 +196,11 @@ def test_pt_palpites_do_dia():
     assert "100 % sûr" not in html.lower()
     assert "afiliado independente" in html.lower()
     assert "/pt/codigo-promocional-betwinner" in html
+    assert "só depois da postagem no Telegram" in html
     # Empty state or tip cards — never invent content; either real tips or honest empty copy
     assert ("Os palpites de hoje saem em breve no canal" in html) or ("tip-card" in html)
+    # Unposted tips must not claim a channel publish time from created_at
+    assert "Publicado às 21:01" not in html
     # Sitemap + llms
     sm = client.get("/sitemap.xml").text
     assert "/pt/palpites-do-dia" in sm

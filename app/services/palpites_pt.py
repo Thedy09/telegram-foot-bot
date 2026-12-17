@@ -18,6 +18,7 @@ _COMP_PT: dict[str, str] = {
     "Ligue Europa": "Liga Europa",
     "Ligue Conférence": "Liga Conferência",
     "Ligue des Nations UEFA": "Liga das Nações UEFA",
+    "Ligue des Nations CONCACAF": "Liga das Nações CONCACAF",
     "Ligue 1": "Ligue 1",
     "La Liga": "La Liga",
     "Premier League": "Premier League",
@@ -28,7 +29,35 @@ _COMP_PT: dict[str, str] = {
     "EFL Cup": "EFL Cup",
     "Copa del Rey": "Copa del Rey",
     "Scottish Premiership": "Scottish Premiership",
+    "Scottish League Cup": "Copa da Liga Escocesa",
     "Super Lig": "Süper Lig",
+    "Pro League Belgique": "Pro League (Bélgica)",
+    "Super League Grèce": "Super League (Grécia)",
+    "Bundesliga Autriche": "Bundesliga (Áustria)",
+    "Eredivisie": "Eredivisie",
+    "DFB-Pokal": "DFB-Pokal",
+    "KNVB Beker": "KNVB Beker",
+    "Liga Profesional Argentina": "Liga Profissional Argentina",
+    "Brasileirão": "Brasileirão",
+    "Coppa Italia": "Coppa Italia",
+    "Liga MX": "Liga MX",
+    "Taça de Portugal": "Taça de Portugal",
+    "MLS": "MLS",
+    "FA Cup": "FA Cup",
+}
+
+_COUNTRY_SUFFIX_PT = {
+    "Belgique": "Bélgica",
+    "Grèce": "Grécia",
+    "Autriche": "Áustria",
+    "France": "França",
+    "Italie": "Itália",
+    "Espagne": "Espanha",
+    "Allemagne": "Alemanha",
+    "Pays-Bas": "Países Baixos",
+    "Portugal": "Portugal",
+    "Turquie": "Turquia",
+    "Angleterre": "Inglaterra",
 }
 
 
@@ -42,7 +71,9 @@ class PalpiteCard:
     selection: str
     selection_label_pt: str
     kickoff_label: str | None
-    published_label: str | None
+    published_label: str | None  # HH:MM or "DD/MM/AAAA às HH:MM" when cross-day
+    published_display: str | None  # full « Publicado … » phrase, or None if not posted
+    telegram_posted: bool
     reference_odd: float | None
     status: str
     result: str | None
@@ -99,7 +130,6 @@ def _parse_lome_naive(value: str | None) -> datetime | None:
         except ValueError:
             continue
     try:
-        # ISO with Z
         if text.endswith("Z"):
             return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(LOME_TZ)
         return datetime.fromisoformat(text).astimezone(LOME_TZ)
@@ -113,15 +143,30 @@ def _fmt_sp_time(dt: datetime | None) -> str | None:
     return dt.astimezone(SP_TZ).strftime("%H:%M")
 
 
-def _fmt_sp_datetime_short(dt: datetime | None) -> str | None:
-    if dt is None:
+def telegram_posted_at(raw: dict[str, Any]) -> str | None:
+    """Return the raw telegram_posted_at string when present and non-empty."""
+    value = raw.get("telegram_posted_at")
+    if value is None:
         return None
-    local = dt.astimezone(SP_TZ)
-    return local.strftime("%d/%m/%Y · %H:%M")
+    text = str(value).strip()
+    return text or None
+
+
+def is_telegram_posted(raw: dict[str, Any]) -> bool:
+    return telegram_posted_at(raw) is not None
 
 
 def competition_pt(name: str) -> str:
-    return _COMP_PT.get(name, name)
+    raw = (name or "").strip()
+    if not raw:
+        return "Football"
+    if raw in _COMP_PT:
+        return _COMP_PT[raw]
+    for fr, pt in _COUNTRY_SUFFIX_PT.items():
+        suffix = f" {fr}"
+        if raw.endswith(suffix):
+            return f"{raw[: -len(suffix)]} ({pt})"
+    return raw
 
 
 def selection_label_pt(*, market: str, selection: str, home: str, away: str, fallback: str = "") -> str:
@@ -156,7 +201,10 @@ def reference_odd_from_payload(
     selection: str,
     odds: dict[str, Any] | None,
 ) -> float | None:
-    """Return a stored decimal odd for the tip selection — never invent one."""
+    """Return a stored decimal odd for the tip selection — never invent one.
+
+    Over/under 2.5 tips only use odds.over/under when totals_line is missing or 2.5.
+    """
     if not isinstance(odds, dict):
         return None
     m = (market or "").strip()
@@ -179,10 +227,21 @@ def reference_odd_from_payload(
             return _f("draw")
         if s == "away":
             return _f("away")
-    if m in {"over_25", "over"} or s == "over_25":
-        return _f("over")
-    if m in {"under_25", "under"} or s == "under_25":
-        return _f("under")
+
+    is_ou = m in {"over_25", "under_25", "over", "under"} or s in {"over_25", "under_25"}
+    if is_ou:
+        line_raw = odds.get("totals_line")
+        if line_raw is not None:
+            try:
+                if abs(float(line_raw) - 2.5) > 1e-9:
+                    return None
+            except (TypeError, ValueError):
+                return None
+        if m in {"over_25", "over"} or s == "over_25":
+            return _f("over")
+        if m in {"under_25", "under"} or s == "under_25":
+            return _f("under")
+
     # double_chance / btts: no combined odd stored → omit
     return None
 
@@ -202,7 +261,30 @@ def _kickoff_dt(raw: dict[str, Any]) -> datetime | None:
 
 
 def _published_dt(raw: dict[str, Any]) -> datetime | None:
-    return _parse_lome_naive(raw.get("telegram_posted_at")) or _parse_lome_naive(raw.get("created_at"))
+    """Only channel publication time — never fall back to created_at."""
+    return _parse_lome_naive(telegram_posted_at(raw))
+
+
+def _published_label(*, published: datetime | None, tip_date_iso: str) -> str | None:
+    if published is None:
+        return None
+    local = published.astimezone(SP_TZ)
+    time_part = local.strftime("%H:%M")
+    try:
+        tip_day = date.fromisoformat(tip_date_iso[:10])
+    except ValueError:
+        tip_day = None
+    if tip_day is not None and local.date() != tip_day:
+        return f"{local.strftime('%d/%m/%Y')} às {time_part}"
+    return time_part
+
+
+def _published_display(label: str | None) -> str | None:
+    if not label:
+        return None
+    if " às " in label:
+        return f"Publicado em {label}"
+    return f"Publicado às {label}"
 
 
 def _to_card(raw: dict[str, Any]) -> PalpiteCard | None:
@@ -216,6 +298,8 @@ def _to_card(raw: dict[str, Any]) -> PalpiteCard | None:
     )
     kick = _kickoff_dt(raw)
     published = _published_dt(raw)
+    posted = is_telegram_posted(raw)
+    pub_label = _published_label(published=published, tip_date_iso=view.date) if posted else None
     return PalpiteCard(
         id=view.id,
         home=view.home,
@@ -231,7 +315,9 @@ def _to_card(raw: dict[str, Any]) -> PalpiteCard | None:
             fallback=view.selection_label,
         ),
         kickoff_label=_fmt_sp_time(kick),
-        published_label=_fmt_sp_time(published),
+        published_label=pub_label,
+        published_display=_published_display(pub_label),
+        telegram_posted=posted,
         reference_odd=odd,
         status=view.status,
         result=view.result,
@@ -255,6 +341,7 @@ def list_palpites_for_day(day: date | str | None = None) -> list[PalpiteCard]:
 
 
 def list_history_days(*, exclude_day: date | str | None = None, max_days: int = 7) -> list[DayHistory]:
+    """Past days only, and only tips actually posted to Telegram."""
     if exclude_day is None:
         exclude_iso = today_sp().isoformat()
     elif isinstance(exclude_day, date):
@@ -265,7 +352,9 @@ def list_history_days(*, exclude_day: date | str | None = None, max_days: int = 
     by_day: dict[str, list[PalpiteCard]] = {}
     for raw in _load_raw():
         d = raw.get("date")
-        if not d or d == exclude_iso:
+        if not d or str(d) >= exclude_iso:
+            continue
+        if not is_telegram_posted(raw):
             continue
         card = _to_card(raw)
         if card is None:
@@ -291,12 +380,14 @@ def list_history_days(*, exclude_day: date | str | None = None, max_days: int = 
 
 
 def tally_last_days(*, days: int = 7, end: date | None = None) -> dict[str, int]:
-    """Running tally from real settled tips only (won/lost), last N calendar days ending at end."""
+    """Settled won/lost tally for tips posted to Telegram only."""
     end_d = end or today_sp()
     start_d = end_d - timedelta(days=days - 1)
     n_won = 0
     n_lost = 0
     for raw in _load_raw():
+        if not is_telegram_posted(raw):
+            continue
         d = raw.get("date")
         if not d:
             continue
