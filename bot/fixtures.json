@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T21:23:54Z",
+  "last_updated": "2026-12-17T21:24:15Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 280,
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "64'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "64'"
+        "detail": "65'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "65'"
       }
     },
     {
@@ -932,8 +932,8 @@
         "state": "in",
         "completed": false,
         "detail": "64'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "64'"
       }
     },
@@ -1256,10 +1256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "68'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "68'"
       }
     },
     {
@@ -1306,10 +1306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -1331,10 +1331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "38'",
+        "detail": "39'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "38'"
+        "shortDetail": "39'"
       }
     },
     {
