@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T20:36:16Z",
+  "last_updated": "2026-12-17T20:37:15Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 279,
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "120'",
-        "name": "STATUS_OVERTIME",
-        "description": "Overtime",
-        "shortDetail": "120'"
+        "detail": "AET-pens",
+        "name": "STATUS_END_OF_EXTRATIME",
+        "description": "End of Extra Time",
+        "shortDetail": "AET-pens"
       }
     },
     {
@@ -781,10 +781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "75'",
+        "detail": "76'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "75'"
+        "shortDetail": "76'"
       }
     },
     {
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -826,15 +826,15 @@
       "venue": "Monaco / Stade Louis II",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -856,10 +856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -906,10 +906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -981,10 +981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1006,10 +1006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1031,10 +1031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1081,10 +1081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1106,10 +1106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1131,10 +1131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1156,10 +1156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "35'"
+        "detail": "37'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "37'"
       }
     },
     {
@@ -1181,10 +1181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -1231,10 +1231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1256,10 +1256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -1281,10 +1281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -1306,10 +1306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
