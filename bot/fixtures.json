@@ -1,10 +1,10 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T21:11:16Z",
+  "last_updated": "2026-12-17T21:11:40Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
-  "matches_confirmed": 279,
+  "matches_confirmed": 280,
   "matches_today": 26,
   "window_start": "2026-12-15",
   "window_end": "2026-12-31",
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "49'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "49'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -831,10 +831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -856,10 +856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -956,10 +956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -981,10 +981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -1031,10 +1031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "52'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "52'"
       }
     },
     {
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -1156,10 +1156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "52'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "52'"
       }
     },
     {
@@ -1181,10 +1181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "52'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "52'"
       }
     },
     {
@@ -1206,10 +1206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -1231,10 +1231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "52'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "52'"
       }
     },
     {
@@ -1281,10 +1281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "49'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "49'"
       }
     },
     {
@@ -1306,10 +1306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "53'",
+        "detail": "54'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "53'"
+        "shortDetail": "54'"
       }
     },
     {
@@ -1338,6 +1338,31 @@
       }
     },
     {
+      "id": "401939315",
+      "date": "2026-12-18",
+      "time": "12:00",
+      "home": "ABC",
+      "away": "Retró",
+      "home_team_id": "9965",
+      "away_team_id": "20896",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9965.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20896.png",
+      "stage": "Match amical clubs",
+      "venue": "Natal / Frasqueirão",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, December 18th at 7:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
       "id": "401932134",
       "date": "2026-12-18",
       "time": "16:00",
@@ -1351,6 +1376,31 @@
       "venue": "Cairo / 30 June Stadium",
       "tbd": false,
       "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, December 18th at 11:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401945252",
+      "date": "2026-12-18",
+      "time": "16:00",
+      "home": "Guingamp",
+      "away": "Caen",
+      "home_team_id": "171",
+      "away_team_id": "2927",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2927.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -1507,6 +1557,31 @@
         "state": "pre",
         "completed": false,
         "detail": "Fri, December 18th at 12:30 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401939268",
+      "date": "2026-12-18",
+      "time": "18:30",
+      "home": "Caxias do Sul",
+      "away": "Camboriu",
+      "home_team_id": "17131",
+      "away_team_id": "21866",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21866.png",
+      "stage": "Match amical clubs",
+      "venue": "Rio Grande do Sul / CT Futebol com Vida SAF",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, December 18th at 1:30 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -1810,31 +1885,6 @@
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
-      }
-    },
-    {
-      "id": "401939268",
-      "date": "2026-12-18",
-      "time": "20:00",
-      "home": "Caxias do Sul",
-      "away": "Camboriu",
-      "home_team_id": "17131",
-      "away_team_id": "21866",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17131.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21866.png",
-      "stage": "Match amical clubs",
-      "venue": "Rio Grande do Sul / CT Futebol com Vida SAF",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
       }
     },
     {
@@ -3563,31 +3613,6 @@
       }
     },
     {
-      "id": "401939315",
-      "date": "2026-12-19",
-      "time": "20:00",
-      "home": "ABC",
-      "away": "Retró",
-      "home_team_id": "9965",
-      "away_team_id": "20896",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9965.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20896.png",
-      "stage": "Match amical clubs",
-      "venue": "Natal / Frasqueirão",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
-      }
-    },
-    {
       "id": "401938996",
       "date": "2026-12-19",
       "time": "20:00",
@@ -3598,7 +3623,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6196.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134205.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Arapiraca / Fumeirão",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -3606,10 +3631,10 @@
       "status": {
         "state": "pre",
         "completed": false,
-        "detail": "TBD",
+        "detail": "Sat, December 19th at 3:00 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
-        "shortDetail": "TBD"
+        "shortDetail": "Scheduled"
       }
     },
     {
