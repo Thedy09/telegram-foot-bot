@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T20:02:54Z",
+  "last_updated": "2026-12-17T20:03:15Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 279,
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "ET",
-        "name": "STATUS_END_OF_REGULATION",
-        "description": "End of Regulation",
-        "shortDetail": "ET"
+        "detail": "91'",
+        "name": "STATUS_OVERTIME",
+        "description": "Overtime",
+        "shortDetail": "91'"
       }
     },
     {
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "2'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "2'"
       }
     },
     {
@@ -906,10 +906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "3'"
       }
     },
     {
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
+        "detail": "2'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "1'"
+        "shortDetail": "2'"
       }
     },
     {
@@ -1156,10 +1156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "3'"
       }
     },
     {
@@ -1257,8 +1257,8 @@
         "state": "in",
         "completed": false,
         "detail": "3'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "3'"
       }
     },
@@ -1279,12 +1279,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
