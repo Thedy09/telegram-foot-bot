@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T19:35:23Z",
+  "updated_at": "2026-12-17T20:36:20Z",
   "posts": [
     {
       "id": "stats-401875578",
@@ -66555,6 +66555,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
       "time": "17:45",
       "facebook_posted_at": "2026-12-17 19:35"
+    },
+    {
+      "id": "stats-401938068",
+      "event_id": "401938068",
+      "date": "2026-12-17",
+      "home": "Cádiz",
+      "away": "Sporting Gijón",
+      "source": "esp.copa_del_rey",
+      "competition": "Copa del Rey",
+      "score_label": "Cádiz 2-4 Sporting Gijón",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 5,
+          "corners": 8,
+          "fouls": 19,
+          "yellow_cards": 2,
+          "red_cards": 1,
+          "offsides": 1,
+          "saves": 7,
+          "possession": 37.4
+        },
+        "away": {
+          "shots": 26,
+          "shots_on_target": 10,
+          "corners": 7,
+          "fouls": 20,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 3,
+          "possession": 62.6
+        },
+        "totals": {
+          "shots": 41,
+          "shots_on_target": 15,
+          "corners": 15,
+          "fouls": 39,
+          "yellow_cards": 8,
+          "red_cards": 1,
+          "offsides": 6,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 26,
+            "total": 41
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 10,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 7,
+            "total": 15
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 20,
+            "total": 39
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 5,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 37.4,
+            "away": 62.6,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 4,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
+      "time": "18:00",
+      "facebook_posted_at": "2026-12-17 20:36"
     }
   ]
 }
