@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T20:53:15Z",
+  "last_updated": "2026-12-17T20:53:55Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 279,
@@ -781,10 +781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+2'",
+        "detail": "90'+3'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "shortDetail": "90'+3'"
       }
     },
     {
@@ -1106,10 +1106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+7'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+7'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -1131,10 +1131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+7'",
+        "detail": "45'+8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+7'"
+        "shortDetail": "45'+8'"
       }
     },
     {
@@ -1331,10 +1331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "7'",
+        "detail": "8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "7'"
+        "shortDetail": "8'"
       }
     },
     {
