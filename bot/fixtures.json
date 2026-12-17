@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T20:41:54Z",
+  "last_updated": "2026-12-17T20:42:15Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 279,
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "AET-pens",
-        "name": "STATUS_END_OF_EXTRATIME",
-        "description": "End of Extra Time",
-        "shortDetail": "AET-pens"
+        "detail": "Penalties",
+        "name": "STATUS_SHOOTOUT",
+        "description": "Shootout",
+        "shortDetail": "Pens"
       }
     },
     {
@@ -826,15 +826,15 @@
       "venue": "Monaco / Stade Louis II",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 3,
+      "score_home": 4,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "41'"
+        "shortDetail": "42'"
       }
     },
     {
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "41'"
+        "detail": "42'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "42'"
       }
     },
     {
@@ -956,10 +956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "41'"
+        "shortDetail": "42'"
       }
     },
     {
@@ -1006,10 +1006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "41'"
+        "shortDetail": "42'"
       }
     },
     {
@@ -1156,10 +1156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "41'"
+        "shortDetail": "42'"
       }
     },
     {
@@ -1231,10 +1231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "41'",
+        "detail": "42'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "41'"
+        "shortDetail": "42'"
       }
     },
     {
