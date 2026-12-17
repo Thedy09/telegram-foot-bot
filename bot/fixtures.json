@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T21:44:54Z",
+  "last_updated": "2026-12-17T21:45:15Z",
   "last_daily_scan": "2026-12-17",
   "current_phase": "KNVB Beker — Excelsior '31 vs NEC Nijmegen",
   "matches_confirmed": 280,
@@ -802,13 +802,13 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
         "detail": "83'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
         "shortDetail": "83'"
       }
     },
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "86'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "86'"
       }
     },
     {
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "84'"
+        "detail": "85'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "85'"
       }
     },
     {
@@ -1031,10 +1031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "86'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "86'"
       }
     },
     {
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "84'"
+        "detail": "85'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "85'"
       }
     },
     {
@@ -1082,8 +1082,8 @@
         "state": "in",
         "completed": false,
         "detail": "83'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "83'"
       }
     },
@@ -1156,10 +1156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "86'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "86'"
       }
     },
     {
@@ -1231,10 +1231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "86'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "86'"
       }
     },
     {
@@ -1281,10 +1281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "82'"
+        "detail": "83'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "83'"
       }
     },
     {
@@ -1306,10 +1306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "87'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "87'"
+        "detail": "88'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "88'"
       }
     },
     {
