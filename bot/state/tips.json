@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T21:56:04Z",
+  "updated_at": "2026-12-17T21:56:45Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -58669,18 +58669,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 2,
+      "score_label": "Ajax Amsterdam 1-2 Getafe",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-12-17 09:00",
       "facebook_posted_at": null,
       "created_at": "2026-12-17 00:01",
       "digest_telegram_at": "2026-12-17 09:00",
-      "digest_facebook_at": "2026-12-17 09:00"
+      "digest_facebook_at": "2026-12-17 09:00",
+      "validated_at": "2026-12-17 21:56",
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 2,
+          "fouls": 8,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 7,
+          "possession": 49.8
+        },
+        "away": {
+          "shots": 29,
+          "shots_on_target": 9,
+          "corners": 6,
+          "fouls": 13,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 5,
+          "possession": 50.2
+        },
+        "totals": {
+          "shots": 42,
+          "shots_on_target": 15,
+          "corners": 8,
+          "fouls": 21,
+          "yellow_cards": 6,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 12,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 29,
+            "total": 42
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 6,
+            "away": 9,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 13,
+            "total": 21
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 5,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 7,
+            "away": 5,
+            "total": 12
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 49.8,
+            "away": 50.2,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401915731-2026-12-17-Ajax-Amsterdam-Getafe-double_chance_stats.png"
     },
     {
       "id": "401915627-2026-12-17-AS-Monaco-Lincoln-Red-Imps-1x2",
