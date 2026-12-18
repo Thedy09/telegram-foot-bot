@@ -66,24 +66,25 @@ def test_sitemap():
     assert "<urlset" in content
     assert "<loc>" in content
     
-    # Check that /posts detail pages are NOT in sitemap
-    # But /posts index IS in sitemap
-    assert "<loc>http://localhost:8000/posts</loc>" in content, "Posts index should be in sitemap"
-    
-    # Count URLs
     import re
-    urls = re.findall(r'<loc>([^<]+)</loc>', content)
+
+    # Check that /posts detail pages are NOT in sitemap
+    # But /posts index IS in sitemap (host follows APP_BASE_URL)
+    assert re.search(r"<loc>https?://[^<]+/posts</loc>", content), "Posts index should be in sitemap"
+
+    # Count URLs
+    urls = re.findall(r"<loc>([^<]+)</loc>", content)
     print(f"✓ Sitemap generated with {len(urls)} URLs")
-    
+
     # Check no /posts/{slug} detail pages
-    post_details = [u for u in urls if '/posts/' in u and u != 'http://localhost:8000/posts']
+    post_details = [u for u in urls if re.search(r"/posts/.+", u)]
     assert len(post_details) == 0, f"Found {len(post_details)} /posts detail pages in sitemap (should be 0)"
     print("✓ Sitemap excludes /posts detail pages")
     
     # Check stable dates
     dates = re.findall(r'<lastmod>([^<]+)</lastmod>', content)
     assert len(dates) > 0, "Sitemap should have lastmod dates"
-    allowed = {"2026-11-20", "2026-12-16"}
+    allowed = {"2026-11-20", "2026-12-16", "2026-12-17"}
     assert all(d in allowed for d in dates), f"Unexpected lastmod dates: {set(dates) - allowed}"
     print("✓ Sitemap uses stable dates")
 

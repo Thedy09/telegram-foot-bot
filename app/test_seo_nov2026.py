@@ -41,6 +41,7 @@ OK_ROUTES = [
     "/code-promo-betwinner",
     *[f"/code-promo-betwinner/{s}" for s in FR_COUNTRIES],
     "/pt/codigo-promocional-betwinner",
+    "/pt/palpites-do-dia",
     "/pt/codigo-promocional-betwinner-mocambique",
     "/es/codigo-promocional-betwinner",
     "/code-promo-1xbet",
@@ -165,6 +166,46 @@ def test_pt_br_landing_thd09():
     # Canonical + meta
     assert 'rel="canonical"' in html
     assert path in html
+    assert "/pt/palpites-do-dia" in html
+
+
+def test_pt_palpites_do_dia():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    path = "/pt/palpites-do-dia"
+    r = client.get(path)
+    assert r.status_code == 200
+    html = r.text
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m/%Y")
+    assert 'lang="pt-BR"' in html
+    assert f"Palpites do dia — {today}" in html
+    assert 'rel="canonical"' in html
+    assert path in html
+    assert 'id="copy-promo-btn"' in html
+    assert (
+        "/r/betwinner?src=seo-pt&amp;c=palpites-do-dia" in html
+        or "/r/betwinner?src=seo-pt&c=palpites-do-dia" in html
+    )
+    assert "bwredir.com" not in html
+    assert "bw-prm" not in html
+    assert "garantido" not in html.lower()
+    assert "garanti" not in html.lower()
+    assert "lucro certo" not in html.lower()
+    assert "100% certo" not in html.lower() and "100 % certo" not in html.lower()
+    assert "100 % sûr" not in html.lower()
+    assert "afiliado independente" in html.lower()
+    assert "/pt/codigo-promocional-betwinner" in html
+    assert "só depois da postagem no Telegram" in html
+    # Empty state or tip cards — never invent content; either real tips or honest empty copy
+    assert ("Os palpites de hoje saem em breve no canal" in html) or ("tip-card" in html)
+    # Unposted tips must not claim a channel publish time from created_at
+    assert "Publicado às 21:01" not in html
+    # Sitemap + llms
+    sm = client.get("/sitemap.xml").text
+    assert "/pt/palpites-do-dia" in sm
+    llms = client.get("/llms.txt").text
+    assert "/pt/palpites-do-dia" in llms
 
 
 def test_apk_and_1xbet_pages_full_content():

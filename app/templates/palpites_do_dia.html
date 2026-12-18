@@ -1,0 +1,247 @@
+{% extends "seo_base.html" %}
+{# Página SEO pt-BR — palpites do dia a partir de bot/state/tips.json #}
+{% block head_extra %}
+  <link rel="alternate" hreflang="pt-BR" href="{{ canonical }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site }}/resultats" />
+  <link rel="stylesheet" href="/static/promo.css?v=20261217a" />
+  <style>
+    .palpites .tip-grid { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+    .palpites .tip-card {
+      background: var(--white);
+      border: 1px solid rgba(18, 21, 28, 0.1);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: 0 4px 16px rgba(18, 21, 28, 0.04);
+    }
+    .palpites .tip-card__match {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 0 0 .35rem;
+      letter-spacing: -0.02em;
+    }
+    .palpites .tip-card__meta { color: var(--muted); font-size: .9rem; margin: 0 0 .75rem; }
+    .palpites .tip-card__pick {
+      display: flex; flex-wrap: wrap; gap: .5rem .85rem; align-items: baseline;
+      margin: 0 0 .65rem;
+    }
+    .palpites .tip-card__pick strong { font-size: 1.02rem; }
+    .palpites .tip-card__odd { color: var(--muted); font-size: .9rem; }
+    .palpites .tip-card__foot {
+      display: flex; flex-wrap: wrap; gap: .5rem .85rem; align-items: center;
+      justify-content: space-between; font-size: .88rem;
+    }
+    .palpites .badge--acertou { background: rgba(26, 122, 74, 0.14); color: #1a7a4a; }
+    .palpites .badge--errou { background: rgba(194, 59, 42, 0.15); color: var(--danger); }
+    .palpites .badge--anulado { background: rgba(92, 100, 117, 0.14); color: var(--muted); }
+    .palpites .badge--aberto { background: rgba(201, 162, 39, 0.18); color: var(--ink); }
+    .palpites .empty-today {
+      padding: 1.1rem 1.2rem; border-radius: var(--radius);
+      background: rgba(201, 162, 39, 0.1); border: 1px dashed rgba(201, 162, 39, 0.45);
+    }
+    .palpites .history-day { margin-bottom: 1.75rem; }
+    .palpites .history-day h3 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    .palpites .tally {
+      display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center;
+      margin: 0 0 1.25rem; padding: .75rem 1rem;
+      background: rgba(18, 21, 28, 0.04); border-radius: var(--radius);
+      font-size: .95rem;
+    }
+    .palpites .tally strong.verde { color: #1a7a4a; }
+    .palpites .tally strong.vermelho { color: var(--danger); }
+    .palpites .related-links { list-style: none; padding: 0; margin: .5rem 0 0; }
+    .palpites .related-links li { margin: .4rem 0; }
+  </style>
+{% endblock %}
+{% block content %}
+<main class="wrap promo palpites">
+  <nav class="crumbs muted" aria-label="Navegação estrutural">
+    <a href="/">Início</a>
+    › <a href="/pt/codigo-promocional-betwinner">Código THD09</a>
+    › <span>Palpites do dia</span>
+  </nav>
+
+  <header class="promo-hero" style="grid-template-columns: 1fr;">
+    <div class="promo-hero__text">
+      <h1>Palpites do dia — {{ day_label }}</h1>
+      <p class="lead">
+        Seleções do canal
+        <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>:
+        o horário « Publicado às » aparece só depois da postagem no Telegram, antes do apito.
+        Depois do jogo, cada palpite publicado fica marcado como acertou ou errou, com o placar final.
+      </p>
+      {% if tally.n_settled > 0 %}
+      <div class="tally" aria-label="Balanço dos últimos {{ tally.days }} dias">
+        <span>Últimos {{ tally.days }} dias (palpites liquidados):</span>
+        <strong class="verde">{{ tally.n_won }} verdes</strong>
+        <span>/</span>
+        <strong class="vermelho">{{ tally.n_lost }} vermelhos</strong>
+      </div>
+      {% endif %}
+      <div class="code-badge code-badge--copy" aria-label="Código promocional">
+        <span class="code-badge__label">Código promocional :</span>
+        <strong class="code-badge__code" id="promo-code-value">{{ promo_code }}</strong>
+        <button type="button" class="btn btn-copy" id="copy-promo-btn" data-code="{{ promo_code }}">Copiar</button>
+        <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" hidden>Copiado</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-gold btn-xl" href="{{ cta_url }}" rel="sponsored nofollow">Cadastrar com o código {{ promo_code }}</a>
+        <a class="btn btn-dark" href="{{ telegram }}" rel="noopener" target="_blank">Canal Telegram @Betandwin91</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="hoje-heading">
+    <h2 id="hoje-heading">Hoje</h2>
+    {% if has_today %}
+    <div class="tip-grid">
+      {% for t in today_tips %}
+      <article class="tip-card">
+        <h3 class="tip-card__match">{{ t.home }} × {{ t.away }}</h3>
+        <p class="tip-card__meta">
+          {{ t.competition }}
+          {% if t.kickoff_label %} · início {{ t.kickoff_label }} (horário de Brasília){% endif %}
+        </p>
+        <div class="tip-card__pick">
+          <strong>{{ t.selection_label_pt }}</strong>
+          {% if t.reference_odd %}
+          <span class="tip-card__odd">Cota ref. {{ '%.2f'|format(t.reference_odd) }}</span>
+          {% endif %}
+        </div>
+        <div class="tip-card__foot">
+          <span class="muted">
+            {% if t.published_display %}{{ t.published_display }}{% else %}Horário de publicação em breve{% endif %}
+          </span>
+          {% if t.badge == 'acertou' %}
+          <span class="badge badge--acertou">Acertou{% if t.score_label %} · {{ t.score_label }}{% endif %}</span>
+          {% elif t.badge == 'errou' %}
+          <span class="badge badge--errou">Errou{% if t.score_label %} · {{ t.score_label }}{% endif %}</span>
+          {% elif t.badge == 'anulado' %}
+          <span class="badge badge--anulado">Anulado</span>
+          {% else %}
+          <span class="badge badge--aberto">Aberto</span>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-today">
+      <p><strong>Os palpites de hoje saem em breve no canal.</strong></p>
+      {% if history %}
+      <p class="muted" style="margin-bottom:0">Enquanto isso, confira o histórico recente abaixo ou acompanhe
+        <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>.</p>
+      {% else %}
+      <p class="muted" style="margin-bottom:0">Acompanhe
+        <a href="{{ telegram }}" rel="noopener" target="_blank">@Betandwin91</a>
+        para ver as seleções assim que forem publicadas.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  {% if history %}
+  <section class="panel" aria-labelledby="historico-heading">
+    <h2 id="historico-heading">Histórico recente</h2>
+    {% for day in history %}
+    <div class="history-day">
+      <h3>{{ day.date_label }}
+        {% if day.n_won or day.n_lost %}
+        <span class="muted" style="font-weight:500;font-size:.9rem">
+          — {{ day.n_won }} verde{% if day.n_won != 1 %}s{% endif %} /
+          {{ day.n_lost }} vermelho{% if day.n_lost != 1 %}s{% endif %}
+        </span>
+        {% endif %}
+      </h3>
+      <div class="tip-grid">
+        {% for t in day.tips %}
+        <article class="tip-card">
+          <h4 class="tip-card__match">{{ t.home }} × {{ t.away }}</h4>
+          <p class="tip-card__meta">{{ t.competition }}</p>
+          <div class="tip-card__pick">
+            <strong>{{ t.selection_label_pt }}</strong>
+            {% if t.reference_odd %}
+            <span class="tip-card__odd">Cota ref. {{ '%.2f'|format(t.reference_odd) }}</span>
+            {% endif %}
+          </div>
+          <div class="tip-card__foot">
+            <span class="muted">{% if t.published_display %}{{ t.published_display }}{% endif %}</span>
+            {% if t.badge == 'acertou' %}
+            <span class="badge badge--acertou">Acertou{% if t.score_label %} · {{ t.score_label }}{% endif %}</span>
+            {% elif t.badge == 'errou' %}
+            <span class="badge badge--errou">Errou{% if t.score_label %} · {{ t.score_label }}{% endif %}</span>
+            {% elif t.badge == 'anulado' %}
+            <span class="badge badge--anulado">Anulado</span>
+            {% else %}
+            <span class="badge badge--aberto">Aberto</span>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="panel">
+    <h2>Código THD09 e guias</h2>
+    <ul class="related-links">
+      <li><a href="/pt/codigo-promocional-betwinner">Código promocional BetWinner THD09 (pt-BR)</a></li>
+      <li><a href="/guides">Guides / tutoriais</a></li>
+      <li><a href="/">Início BetandWin</a></li>
+    </ul>
+    <p style="margin-top:1rem">
+      <a class="btn btn-gold" href="{{ cta_url }}" rel="sponsored nofollow">Abrir BetWinner com {{ promo_code }}</a>
+    </p>
+  </section>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById("copy-promo-btn");
+  var feedback = document.getElementById("copy-feedback");
+  if (!btn || !feedback) return;
+  var code = btn.getAttribute("data-code") || "THD09";
+  var resetTimer = null;
+  function showCopied() {
+    feedback.hidden = false;
+    feedback.textContent = "Copiado";
+    btn.textContent = "Copiado";
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      feedback.hidden = true;
+      btn.textContent = "Copiar";
+    }, 1600);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) showCopied();
+  }
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(showCopied).catch(function () { fallbackCopy(code); });
+    } else {
+      fallbackCopy(code);
+    }
+  });
+})();
+</script>
+{% endblock %}
+{% block footer %}
+  <footer class="footer footer--pro">
+    <div class="footer__row">
+      <strong>{{ brand }}</strong>
+      <span>Link de parceiro BetWinner · <a href="{{ telegram }}" rel="noopener">Telegram</a></span>
+    </div>
+    <p class="muted small">BetandWin é um site de afiliado independente, não o site oficial da BetWinner. Ofertas e condições podem mudar: só valem as informações exibidas na BetWinner no momento do cadastro.</p>
+    <p class="muted small"><a href="/conditions">Conditions</a> · <a href="/contact">Contact</a> · <a href="/pt/codigo-promocional-betwinner">Código THD09</a> · <a href="/pt/palpites-do-dia">Palpites do dia</a></p>
+  </footer>
+{% endblock %}
