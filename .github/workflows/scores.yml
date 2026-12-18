@@ -79,8 +79,19 @@ jobs:
           while true; do
             iter_start=$SECONDS
             echo "=== Scores $(date -u +%H:%M:%S) UTC ==="
+            # Un passage raté (course sur le verrou, API) ne doit pas tuer
+            # toute la boucle de couverture temps réel.
+            set +e
             ci_with_lock bash scripts/ci_locked_publish.sh scores
+            pass_status=$?
+            set -e
+            if [ "$pass_status" -ne 0 ]; then
+              echo "Passage scores échoué (code ${pass_status}) — nouvel essai au prochain intervalle."
+            fi
             if [ "$TICK_LOOP" != "1" ]; then
+              if [ "$pass_status" -ne 0 ]; then
+                exit "$pass_status"
+              fi
               break
             fi
             interval="$(python bot/match_stats.py --next-poll 2>/dev/null || echo 120)"

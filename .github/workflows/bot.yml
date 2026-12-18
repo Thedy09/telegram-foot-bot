@@ -87,8 +87,19 @@ jobs:
           while true; do
             iter_start=$SECONDS
             echo "=== Tick $(date -u +%H:%M:%S) UTC action=$ACTION ==="
+            # Un passage raté (course sur le verrou, API) ne doit pas tuer
+            # toute la boucle de plusieurs heures.
+            set +e
             ci_with_lock bash scripts/ci_locked_publish.sh "$ACTION"
+            pass_status=$?
+            set -e
+            if [ "$pass_status" -ne 0 ]; then
+              echo "Passage tick échoué (code ${pass_status}) — nouvel essai au prochain intervalle."
+            fi
             if [ "$TICK_LOOP" != "1" ] || [ "$ACTION" != "tick" ]; then
+              if [ "$pass_status" -ne 0 ]; then
+                exit "$pass_status"
+              fi
               break
             fi
             if [ "$SECONDS" -ge "$end" ]; then
