@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:23:31Z",
+  "updated_at": "2026-12-18T21:40:18Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -59418,18 +59418,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 5,
+      "score_label": "Lecce 1-5 Internazionale",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874996-2026-12-18-Lecce-Internazionale-1x2_win.png",
       "telegram_posted_at": "2026-12-18 09:02",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-18 21:40",
       "created_at": "2026-12-18 00:03",
       "digest_telegram_at": "2026-12-18 09:02",
-      "digest_facebook_at": "2026-12-18 09:02"
+      "digest_facebook_at": "2026-12-18 09:02",
+      "validated_at": "2026-12-18 21:40",
+      "match_stats": {
+        "home": {
+          "shots": 18,
+          "shots_on_target": 8,
+          "corners": 8,
+          "fouls": 14,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 32
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 7,
+          "corners": 1,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 7,
+          "possession": 68
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 15,
+          "corners": 9,
+          "fouls": 22,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 9,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 18,
+            "away": 8,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 8,
+            "away": 7,
+            "total": 15
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 8,
+            "total": 22
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 7,
+            "total": 9
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 32,
+            "away": 68,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401874996-2026-12-18-Lecce-Internazionale-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401874996-2026-12-18-Lecce-Internazionale-1x2_win.mp4"
     },
     {
       "id": "401884700-2026-12-18-Bayern-Munich-Werder-Bremen-1x2",
@@ -59615,18 +59718,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Antwerp 1-0 OH Leuven",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-12-18 09:02",
       "facebook_posted_at": null,
       "created_at": "2026-12-18 00:03",
       "digest_telegram_at": "2026-12-18 09:02",
-      "digest_facebook_at": "2026-12-18 09:02"
+      "digest_facebook_at": "2026-12-18 09:02",
+      "validated_at": "2026-12-18 21:40",
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 2,
+          "corners": 3,
+          "fouls": 19,
+          "yellow_cards": 3,
+          "red_cards": 1,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 45.2
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 3,
+          "corners": 8,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 54.8
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 5,
+          "corners": 11,
+          "fouls": 34,
+          "yellow_cards": 6,
+          "red_cards": 1,
+          "offsides": 4,
+          "saves": 3,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 14,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 3,
+            "away": 8,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 15,
+            "total": 34
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45.2,
+            "away": 54.8,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878914-2026-12-18-Antwerp-OH-Leuven-over_25_stats.png"
     },
     {
       "id": "401888219-2026-12-18-Kasimpasa-Fenerbahce-1x2",
