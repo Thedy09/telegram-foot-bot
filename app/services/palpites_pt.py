@@ -44,6 +44,7 @@ _COMP_PT: dict[str, str] = {
     "Taça de Portugal": "Taça de Portugal",
     "MLS": "MLS",
     "FA Cup": "FA Cup",
+    "Coupe de France": "Copa da França",
 }
 
 _COUNTRY_SUFFIX_PT = {
@@ -169,7 +170,11 @@ def competition_pt(name: str) -> str:
     for fr, pt in _COUNTRY_SUFFIX_PT.items():
         suffix = f" {fr}"
         if raw.endswith(suffix):
-            return f"{raw[: -len(suffix)]} ({pt})"
+            stem = raw[: -len(suffix)]
+            # "Coupe de France" — country is part of the title, not a qualifier
+            if stem.endswith((" de", " du", " des", " da", " d'")):
+                return raw
+            return f"{stem} ({pt})"
     return raw
 
 

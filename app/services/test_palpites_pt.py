@@ -75,6 +75,9 @@ def test_competition_pt_french_country_suffixes():
     assert competition_pt("Super League Grèce") == "Super League (Grécia)"
     assert competition_pt("Bundesliga Autriche") == "Bundesliga (Áustria)"
     assert competition_pt("Ligue Conférence") == "Liga Conferência"
+    assert competition_pt("Coupe de France") == "Copa da França"
+    # Unmapped "… de <pays>" keeps the French title (no "Coupe de (França)")
+    assert competition_pt("Championnat de France") == "Championnat de France"
 
 
 def test_published_label_only_from_telegram_posted_at():
