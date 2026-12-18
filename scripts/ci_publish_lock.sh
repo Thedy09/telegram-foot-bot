@@ -18,6 +18,9 @@
 : "${LOCK_POLL_SECONDS:=5}"
 : "${LOCK_PUSH_ATTEMPTS:=5}"
 : "${LOCK_PUSH_RETRY_SLEEP:=2}"
+# Échecs « sans titulaire visible » avant d'abandonner (réseau / droits).
+# Une course entre deux jobs (fetch vide puis push refusé) n'en est pas un.
+: "${LOCK_HARD_FAIL_LIMIT:=3}"
 
 export GIT_TERMINAL_PROMPT=0
 
@@ -52,12 +55,13 @@ ci_release_lock() {
 
 # 0 = pris, 1 = déjà tenu (le passage peut être sauté), 2 = pose impossible.
 ci_acquire_lock() {
-  local token deadline blob tree commit ref ts now age saw_lock deleted_stale
+  local token deadline blob tree commit ref ts now age saw_lock deleted_stale hard_fails
   # BASHPID + nanosecondes : $$ est partagé par les sous-shells, et deux
   # commits identiques feraient réussir le second push (« already up-to-date »).
   token="${GITHUB_RUN_ID:-local}-${BASHPID}-$(date +%s%N)-${RANDOM}"
   deadline=$((SECONDS + LOCK_WAIT_SECONDS))
   ref="$(_lock_ref)"
+  hard_fails=0
   while true; do
     saw_lock=0
     deleted_stale=0
@@ -83,9 +87,25 @@ ci_acquire_lock() {
       echo "Verrou de publication pris."
       return 0
     fi
+    # Push refusé. Deux cas fréquents :
+    # 1) Contention normale (titulaire déjà vu) → attendre / sauter.
+    # 2) Course : fetch vide, un autre runner a créé le verrou entre-temps.
+    #    Avant, on renvoyait 2 tout de suite et on tuait les boucles scores/tick.
     if [ "$saw_lock" -eq 0 ] && [ "$deleted_stale" -eq 0 ]; then
-      echo "Impossible de poser le verrou de publication."
-      return 2
+      if git fetch "$LOCK_REMOTE" \
+          "+refs/heads/${LOCK_BRANCH}:${ref}" >/dev/null 2>&1; then
+        echo "Course sur le verrou — un autre job l'a pris entre-temps."
+        hard_fails=0
+      else
+        hard_fails=$((hard_fails + 1))
+        if [ "$hard_fails" -ge "$LOCK_HARD_FAIL_LIMIT" ]; then
+          echo "Impossible de poser le verrou de publication."
+          return 2
+        fi
+        echo "Pose du verrou refusée sans titulaire visible — nouvel essai (${hard_fails}/${LOCK_HARD_FAIL_LIMIT})."
+      fi
+    else
+      hard_fails=0
     fi
     if [ "$SECONDS" -ge "$deadline" ]; then
       echo "Verrou occupé — ce passage est sauté."

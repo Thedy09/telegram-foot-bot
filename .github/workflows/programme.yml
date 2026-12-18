@@ -78,8 +78,17 @@ jobs:
             fi
             iter_start=$SECONDS
             echo "=== Programme $(date -u +%H:%M:%S) UTC ==="
+            set +e
             ci_with_lock bash scripts/ci_locked_publish.sh programme
+            pass_status=$?
+            set -e
+            if [ "$pass_status" -ne 0 ]; then
+              echo "Passage programme échoué (code ${pass_status}) — nouvel essai au prochain intervalle."
+            fi
             if [ "$TICK_LOOP" != "1" ]; then
+              if [ "$pass_status" -ne 0 ]; then
+                exit "$pass_status"
+              fi
               break
             fi
             now_hm=$((10#$(date -u +%H%M)))

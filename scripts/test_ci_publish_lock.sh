@@ -60,7 +60,64 @@ if [ "$status" -eq 0 ]; then
   echo "B a pris un verrou déjà tenu" >&2
   exit 1
 fi
+if [ "$status" -eq 2 ]; then
+  echo "B a reçu une erreur dure au lieu d'un skip/attente" >&2
+  exit 1
+fi
 echo "acquire B refusé tant que A tient le verrou"
+
+# Course : deux jobs partent sans titulaire. Exactement un gagne ; l'autre
+# attend puis saute (code 1), jamais « Impossible de poser » (code 2).
+(
+  cd "$tmp/a"
+  ci_release_lock
+)
+race_dir="$tmp/race"
+mkdir -p "$race_dir"
+set +e
+(
+  cd "$tmp/a"
+  LOCK_WAIT_SECONDS=8
+  LOCK_POLL_SECONDS=1
+  ci_acquire_lock
+  echo $? > "$race_dir/a.status"
+  # Garde le verrou le temps que B perde la course et attende.
+  sleep 3
+  ci_release_lock
+) &
+pid_a=$!
+(
+  cd "$tmp/b"
+  LOCK_WAIT_SECONDS=8
+  LOCK_POLL_SECONDS=1
+  ci_acquire_lock
+  echo $? > "$race_dir/b.status"
+  if [ -f "$(_lock_token_file)" ]; then
+    ci_release_lock
+  fi
+) &
+pid_b=$!
+wait "$pid_a"
+wait "$pid_b"
+set -e
+status_a="$(cat "$race_dir/a.status")"
+status_b="$(cat "$race_dir/b.status")"
+wins=0
+for s in "$status_a" "$status_b"; do
+  case "$s" in
+    0) wins=$((wins + 1)) ;;
+    1) ;;
+    *)
+      echo "course : code inattendu $s (A=$status_a B=$status_b)" >&2
+      exit 1
+      ;;
+  esac
+done
+if [ "$wins" -lt 1 ]; then
+  echo "course : aucun gagnant (A=$status_a B=$status_b)" >&2
+  exit 1
+fi
+echo "course concurrente : un gagnant, pas d'erreur dure (A=$status_a B=$status_b)"
 
 (
   cd "$tmp/a"
