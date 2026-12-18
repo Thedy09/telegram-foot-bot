@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:09:39Z",
+  "updated_at": "2026-12-18T21:23:31Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -59465,18 +59465,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 2,
+      "score_away": 0,
+      "score_label": "Bayern Munich 2-0 Werder Bremen",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884700-2026-12-18-Bayern-Munich-Werder-Bremen-1x2_win.png",
       "telegram_posted_at": "2026-12-18 09:02",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-18 21:23",
       "created_at": "2026-12-18 00:03",
       "digest_telegram_at": "2026-12-18 09:02",
-      "digest_facebook_at": "2026-12-18 09:02"
+      "digest_facebook_at": "2026-12-18 09:02",
+      "validated_at": "2026-12-18 21:23",
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 9,
+          "corners": 8,
+          "fouls": 3,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 63.5
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 4,
+          "corners": 1,
+          "fouls": 4,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 7,
+          "possession": 36.5
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 13,
+          "corners": 9,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 11,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 7,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 4,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 7,
+            "total": 11
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 63.5,
+            "away": 36.5,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401884700-2026-12-18-Bayern-Munich-Werder-Bremen-1x2_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401884700-2026-12-18-Bayern-Munich-Werder-Bremen-1x2_win.mp4"
     },
     {
       "id": "401878914-2026-12-18-Antwerp-OH-Leuven-over_25",

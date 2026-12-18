@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T20:53:14Z",
+  "updated_at": "2026-12-18T21:23:14Z",
   "posts": [
     {
       "id": "stats-401874762",
@@ -65766,6 +65766,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
       "time": "19:00",
       "facebook_posted_at": "2026-12-18 20:53"
+    },
+    {
+      "id": "stats-401884700",
+      "event_id": "401884700",
+      "date": "2026-12-18",
+      "home": "Bayern Munich",
+      "away": "Werder Bremen",
+      "source": "ger.1",
+      "competition": "Bundesliga",
+      "score_label": "Bayern Munich 2-0 Werder Bremen",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 19,
+          "shots_on_target": 9,
+          "corners": 8,
+          "fouls": 3,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 4,
+          "possession": 63.5
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 4,
+          "corners": 1,
+          "fouls": 4,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 7,
+          "possession": 36.5
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 13,
+          "corners": 9,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 11,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 19,
+            "away": 7,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 9,
+            "away": 4,
+            "total": 13
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 1,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 7,
+            "total": 11
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 63.5,
+            "away": 36.5,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+      "time": "19:30",
+      "facebook_posted_at": "2026-12-18 21:23"
     }
   ]
 }
