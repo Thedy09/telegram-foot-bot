@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-17T00:01:32Z",
-  "last_daily_scan": "2026-12-16",
-  "current_phase": "Taça de Portugal — Vianense vs Mafra",
-  "matches_confirmed": 283,
-  "matches_today": 26,
-  "window_start": "2026-12-14",
-  "window_end": "2026-12-30",
+  "last_updated": "2026-12-18T18:40:55Z",
+  "last_daily_scan": "2026-12-18",
+  "current_phase": "CAF Champions League — Pyramids FC vs Al Hilal Omdurman",
+  "matches_confirmed": 286,
+  "matches_today": 24,
+  "window_start": "2026-12-16",
+  "window_end": "2027-01-01",
   "sources": [
     "eng.1",
     "esp.1",
@@ -62,356 +62,6 @@
     "club.friendly"
   ],
   "matches": [
-    {
-      "id": "401888228",
-      "date": "2026-12-14",
-      "time": "17:00",
-      "home": "Gaziantep FK",
-      "away": "Besiktas",
-      "home_team_id": "20070",
-      "away_team_id": "1895",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20070.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
-      "stage": "Super Lig",
-      "venue": "Gaziantep / Gaziantep Stadium",
-      "tbd": false,
-      "source": "tur.1",
-      "score_home": 1,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401896711",
-      "date": "2026-12-14",
-      "time": "17:00",
-      "home": "Kifisia",
-      "away": "OFI Crete",
-      "home_team_id": "21969",
-      "away_team_id": "1010",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21969.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
-      "stage": "Super League Grèce",
-      "venue": "Athens / Apostolos Nikolaidis",
-      "tbd": false,
-      "source": "gre.1",
-      "score_home": 2,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401875032",
-      "date": "2026-12-14",
-      "time": "17:30",
-      "home": "Atalanta",
-      "away": "Genoa",
-      "home_team_id": "105",
-      "away_team_id": "3263",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-      "stage": "Serie A",
-      "venue": "Bergamo / New Balance Arena",
-      "tbd": false,
-      "source": "ita.1",
-      "score_home": 3,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401874783",
-      "date": "2026-12-14",
-      "time": "19:45",
-      "home": "Juventus",
-      "away": "Monza",
-      "home_team_id": "111",
-      "away_team_id": "4007",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-      "stage": "Serie A",
-      "venue": "Torino / Allianz Stadium",
-      "tbd": false,
-      "source": "ita.1",
-      "score_home": 1,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401879205",
-      "date": "2026-12-14",
-      "time": "20:00",
-      "home": "Hull City",
-      "away": "Tottenham Hotspur",
-      "home_team_id": "306",
-      "away_team_id": "367",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "stage": "Premier League",
-      "venue": "Hull / The MKM Stadium",
-      "tbd": false,
-      "source": "eng.1",
-      "score_home": 2,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401882772",
-      "date": "2026-12-14",
-      "time": "20:00",
-      "home": "Espanyol",
-      "away": "Celta Vigo",
-      "home_team_id": "88",
-      "away_team_id": "85",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-      "stage": "La Liga",
-      "venue": "Barcelona / RCDE Stadium",
-      "tbd": false,
-      "source": "esp.1",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401885368",
-      "date": "2026-12-14",
-      "time": "20:15",
-      "home": "Benfica",
-      "away": "Braga",
-      "home_team_id": "1929",
-      "away_team_id": "2994",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1929.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-      "stage": "Primeira Liga",
-      "venue": "Lisbon / Estádio da Luz",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 3,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401938086",
-      "date": "2026-12-15",
-      "time": "18:00",
-      "home": "CE Europa",
-      "away": "Málaga",
-      "home_team_id": "21290",
-      "away_team_id": "99",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21290.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-      "stage": "Copa del Rey",
-      "venue": "Barcelona / Camp Municipal de Futbol Nou Sardenya",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 1,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401938071",
-      "date": "2026-12-15",
-      "time": "18:00",
-      "home": "Zamora CF",
-      "away": "Real Betis",
-      "home_team_id": "17565",
-      "away_team_id": "244",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17565.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-      "stage": "Copa del Rey",
-      "venue": "Zamora / Estadio Ruta de la Plata",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401932185",
-      "date": "2026-12-15",
-      "time": "20:00",
-      "home": "Manchester City",
-      "away": "Bradford City",
-      "home_team_id": "382",
-      "away_team_id": "387",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
-      "stage": "EFL Cup",
-      "venue": "Manchester / Etihad Stadium",
-      "tbd": false,
-      "source": "eng.league_cup",
-      "score_home": 5,
-      "score_away": 0,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401938087",
-      "date": "2026-12-15",
-      "time": "20:00",
-      "home": "Antequera CF",
-      "away": "Villarreal",
-      "home_team_id": "9449",
-      "away_team_id": "102",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9449.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-      "stage": "Copa del Rey",
-      "venue": "Antequera / Estadio El Maulí",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT-Pens",
-        "name": "STATUS_FINAL_PEN",
-        "description": "Final Score - After Penalties",
-        "shortDetail": "FT-Pens"
-      }
-    },
-    {
-      "id": "401938072",
-      "date": "2026-12-15",
-      "time": "20:00",
-      "home": "FC Cartagena",
-      "away": "Sevilla",
-      "home_team_id": "5419",
-      "away_team_id": "243",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5419.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
-      "stage": "Copa del Rey",
-      "venue": "Cartagena / Estadio Cartagonova",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT-Pens",
-        "name": "STATUS_FINAL_PEN",
-        "description": "Final Score - After Penalties",
-        "shortDetail": "FT-Pens"
-      }
-    },
-    {
-      "id": "401938080",
-      "date": "2026-12-15",
-      "time": "20:00",
-      "home": "Real Zaragoza",
-      "away": "Barcelona",
-      "home_team_id": "91",
-      "away_team_id": "83",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/91.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-      "stage": "Copa del Rey",
-      "venue": "Zaragoza / Ibercaja Estadio",
-      "tbd": false,
-      "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 3,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401912258",
-      "date": "2026-12-15",
-      "time": "20:00",
-      "home": "Bologna",
-      "away": "Palermo",
-      "home_team_id": "107",
-      "away_team_id": "2923",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png",
-      "stage": "Coppa Italia",
-      "venue": "Bologna / Renato Dall'Ara",
-      "tbd": false,
-      "source": "ita.coppa_italia",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT-Pens",
-        "name": "STATUS_FINAL_PEN",
-        "description": "Final Score - After Penalties",
-        "shortDetail": "FT-Pens"
-      }
-    },
     {
       "id": "401931836",
       "date": "2026-12-16",
@@ -838,31 +488,6 @@
       }
     },
     {
-      "id": "401942558",
-      "date": "2026-12-16",
-      "time": "22:00",
-      "home": "Atlético de San Luis",
-      "away": "Atlante",
-      "home_team_id": "15720",
-      "away_team_id": "226",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15720.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/226.png",
-      "stage": "Match amical clubs",
-      "venue": "San Luis Potosi / Estadio Libertad Financiera",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 16th at 5:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
-      }
-    },
-    {
       "id": "401932627",
       "date": "2026-12-17",
       "time": "17:45",
@@ -876,15 +501,15 @@
       "venue": "Rijssen / Sportpark De Koerbelt",
       "tbd": false,
       "source": "ned.cup",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 12:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -901,15 +526,15 @@
       "venue": "La Línea de la Concepción / Nuevo Mirandilla",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 1:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "AET",
+        "name": "STATUS_FINAL_AET",
+        "description": "Final Score - After Extra Time",
+        "shortDetail": "AET"
       }
     },
     {
@@ -926,15 +551,15 @@
       "venue": "Andorra la Vieja / Estadi Nacional d'Andorra",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 1:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT-Pens",
+        "name": "STATUS_FINAL_PEN",
+        "description": "Final Score - After Penalties",
+        "shortDetail": "FT-Pens"
       }
     },
     {
@@ -952,14 +577,14 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 2:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -976,15 +601,15 @@
       "venue": "Amsterdam / Johan Cruijff Arena",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1001,15 +626,15 @@
       "venue": "Monaco / Stade Louis II",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1026,15 +651,15 @@
       "venue": "Bergamo / New Balance Arena",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 4,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1052,14 +677,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1076,15 +701,15 @@
       "venue": "Braga / Estádio Municipal de Braga",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1101,15 +726,15 @@
       "venue": "Sofia / Balgarska Armia Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 4,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1126,15 +751,15 @@
       "venue": "Lugano / AIL Arena",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1154,12 +779,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1176,15 +801,15 @@
       "venue": "Farum / Right to Dream Park",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 5,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1201,15 +826,15 @@
       "venue": "Enschede / De Grolsch Veste",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1229,12 +854,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1251,15 +876,15 @@
       "venue": "Jablonec / Stadion Strelnice",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1276,15 +901,15 @@
       "venue": "Ghent / Ghelamco Arena",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1302,14 +927,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1327,14 +952,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1351,15 +976,15 @@
       "venue": "Athens / Athens Olympic Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1376,15 +1001,15 @@
       "venue": "Belgrade / Rajko Mitic Stadium",
       "tbd": false,
       "source": "uefa.europa.conf",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1402,14 +1027,14 @@
       "tbd": false,
       "source": "uefa.europa.conf",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1427,14 +1052,14 @@
       "tbd": false,
       "source": "eng.league_cup",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 4,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1452,14 +1077,14 @@
       "tbd": false,
       "source": "esp.copa_del_rey",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 6,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1470,21 +1095,21 @@
       "away": "Real Madrid",
       "home_team_id": "22439",
       "away_team_id": "86",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22439.png",
+      "home_logo": "https://a.espncdn.com/guid/181b12e8-1cad-3b77-82d2-2820f9e97375/logos/default.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
       "stage": "Copa del Rey",
       "venue": "Ávila / Municipal Adolfo Suárez",
       "tbd": false,
       "source": "esp.copa_del_rey",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Thu, December 17th at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1501,12 +1126,37 @@
       "venue": "Lisbon / Estádio da Luz",
       "tbd": false,
       "source": "por.taca.portugal",
+      "score_home": 3,
+      "score_away": 1,
+      "status": {
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
+      }
+    },
+    {
+      "id": "401939315",
+      "date": "2026-12-18",
+      "time": "12:00",
+      "home": "ABC",
+      "away": "Retró",
+      "home_team_id": "9965",
+      "away_team_id": "20896",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9965.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20896.png",
+      "stage": "Match amical clubs",
+      "venue": "Natal / Frasqueirão",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
         "state": "pre",
         "completed": false,
-        "detail": "Thu, December 17th at 3:45 PM EST",
+        "detail": "Fri, December 18th at 7:00 AM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -1526,6 +1176,31 @@
       "venue": "Cairo / 30 June Stadium",
       "tbd": false,
       "source": "caf.champions",
+      "score_home": 1,
+      "score_away": 1,
+      "status": {
+        "state": "in",
+        "completed": false,
+        "detail": "45'+3'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "45'+3'"
+      }
+    },
+    {
+      "id": "401945252",
+      "date": "2026-12-18",
+      "time": "16:00",
+      "home": "Guingamp",
+      "away": "Caen",
+      "home_team_id": "171",
+      "away_team_id": "2927",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/171.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2927.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -1551,15 +1226,15 @@
       "venue": "Diyarbakir / Diyarbakir Stadyumu",
       "tbd": false,
       "source": "tur.1",
-      "score_home": 0,
+      "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 18th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "82'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "82'"
       }
     },
     {
@@ -1579,12 +1254,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 18th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "81'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "81'"
       }
     },
     {
@@ -1601,15 +1276,15 @@
       "venue": "Nice / Allianz Riviera",
       "tbd": false,
       "source": "fra.coupe_de_france",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 18th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "84'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "84'"
       }
     },
     {
@@ -1626,15 +1301,15 @@
       "venue": "Nîmes / Stade des Antonins",
       "tbd": false,
       "source": "fra.coupe_de_france",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 1,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 18th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "80'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "80'"
       }
     },
     {
@@ -1651,15 +1326,15 @@
       "venue": "Reims / Stade Auguste Delaune",
       "tbd": false,
       "source": "fra.coupe_de_france",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 2,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Fri, December 18th at 12:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "83'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "83'"
       }
     },
     {
@@ -1677,11 +1352,36 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
+      "score_away": 3,
+      "status": {
+        "state": "in",
+        "completed": false,
+        "detail": "51'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "51'"
+      }
+    },
+    {
+      "id": "401939268",
+      "date": "2026-12-18",
+      "time": "18:30",
+      "home": "Caxias do Sul",
+      "away": "Camboriu",
+      "home_team_id": "17131",
+      "away_team_id": "21866",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17131.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21866.png",
+      "stage": "Match amical clubs",
+      "venue": "Rio Grande do Sul / CT Futebol com Vida SAF",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
       "score_away": 0,
       "status": {
         "state": "pre",
         "completed": false,
-        "detail": "Fri, December 18th at 12:30 PM EST",
+        "detail": "Fri, December 18th at 1:30 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -1726,6 +1426,31 @@
       "venue": "Hammadi Agrebi Stadium / Stade Olympique de Radès",
       "tbd": false,
       "source": "caf.champions",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, December 18th at 2:00 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401945359",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "home": "Ypiranga",
+      "away": "Concordia",
+      "home_team_id": "4935",
+      "away_team_id": "130868",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4935.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/130868.png",
+      "stage": "Match amical clubs",
+      "venue": "Rio Grande do Sul / Estádio Olímpico Colosso da Lagoa",
+      "tbd": false,
+      "source": "club.friendly",
       "score_home": 0,
       "score_away": 0,
       "status": {
@@ -1985,31 +1710,6 @@
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
-      }
-    },
-    {
-      "id": "401939268",
-      "date": "2026-12-18",
-      "time": "20:00",
-      "home": "Caxias do Sul",
-      "away": "Camboriu",
-      "home_team_id": "17131",
-      "away_team_id": "21866",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17131.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21866.png",
-      "stage": "Match amical clubs",
-      "venue": "Rio Grande do Sul / CT Futebol com Vida SAF",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
       }
     },
     {
@@ -3738,31 +3438,6 @@
       }
     },
     {
-      "id": "401939315",
-      "date": "2026-12-19",
-      "time": "20:00",
-      "home": "ABC",
-      "away": "Retró",
-      "home_team_id": "9965",
-      "away_team_id": "20896",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9965.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20896.png",
-      "stage": "Match amical clubs",
-      "venue": "Natal / Frasqueirão",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
-      }
-    },
-    {
       "id": "401938996",
       "date": "2026-12-19",
       "time": "20:00",
@@ -3773,7 +3448,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6196.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134205.png",
       "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
+      "venue": "Arapiraca / Fumeirão",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
@@ -3781,10 +3456,10 @@
       "status": {
         "state": "pre",
         "completed": false,
-        "detail": "TBD",
+        "detail": "Sat, December 19th at 3:00 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
-        "shortDetail": "TBD"
+        "shortDetail": "Scheduled"
       }
     },
     {
@@ -3982,6 +3657,31 @@
         "state": "pre",
         "completed": false,
         "detail": "Sun, December 20th at 7:30 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401936481",
+      "date": "2026-12-20",
+      "time": "12:45",
+      "home": "Tampere United",
+      "away": "Tampereen Pallo-Veikot",
+      "home_team_id": "2508",
+      "away_team_id": "133945",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2508.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133945.png",
+      "stage": "Match amical clubs",
+      "venue": "Tampere / Pirkkahalli C",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sun, December 20th at 7:45 AM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -4773,7 +4473,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134135.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
       "stage": "Coupe de France",
-      "venue": "Lieu à confirmer",
+      "venue": "Nice / Stade Charles Ehrmann",
       "tbd": false,
       "source": "fra.coupe_de_france",
       "score_home": 0,
@@ -5110,6 +4810,31 @@
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401943368",
+      "date": "2026-12-20",
+      "time": "20:00",
+      "home": "Brasiliense",
+      "away": "Anápolis",
+      "home_team_id": "9968",
+      "away_team_id": "18424",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9968.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18424.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "TBD",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "TBD"
       }
     },
     {
@@ -7132,6 +6857,356 @@
         "state": "pre",
         "completed": false,
         "detail": "Wed, December 30th at 3:15 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401931826",
+      "date": "2026-12-31",
+      "time": "11:00",
+      "home": "Felgueiras 1932",
+      "away": "Estrela",
+      "home_team_id": "21625",
+      "away_team_id": "21610",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21625.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
+      "stage": "Taça de Portugal",
+      "venue": "Felgueiras / Estádio Dr. Machado de Matos",
+      "tbd": false,
+      "source": "por.taca.portugal",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Thu, December 31st at 6:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879660",
+      "date": "2027-01-01",
+      "time": "12:30",
+      "home": "Millwall",
+      "away": "Wolverhampton Wanderers",
+      "home_team_id": "391",
+      "away_team_id": "380",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "stage": "Championship",
+      "venue": "London / The Den",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 7:30 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879665",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Birmingham City",
+      "away": "Portsmouth",
+      "home_team_id": "392",
+      "away_team_id": "385",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+      "stage": "Championship",
+      "venue": "Birmingham / St. Andrew's Stadium",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879664",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Bristol City",
+      "away": "West Ham United",
+      "home_team_id": "333",
+      "away_team_id": "371",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "stage": "Championship",
+      "venue": "Bristol / Ashton Gate",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879662",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Derby County",
+      "away": "Blackburn Rovers",
+      "home_team_id": "374",
+      "away_team_id": "365",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "stage": "Championship",
+      "venue": "Derby / Pride Park",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879661",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Middlesbrough",
+      "away": "Preston North End",
+      "home_team_id": "369",
+      "away_team_id": "394",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "stage": "Championship",
+      "venue": "Middlesbrough / Riverside Stadium",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879659",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Norwich City",
+      "away": "Lincoln City",
+      "home_team_id": "381",
+      "away_team_id": "314",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+      "stage": "Championship",
+      "venue": "Norwich / Carrow Road",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879658",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Southampton",
+      "away": "Cardiff City",
+      "home_team_id": "376",
+      "away_team_id": "347",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+      "stage": "Championship",
+      "venue": "Southampton / St. Mary's Stadium",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879657",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Swansea City",
+      "away": "Charlton Athletic",
+      "home_team_id": "318",
+      "away_team_id": "372",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+      "stage": "Championship",
+      "venue": "Swansea / Swansea.com Stadium",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401880562",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Watford",
+      "away": "Queens Park Rangers",
+      "home_team_id": "395",
+      "away_team_id": "334",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "stage": "Championship",
+      "venue": "Watford / Vicarage Road",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401880563",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "West Bromwich Albion",
+      "away": "Stoke City",
+      "home_team_id": "383",
+      "away_team_id": "336",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+      "stage": "Championship",
+      "venue": "West Bromwich / The Hawthorns",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401880564",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "home": "Wrexham",
+      "away": "Bolton Wanderers",
+      "home_team_id": "352",
+      "away_team_id": "358",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "stage": "Championship",
+      "venue": "Wrexham / STōK Cae Ras",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879663",
+      "date": "2027-01-01",
+      "time": "17:30",
+      "home": "Burnley",
+      "away": "Sheffield United",
+      "home_team_id": "379",
+      "away_team_id": "398",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+      "stage": "Championship",
+      "venue": "Burnley / Turf Moor",
+      "tbd": false,
+      "source": "eng.2",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 12:30 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401879182",
+      "date": "2027-01-01",
+      "time": "20:00",
+      "home": "Leeds United",
+      "away": "Everton",
+      "home_team_id": "357",
+      "away_team_id": "368",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "stage": "Premier League",
+      "venue": "Leeds / Elland Road",
+      "tbd": false,
+      "source": "eng.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Fri, January 1st at 3:00 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
