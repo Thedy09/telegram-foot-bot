@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-18T21:44:08Z",
+  "last_updated": "2026-12-18T21:45:39Z",
   "last_daily_scan": "2026-12-18",
   "current_phase": "CAF Champions League — Pyramids FC vs Al Hilal Omdurman",
   "matches_confirmed": 286,
@@ -1681,10 +1681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "85'",
+        "detail": "87'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "85'"
+        "shortDetail": "87'"
       }
     },
     {
@@ -1702,14 +1702,14 @@
       "tbd": false,
       "source": "fra.coupe_de_france",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "86'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "86'"
+        "detail": "87'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "87'"
       }
     },
     {
