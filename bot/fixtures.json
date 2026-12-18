@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-18T18:54:26Z",
+  "last_updated": "2026-12-18T18:55:56Z",
   "last_daily_scan": "2026-12-18",
   "current_phase": "CAF Champions League — Pyramids FC vs Al Hilal Omdurman",
   "matches_confirmed": 286,
@@ -1254,12 +1254,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1306,10 +1306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+4'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -1331,10 +1331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "detail": "Penalties",
+        "name": "STATUS_SHOOTOUT",
+        "description": "Shootout",
+        "shortDetail": "Pens"
       }
     },
     {
@@ -1352,14 +1352,14 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 5,
+      "score_away": 6,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "65'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "65'"
+        "shortDetail": "66'"
       }
     },
     {
