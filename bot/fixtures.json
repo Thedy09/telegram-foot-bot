@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-18T21:41:08Z",
+  "last_updated": "2026-12-18T21:42:39Z",
   "last_daily_scan": "2026-12-18",
   "current_phase": "CAF Champions League — Pyramids FC vs Al Hilal Omdurman",
   "matches_confirmed": 286,
@@ -1554,12 +1554,12 @@
       "score_home": 3,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1681,10 +1681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "84'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "84'"
       }
     },
     {
@@ -1701,15 +1701,15 @@
       "venue": "Besançon / Stade Leo Lagrange",
       "tbd": false,
       "source": "fra.coupe_de_france",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "83'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "83'"
+        "detail": "84'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "84'"
       }
     },
     {
