@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T21:57:01Z",
+  "updated_at": "2026-12-19T22:00:40Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -73020,6 +73020,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
       "time": "20:00",
       "facebook_posted_at": "2026-12-19 21:56"
+    },
+    {
+      "id": "stats-401882762",
+      "event_id": "401882762",
+      "date": "2026-12-19",
+      "home": "Barcelona",
+      "away": "Real Sociedad",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "score_label": "Barcelona 3-0 Real Sociedad",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 1,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 61.1
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 11,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 5,
+          "saves": 4,
+          "possession": 38.9
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 11,
+          "corners": 10,
+          "fouls": 19,
+          "yellow_cards": 1,
+          "red_cards": 1,
+          "offsides": 5,
+          "saves": 8,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 10,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 4,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 11,
+            "total": 19
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 5,
+            "total": 5
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 61.1,
+            "away": 38.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 3,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-19 22:00"
     }
   ]
 }
