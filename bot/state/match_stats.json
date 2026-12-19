@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T15:57:00Z",
+  "updated_at": "2026-12-19T16:21:00Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -67638,6 +67638,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
       "time": "14:00",
       "facebook_posted_at": "2026-12-19 15:56"
+    },
+    {
+      "id": "stats-401937595",
+      "event_id": "401937595",
+      "date": "2026-12-19",
+      "home": "FC Chambly",
+      "away": "Epinal",
+      "source": "fra.coupe_de_france",
+      "competition": "Coupe de France",
+      "score_label": "FC Chambly 4-0 Epinal",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 7,
+          "corners": 6,
+          "fouls": 18,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 46.1
+        },
+        "away": {
+          "shots": 5,
+          "shots_on_target": 1,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 53.9
+        },
+        "totals": {
+          "shots": 18,
+          "shots_on_target": 8,
+          "corners": 11,
+          "fouls": 29,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 5,
+            "total": 18
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 1,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 5,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 18,
+            "away": 11,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 3,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 46.1,
+            "away": 53.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 4,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11880.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9010.png",
+      "time": "14:30",
+      "facebook_posted_at": "2026-12-19 16:20"
     }
   ]
 }
