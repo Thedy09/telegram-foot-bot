@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T18:48:01Z",
+  "updated_at": "2026-12-19T18:51:00Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -70914,6 +70914,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/170.png",
       "time": "17:00",
       "facebook_posted_at": "2026-12-19 18:47"
+    },
+    {
+      "id": "stats-401937564",
+      "event_id": "401937564",
+      "date": "2026-12-19",
+      "home": "Union Cosnoise",
+      "away": "AJ Auxerre",
+      "source": "fra.coupe_de_france",
+      "competition": "Coupe de France",
+      "score_label": "Union Cosnoise 0-0 AJ Auxerre",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 6,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 23.8
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 16,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 11,
+          "saves": 2,
+          "possession": 76.2
+        },
+        "totals": {
+          "shots": 16,
+          "shots_on_target": 4,
+          "corners": 9,
+          "fouls": 26,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 13,
+          "saves": 4,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 6,
+            "away": 10,
+            "total": 16
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 16,
+            "total": 26
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 11,
+            "total": 13
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 23.8,
+            "away": 76.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 0,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134092.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/172.png",
+      "time": "17:00",
+      "facebook_posted_at": "2026-12-19 18:50"
     }
   ]
 }
