@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T19:22:57Z",
+  "last_updated": "2026-12-19T19:23:57Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -2604,12 +2604,12 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2631,10 +2631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -2654,12 +2654,12 @@
       "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+2'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2681,10 +2681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
+        "detail": "90'+6'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "shortDetail": "90'+6'"
       }
     },
     {
@@ -2706,10 +2706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "80'",
+        "detail": "81'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "80'"
+        "shortDetail": "81'"
       }
     },
     {
@@ -2731,10 +2731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "57'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "57'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -2756,10 +2756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
