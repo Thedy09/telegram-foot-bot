@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T17:00:11Z",
+  "updated_at": "2026-12-19T17:11:00Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -70446,6 +70446,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
       "time": "15:00",
       "facebook_posted_at": "2026-12-19 17:00"
+    },
+    {
+      "id": "stats-401882757",
+      "event_id": "401882757",
+      "date": "2026-12-19",
+      "home": "Valencia",
+      "away": "Espanyol",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "score_label": "Valencia 0-2 Espanyol",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 14,
+          "shots_on_target": 4,
+          "corners": 7,
+          "fouls": 19,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": 50.7
+        },
+        "away": {
+          "shots": 13,
+          "shots_on_target": 6,
+          "corners": 7,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 5,
+          "possession": 49.3
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 10,
+          "corners": 14,
+          "fouls": 29,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 8,
+          "saves": 11,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 14,
+            "away": 13,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 6,
+            "total": 10
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 7,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 10,
+            "total": 29
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 5,
+            "away": 1,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 6,
+            "total": 8
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 5,
+            "total": 11
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 50.7,
+            "away": 49.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+      "time": "15:15",
+      "facebook_posted_at": "2026-12-19 17:10"
     }
   ]
 }
