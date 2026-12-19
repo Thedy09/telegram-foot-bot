@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T18:05:56Z",
+  "last_updated": "2026-12-19T18:07:26Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -2456,10 +2456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "47'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "47'"
       }
     },
     {
@@ -2481,10 +2481,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "48'"
+        "detail": "50'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "50'"
       }
     },
     {
@@ -2506,10 +2506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "48'"
+        "detail": "49'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "49'"
       }
     },
     {
@@ -2531,10 +2531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "49'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "49'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -2556,10 +2556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "52'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "52'"
       }
     },
     {
@@ -2606,10 +2606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "36'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "36'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -2627,14 +2627,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 1,
-      "score_away": 2,
+      "score_away": 3,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -2656,10 +2656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -2681,10 +2681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "37'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "37'"
       }
     },
     {
@@ -2706,10 +2706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "19'",
+        "detail": "20'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "19'"
+        "shortDetail": "20'"
       }
     },
     {
@@ -2731,10 +2731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
+        "detail": "4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "3'"
+        "shortDetail": "4'"
       }
     },
     {
@@ -2756,10 +2756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "6'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "6'"
       }
     },
     {
