@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T16:33:55Z",
+  "last_updated": "2026-12-19T16:34:25Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -1829,12 +1829,12 @@
       "score_home": 1,
       "score_away": 1,
       "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT-Pens",
-        "name": "STATUS_FINAL_PEN",
-        "description": "Final Score - After Penalties",
-        "shortDetail": "FT-Pens"
+        "state": "in",
+        "completed": false,
+        "detail": "Penalties",
+        "name": "STATUS_SHOOTOUT",
+        "description": "Shootout",
+        "shortDetail": "Pens"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "71'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "71'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -2156,10 +2156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "75'",
+        "detail": "74'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "75'"
+        "shortDetail": "74'"
       }
     },
     {
@@ -2181,10 +2181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "72'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "72'"
+        "detail": "71'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "71'"
       }
     },
     {
@@ -2307,8 +2307,8 @@
         "state": "in",
         "completed": false,
         "detail": "46'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
         "shortDetail": "46'"
       }
     },
