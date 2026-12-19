@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T21:41:39Z",
+  "updated_at": "2026-12-19T21:51:40Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -72786,6 +72786,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/938.png",
       "time": "19:45",
       "facebook_posted_at": "2026-12-19 21:41"
+    },
+    {
+      "id": "stats-401937577",
+      "event_id": "401937577",
+      "date": "2026-12-19",
+      "home": "Saint-Pierre Milizac",
+      "away": "Paris Saint-Germain",
+      "source": "fra.coupe_de_france",
+      "competition": "Coupe de France",
+      "score_label": "Saint-Pierre Milizac 0-6 Paris Saint-Germain",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 4,
+          "shots_on_target": 0,
+          "corners": 1,
+          "fouls": 11,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 10,
+          "possession": 28.9
+        },
+        "away": {
+          "shots": 31,
+          "shots_on_target": 16,
+          "corners": 7,
+          "fouls": 12,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 0,
+          "possession": 71.1
+        },
+        "totals": {
+          "shots": 35,
+          "shots_on_target": 16,
+          "corners": 8,
+          "fouls": 23,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 10,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 4,
+            "away": 31,
+            "total": 35
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 16,
+            "total": 16
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 1,
+            "away": 7,
+            "total": 8
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 11,
+            "away": 12,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 0,
+            "total": 3
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 10,
+            "away": 0,
+            "total": 10
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 28.9,
+            "away": 71.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 6,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134087.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
+      "time": "20:00",
+      "facebook_posted_at": "2026-12-19 21:51"
     }
   ]
 }
