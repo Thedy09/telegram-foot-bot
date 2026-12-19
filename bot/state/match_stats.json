@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:58:03Z",
+  "updated_at": "2026-12-19T20:00:36Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -72318,6 +72318,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
       "time": "18:00",
       "facebook_posted_at": "2026-12-19 19:57"
+    },
+    {
+      "id": "stats-401885366",
+      "event_id": "401885366",
+      "date": "2026-12-19",
+      "home": "Alverca",
+      "away": "Gil Vicente",
+      "source": "por.1",
+      "competition": "Primeira Liga",
+      "score_label": "Alverca 0-1 Gil Vicente",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 15,
+          "shots_on_target": 3,
+          "corners": 5,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 43.5
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 4,
+          "corners": 6,
+          "fouls": 14,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 56.5
+        },
+        "totals": {
+          "shots": 24,
+          "shots_on_target": 7,
+          "corners": 11,
+          "fouls": 31,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 15,
+            "away": 9,
+            "total": 24
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 14,
+            "total": 31
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 43.5,
+            "away": 56.5,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 1,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21613.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
+      "time": "18:00",
+      "facebook_posted_at": "2026-12-19 20:00"
     }
   ]
 }
