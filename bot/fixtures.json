@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T20:55:25Z",
+  "last_updated": "2026-12-19T20:57:33Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -2931,10 +2931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "51'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "51'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -2956,10 +2956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "55'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "55'"
       }
     },
     {
@@ -2981,10 +2981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "54'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "54'"
       }
     },
     {
@@ -3006,10 +3006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+5'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+5'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3106,10 +3106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "23'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "23'"
+        "detail": "25'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "25'"
       }
     },
     {
