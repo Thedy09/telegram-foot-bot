@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T15:46:55Z",
+  "last_updated": "2026-12-19T15:47:55Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -1651,15 +1651,15 @@
       "venue": "Reggio Emilia / Mapei Stadium",
       "tbd": false,
       "source": "ita.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -1681,10 +1681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "58'",
+        "detail": "59'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "58'"
+        "shortDetail": "59'"
       }
     },
     {
@@ -1706,10 +1706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "59'",
+        "detail": "60'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "59'"
+        "shortDetail": "60'"
       }
     },
     {
@@ -1731,10 +1731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "58'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "58'"
+        "detail": "59'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "59'"
       }
     },
     {
@@ -1756,10 +1756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "58'",
+        "detail": "59'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "58'"
+        "shortDetail": "59'"
       }
     },
     {
@@ -1781,10 +1781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "57'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "57'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -1806,10 +1806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "56'",
+        "detail": "57'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "56'"
+        "shortDetail": "57'"
       }
     },
     {
@@ -1831,10 +1831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -1856,10 +1856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "55'",
+        "detail": "56'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "55'"
+        "shortDetail": "56'"
       }
     },
     {
@@ -1881,10 +1881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -1901,15 +1901,15 @@
       "venue": "Bournemouth / Vitality Stadium",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -1931,10 +1931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
+        "detail": "45'+3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+2'"
+        "shortDetail": "45'+3'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
+        "detail": "45'+1'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'"
+        "shortDetail": "45'+1'"
       }
     },
     {
@@ -1981,10 +1981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -2006,10 +2006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
+        "detail": "45'+1'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'"
+        "shortDetail": "45'+1'"
       }
     },
     {
@@ -2031,10 +2031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "44'",
+        "detail": "45'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "44'"
+        "shortDetail": "45'"
       }
     },
     {
@@ -2056,10 +2056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
+        "detail": "45'+1'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'"
+        "shortDetail": "45'+1'"
       }
     },
     {
@@ -2081,10 +2081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -2106,10 +2106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
+        "detail": "45'+3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+2'"
+        "shortDetail": "45'+3'"
       }
     },
     {
@@ -2131,10 +2131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
+        "detail": "45'+3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+2'"
+        "shortDetail": "45'+3'"
       }
     },
     {
@@ -2156,10 +2156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
+        "detail": "45'+3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+2'"
+        "shortDetail": "45'+3'"
       }
     },
     {
@@ -2181,10 +2181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "45'+1'"
+        "detail": "45'+2'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "45'+2'"
       }
     },
     {
@@ -2206,10 +2206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
+        "detail": "45'+2'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+1'"
+        "shortDetail": "45'+2'"
       }
     },
     {
@@ -2256,10 +2256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
+        "detail": "45'+2'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+1'"
+        "shortDetail": "45'+2'"
       }
     },
     {
@@ -2281,10 +2281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "29'",
+        "detail": "30'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "29'"
+        "shortDetail": "30'"
       }
     },
     {
@@ -2306,10 +2306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "16'",
+        "detail": "17'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "16'"
+        "shortDetail": "17'"
       }
     },
     {
