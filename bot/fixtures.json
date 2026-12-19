@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T18:01:26Z",
+  "last_updated": "2026-12-19T18:02:56Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -2531,10 +2531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "47'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "47'"
       }
     },
     {
@@ -2556,10 +2556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "46'",
+        "detail": "47'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "46'"
+        "shortDetail": "47'"
       }
     },
     {
@@ -2577,14 +2577,14 @@
       "tbd": false,
       "source": "bel.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'",
+        "detail": "45'+1'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'"
+        "shortDetail": "45'+1'"
       }
     },
     {
@@ -2606,10 +2606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "33'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "33'"
       }
     },
     {
@@ -2627,14 +2627,14 @@
       "tbd": false,
       "source": "esp.1",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "30'",
+        "detail": "32'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "30'"
+        "shortDetail": "32'"
       }
     },
     {
@@ -2656,10 +2656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "32'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "32'"
       }
     },
     {
@@ -2681,10 +2681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "31'",
+        "detail": "32'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "31'"
+        "shortDetail": "32'"
       }
     },
     {
@@ -2706,10 +2706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "14'",
+        "detail": "16'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "14'"
+        "shortDetail": "16'"
       }
     },
     {
@@ -2754,12 +2754,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sat, December 19th at 1:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "2'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "2'"
       }
     },
     {
