@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T16:27:01Z",
+  "last_updated": "2026-12-19T16:27:55Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -1679,12 +1679,12 @@
       "score_home": 4,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+7'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+7'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1854,12 +1854,12 @@
       "score_home": 4,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1881,10 +1881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'",
+        "detail": "90'+1'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'"
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -1906,10 +1906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -1956,10 +1956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "64'",
+        "detail": "65'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "64'"
+        "shortDetail": "65'"
       }
     },
     {
@@ -1981,10 +1981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -2006,10 +2006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -2031,10 +2031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -2056,10 +2056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -2081,10 +2081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "69'",
+        "detail": "70'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "69'"
+        "shortDetail": "70'"
       }
     },
     {
@@ -2106,10 +2106,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "66'",
+        "detail": "67'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "66'"
+        "shortDetail": "67'"
       }
     },
     {
@@ -2131,10 +2131,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -2156,10 +2156,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -2181,10 +2181,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "65'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "65'"
+        "shortDetail": "66'"
       }
     },
     {
@@ -2201,15 +2201,15 @@
       "venue": "Southampton / St. Mary's Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 2,
+      "score_home": 3,
       "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "68'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "68'"
       }
     },
     {
@@ -2231,10 +2231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -2256,10 +2256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -2281,10 +2281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
+        "detail": "51'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "50'"
+        "shortDetail": "51'"
       }
     },
     {
@@ -2356,10 +2356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "26'",
+        "detail": "27'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "26'"
+        "shortDetail": "27'"
       }
     },
     {
