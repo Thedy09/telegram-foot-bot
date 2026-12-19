@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T10:42:58Z",
+  "last_updated": "2026-12-19T10:45:06Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -1326,15 +1326,15 @@
       "venue": "Vancouver / BC Place",
       "tbd": false,
       "source": "usa.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Fri, December 18th at 9:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1356,10 +1356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "12'",
+        "detail": "15'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "12'"
+        "shortDetail": "15'"
       }
     },
     {
@@ -1382,31 +1382,6 @@
         "state": "pre",
         "completed": false,
         "detail": "Sat, December 19th at 7:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
-      }
-    },
-    {
-      "id": "401937514",
-      "date": "2026-12-19",
-      "time": "12:15",
-      "home": "FC Lahti",
-      "away": "KTP",
-      "home_team_id": "3885",
-      "away_team_id": "133828",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3885.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133828.png",
-      "stage": "Match amical clubs",
-      "venue": "Lahti / Mukkula Hall",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sat, December 19th at 7:15 AM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -1613,9 +1588,34 @@
       }
     },
     {
-      "id": "401936049",
+      "id": "401937514",
       "date": "2026-12-19",
       "time": "13:00",
+      "home": "FC Lahti",
+      "away": "KTP",
+      "home_team_id": "3885",
+      "away_team_id": "133828",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3885.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133828.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sat, December 19th at 8:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401936049",
+      "date": "2026-12-19",
+      "time": "13:15",
       "home": "Jippo",
       "away": "Mikkelin Palloilijat",
       "home_team_id": "134014",
@@ -1631,7 +1631,7 @@
       "status": {
         "state": "pre",
         "completed": false,
-        "detail": "Sat, December 19th at 8:00 AM EST",
+        "detail": "Sat, December 19th at 8:15 AM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -2763,6 +2763,31 @@
       }
     },
     {
+      "id": "401939365",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "home": "Democrata SL",
+      "away": "América Mineiro",
+      "home_team_id": "21776",
+      "away_team_id": "6154",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21776.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6154.png",
+      "stage": "Match amical clubs",
+      "venue": "Sete Lagoas / Estádio Joaquim Henrique Nogueira",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sat, December 19th at 1:00 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
       "id": "401939213",
       "date": "2026-12-19",
       "time": "18:00",
@@ -3074,31 +3099,6 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png",
       "stage": "Match amical clubs",
       "venue": "Mexico City / CAR (Centro de Alto Rendimiento)",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
-      }
-    },
-    {
-      "id": "401939365",
-      "date": "2026-12-19",
-      "time": "20:00",
-      "home": "Democrata SL",
-      "away": "América Mineiro",
-      "home_team_id": "21776",
-      "away_team_id": "6154",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21776.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6154.png",
-      "stage": "Match amical clubs",
-      "venue": "Sete Lagoas / Estádio Joaquim Henrique Nogueira",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
