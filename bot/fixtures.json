@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T21:39:33Z",
+  "last_updated": "2026-12-19T21:40:26Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -2954,12 +2954,12 @@
       "score_home": 3,
       "score_away": 3,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+7'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+7'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2981,10 +2981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+6'",
+        "detail": "90'+7'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "shortDetail": "90'+7'"
       }
     },
     {
@@ -3006,10 +3006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "72'",
+        "detail": "73'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "72'"
+        "shortDetail": "73'"
       }
     },
     {
@@ -3031,10 +3031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "78'",
+        "detail": "79'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "78'"
+        "shortDetail": "79'"
       }
     },
     {
@@ -3056,10 +3056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "82'"
+        "detail": "83'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "83'"
       }
     },
     {
