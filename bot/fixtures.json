@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-19T20:27:30Z",
+  "last_updated": "2026-12-19T20:27:58Z",
   "last_daily_scan": "2026-12-19",
   "current_phase": "MLS — Vancouver Whitecaps vs New England Revolution",
   "matches_confirmed": 297,
@@ -2927,7 +2927,7 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
@@ -2956,10 +2956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
+        "detail": "43'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "42'"
+        "shortDetail": "43'"
       }
     },
     {
@@ -2981,10 +2981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "42'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "42'"
+        "detail": "43'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "43'"
       }
     },
     {
@@ -3031,10 +3031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "24'",
+        "detail": "25'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "24'"
+        "shortDetail": "25'"
       }
     },
     {
@@ -3056,10 +3056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "27'",
+        "detail": "28'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "27'"
+        "shortDetail": "28'"
       }
     },
     {
