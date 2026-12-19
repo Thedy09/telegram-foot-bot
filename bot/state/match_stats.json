@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T19:29:01Z",
+  "updated_at": "2026-12-19T19:40:02Z",
   "posts": [
     {
       "id": "stats-401915398",
@@ -72084,6 +72084,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "time": "17:30",
       "facebook_posted_at": "2026-12-19 19:28"
+    },
+    {
+      "id": "stats-401875508",
+      "event_id": "401875508",
+      "date": "2026-12-19",
+      "home": "Fortuna Sittard",
+      "away": "Sparta Rotterdam",
+      "source": "ned.1",
+      "competition": "Eredivisie",
+      "score_label": "Fortuna Sittard 1-2 Sparta Rotterdam",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 17,
+          "shots_on_target": 4,
+          "corners": 12,
+          "fouls": 9,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 41.7
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 5,
+          "corners": 4,
+          "fouls": 9,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 58.3
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 9,
+          "corners": 16,
+          "fouls": 18,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 17,
+            "away": 10,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 12,
+            "away": 4,
+            "total": 16
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 9,
+            "total": 18
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 1,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.7,
+            "away": 58.3,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 1,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
+      "time": "17:45",
+      "facebook_posted_at": "2026-12-19 19:39"
     }
   ]
 }
