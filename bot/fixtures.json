@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T20:33:54Z",
+  "last_updated": "2026-12-20T20:34:38Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -198,7 +198,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3243.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9009.png",
       "stage": "Coupe de France",
-      "venue": "Reims / Stade Auguste Delaune",
+      "venue": "Bobigny / Stade Auguste Delaune",
       "tbd": false,
       "source": "fra.coupe_de_france",
       "score_home": 2,
@@ -3102,14 +3102,14 @@
       "tbd": false,
       "source": "caf.champions",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "7'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "7'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3126,15 +3126,15 @@
       "venue": "Estádio 11 de Novembro / Estádio 11 de Novembro",
       "tbd": false,
       "source": "caf.champions",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "7'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "7'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3577,14 +3577,14 @@
       "tbd": false,
       "source": "ita.1",
       "score_home": 1,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+4'",
+        "detail": "45'+5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+4'"
+        "shortDetail": "45'+5'"
       }
     },
     {
