@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:40:26Z",
+  "updated_at": "2026-12-20T15:41:26Z",
   "posts": [
     {
       "id": "stats-401915395",
@@ -73956,6 +73956,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
       "time": "13:45",
       "facebook_posted_at": "2026-12-20 15:40"
+    },
+    {
+      "id": "stats-401937584",
+      "event_id": "401937584",
+      "date": "2026-12-20",
+      "home": "Lyon",
+      "away": "AS Nancy Lorraine",
+      "source": "fra.coupe_de_france",
+      "competition": "Coupe de France",
+      "score_label": "Lyon 2-2 AS Nancy Lorraine",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 11,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 14,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 3,
+          "possession": 58.1
+        },
+        "away": {
+          "shots": 19,
+          "shots_on_target": 5,
+          "corners": 6,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 41.9
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 9,
+          "corners": 11,
+          "fouls": 28,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 7,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 11,
+            "away": 19,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 5,
+            "away": 6,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 14,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 5,
+            "away": 2,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 58.1,
+            "away": 41.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3267.png",
+      "time": "13:45",
+      "facebook_posted_at": "2026-12-20 15:41"
     }
   ]
 }
