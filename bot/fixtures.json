@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T16:07:22Z",
+  "last_updated": "2026-12-20T16:07:36Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -2501,15 +2501,15 @@
       "venue": "Tampere / Pirkkahalli C",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 3,
+      "score_away": 3,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Sun, December 20th at 7:45 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -3031,10 +3031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "35'",
+        "detail": "36'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "35'"
+        "shortDetail": "36'"
       }
     },
     {
@@ -3104,12 +3104,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, December 20th at 11:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "7'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "7'"
       }
     },
     {
@@ -3129,12 +3129,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, December 20th at 11:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "7'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "7'"
       }
     },
     {
@@ -3638,31 +3638,6 @@
       }
     },
     {
-      "id": "401943368",
-      "date": "2026-12-20",
-      "time": "20:00",
-      "home": "Brasiliense",
-      "away": "Anápolis",
-      "home_team_id": "9968",
-      "away_team_id": "18424",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9968.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18424.png",
-      "stage": "Match amical clubs",
-      "venue": "Lieu à confirmer",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
-      }
-    },
-    {
       "id": "401885359",
       "date": "2026-12-20",
       "time": "20:30",
@@ -3682,6 +3657,31 @@
         "state": "pre",
         "completed": false,
         "detail": "Sun, December 20th at 3:30 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401943368",
+      "date": "2026-12-20",
+      "time": "21:00",
+      "home": "Brasiliense",
+      "away": "Anápolis",
+      "home_team_id": "9968",
+      "away_team_id": "18424",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9968.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18424.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sun, December 20th at 4:00 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
