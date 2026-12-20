@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T17:18:22Z",
+  "last_updated": "2026-12-20T17:19:10Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -3031,10 +3031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "88'",
+        "detail": "89'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "88'"
+        "shortDetail": "89'"
       }
     },
     {
@@ -3056,10 +3056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "74'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "74'"
+        "detail": "75'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "75'"
       }
     },
     {
@@ -3081,10 +3081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
@@ -3152,14 +3152,14 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+3'",
+        "detail": "45'+4'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+3'"
+        "shortDetail": "45'+4'"
       }
     },
     {
@@ -3231,10 +3231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+2'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+2'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3256,10 +3256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
+        "detail": "45'+2'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+1'"
+        "shortDetail": "45'+2'"
       }
     },
     {
@@ -3281,10 +3281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+1'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -3307,8 +3307,8 @@
         "state": "in",
         "completed": false,
         "detail": "45'+2'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "45'+2'"
       }
     },
@@ -3331,10 +3331,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+1'",
+        "detail": "45'+2'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "45'+1'"
+        "shortDetail": "45'+2'"
       }
     },
     {
@@ -3356,10 +3356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "17'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "17'"
+        "detail": "18'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "18'"
       }
     },
     {
