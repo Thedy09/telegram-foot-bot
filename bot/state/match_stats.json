@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:26:29Z",
+  "updated_at": "2026-12-20T15:34:27Z",
   "posts": [
     {
       "id": "stats-401915395",
@@ -73605,6 +73605,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
       "time": "13:30",
       "facebook_posted_at": "2026-12-20 15:26"
+    },
+    {
+      "id": "stats-401937568",
+      "event_id": "401937568",
+      "date": "2026-12-20",
+      "home": "Sablé FC",
+      "away": "Stade Rennais",
+      "source": "fra.coupe_de_france",
+      "competition": "Coupe de France",
+      "score_label": "Sablé FC 0-6 Stade Rennais",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 3,
+          "shots_on_target": 0,
+          "corners": 0,
+          "fouls": 12,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 6,
+          "possession": 38.6
+        },
+        "away": {
+          "shots": 24,
+          "shots_on_target": 12,
+          "corners": 5,
+          "fouls": 11,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 61.4
+        },
+        "totals": {
+          "shots": 27,
+          "shots_on_target": 12,
+          "corners": 5,
+          "fouls": 23,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 3,
+            "away": 24,
+            "total": 27
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 0,
+            "away": 12,
+            "total": 12
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 0,
+            "away": 5,
+            "total": 5
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 12,
+            "away": 11,
+            "total": 23
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 1,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 6,
+            "away": 0,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 38.6,
+            "away": 61.4,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 6,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/12957.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
+      "time": "13:45",
+      "facebook_posted_at": "2026-12-20 15:34"
     }
   ]
 }
