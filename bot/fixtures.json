@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T21:13:09Z",
+  "last_updated": "2026-12-20T21:13:54Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -3581,10 +3581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "68'"
+        "detail": "69'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "69'"
       }
     },
     {
@@ -3631,10 +3631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "57'",
+        "detail": "58'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "57'"
+        "shortDetail": "58'"
       }
     },
     {
@@ -3657,8 +3657,8 @@
         "state": "in",
         "completed": false,
         "detail": "43'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "43'"
       }
     },
