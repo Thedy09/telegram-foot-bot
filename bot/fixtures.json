@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T16:26:23Z",
+  "last_updated": "2026-12-20T16:27:23Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -2879,12 +2879,12 @@
       "score_home": 2,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2931,10 +2931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "67'",
+        "detail": "68'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "67'"
+        "shortDetail": "68'"
       }
     },
     {
@@ -2956,10 +2956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -2981,10 +2981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -3056,10 +3056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "40'",
+        "detail": "41'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "40'"
+        "shortDetail": "41'"
       }
     },
     {
@@ -3081,10 +3081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "26'",
+        "detail": "27'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "26'"
+        "shortDetail": "27'"
       }
     },
     {
