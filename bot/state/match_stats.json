@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:56:27Z",
+  "updated_at": "2026-12-20T15:57:28Z",
   "posts": [
     {
       "id": "stats-401915395",
@@ -74424,6 +74424,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
       "time": "14:00",
       "facebook_posted_at": "2026-12-20 15:56"
+    },
+    {
+      "id": "stats-401878738",
+      "event_id": "401878738",
+      "date": "2026-12-20",
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "score_label": "Sunderland 2-2 Crystal Palace",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 16,
+          "shots_on_target": 5,
+          "corners": 7,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 2,
+          "possession": 52.8
+        },
+        "away": {
+          "shots": 7,
+          "shots_on_target": 4,
+          "corners": 2,
+          "fouls": 14,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 3,
+          "saves": 3,
+          "possession": 47.2
+        },
+        "totals": {
+          "shots": 23,
+          "shots_on_target": 9,
+          "corners": 9,
+          "fouls": 28,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 6,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 16,
+            "away": 7,
+            "total": 23
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 5,
+            "away": 4,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 2,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 14,
+            "away": 14,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 52.8,
+            "away": 47.2,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "time": "14:00",
+      "facebook_posted_at": "2026-12-20 15:57"
     }
   ]
 }
