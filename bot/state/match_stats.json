@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T16:51:27Z",
+  "updated_at": "2026-12-20T17:07:28Z",
   "posts": [
     {
       "id": "stats-401915395",
@@ -75126,6 +75126,123 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
       "time": "15:00",
       "facebook_posted_at": "2026-12-20 16:51"
+    },
+    {
+      "id": "stats-401882764",
+      "event_id": "401882764",
+      "date": "2026-12-20",
+      "home": "Celta Vigo",
+      "away": "Atlético Madrid",
+      "source": "esp.1",
+      "competition": "La Liga",
+      "score_label": "Celta Vigo 0-2 Atlético Madrid",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 13,
+          "shots_on_target": 3,
+          "corners": 6,
+          "fouls": 19,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 4,
+          "possession": 41.9
+        },
+        "away": {
+          "shots": 17,
+          "shots_on_target": 6,
+          "corners": 8,
+          "fouls": 9,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 58.1
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 9,
+          "corners": 14,
+          "fouls": 28,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 13,
+            "away": 17,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 6,
+            "away": 8,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 19,
+            "away": 9,
+            "total": 28
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 3,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 41.9,
+            "away": 58.1,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 0,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+      "time": "15:15",
+      "facebook_posted_at": "2026-12-20 17:07"
     }
   ]
 }
