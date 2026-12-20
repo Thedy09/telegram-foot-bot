@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T16:50:06Z",
+  "last_updated": "2026-12-20T16:50:22Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -2929,12 +2929,12 @@
       "score_home": 5,
       "score_away": 1,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -2981,10 +2981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "76'",
+        "detail": "77'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "76'"
+        "shortDetail": "77'"
       }
     },
     {
@@ -3056,10 +3056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "46'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "46'"
       }
     },
     {
@@ -3277,7 +3277,7 @@
       "tbd": false,
       "source": "fra.coupe_de_france",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
@@ -3306,10 +3306,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "18'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "18'"
+        "shortDetail": "19'"
       }
     },
     {
