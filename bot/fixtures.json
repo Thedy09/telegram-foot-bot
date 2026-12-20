@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-20T17:05:23Z",
+  "last_updated": "2026-12-20T17:05:40Z",
   "last_daily_scan": "2026-12-20",
   "current_phase": "Super Lig — Genclerbirligi vs Çorum FK",
   "matches_confirmed": 298,
@@ -2981,10 +2981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+1'",
+        "detail": "90'+2'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+1'"
+        "shortDetail": "90'+2'"
       }
     },
     {
@@ -3031,10 +3031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "75'",
+        "detail": "76'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "75'"
+        "shortDetail": "76'"
       }
     },
     {
@@ -3081,10 +3081,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "47'",
+        "detail": "48'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "47'"
+        "shortDetail": "48'"
       }
     },
     {
@@ -3232,8 +3232,8 @@
         "state": "in",
         "completed": false,
         "detail": "34'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "34'"
       }
     },
@@ -3256,10 +3256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "34'"
       }
     },
     {
