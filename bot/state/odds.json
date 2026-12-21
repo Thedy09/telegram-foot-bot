@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T23:42:05Z",
+  "updated_at": "2026-12-21T00:02:05Z",
   "sources": [
     "espn",
     "odds_api"
@@ -10,30 +10,6 @@
     "BetWinner : pas d’API publique stable — CTA « cote en live » uniquement."
   ],
   "matches": {
-    "401932185": {
-      "event_id": "401932185",
-      "home": "Manchester City",
-      "away": "Bradford City",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.12,
-          "draw": 8.0,
-          "away": 15.0,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.74,
-          "under": 2.05,
-          "updated_at": "2026-12-15T21:46:27Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "eng.league_cup"
-    },
     "401932163": {
       "event_id": "401932163",
       "home": "Crystal Palace",
@@ -1012,7 +988,7 @@
           "totals_line": 3.5,
           "over": 2.3,
           "under": 1.62,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-21",
@@ -1036,7 +1012,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.2,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-21",
@@ -2602,150 +2578,6 @@
       "date": "2026-12-20",
       "source": "por.1"
     },
-    "401938086": {
-      "event_id": "401938086",
-      "home": "CE Europa",
-      "away": "Málaga",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 3.25,
-          "draw": 3.65,
-          "away": 2.15,
-          "over_25": 1.67,
-          "under_25": 2.2,
-          "totals_line": 2.5,
-          "over": 1.67,
-          "under": 2.2,
-          "updated_at": "2026-12-15T19:39:10Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "esp.copa_del_rey"
-    },
-    "401938071": {
-      "event_id": "401938071",
-      "home": "Zamora CF",
-      "away": "Real Betis",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 7.0,
-          "draw": 4.8,
-          "away": 1.44,
-          "over_25": 1.56,
-          "under_25": 2.4,
-          "totals_line": 2.5,
-          "over": 1.56,
-          "under": 2.4,
-          "updated_at": "2026-12-15T19:39:10Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "esp.copa_del_rey"
-    },
-    "401938087": {
-      "event_id": "401938087",
-      "home": "Antequera CF",
-      "away": "Villarreal",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 10.0,
-          "draw": 6.0,
-          "away": 1.27,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 1.95,
-          "under": 1.83,
-          "updated_at": "2026-12-15T22:26:56Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "esp.copa_del_rey"
-    },
-    "401938072": {
-      "event_id": "401938072",
-      "home": "FC Cartagena",
-      "away": "Sevilla",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 5.25,
-          "draw": 4.6,
-          "away": 1.56,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 3.5,
-          "over": 2.2,
-          "under": 1.67,
-          "updated_at": "2026-12-15T22:26:56Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "esp.copa_del_rey"
-    },
-    "401938080": {
-      "event_id": "401938080",
-      "home": "Real Zaragoza",
-      "away": "Barcelona",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 23.0,
-          "draw": 13.0,
-          "away": 1.08,
-          "over_25": null,
-          "under_25": null,
-          "totals_line": 4.5,
-          "over": 1.74,
-          "under": 2.1,
-          "updated_at": "2026-12-15T21:46:27Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "esp.copa_del_rey"
-    },
-    "401912258": {
-      "event_id": "401912258",
-      "home": "Bologna",
-      "away": "Palermo",
-      "books": [
-        {
-          "book": "espn",
-          "label": "ESPN (DraftKings)",
-          "provider": "DraftKings",
-          "partner": false,
-          "home": 1.5,
-          "draw": 4.3,
-          "away": 6.0,
-          "over_25": 1.83,
-          "under_25": 1.91,
-          "totals_line": 2.5,
-          "over": 1.83,
-          "under": 1.91,
-          "updated_at": "2026-12-15T21:46:27Z"
-        }
-      ],
-      "date": "2026-12-15",
-      "source": "ita.coppa_italia"
-    },
     "401912251": {
       "event_id": "401912251",
       "home": "Napoli",
@@ -3292,7 +3124,7 @@
           "totals_line": 2.5,
           "over": 1.67,
           "under": 2.15,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-21",
@@ -3316,7 +3148,7 @@
           "totals_line": 3.5,
           "over": 1.74,
           "under": 2.0,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-21",
@@ -3340,7 +3172,7 @@
           "totals_line": 2.5,
           "over": 1.8,
           "under": 1.91,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-21",
@@ -3796,7 +3628,7 @@
           "totals_line": 2.5,
           "over": 1.69,
           "under": 2.05,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-22",
@@ -3820,7 +3652,7 @@
           "totals_line": 3.5,
           "over": 1.87,
           "under": 1.83,
-          "updated_at": "2026-12-20T23:42:05Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-22",
@@ -5492,15 +5324,15 @@
           "label": "ESPN (DraftKings)",
           "provider": "DraftKings",
           "partner": false,
-          "home": 1.91,
-          "draw": 3.6,
-          "away": 3.6,
+          "home": 1.87,
+          "draw": 3.65,
+          "away": 3.7,
           "over_25": 1.77,
           "under_25": 1.91,
           "totals_line": 2.5,
           "over": 1.77,
           "under": 1.91,
-          "updated_at": "2026-12-20T20:34:38Z"
+          "updated_at": "2026-12-21T00:02:05Z"
         }
       ],
       "date": "2026-12-23",
