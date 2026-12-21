@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-21T22:43:59Z",
+  "last_updated": "2026-12-21T23:34:21Z",
   "last_daily_scan": "2026-12-21",
   "current_phase": "Super Lig — Trabzonspor vs Kocaelispor",
   "matches_confirmed": 272,
@@ -2954,12 +2954,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Sun, December 20th at 4:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "Canceled",
+        "name": "STATUS_CANCELED",
+        "description": "Canceled",
+        "shortDetail": "Canceled"
       }
     },
     {
@@ -3316,14 +3316,14 @@
       "id": "401946427",
       "date": "2026-12-23",
       "time": "20:00",
-      "home": "GOIATUBA EC",
+      "home": "Goiatuba EC",
       "away": "Anapolina",
       "home_team_id": "134308",
       "away_team_id": "17711",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134308.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17711.png",
       "stage": "Match amical clubs",
-      "venue": "Estádio Divino Garcia Rosa",
+      "venue": "Goiatubanm / Estádio Divino Garcia Rosa",
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
