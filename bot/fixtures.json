@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-22T22:06:31Z",
+  "last_updated": "2026-12-22T22:07:15Z",
   "last_daily_scan": "2026-12-22",
   "current_phase": "Primeira Liga — Braga vs Académico de Viseu",
   "matches_confirmed": 216,
@@ -1526,15 +1526,15 @@
       "venue": "Lisbon / Estádio José Alvalade",
       "tbd": false,
       "source": "por.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "50'"
+        "detail": "51'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "51'"
       }
     },
     {
