@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T09:02:35Z",
+  "updated_at": "2026-12-23T20:01:08Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -62411,18 +62411,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Olympiacos 1-1 AEK Athens",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401896717-2026-12-23-Olympiacos-AEK-Athens-double_chance_win.png",
       "telegram_posted_at": "2026-12-23 09:02",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-23 20:00",
       "created_at": "2026-12-23 04:21",
       "digest_telegram_at": "2026-12-23 09:02",
-      "digest_facebook_at": "2026-12-23 09:02"
+      "digest_facebook_at": "2026-12-23 09:02",
+      "validated_at": "2026-12-23 20:00",
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 4,
+          "corners": 4,
+          "fouls": 21,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 2,
+          "possession": 45.7
+        },
+        "away": {
+          "shots": 14,
+          "shots_on_target": 4,
+          "corners": 5,
+          "fouls": 20,
+          "yellow_cards": 5,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 3,
+          "possession": 54.3
+        },
+        "totals": {
+          "shots": 26,
+          "shots_on_target": 8,
+          "corners": 9,
+          "fouls": 41,
+          "yellow_cards": 9,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 14,
+            "total": 26
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 4,
+            "away": 4,
+            "total": 8
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 21,
+            "away": 20,
+            "total": 41
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 2,
+            "away": 3,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 45.7,
+            "away": 54.3,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401896717-2026-12-23-Olympiacos-AEK-Athens-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401896717-2026-12-23-Olympiacos-AEK-Athens-double_chance_win.mp4"
     }
   ]
 }
