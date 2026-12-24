@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-24T03:14:12Z",
+  "last_updated": "2026-12-24T12:25:05Z",
   "last_daily_scan": "2026-12-24",
   "current_phase": "Premier League — Aston Villa vs Leeds United",
   "matches_confirmed": 180,
@@ -304,12 +304,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Wed, December 23rd at 3:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "Canceled",
+        "name": "STATUS_CANCELED",
+        "description": "Canceled",
+        "shortDetail": "Canceled"
       }
     },
     {
@@ -354,12 +354,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Wed, December 23rd at 4:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "Canceled",
+        "name": "STATUS_CANCELED",
+        "description": "Canceled",
+        "shortDetail": "Canceled"
       }
     },
     {
@@ -401,15 +401,15 @@
       "venue": "Mérida / Estadio Carlos Iturralde Rivero",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 23rd at 8:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
