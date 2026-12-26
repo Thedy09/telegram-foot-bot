@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-26T12:51:58Z",
+  "last_updated": "2026-12-26T12:52:24Z",
   "last_daily_scan": "2026-12-26",
   "current_phase": "Premier League — Aston Villa vs Leeds United",
   "matches_confirmed": 250,
@@ -82,8 +82,8 @@
         "state": "in",
         "completed": false,
         "detail": "21'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "21'"
       }
     },
@@ -157,8 +157,8 @@
         "state": "in",
         "completed": false,
         "detail": "22'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "22'"
       }
     },
