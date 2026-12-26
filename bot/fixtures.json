@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-26T16:52:57Z",
+  "last_updated": "2026-12-26T16:53:40Z",
   "last_daily_scan": "2026-12-26",
   "current_phase": "Premier League — Aston Villa vs Leeds United",
   "matches_confirmed": 250,
@@ -179,12 +179,12 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+3'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -206,10 +206,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+4'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -281,10 +281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "88'",
+        "detail": "89'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "88'"
+        "shortDetail": "89'"
       }
     },
     {
@@ -356,10 +356,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
+        "detail": "90'+6'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "shortDetail": "90'+6'"
       }
     },
     {
@@ -381,10 +381,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+3'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -406,10 +406,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+4'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -456,10 +456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+2'",
+        "detail": "90'+3'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "shortDetail": "90'+3'"
       }
     },
     {
@@ -479,12 +479,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -506,10 +506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+4'",
+        "detail": "90'+5'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "shortDetail": "90'+5'"
       }
     },
     {
@@ -531,10 +531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+2'",
+        "detail": "90'+3'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+2'"
+        "shortDetail": "90'+3'"
       }
     },
     {
@@ -581,10 +581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+3'",
+        "detail": "90'+4'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "shortDetail": "90'+4'"
       }
     },
     {
@@ -631,10 +631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
+        "detail": "90'+6'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "shortDetail": "90'+6'"
       }
     },
     {
