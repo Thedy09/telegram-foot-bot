@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T14:25:47Z",
+  "updated_at": "2026-12-26T16:53:18Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -62849,18 +62849,120 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "lost",
+      "result": "lost",
+      "score_home": 1,
+      "score_away": 1,
+      "score_label": "Celtic 1-1 Motherwell",
       "affiche_path": null,
       "affiche_win_path": null,
       "telegram_posted_at": "2026-12-26 09:00",
       "facebook_posted_at": null,
       "created_at": "2026-12-25 19:00",
       "digest_telegram_at": "2026-12-26 09:00",
-      "digest_facebook_at": "2026-12-26 09:00"
+      "digest_facebook_at": "2026-12-26 09:00",
+      "validated_at": "2026-12-26 16:52",
+      "match_stats": {
+        "home": {
+          "shots": 22,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 10,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 1,
+          "possession": 66.4
+        },
+        "away": {
+          "shots": 9,
+          "shots_on_target": 2,
+          "corners": 4,
+          "fouls": 5,
+          "yellow_cards": 1,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 6,
+          "possession": 33.6
+        },
+        "totals": {
+          "shots": 31,
+          "shots_on_target": 9,
+          "corners": 11,
+          "fouls": 15,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 7,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 22,
+            "away": 9,
+            "total": 31
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 2,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 10,
+            "away": 5,
+            "total": 15
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 1,
+            "away": 1,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 4,
+            "away": 0,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 6,
+            "total": 7
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 66.4,
+            "away": 33.6,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878302-2026-12-26-Celtic-Motherwell-1x2_stats.png"
     },
     {
       "id": "401878733-2026-12-26-Hull-City-Liverpool-1x2",
@@ -63031,18 +63133,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 3,
+      "score_away": 2,
+      "score_label": "Dundee 3-2 St Mirren",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878301-2026-12-26-Dundee-St-Mirren-over_25_win.png",
       "telegram_posted_at": "2026-12-26 09:00",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-26 16:53",
       "created_at": "2026-12-26 00:01",
       "digest_telegram_at": "2026-12-26 09:00",
-      "digest_facebook_at": "2026-12-26 09:00"
+      "digest_facebook_at": "2026-12-26 09:00",
+      "validated_at": "2026-12-26 16:52",
+      "match_stats": {
+        "home": {
+          "shots": 10,
+          "shots_on_target": 3,
+          "corners": 4,
+          "fouls": 8,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 1,
+          "possession": 53.6
+        },
+        "away": {
+          "shots": 11,
+          "shots_on_target": 2,
+          "corners": 5,
+          "fouls": 17,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 0,
+          "possession": 46.4
+        },
+        "totals": {
+          "shots": 21,
+          "shots_on_target": 5,
+          "corners": 9,
+          "fouls": 25,
+          "yellow_cards": 6,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 10,
+            "away": 11,
+            "total": 21
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 5,
+            "total": 9
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 17,
+            "total": 25
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 6,
+            "total": 6
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 1,
+            "away": 0,
+            "total": 1
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 53.6,
+            "away": 46.4,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401878301-2026-12-26-Dundee-St-Mirren-over_25_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401878301-2026-12-26-Dundee-St-Mirren-over_25_win.mp4"
     },
     {
       "id": "401880070-2026-12-26-Preston-North-End-Derby-County-under_25",
