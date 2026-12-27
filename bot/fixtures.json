@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-27T15:36:17Z",
+  "last_updated": "2026-12-27T15:36:59Z",
   "last_daily_scan": "2026-12-27",
   "current_phase": "Scottish Premiership — Heart of Midlothian vs Hibernian",
   "matches_confirmed": 314,
@@ -851,7 +851,7 @@
       "venue": "Coventry / Coventry Building Society Arena",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 3,
       "status": {
         "state": "in",
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "33'"
+        "detail": "34'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "34'"
       }
     },
     {
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "2'",
+        "detail": "3'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "2'"
+        "shortDetail": "3'"
       }
     },
     {
