@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-27T15:40:58Z",
+  "last_updated": "2026-12-27T15:41:59Z",
   "last_daily_scan": "2026-12-27",
   "current_phase": "Scottish Premiership — Heart of Midlothian vs Hibernian",
   "matches_confirmed": 314,
@@ -856,10 +856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "84'"
+        "detail": "85'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "85'"
       }
     },
     {
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "38'",
+        "detail": "39'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "38'"
+        "shortDetail": "39'"
       }
     },
     {
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "7'",
+        "detail": "8'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "7'"
+        "shortDetail": "8'"
       }
     },
     {
