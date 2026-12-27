@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-27T19:00:13Z",
+  "last_updated": "2026-12-27T19:01:40Z",
   "last_daily_scan": "2026-12-27",
   "current_phase": "Scottish Premiership — Heart of Midlothian vs Hibernian",
   "matches_confirmed": 314,
@@ -976,15 +976,15 @@
       "venue": "Ghent / Ghelamco Arena",
       "tbd": false,
       "source": "bel.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "70'",
+        "detail": "71'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "70'"
+        "shortDetail": "71'"
       }
     },
     {
@@ -1006,10 +1006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "44'",
+        "detail": "45'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "44'"
+        "shortDetail": "45'"
       }
     },
     {
@@ -1029,12 +1029,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Sun, December 27th at 2:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
