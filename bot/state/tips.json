@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T21:24:20Z",
+  "updated_at": "2026-12-29T21:38:14Z",
   "tips": [
     {
       "id": "401886548-2026-07-27-Galatasaray-Venezia-over_25",
@@ -65589,18 +65589,121 @@
       ],
       "promo_code": "THD09",
       "footer_short": "",
-      "status": "posted_tg",
-      "result": null,
-      "score_home": null,
-      "score_away": null,
-      "score_label": null,
+      "status": "won",
+      "result": "won",
+      "score_home": 1,
+      "score_away": 0,
+      "score_label": "Norwich City 1-0 Charlton Athletic",
       "affiche_path": null,
-      "affiche_win_path": null,
+      "affiche_win_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879671-2026-12-29-Norwich-City-Charlton-Athletic-double_chance_win.png",
       "telegram_posted_at": "2026-12-29 09:03",
-      "facebook_posted_at": null,
+      "facebook_posted_at": "2026-12-29 21:38",
       "created_at": "2026-12-29 00:04",
       "digest_telegram_at": "2026-12-29 09:03",
-      "digest_facebook_at": "2026-12-29 09:03"
+      "digest_facebook_at": "2026-12-29 09:03",
+      "validated_at": "2026-12-29 21:37",
+      "match_stats": {
+        "home": {
+          "shots": 22,
+          "shots_on_target": 3,
+          "corners": 8,
+          "fouls": 8,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 51
+        },
+        "away": {
+          "shots": 8,
+          "shots_on_target": 3,
+          "corners": 6,
+          "fouls": 9,
+          "yellow_cards": 4,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 2,
+          "possession": 49
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 6,
+          "corners": 14,
+          "fouls": 17,
+          "yellow_cards": 7,
+          "red_cards": 0,
+          "offsides": 4,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 22,
+            "away": 8,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 8,
+            "away": 6,
+            "total": 14
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 8,
+            "away": 9,
+            "total": 17
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 3,
+            "away": 4,
+            "total": 7
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 2,
+            "away": 2,
+            "total": 4
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 2,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 51,
+            "away": 49,
+            "total": null
+          }
+        ]
+      },
+      "affiche_stats_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/affiches/401879671-2026-12-29-Norwich-City-Charlton-Athletic-double_chance_stats.png",
+      "tiktok_path": "/home/runner/work/telegram-foot-bot/telegram-foot-bot/bot/generated/tiktok/tip_401879671-2026-12-29-Norwich-City-Charlton-Athletic-double_chance_win.mp4"
     },
     {
       "id": "401879668-2026-12-29-Watford-Wolverhampton-Wanderers-double_chance",
