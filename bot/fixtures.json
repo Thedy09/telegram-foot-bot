@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-29T19:46:23Z",
+  "last_updated": "2026-12-29T19:46:47Z",
   "last_daily_scan": "2026-12-29",
   "current_phase": "Championship — Wrexham vs Blackburn Rovers",
   "matches_confirmed": 306,
@@ -456,10 +456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -556,10 +556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "16'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "16'"
+        "detail": "17'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "17'"
       }
     },
     {
@@ -629,12 +629,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Tue, December 29th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
@@ -657,8 +657,8 @@
         "state": "in",
         "completed": false,
         "detail": "2'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "2'"
       }
     },
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "1'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "1'"
+        "detail": "2'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "2'"
       }
     },
     {
@@ -779,12 +779,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "in",
         "completed": false,
-        "detail": "Tue, December 29th at 2:45 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "1'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "1'"
       }
     },
     {
