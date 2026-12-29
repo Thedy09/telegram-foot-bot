@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-29T20:19:23Z",
+  "last_updated": "2026-12-29T20:19:56Z",
   "last_daily_scan": "2026-12-29",
   "current_phase": "Championship — Wrexham vs Blackburn Rovers",
   "matches_confirmed": 306,
@@ -506,10 +506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "75'",
+        "detail": "76'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "75'"
+        "shortDetail": "76'"
       }
     },
     {
@@ -531,10 +531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+4'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+4'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
@@ -581,10 +581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -656,10 +656,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -681,10 +681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -706,10 +706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "34'",
+        "detail": "35'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "34'"
+        "shortDetail": "35'"
       }
     },
     {
@@ -757,8 +757,8 @@
         "state": "in",
         "completed": false,
         "detail": "35'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "35'"
       }
     },
@@ -781,10 +781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "34'"
       }
     },
     {
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "18'",
+        "detail": "19'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "18'"
+        "shortDetail": "19'"
       }
     },
     {
@@ -831,10 +831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "3'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "3'"
+        "detail": "4'",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
+        "shortDetail": "4'"
       }
     },
     {
@@ -856,10 +856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "4'",
+        "detail": "5'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "4'"
+        "shortDetail": "5'"
       }
     },
     {
