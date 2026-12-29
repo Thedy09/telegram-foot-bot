@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-29T20:14:53Z",
+  "last_updated": "2026-12-29T20:15:03Z",
   "last_daily_scan": "2026-12-29",
   "current_phase": "Championship — Wrexham vs Blackburn Rovers",
   "matches_confirmed": 306,
@@ -707,8 +707,8 @@
         "state": "in",
         "completed": false,
         "detail": "30'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_FIRST_HALF",
+        "description": "First Half",
         "shortDetail": "30'"
       }
     },
