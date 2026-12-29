@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-29T20:38:54Z",
+  "last_updated": "2026-12-29T20:39:56Z",
   "last_daily_scan": "2026-12-29",
   "current_phase": "Championship — Wrexham vs Blackburn Rovers",
   "matches_confirmed": 306,
@@ -501,15 +501,15 @@
       "venue": "Rio Maior / Estádio Municipal de Rio Maior",
       "tbd": false,
       "source": "por.1",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+5'",
+        "detail": "90'+6'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "shortDetail": "90'+6'"
       }
     },
     {
@@ -531,10 +531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "49'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "49'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -556,10 +556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "38'",
+        "detail": "39'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "38'"
+        "shortDetail": "39'"
       }
     },
     {
@@ -831,10 +831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "23'",
+        "detail": "24'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "23'"
+        "shortDetail": "24'"
       }
     },
     {
@@ -856,10 +856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "24'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "24'"
+        "detail": "25'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "25'"
       }
     },
     {
