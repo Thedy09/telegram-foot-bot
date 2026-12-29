@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-29T21:22:56Z",
+  "last_updated": "2026-12-29T21:23:54Z",
   "last_daily_scan": "2026-12-29",
   "current_phase": "Championship — Wrexham vs Blackburn Rovers",
   "matches_confirmed": 306,
@@ -529,12 +529,12 @@
       "score_home": 0,
       "score_away": 5,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+3'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -581,10 +581,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "76'",
+        "detail": "77'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "76'"
+        "shortDetail": "77'"
       }
     },
     {
@@ -606,10 +606,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "79'",
+        "detail": "80'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "79'"
+        "shortDetail": "80'"
       }
     },
     {
@@ -631,10 +631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "78'",
+        "detail": "79'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "78'"
+        "shortDetail": "79'"
       }
     },
     {
@@ -652,14 +652,14 @@
       "tbd": false,
       "source": "eng.2",
       "score_home": 3,
-      "score_away": 1,
+      "score_away": 2,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "81'",
+        "detail": "82'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "81'"
+        "shortDetail": "82'"
       }
     },
     {
@@ -681,10 +681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "76'",
+        "detail": "77'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "76'"
+        "shortDetail": "77'"
       }
     },
     {
@@ -706,10 +706,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "80'",
+        "detail": "81'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "80'"
+        "shortDetail": "81'"
       }
     },
     {
@@ -731,10 +731,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "77'",
+        "detail": "78'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "77'"
+        "shortDetail": "78'"
       }
     },
     {
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "79'",
+        "detail": "80'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "79'"
+        "shortDetail": "80'"
       }
     },
     {
@@ -781,10 +781,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "79'",
+        "detail": "80'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "79'"
+        "shortDetail": "80'"
       }
     },
     {
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "63'",
+        "detail": "64'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "63'"
+        "shortDetail": "64'"
       }
     },
     {
@@ -831,10 +831,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "49'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "49'"
       }
     },
     {
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "33'",
+        "detail": "34'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "33'"
+        "shortDetail": "34'"
       }
     },
     {
