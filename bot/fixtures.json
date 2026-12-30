@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-30T21:29:02Z",
+  "last_updated": "2026-12-30T21:29:55Z",
   "last_daily_scan": "2026-12-30",
   "current_phase": "Premier League — Coventry City vs Brentford",
   "matches_confirmed": 306,
@@ -829,12 +829,12 @@
       "score_home": 0,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+5'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+5'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
+        "detail": "85'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "84'"
+        "shortDetail": "85'"
       }
     },
     {
@@ -956,10 +956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "84'",
+        "detail": "85'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "84'"
+        "shortDetail": "85'"
       }
     },
     {
@@ -981,10 +981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "87'",
+        "detail": "88'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "87'"
+        "shortDetail": "88'"
       }
     },
     {
@@ -1002,14 +1002,14 @@
       "tbd": false,
       "source": "sco.1",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "83'",
+        "detail": "84'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "83'"
+        "shortDetail": "84'"
       }
     },
     {
@@ -1031,10 +1031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "82'",
+        "detail": "83'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "82'"
+        "shortDetail": "83'"
       }
     },
     {
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "83'",
+        "detail": "84'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "83'"
+        "shortDetail": "84'"
       }
     },
     {
@@ -1232,8 +1232,8 @@
         "state": "in",
         "completed": false,
         "detail": "49'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "49'"
       }
     },
@@ -1257,8 +1257,8 @@
         "state": "in",
         "completed": false,
         "detail": "57'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
         "shortDetail": "57'"
       }
     },
@@ -1281,10 +1281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "54'",
+        "detail": "55'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "54'"
+        "shortDetail": "55'"
       }
     },
     {
