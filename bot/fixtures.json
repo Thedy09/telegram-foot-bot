@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-30T20:37:22Z",
+  "last_updated": "2026-12-30T20:38:55Z",
   "last_daily_scan": "2026-12-30",
   "current_phase": "Premier League — Coventry City vs Brentford",
   "matches_confirmed": 306,
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "47'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "47'"
+        "detail": "49'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "49'"
       }
     },
     {
@@ -856,10 +856,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "49'",
-        "name": "STATUS_IN_PROGRESS",
-        "description": "In Progress",
-        "shortDetail": "49'"
+        "detail": "51'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "51'"
       }
     },
     {
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -902,14 +902,14 @@
       "tbd": false,
       "source": "eng.1",
       "score_home": 2,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -1226,15 +1226,15 @@
       "venue": "Birmingham / Villa Park",
       "tbd": false,
       "source": "eng.1",
-      "score_home": 0,
+      "score_home": 1,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "21'",
+        "detail": "23'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "21'"
+        "shortDetail": "23'"
       }
     },
     {
@@ -1256,10 +1256,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "22'",
+        "detail": "24'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "22'"
+        "shortDetail": "24'"
       }
     },
     {
@@ -1281,10 +1281,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "20'",
+        "detail": "21'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "20'"
+        "shortDetail": "21'"
       }
     },
     {
