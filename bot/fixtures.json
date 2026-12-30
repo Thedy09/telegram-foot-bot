@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-30T21:10:22Z",
+  "last_updated": "2026-12-30T21:10:55Z",
   "last_daily_scan": "2026-12-30",
   "current_phase": "Premier League — Coventry City vs Brentford",
   "matches_confirmed": 306,
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "80'",
+        "detail": "81'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "80'"
+        "shortDetail": "81'"
       }
     },
     {
@@ -881,10 +881,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "81'",
+        "detail": "82'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "81'"
+        "shortDetail": "82'"
       }
     },
     {
@@ -906,10 +906,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "81'",
+        "detail": "82'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "81'"
+        "shortDetail": "82'"
       }
     },
     {
@@ -981,10 +981,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "68'",
+        "detail": "69'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "68'"
+        "shortDetail": "69'"
       }
     },
     {
@@ -1007,8 +1007,8 @@
         "state": "in",
         "completed": false,
         "detail": "65'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
         "shortDetail": "65'"
       }
     },
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "65'",
+        "detail": "66'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "65'"
+        "shortDetail": "66'"
       }
     },
     {
@@ -1231,10 +1231,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "45'+9'",
-        "name": "STATUS_FIRST_HALF",
-        "description": "First Half",
-        "shortDetail": "45'+9'"
+        "detail": "HT",
+        "name": "STATUS_HALFTIME",
+        "description": "Halftime",
+        "shortDetail": "HT"
       }
     },
     {
