@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-30T21:35:02Z",
+  "last_updated": "2026-12-30T21:35:55Z",
   "last_daily_scan": "2026-12-30",
   "current_phase": "Premier League — Coventry City vs Brentford",
   "matches_confirmed": 306,
@@ -931,10 +931,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'+1'",
+        "detail": "90'+2'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'+1'"
+        "shortDetail": "90'+2'"
       }
     },
     {
@@ -956,10 +956,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "90'",
+        "detail": "90'+1'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "90'"
+        "shortDetail": "90'+1'"
       }
     },
     {
@@ -979,12 +979,12 @@
       "score_home": 1,
       "score_away": 0,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+3'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+3'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1006,10 +1006,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -1031,10 +1031,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "88'",
+        "detail": "89'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "88'"
+        "shortDetail": "89'"
       }
     },
     {
@@ -1056,10 +1056,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "89'",
+        "detail": "90'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "89'"
+        "shortDetail": "90'"
       }
     },
     {
@@ -1277,14 +1277,14 @@
       "tbd": false,
       "source": "por.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "60'",
+        "detail": "61'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "60'"
+        "shortDetail": "61'"
       }
     },
     {
