@@ -1,13 +1,13 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-31T00:00:21Z",
-  "last_daily_scan": "2026-12-30",
-  "current_phase": "Premier League — Coventry City vs Brentford",
-  "matches_confirmed": 307,
+  "last_updated": "2026-12-31T03:41:54Z",
+  "last_daily_scan": "2026-12-31",
+  "current_phase": "Taça de Portugal — Felgueiras 1932 vs Estrela",
+  "matches_confirmed": 309,
   "matches_today": 6,
-  "window_start": "2026-12-28",
-  "window_end": "2027-01-13",
+  "window_start": "2026-12-29",
+  "window_end": "2027-01-14",
   "sources": [
     "eng.1",
     "esp.1",
@@ -63,106 +63,6 @@
   ],
   "matches": [
     {
-      "id": "401885354",
-      "date": "2026-12-28",
-      "time": "18:00",
-      "home": "Maritimo",
-      "away": "Braga",
-      "home_team_id": "552",
-      "away_team_id": "2994",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-      "stage": "Primeira Liga",
-      "venue": "Funchal / Estádio do Marítimo",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 0,
-      "score_away": 2,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401885355",
-      "date": "2026-12-28",
-      "time": "18:45",
-      "home": "Gil Vicente",
-      "away": "Arouca",
-      "home_team_id": "3699",
-      "away_team_id": "15784",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3699.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15784.png",
-      "stage": "Primeira Liga",
-      "venue": "Barcelos / Estádio Cidade de Barcelos",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401885352",
-      "date": "2026-12-28",
-      "time": "20:45",
-      "home": "FC Porto",
-      "away": "C.D. Nacional",
-      "home_team_id": "437",
-      "away_team_id": "3472",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
-      "stage": "Primeira Liga",
-      "venue": "Porto / Estádio do Dragão",
-      "tbd": false,
-      "source": "por.1",
-      "score_home": 3,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401950492",
-      "date": "2026-12-29",
-      "time": "13:00",
-      "home": "Londrina",
-      "away": "Operário MS",
-      "home_team_id": "17333",
-      "away_team_id": "19400",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17333.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/19400.png",
-      "stage": "Match amical clubs",
-      "venue": "Londrina / Estadio VGD",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
       "id": "401879666",
       "date": "2026-12-29",
       "time": "18:00",
@@ -178,31 +78,6 @@
       "source": "eng.2",
       "score_home": 0,
       "score_away": 1,
-      "status": {
-        "state": "post",
-        "completed": true,
-        "detail": "FT",
-        "name": "STATUS_FULL_TIME",
-        "description": "Full Time",
-        "shortDetail": "FT"
-      }
-    },
-    {
-      "id": "401953458",
-      "date": "2026-12-29",
-      "time": "18:00",
-      "home": "Tropezón",
-      "away": "Rayo Cantabria",
-      "home_team_id": "131462",
-      "away_team_id": "133049",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131462.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133049.png",
-      "stage": "Match amical clubs",
-      "venue": "Torrelavega / Campo Municipal Santa Ana",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 1,
-      "score_away": 2,
       "status": {
         "state": "post",
         "completed": true,
@@ -826,15 +701,15 @@
       "venue": "Uberlandia / Estádio Parque do Sabiá",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 2:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1252,14 +1127,14 @@
       "tbd": false,
       "source": "club.friendly",
       "score_home": 0,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 4:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1276,15 +1151,15 @@
       "venue": "Lieu à confirmer",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 1,
+      "score_away": 2,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 4:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1301,15 +1176,15 @@
       "venue": "Rio Grande do Sul / Estádio Olímpico Colosso da Lagoa",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
+      "score_home": 2,
+      "score_away": 1,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 4:30 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1326,15 +1201,15 @@
       "venue": "Natal / Frasqueirão",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 2,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 5:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1351,15 +1226,15 @@
       "venue": "Arapiraca / Fumeirão",
       "tbd": false,
       "source": "club.friendly",
-      "score_home": 0,
+      "score_home": 6,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 5:30 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1404,12 +1279,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "Wed, December 30th at 7:00 PM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -1463,6 +1338,31 @@
       }
     },
     {
+      "id": "401942559",
+      "date": "2026-12-31",
+      "time": "15:00",
+      "home": "Atlético de San Luis",
+      "away": "Correcaminos UAT",
+      "home_team_id": "15720",
+      "away_team_id": "8931",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15720.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8931.png",
+      "stage": "Match amical clubs",
+      "venue": "San Luis Potosi / Estadio Libertad Financiera",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Thu, December 31st at 10:00 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
       "id": "401942535",
       "date": "2026-12-31",
       "time": "15:00",
@@ -1485,31 +1385,6 @@
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
-      }
-    },
-    {
-      "id": "401942559",
-      "date": "2026-12-31",
-      "time": "20:00",
-      "home": "Atlético de San Luis",
-      "away": "Correcaminos UAT",
-      "home_team_id": "15720",
-      "away_team_id": "8931",
-      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/15720.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8931.png",
-      "stage": "Match amical clubs",
-      "venue": "San Luis Potosi / Estadio Libertad Financiera",
-      "tbd": false,
-      "source": "club.friendly",
-      "score_home": 0,
-      "score_away": 0,
-      "status": {
-        "state": "pre",
-        "completed": false,
-        "detail": "TBD",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "TBD"
       }
     },
     {
@@ -2813,6 +2688,31 @@
       }
     },
     {
+      "id": "401955220",
+      "date": "2027-01-03",
+      "time": "15:30",
+      "home": "Tigres UANL",
+      "away": "Correcaminos UAT",
+      "home_team_id": "232",
+      "away_team_id": "8931",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/232.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/8931.png",
+      "stage": "Match amical clubs",
+      "venue": "San Nicolás de los Garza / Estadio Universitario",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sun, January 3rd at 10:30 AM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
       "id": "401876365",
       "date": "2027-01-03",
       "time": "16:15",
@@ -2988,6 +2888,31 @@
       }
     },
     {
+      "id": "401956651",
+      "date": "2027-01-03",
+      "time": "18:00",
+      "home": "Leones Negros",
+      "away": "Atlas",
+      "home_team_id": "10129",
+      "away_team_id": "216",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10129.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/216.png",
+      "stage": "Match amical clubs",
+      "venue": "Guadalajara / Estadio Jalisco",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sun, January 3rd at 1:00 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
       "id": "401875000",
       "date": "2027-01-03",
       "time": "19:45",
@@ -3082,6 +3007,31 @@
         "state": "pre",
         "completed": false,
         "detail": "Sun, January 3rd at 3:30 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401942564",
+      "date": "2027-01-03",
+      "time": "21:00",
+      "home": "Club Atlético Morelia",
+      "away": "América",
+      "home_team_id": "221",
+      "away_team_id": "227",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/221.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png",
+      "stage": "Match amical clubs",
+      "venue": "Morelia / Estadio Morelos",
+      "tbd": false,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Sun, January 3rd at 4:00 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
@@ -7732,6 +7682,106 @@
         "state": "pre",
         "completed": false,
         "detail": "Wed, January 13th at 3:00 PM EST",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401872257",
+      "date": "2027-01-14",
+      "time": "10:30",
+      "home": "Irak",
+      "away": "Australie",
+      "home_team_id": "4375",
+      "away_team_id": "628",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/irq.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/aus.png",
+      "stage": "Coupe d'Asie",
+      "venue": "King Fahd International Stadium / Al-Awwal Park",
+      "tbd": false,
+      "source": "afc.asian.cup",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": false,
+        "detail": "Postponed",
+        "name": "STATUS_POSTPONED",
+        "description": "Postponed",
+        "shortDetail": "Postponed"
+      }
+    },
+    {
+      "id": "401872255",
+      "date": "2027-01-14",
+      "time": "13:30",
+      "home": "China",
+      "away": "Syrie",
+      "home_team_id": "658",
+      "away_team_id": "4380",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/chn.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/syr.png",
+      "stage": "Coupe d'Asie",
+      "venue": "Jeddah / Prince Abdullah Al-Faisal Stadium",
+      "tbd": false,
+      "source": "afc.asian.cup",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": false,
+        "detail": "Postponed",
+        "name": "STATUS_POSTPONED",
+        "description": "Postponed",
+        "shortDetail": "Postponed"
+      }
+    },
+    {
+      "id": "401872256",
+      "date": "2027-01-14",
+      "time": "16:30",
+      "home": "Singapour",
+      "away": "Tadjikistan",
+      "home_team_id": "4384",
+      "away_team_id": "6723",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/countries/500/sin.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/countries/500/tjk.png",
+      "stage": "Coupe d'Asie",
+      "venue": "King Fahd International Stadium / Imam Mohammed Bin Saud University Stadium",
+      "tbd": false,
+      "source": "afc.asian.cup",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "post",
+        "completed": false,
+        "detail": "Postponed",
+        "name": "STATUS_POSTPONED",
+        "description": "Postponed",
+        "shortDetail": "Postponed"
+      }
+    },
+    {
+      "id": "401884675",
+      "date": "2027-01-14",
+      "time": "19:30",
+      "home": "Schalke 04",
+      "away": "Werder Bremen",
+      "home_team_id": "133",
+      "away_team_id": "137",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+      "stage": "Bundesliga",
+      "venue": "Gelsenkirchen / Veltins Arena",
+      "tbd": false,
+      "source": "ger.1",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "Thu, January 14th at 2:30 PM EST",
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
