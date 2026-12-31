@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2026-12-31T11:21:40Z",
+  "last_updated": "2026-12-31T11:24:58Z",
   "last_daily_scan": "2026-12-31",
   "current_phase": "Taça de Portugal — Felgueiras 1932 vs Estrela",
   "matches_confirmed": 309,
@@ -1302,14 +1302,14 @@
       "tbd": false,
       "source": "por.taca.portugal",
       "score_home": 0,
-      "score_away": 1,
+      "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "21'",
+        "detail": "24'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "21'"
+        "shortDetail": "24'"
       }
     },
     {
