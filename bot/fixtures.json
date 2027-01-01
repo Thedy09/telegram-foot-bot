@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2027-01-01T16:09:26Z",
+  "last_updated": "2027-01-01T16:09:58Z",
   "last_daily_scan": "2027-01-01",
   "current_phase": "Championship — Millwall vs Wolverhampton Wanderers",
   "matches_confirmed": 290,
@@ -631,10 +631,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "HT",
-        "name": "STATUS_HALFTIME",
-        "description": "Halftime",
-        "shortDetail": "HT"
+        "detail": "46'",
+        "name": "STATUS_SECOND_HALF",
+        "description": "Second Half",
+        "shortDetail": "46'"
       }
     },
     {
@@ -681,10 +681,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -701,15 +701,15 @@
       "venue": "Southampton / St. Mary's Stadium",
       "tbd": false,
       "source": "eng.2",
-      "score_home": 1,
+      "score_home": 2,
       "score_away": 0,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "52'",
+        "detail": "53'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "52'"
+        "shortDetail": "53'"
       }
     },
     {
@@ -756,10 +756,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "49'",
+        "detail": "50'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "49'"
+        "shortDetail": "50'"
       }
     },
     {
@@ -806,10 +806,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "48'",
+        "detail": "49'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "48'"
+        "shortDetail": "49'"
       }
     },
     {
