@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2027-01-02T12:09:57Z",
+  "last_updated": "2027-01-02T12:11:13Z",
   "last_daily_scan": "2027-01-02",
   "current_phase": "Serie A — Cagliari vs Genoa",
   "matches_confirmed": 350,
@@ -431,10 +431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "39'",
+        "detail": "40'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "39'"
+        "shortDetail": "40'"
       }
     },
     {
@@ -779,12 +779,12 @@
       "score_home": 0,
       "score_away": 0,
       "status": {
-        "state": "pre",
+        "state": "post",
         "completed": false,
-        "detail": "Sat, January 2nd at 10:00 AM EST",
-        "name": "STATUS_SCHEDULED",
-        "description": "Scheduled",
-        "shortDetail": "Scheduled"
+        "detail": "Canceled",
+        "name": "STATUS_CANCELED",
+        "description": "Canceled",
+        "shortDetail": "Canceled"
       }
     },
     {
@@ -1760,6 +1760,31 @@
         "name": "STATUS_SCHEDULED",
         "description": "Scheduled",
         "shortDetail": "Scheduled"
+      }
+    },
+    {
+      "id": "401958497",
+      "date": "2027-01-04",
+      "time": "20:00",
+      "home": "Genclerbirligi",
+      "away": "TBD Away",
+      "home_team_id": "996",
+      "away_team_id": "131554",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/996.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131554.png",
+      "stage": "Match amical clubs",
+      "venue": "Lieu à confirmer",
+      "tbd": true,
+      "source": "club.friendly",
+      "score_home": 0,
+      "score_away": 0,
+      "status": {
+        "state": "pre",
+        "completed": false,
+        "detail": "TBD",
+        "name": "STATUS_SCHEDULED",
+        "description": "Scheduled",
+        "shortDetail": "TBD"
       }
     },
     {
