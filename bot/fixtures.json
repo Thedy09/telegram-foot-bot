@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2027-01-02T14:23:30Z",
+  "last_updated": "2027-01-02T14:24:58Z",
   "last_daily_scan": "2027-01-02",
   "current_phase": "Serie A — Cagliari vs Genoa",
   "matches_confirmed": 350,
@@ -454,12 +454,12 @@
       "score_home": 4,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+6'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+6'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -479,12 +479,12 @@
       "score_home": 2,
       "score_away": 2,
       "status": {
-        "state": "in",
-        "completed": false,
-        "detail": "90'+4'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "90'+4'"
+        "state": "post",
+        "completed": true,
+        "detail": "FT",
+        "name": "STATUS_FULL_TIME",
+        "description": "Full Time",
+        "shortDetail": "FT"
       }
     },
     {
@@ -506,10 +506,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "63'",
+        "detail": "65'",
         "name": "STATUS_SECOND_HALF",
         "description": "Second Half",
-        "shortDetail": "63'"
+        "shortDetail": "65'"
       }
     },
     {
@@ -531,10 +531,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "22'",
+        "detail": "23'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "22'"
+        "shortDetail": "23'"
       }
     },
     {
@@ -556,10 +556,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "22'",
+        "detail": "23'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "22'"
+        "shortDetail": "23'"
       }
     },
     {

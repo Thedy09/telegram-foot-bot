@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T13:25:06Z",
+  "updated_at": "2027-01-02T14:25:06Z",
   "posts": [
     {
       "id": "stats-401879221",
@@ -50680,6 +50680,240 @@
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
       "time": "11:30",
       "facebook_posted_at": "2027-01-02 13:24"
+    },
+    {
+      "id": "stats-401878728",
+      "event_id": "401878728",
+      "date": "2027-01-02",
+      "home": "Brighton & Hove Albion",
+      "away": "Manchester United",
+      "source": "eng.1",
+      "competition": "Premier League",
+      "score_label": "Brighton & Hove Albion 4-2 Manchester United",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 20,
+          "shots_on_target": 7,
+          "corners": 7,
+          "fouls": 17,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 3,
+          "possession": 52.3
+        },
+        "away": {
+          "shots": 10,
+          "shots_on_target": 4,
+          "corners": 3,
+          "fouls": 7,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 3,
+          "possession": 47.7
+        },
+        "totals": {
+          "shots": 30,
+          "shots_on_target": 11,
+          "corners": 10,
+          "fouls": 24,
+          "yellow_cards": 2,
+          "red_cards": 0,
+          "offsides": 2,
+          "saves": 6,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 20,
+            "away": 10,
+            "total": 30
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 7,
+            "away": 4,
+            "total": 11
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 7,
+            "away": 3,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 17,
+            "away": 7,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 2,
+            "away": 0,
+            "total": 2
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 2,
+            "total": 2
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 3,
+            "away": 3,
+            "total": 6
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 52.3,
+            "away": 47.7,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 4,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "time": "12:30",
+      "facebook_posted_at": "2027-01-02 14:24"
+    },
+    {
+      "id": "stats-401878290",
+      "event_id": "401878290",
+      "date": "2027-01-02",
+      "home": "Dundee",
+      "away": "Dundee United",
+      "source": "sco.1",
+      "competition": "Scottish Premiership",
+      "score_label": "Dundee 2-2 Dundee United",
+      "has_boxscore": true,
+      "match_stats": {
+        "home": {
+          "shots": 12,
+          "shots_on_target": 3,
+          "corners": 4,
+          "fouls": 9,
+          "yellow_cards": 0,
+          "red_cards": 0,
+          "offsides": 0,
+          "saves": 4,
+          "possession": 37.1
+        },
+        "away": {
+          "shots": 16,
+          "shots_on_target": 6,
+          "corners": 6,
+          "fouls": 15,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 1,
+          "possession": 62.9
+        },
+        "totals": {
+          "shots": 28,
+          "shots_on_target": 9,
+          "corners": 10,
+          "fouls": 24,
+          "yellow_cards": 3,
+          "red_cards": 0,
+          "offsides": 1,
+          "saves": 5,
+          "possession": null
+        },
+        "rows": [
+          {
+            "key": "shots",
+            "label": "Tirs",
+            "home": 12,
+            "away": 16,
+            "total": 28
+          },
+          {
+            "key": "shots_on_target",
+            "label": "Tirs cadrés",
+            "home": 3,
+            "away": 6,
+            "total": 9
+          },
+          {
+            "key": "corners",
+            "label": "Corners",
+            "home": 4,
+            "away": 6,
+            "total": 10
+          },
+          {
+            "key": "fouls",
+            "label": "Fautes",
+            "home": 9,
+            "away": 15,
+            "total": 24
+          },
+          {
+            "key": "yellow_cards",
+            "label": "Cartons jaunes",
+            "home": 0,
+            "away": 3,
+            "total": 3
+          },
+          {
+            "key": "red_cards",
+            "label": "Cartons rouges",
+            "home": 0,
+            "away": 0,
+            "total": 0
+          },
+          {
+            "key": "offsides",
+            "label": "Hors-jeu",
+            "home": 0,
+            "away": 1,
+            "total": 1
+          },
+          {
+            "key": "saves",
+            "label": "Arrêts",
+            "home": 4,
+            "away": 1,
+            "total": 5
+          },
+          {
+            "key": "possession",
+            "label": "Possession %",
+            "home": 37.1,
+            "away": 62.9,
+            "total": null
+          }
+        ]
+      },
+      "score_home": 2,
+      "score_away": 2,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png",
+      "time": "12:30",
+      "facebook_posted_at": "2027-01-02 14:25"
     }
   ]
 }
