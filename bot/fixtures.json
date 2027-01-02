@@ -1,7 +1,7 @@
 {
   "competition": "Veille multi-compétitions (ligues + internationales)",
   "timezone_note": "Horaires en heure de Lomé (Africa/Lomé, UTC+0). Veille multi-compétitions via ESPN (update_fixtures.py). Chaque match peut porter id/status/scores pour valider les pronos.",
-  "last_updated": "2027-01-02T12:39:58Z",
+  "last_updated": "2027-01-02T12:42:57Z",
   "last_daily_scan": "2027-01-02",
   "current_phase": "Serie A — Cagliari vs Genoa",
   "matches_confirmed": 350,
@@ -431,10 +431,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "50'",
-        "name": "STATUS_SECOND_HALF",
-        "description": "Second Half",
-        "shortDetail": "50'"
+        "detail": "53'",
+        "name": "STATUS_IN_PROGRESS",
+        "description": "In Progress",
+        "shortDetail": "53'"
       }
     },
     {
@@ -456,10 +456,10 @@
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "10'",
+        "detail": "13'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "10'"
+        "shortDetail": "13'"
       }
     },
     {
@@ -477,14 +477,14 @@
       "tbd": false,
       "source": "sco.1",
       "score_home": 1,
-      "score_away": 0,
+      "score_away": 1,
       "status": {
         "state": "in",
         "completed": false,
-        "detail": "8'",
+        "detail": "11'",
         "name": "STATUS_FIRST_HALF",
         "description": "First Half",
-        "shortDetail": "8'"
+        "shortDetail": "11'"
       }
     },
     {
